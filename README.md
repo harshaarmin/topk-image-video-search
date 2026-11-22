@@ -65,10 +65,11 @@ flowchart TD
 - **YouTube-Style Controls**: Integrated gear/settings popover supporting multi-speed playback (0.75x, 1x, 1.25x, 1.5x, 2x) and audio mute toggles.
 - **Mobile Optimized**: Bottom drawer `MobileVideoAskAISheet` and clean single-line truncation in mobile list view with zero text collision.
 
-### 3. Unified Cross-Platform Navigation
-- Persistent switcher header across desktop, tablet, and mobile views.
-- Active media mode highlighted in TopK brand orange (`#FF8A24`), inactive mode cleanly rendered in neutral white.
-- Fully synchronized ports and deep links between visual libraries.
+### 3. Unified Cross-Platform Navigation & Sticky Controls
+- **Top Dropdown Switcher**: Persistent dropdown switcher button (`[ 🖼️ Images ▾ ]` / `[ 🎬 Videos ▾ ]`) seamlessly toggling libraries on desktop and mobile.
+- **Sticky Pinned Header & Search**: Top header (with permanent `Upload` button) and the full search bar remain sticky at `top-0` upon scroll across desktop and mobile.
+- **De-cluttered Header**: Completely removed redundant library dropdowns, maximizing viewport space for visual asset exploration.
+- Fully synchronized ports and deep links between visual libraries (`http://localhost:3000` and `http://localhost:3002`).
 
 ---
 

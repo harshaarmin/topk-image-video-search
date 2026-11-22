@@ -142,8 +142,8 @@ export const VideoSearchBar: React.FC = () => {
         </div>
       </div>
 
-      {/* Desktop Search Input (Matching SearchBar.tsx) */}
-      <div className="hidden md:block">
+      {/* Desktop Search Sticky Container */}
+      <div className="hidden md:block sticky top-0 z-20 bg-[#0b0c0e]/95 backdrop-blur-md pt-1 pb-2 -mx-3 px-3 sm:-mx-6 sm:px-6 border-b border-[#181920]/80">
         <form onSubmit={handleSearchSubmit} className="relative w-full">
           <div className="relative flex items-center w-full bg-[#121317] border border-[#262835] hover:border-[#383b4b] focus-within:border-[#4d5166] rounded-xl py-0.5 px-1 shadow-[0_0_20px_rgba(255,255,255,0.035),0_2px_8px_rgba(0,0,0,0.5)] focus-within:shadow-[0_0_28px_rgba(255,255,255,0.08)] transition-all">
             <div className="pl-3.5 pr-2 text-[#707482]">
