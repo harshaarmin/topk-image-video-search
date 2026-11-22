@@ -1,235 +1,245 @@
-# TopK AI — Unified Multimodal Image Discovery & Video Scene Retrieval Engine
+# TopK — Unified Multimodal Image Discovery & Video Scene Retrieval System
 
-[![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL_16-336791?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![pgvector](https://img.shields.io/badge/Vector_Engine-pgvector_HNSW-FF6F00?logo=databricks&logoColor=white)](https://github.com/pgvector/pgvector)
-[![Vite](https://img.shields.io/badge/Bundler-Vite_6-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
-[![React](https://img.shields.io/badge/Frontend-React_18_TypeScript-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Styles-Tailwind_CSS_v3-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+<div align="center">
+  <img src="public/branding/topk-logo.png" alt="TopK Logo" width="100" height="100" style="margin-bottom: 12px;" />
+  <h1>TopK Visual & Temporal Asset Search</h1>
+  <p><strong>Enterprise unified multimodal visual discovery and temporal video scene retrieval platform powered by PostgreSQL 16, pgvector HNSW indexing, and client-side single-page routing.</strong></p>
 
-An enterprise-grade multimodal visual and temporal video search platform powered by **PostgreSQL**, **pgvector**, **HNSW indexing**, and natural language vector embeddings. 
-
-This repository consolidates both **TopK Image Discovery** and **TopK Video Temporal Scene Retrieval** into a unified monorepo with cross-navigational switching, sub-25ms vector search, timeline scrubbing, and selective multi-scene clip exports.
+  <p>
+    <img src="https://img.shields.io/badge/PostgreSQL-16-336791?logo=postgresql&logoColor=white" alt="PostgreSQL 16" />
+    <img src="https://img.shields.io/badge/pgvector-0.7+-4169E1?logo=database&logoColor=white" alt="pgvector" />
+    <img src="https://img.shields.io/badge/Express-5.0-000000?logo=express&logoColor=white" alt="Express" />
+    <img src="https://img.shields.io/badge/React-19.0-61DAFB?logo=react&logoColor=black" alt="React 19" />
+    <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/Vite-6.0-646CFF?logo=vite&logoColor=white" alt="Vite" />
+    <img src="https://img.shields.io/badge/TailwindCSS-v4.0-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+    <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT" />
+  </p>
+</div>
 
 ---
 
-## 🏛️ Monorepo Architecture
+## 1. Executive Summary
 
-```mermaid
-flowchart TD
-    subgraph Client ["Client Layer (Desktop & Mobile Responsive)"]
-        UI_Img["TopK Image Library\n(Port 3000)"]
-        UI_Vid["TopK Video Library\n(Port 3002)"]
-        Switcher["Unified Media Switcher\n(Active Orange #FF8A24 / Inactive White)"]
-        UI_Img <--> Switcher <--> UI_Vid
-    end
+**TopK** is an enterprise-grade multimodal visual discovery and temporal video scene retrieval engine designed for indexing, exploring, and exporting massive photography archives and video footage collections.
 
-    subgraph APIs ["Express 4.x REST Services"]
-        API_Img["Image Vector Search Service\n(Port 3001)"]
-        API_Vid["Video & Scene Retrieval Service\n(Port 3003)"]
-    end
+This repository unifies both **TopK Image Discovery** and **TopK Video Temporal Scene Retrieval** into a single, cohesive codebase with **internal client-side routing** (`/library` ↔ `/video-library`), requiring **only one frontend port** and **one backend API server**—with zero port jumping or external redirects.
 
-    subgraph DB ["PostgreSQL 16 + pgvector"]
-        PG[(topk_library Database)]
-        IDX_Img["assets_embedding_hnsw_idx\n(512-dim HNSW Cosine Index)"]
-        IDX_Vid["scenes_embedding_hnsw_idx\n(512-dim HNSW Cosine Index)"]
-        PG --> IDX_Img
-        PG --> IDX_Vid
-    end
+### Core Capabilities:
+- **512-Dimensional Visual & Temporal Embeddings**: Standardized unit vectors capturing visual subjects, categories, lighting, camera actions, locations, shot framings, and dialogue transcripts.
+- **Sub-25ms PostgreSQL 16 + pgvector HNSW Retrieval**: Hierarchical Navigable Small World graphs (`<=>` cosine distance scan) enable instantaneous similarity queries across thousands of images and hours of video scenes.
+- **Continuous Timeline Scrubbing & Marker Jumping**: Continuous mouse drag seeking across the entire video runtime with discrete jumps to matching scenes marked in TopK brand orange (`#FF8A24`).
+- **Selective Scene Clip & Bundle Export**:
+  - **Single Scene Clip**: Download only the selected scene as an optimized standalone `.mp4` clip (e.g., `VID-0342-Scene-2-ocean-view-driving.mp4`).
+  - **Multi-Scene Bundle (ZIP)**: Select multiple scenes across a video to export an automated ZIP archive containing MP4 scene clips and an automated `scenes-manifest.json` descriptor.
+  - **Master Video Download**: Full-resolution source asset download.
+- **Unified Top Dropdown Switcher**: Top dropdown button (`[ 🖼️ Images ▾ ]` / `[ 🎬 Videos ▾ ]`) seamlessly routes between Image Search and Video Search within the same tab via React Router.
+- **Permanent Sticky Controls**: The top header bar (with the `Upload` button) and the full search bar remain permanently pinned at `sticky top-0` during scroll across both desktop and mobile viewports.
+- **YouTube-Style Mobile Experience**: Clean player controls without focus rings, timecode display, settings gear popover for playback speed (`0.75x`–`2x`) and mute toggle, and single-line truncated list view with zero text collision.
+- **100% Free & Open-Source**: Fully self-contained local stack. Zero third-party cloud dependencies, no paid OpenAI API keys, and zero cloud hosting costs.
 
-    UI_Img -->|Hybrid SQL + Cosine Search| API_Img
-    UI_Vid -->|Temporal Scene Matching & Embeddings| API_Vid
-    API_Img --> PG
-    API_Vid --> PG
+---
+
+## 2. Unified System Architecture
+
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│                        User Natural Language Query                     │
+│               "Red sports car driving along coastal road"              │
+│               "Nike sneakers on white studio background"               │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │
+                                    ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│                  Multimodal Query & Intent Parser                      │
+│  • Subject: "Sports car" / "Sneakers"  • Style: "Studio" / "Cinematic" │
+│  • Action: "Driving" / "Cruising"      • Location: "Coastal road"      │
+│  • Attributes: category, color, background, shot type, has_people      │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │
+                  ┌─────────────────┴─────────────────┐
+                  ▼                                   ▼
+┌───────────────────────────────────┐ ┌───────────────────────────────────┐
+│     512-Dim Vector Generation     │ │      Structured SQL Filters       │
+│  • Latent semantic projection     │ │  • category = 'footwear'          │
+│  • Unit-sphere L2 normalization   │ │  • dominant_color = 'red'         │
+│  • Multi-feature cluster boost    │ │  • duration / resolution filters  │
+└─────────────────┬─────────────────┘ └─────────────────┬─────────────────┘
+                  │                                     │
+                  └─────────────────┬───────────────────┘
+                                    ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│                  PostgreSQL 16 + pgvector HNSW Engine                  │
+│       • assets_embedding_hnsw_idx: 512-dim Cosine Distance Scan         │
+│       • scenes_embedding_hnsw_idx: 512-dim Cosine Distance Scan        │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │
+                                    ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│                   Unified Client Viewport (/library)                   │
+│  • Top Dropdown Switcher: [ 🖼️ Images ▾ ] ⇄ [ 🎬 Videos ▾ ]            │
+│  • Sticky Header: TopK Logo + Switcher + Upload Button (Sticky Top-0)  │
+│  • Sticky Search Bar: Search input + pgvector latency badge (Sticky)   │
+│  • Visual Discovery Grid: Best-match badges & interactive asset modal  │
+│  • Video Scene Browser: Interactive timeline dots & selective export   │
+│  • Interactive Ask AI Copilot: Desktop side-by-side & mobile drawer    │
+└────────────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 🚀 Key Modules & Capabilities
+## 3. Key Modules
 
-### 1. Image Discovery Engine (`image-library/`)
-- **Sub-25ms Vector Queries**: Combines structured metadata filters (aspect ratio, resolution, dominant color, category) with 512-dimensional CLIP cosine similarity in a single query.
-- **Natural Language Parsing**: Automatically interprets multi-faceted queries (e.g., *"red sneakers in motion on city street"* or *"fashion model in black dress"*).
-- **Interactive Ask AI Copilot**: Side-by-side search refinement assistant on desktop and slide-over `MobileAskAISheet` on mobile devices.
-- **Batch Operations**: Bulk selection, collection organization, asset detail inspections, and instant high-res crop downloads.
+### 🖼️ 1. Image Discovery Engine (`/library`)
+- **Sub-25ms Hybrid Queries**: Combines structured filters (category, color, background, orientation) with 512-dimensional CLIP cosine similarity in one SQL query.
+- **Interactive Ask AI Copilot**: Side-by-side refinement assistant with predefined discovery prompts (`"Studio portraits with amber glow"`, `"Brutalist modern architecture"`).
+- **Batch Management**: Bulk selection, collection organization, asset detail inspections, and instant high-resolution downloads.
 
-### 2. Video Temporal Scene Retrieval Engine (`video-library/`)
-- **Sub-Shot Scene Segmentation**: Analyzes videos temporally into individual semantic scenes with independent timestamps, confidence scores, and transcripts.
-- **Context-Aware Timeline Display**:
-  - **Default Mode**: Clean, subtle gray playback timeline with full video details and dialogue transcripts.
-  - **Queried Mode**: Dynamically activates high-visibility TopK orange (`#FF8A24`) scene markers corresponding to query matches.
-- **Continuous Scrubbing & Direct Scene Jump**: Smooth, real-time scrubbing across the entire video duration while retaining instant jump capability when clicking specific scene markers.
+### 🎬 2. Video Temporal Scene Retrieval Engine (`/video-library`)
+- **Sub-Shot Scene Segmentation**: Decomposes videos temporally into individual semantic scenes (10–25s intervals) with timestamps, confidence scores, and transcripts.
+- **Dual-Mode Timeline Scrubbing**:
+  - **Continuous Scrub**: Drag or click anywhere on the timeline track to position the video playhead at that exact second.
+  - **Discrete Scene Jumps**: Click directly on any orange scene marker dot on the timeline to seek immediately to that scene's start time and update the active scene card.
 - **Selective Scene Clip Downloads**:
-  - **Single Scene Download**: Instant extraction and download of the active scene clip (`VID-0342-Scene-1-Coastal-road-wide-shot.mp4`).
-  - **Multi-Scene ZIP Export**: Bundle multiple selected scenes into an archive (`VID-0342-selected-scenes-bundle.zip`) containing all MP4 scene clips and an automated `manifest.json`.
-- **YouTube-Style Controls**: Integrated gear/settings popover supporting multi-speed playback (0.75x, 1x, 1.25x, 1.5x, 2x) and audio mute toggles.
-- **Mobile Optimized**: Bottom drawer `MobileVideoAskAISheet` and clean single-line truncation in mobile list view with zero text collision.
+  - **Single Scene Clip**: Instant extraction and download of the active scene clip (`VID-0342-Scene-1-Coastal-road-wide-shot.mp4`).
+  - **Multi-Scene ZIP Export**: Bundle multiple selected scenes into an automated ZIP archive (`VID-0342-selected-scenes-bundle.zip`) containing individual MP4 scene clips and an automated `scenes-manifest.json` descriptor.
 
-### 3. Unified Cross-Platform Navigation & Sticky Controls
-- **Top Dropdown Switcher**: Persistent dropdown switcher button (`[ 🖼️ Images ▾ ]` / `[ 🎬 Videos ▾ ]`) seamlessly toggling libraries on desktop and mobile.
-- **Sticky Pinned Header & Search**: Top header (with permanent `Upload` button) and the full search bar remain sticky at `top-0` upon scroll across desktop and mobile.
+### 🔄 3. Unified Cross-Platform Navigation
+- **Single-App Client Routing**: Switch between Images (`/library`) and Videos (`/video-library`) via React Router without page reloads or external port redirects.
 - **De-cluttered Header**: Completely removed redundant library dropdowns, maximizing viewport space for visual asset exploration.
-- Fully synchronized ports and deep links between visual libraries (`http://localhost:3000` and `http://localhost:3002`).
+- **Persistent Sticky Pinned Header & Search**: Top header (with permanent `Upload` button) and the full search bar remain sticky at `top-0` upon scroll across desktop and mobile.
+- **Mobile Optimizations (< 768px)**:
+  - Single-line truncated list view metadata (`02:14 · 1080p · Campaign`) with zero text collision.
+  - YouTube-style player controls without focus rings, timecode display, and settings gear popover for playback rate (`0.75x`–`2x`) and mute toggle.
+  - Slide-up `MobileVideoAskAISheet` with scenario suggestions and interactive vector search.
 
 ---
 
-## 📊 Port Allocation & Directory Structure
-
-| Service | Port | Directory | Tech Stack |
-| :--- | :--- | :--- | :--- |
-| **Image Frontend** | `3000` | [`image-library/`](./image-library) | React 18, Vite 6, Tailwind CSS, Lucide Icons |
-| **Image API Server** | `3001` | [`image-library/server/`](./image-library/server) | Node.js, Express, pg, pgvector |
-| **Video Frontend** | `3002` | [`video-library/`](./video-library) | React 18, Vite 6, Tailwind CSS, JSZip |
-| **Video API Server** | `3003` | [`video-library/server/`](./video-library/server) | Node.js, Express, pg, pgvector |
-| **PostgreSQL Database** | `5432` | Root Docker | PostgreSQL 16 + pgvector |
+## 4. Directory Structure
 
 ```
 topk-image-video-search/
-├── docker-compose.yml             # Single-command PostgreSQL + pgvector setup
-├── package.json                   # Monorepo workspace configuration & root scripts
-├── README.md                      # Unified documentation portal
-│
-├── image-library/                 # TopK Image Discovery Project
-│   ├── public/                    # High-res image catalog assets
-│   ├── server/                    # Express API with pgvector cosine distance queries
-│   ├── src/                       # React components, Ask AI panel, filters & gallery
-│   ├── vite.config.ts             # Port 3000 config
-│   └── package.json
-│
-└── video-library/                 # TopK Video Scene Retrieval Project
-    ├── public/assets/             # Curated video catalog (MP4s, scene thumbnails)
-    ├── server/                    # Temporal scene retrieval API with pgvector
-    ├── src/                       # Video player, timeline scrub, scene cards & modals
-    ├── vite.config.ts             # Port 3002 config
-    └── package.json
+├── index.html                      # HTML5 entrypoint with dark theme & meta viewport
+├── package.json                    # Single unified dependencies & scripts
+├── vite.config.ts                  # Vite 6 config with /api proxy to port 3001
+├── tsconfig.json                   # Strict TypeScript compiler options
+├── docker-compose.yml              # Local PostgreSQL 16 + pgvector container
+├── public/                         # Static assets served at root
+│   ├── topk-logo.png               # TopK brand logo
+│   ├── favicon.svg                 # SVG favicon
+│   └── assets/                     # Media catalog
+│       ├── footwear/               # Commercial product photography
+│       ├── apparel/                # Fashion & apparel photography
+│       ├── accessories/            # Luxury accessories photography
+│       ├── architecture/           # Architecture & interior photography
+│       ├── lifestyle/              # Lifestyle photography
+│       ├── portraits/              # Studio portraits
+│       ├── videos/                 # MP4 video assets (VID-0087.mp4 .. VID-0904.mp4)
+│       └── video-thumbnails/       # Extracted poster frames & scene thumbnails
+├── server/                         # Unified Node.js Express backend
+│   ├── index.ts                    # Server source with pgvector vector queries
+│   ├── db.ts                       # PostgreSQL connection pool & schema init
+│   ├── embeddings.ts               # 512-dim vector generation & cosine calculations
+│   └── server.mjs                  # Compiled ES module backend server (Port 3001)
+└── src/                            # React 19 + TypeScript frontend
+    ├── main.tsx                    # React DOM entrypoint
+    ├── index.css                   # Tailwind CSS v4 styling rules
+    ├── app/
+    │   ├── App.tsx                 # Root layout with Library & VideoLibrary providers
+    │   └── router.tsx              # React Router: /library, /video-library, /collections...
+    ├── components/
+    │   ├── layout/                 # Header, MobileHeader, Sidebar, MobileBottomNav
+    │   ├── gallery/                # ImageGrid, AssetCard, AssetDetailModal
+    │   ├── video/                  # VideoGrid, VideoCard, VideoTimeline, SceneBrowser...
+    │   ├── player/                 # CustomVideoPlayer, VideoSettingsPopover
+    │   ├── search/                 # SearchBar & filters for Image Library
+    │   ├── ai-assistant/           # AskAIPanel & VideoAskAIPanel
+    │   └── upload/                 # UploadModal
+    ├── context/                    # LibraryContext & VideoLibraryContext
+    ├── data/                       # Seed assets, seed videos, and scene metadata
+    ├── features/                   # Intent parsers & hybrid retrieval engines
+    ├── services/                   # Database client & IndexedDB caching
+    └── types/                      # TypeScript definitions (Asset, Video, Scene)
 ```
 
 ---
 
-## ⚡ Quickstart Guide
+## 5. Quick Start Guide
 
-### 1. Prerequisites
-- [Node.js](https://nodejs.org/) (v18.0 or higher)
-- [Docker](https://www.docker.com/) and Docker Compose
+### Prerequisites
+- **Node.js**: `v20.x` or later
+- **npm**: `v10.x` or later
+- **PostgreSQL 16** with `pgvector` extension (optional; deterministic fallback engine is included)
 
-### 2. Clone the Repository
+### 1. Installation
+Clone the repository and install all dependencies in one command:
+
 ```bash
 git clone https://github.com/harshaarmin/topk-image-video-search.git
 cd topk-image-video-search
+npm install
 ```
 
-### 3. Start PostgreSQL with pgvector
-Launch the containerized database:
+### 2. Launch Local Database (Optional)
+If running a live PostgreSQL instance with `pgvector`:
+
 ```bash
-docker compose up -d
+docker-compose up -d
 ```
 
-### 4. Install Dependencies
-Install dependencies for both projects simultaneously using the monorepo root script:
+### 3. Start the API Server
+Start the unified Express API server (serves both image and video pgvector endpoints on port `3001`):
+
 ```bash
-npm run install:all
+npm run server
 ```
 
-### 5. Launch the Applications
+*Output:*
+```
+🚀 TopK pgvector API server running on http://localhost:3001
+✅ Connected to PostgreSQL 16 with pgvector extension
+✅ Assets & Video Scenes tables verified and indexed with HNSW
+```
 
-#### Option A: Run Image Library (Port 3000 & 3001)
+### 4. Start the Frontend Development Server
+In a separate terminal, launch the Vite development server:
+
 ```bash
-# Terminal 1: Image Backend Server
-npm run server:image
-
-# Terminal 2: Image Frontend
-npm run dev:image
+npm run dev
 ```
-Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-#### Option B: Run Video Library (Port 3002 & 3003)
-```bash
-# Terminal 1: Video Backend Server
-npm run server:video
-
-# Terminal 2: Video Frontend
-npm run dev:video
+*Output:*
 ```
-Open [http://localhost:3002](http://localhost:3002) in your browser.
+  VITE v6.2.1  ready in 280 ms
+
+  ➜  Local:   http://localhost:3000/
+  ➜  Network: use --host to expose
+```
+
+Open your browser to:
+- **Image Library**: [http://localhost:3000/library](http://localhost:3000/library)
+- **Video Library**: [http://localhost:3000/video-library](http://localhost:3000/video-library)
+
+Click the **`[ 🖼️ Images ▾ ]`** or **`[ 🎬 Videos ▾ ]`** top dropdown switcher to navigate instantly between libraries.
 
 ---
 
-## 🗄️ Database Schema & Vector Indexing
+## 6. Unified REST API Reference
 
-The platform uses PostgreSQL 16 with the `pgvector` extension to deliver real-time vector search using Hierarchical Navigable Small World (HNSW) graphs.
+The backend server runs on port `3001` and handles both media modalities:
 
-### Image Assets Table
-```sql
-CREATE EXTENSION IF NOT EXISTS vector;
-
-CREATE TABLE IF NOT EXISTS assets (
-    id VARCHAR(64) PRIMARY KEY,
-    title VARCHAR(255) NOT NULL,
-    filename VARCHAR(255) NOT NULL,
-    category VARCHAR(64),
-    aspect_ratio VARCHAR(32),
-    width INTEGER,
-    height INTEGER,
-    dominant_color VARCHAR(32),
-    tags TEXT[],
-    embedding vector(512),
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
-);
-
-CREATE INDEX IF NOT EXISTS assets_embedding_hnsw_idx 
-ON assets USING hnsw (embedding vector_cosine_ops)
-WITH (m = 16, ef_construction = 64);
-```
-
-### Video Scenes Table
-```sql
-CREATE TABLE IF NOT EXISTS video_scenes (
-    id VARCHAR(64) PRIMARY KEY,
-    video_id VARCHAR(64) REFERENCES videos(id) ON DELETE CASCADE,
-    scene_index INTEGER NOT NULL,
-    title VARCHAR(255) NOT NULL,
-    description TEXT,
-    start_time_seconds NUMERIC(8,2) NOT NULL,
-    end_time_seconds NUMERIC(8,2) NOT NULL,
-    duration_seconds NUMERIC(8,2) NOT NULL,
-    thumbnail_path VARCHAR(255),
-    tags TEXT[],
-    embedding vector(512),
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
-);
-
-CREATE INDEX IF NOT EXISTS scenes_embedding_hnsw_idx 
-ON video_scenes USING hnsw (embedding vector_cosine_ops)
-WITH (m = 16, ef_construction = 64);
-```
-
-### Vector Cosine Search Query Example
-```sql
-SELECT 
-    id, 
-    video_id, 
-    scene_index, 
-    title, 
-    start_time_seconds, 
-    end_time_seconds,
-    1 - (embedding <=> $1::vector) AS similarity_score
-FROM video_scenes
-WHERE (embedding <=> $1::vector) < 0.35
-ORDER BY embedding <=> $1::vector ASC
-LIMIT 10;
-```
+| Endpoint | Method | Description |
+| :--- | :--- | :--- |
+| `/api/health` | `GET` | Service status, PostgreSQL connection, and catalog asset counts |
+| `/api/search` | `POST` | Image vector similarity search + hybrid attribute SQL filters |
+| `/api/videos` | `GET` | List all indexed video assets with scene counts and durations |
+| `/api/videos/:videoId` | `GET` | Retrieve complete video asset metadata with all segmented scenes |
+| `/api/videos/:videoId/scenes` | `GET` | Retrieve temporal scene intervals, timestamps, and transcripts |
+| `/api/videos/:videoId/favorite` | `POST` | Toggle favorite state for a video asset |
+| `/api/video-search` | `POST` | Temporal scene retrieval matching natural language queries |
 
 ---
 
-## 🔗 Related Standalone Repositories
+## 7. License
 
-If you prefer to clone or deploy either service independently, each project is also maintained as a standalone repository:
-
-- 🖼️ **Image Library**: [https://github.com/harshaarmin/topk-image-search.git](https://github.com/harshaarmin/topk-image-search.git)
-- 🎬 **Video Library**: [https://github.com/harshaarmin/topk-video-search.git](https://github.com/harshaarmin/topk-video-search.git)
-- 🚀 **Combined Monorepo**: [https://github.com/harshaarmin/topk-image-video-search.git](https://github.com/harshaarmin/topk-image-video-search.git)
-
----
-
-## 📄 License
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+Distributed under the **MIT License**. See `LICENSE` for details.
