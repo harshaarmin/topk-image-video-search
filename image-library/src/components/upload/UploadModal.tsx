@@ -1,0 +1,186 @@
+import React, { useState, useRef } from 'react';
+import { useLibrary } from '../../context/LibraryContext';
+import { X, UploadCloud, Image as ImageIcon, Trash2, CheckCircle2 } from 'lucide-react';
+import { Category } from '../../types';
+
+export const UploadModal: React.FC = () => {
+  const { isUploadModalOpen, setIsUploadModalOpen, uploadNewAssets, collections } = useLibrary();
+
+  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
+  const [previews, setPreviews] = useState<string[]>([]);
+  const [category, setCategory] = useState<Category>('Footwear');
+  const [tagsInput, setTagsInput] = useState('studio, product, new');
+  const [isUploading, setIsUploading] = useState(false);
+  const [uploadSuccess, setUploadSuccess] = useState(false);
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  if (!isUploadModalOpen) return null;
+
+  const handleFiles = (files: FileList | null) => {
+    if (!files) return;
+    const validFiles: File[] = [];
+    const newPreviews: string[] = [];
+
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      if (file.type.match(/image\/(jpeg|png|webp)/)) {
+        validFiles.push(file);
+        newPreviews.push(URL.createObjectURL(file));
+      }
+    }
+
+    setSelectedFiles(prev => [...prev, ...validFiles]);
+    setPreviews(prev => [...prev, ...newPreviews]);
+  };
+
+  const removeFile = (index: number) => {
+    setSelectedFiles(prev => prev.filter((_, i) => i !== index));
+    setPreviews(prev => prev.filter((_, i) => i !== index));
+  };
+
+  const handleUpload = async () => {
+    if (selectedFiles.length === 0) return;
+    setIsUploading(true);
+    try {
+      const tags = tagsInput.split(',').map(t => t.trim()).filter(Boolean);
+      await uploadNewAssets(selectedFiles, category, tags);
+      setUploadSuccess(true);
+      setTimeout(() => {
+        setIsUploadModalOpen(false);
+        setSelectedFiles([]);
+        setPreviews([]);
+        setUploadSuccess(false);
+      }, 1200);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-fade-in">
+      <div
+        className="relative w-full max-w-xl bg-[#121318] border border-[#242632] rounded-2xl shadow-2xl overflow-hidden p-6 text-[13px]"
+        onClick={e => e.stopPropagation()}
+      >
+        <button
+          onClick={() => setIsUploadModalOpen(false)}
+          className="absolute top-4 right-4 text-[#757989] hover:text-white cursor-pointer"
+        >
+          <X className="w-5 h-5" />
+        </button>
+
+        <h2 className="text-base font-semibold text-white tracking-tight mb-1">Upload Visual Assets</h2>
+        <p className="text-xs text-[#8e929e] mb-4">
+          Upload JPG, PNG or WEBP photos to index them directly into your local database.
+        </p>
+
+        {uploadSuccess ? (
+          <div className="py-12 flex flex-col items-center justify-center text-center">
+            <CheckCircle2 className="w-12 h-12 text-emerald-400 mb-2 animate-bounce" />
+            <p className="text-sm font-semibold text-white">Assets Indexed Successfully!</p>
+            <p className="text-xs text-[#8e929e] mt-1">Images added to the library and logged in activity.</p>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {/* Dropzone */}
+            <div
+              onClick={() => fileInputRef.current?.click()}
+              onDragOver={e => e.preventDefault()}
+              onDrop={e => {
+                e.preventDefault();
+                handleFiles(e.dataTransfer.files);
+              }}
+              className="border-2 border-dashed border-[#2b2d39] hover:border-[#424656] bg-[#0c0d10] rounded-xl p-6 flex flex-col items-center justify-center cursor-pointer transition-colors"
+            >
+              <UploadCloud className="w-8 h-8 text-[#757989] mb-2" />
+              <p className="font-medium text-white text-xs">
+                Click to browse or drag and drop files here
+              </p>
+              <p className="text-[11px] text-[#5e6271] mt-1">Supports JPG, PNG, WEBP (up to 10MB each)</p>
+              <input
+                ref={fileInputRef}
+                type="file"
+                multiple
+                accept="image/jpeg,image/png,image/webp"
+                className="hidden"
+                onChange={e => handleFiles(e.target.files)}
+              />
+            </div>
+
+            {/* Selected Previews */}
+            {previews.length > 0 && (
+              <div>
+                <div className="text-xs text-[#8e929e] mb-1.5 font-medium">
+                  Selected Files ({selectedFiles.length}):
+                </div>
+                <div className="flex gap-2 overflow-x-auto pb-2">
+                  {previews.map((url, idx) => (
+                    <div key={idx} className="relative w-16 h-16 rounded-lg overflow-hidden border border-[#2b2d39] shrink-0 bg-black">
+                      <img src={url} alt="preview" className="w-full h-full object-cover" />
+                      <button
+                        onClick={e => {
+                          e.stopPropagation();
+                          removeFile(idx);
+                        }}
+                        className="absolute top-1 right-1 p-0.5 rounded bg-black/70 text-white hover:text-red-400 cursor-pointer"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Metadata Fields */}
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-[11px] text-[#757989] block font-medium mb-1">Default Category</label>
+                <select
+                  value={category}
+                  onChange={e => setCategory(e.target.value as Category)}
+                  className="w-full bg-[#181920] border border-[#2b2d39] rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none"
+                >
+                  {['Footwear', 'Apparel', 'Accessories', 'Lifestyle', 'Campaign', 'Architecture', 'Portraits'].map(cat => (
+                    <option key={cat} value={cat}>{cat}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="text-[11px] text-[#757989] block font-medium mb-1">Tags (comma separated)</label>
+                <input
+                  type="text"
+                  value={tagsInput}
+                  onChange={e => setTagsInput(e.target.value)}
+                  placeholder="studio, product, white"
+                  className="w-full bg-[#181920] border border-[#2b2d39] rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-[#505462] focus:outline-none"
+                />
+              </div>
+            </div>
+
+            {/* Submit */}
+            <div className="pt-2 flex justify-end gap-2">
+              <button
+                onClick={() => setIsUploadModalOpen(false)}
+                className="px-4 py-2 rounded-lg border border-[#262833] text-[#8e929e] hover:text-white cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleUpload}
+                disabled={selectedFiles.length === 0 || isUploading}
+                className="px-4 py-2 rounded-lg bg-white text-black font-semibold text-xs hover:bg-neutral-200 disabled:opacity-40 cursor-pointer shadow-xs"
+              >
+                {isUploading ? 'Ingesting...' : `Upload & Index (${selectedFiles.length})`}
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};

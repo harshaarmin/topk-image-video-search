@@ -1,0 +1,35 @@
+{
+  "name": "topk-image-video-search",
+  "version": "1.0.0",
+  "description": "TopK Unified Multimodal Visual & Video Discovery Platform powered by PostgreSQL and pgvector HNSW indexing",
+  "private": true,
+  "workspaces": [
+    "image-library",
+    "video-library"
+  ],
+  "scripts": {
+    "install:all": "npm install --prefix image-library && npm install --prefix video-library",
+    "build:all": "npm --prefix image-library run build && npm --prefix video-library run build",
+    "dev:image": "npm --prefix image-library run dev",
+    "dev:video": "npm --prefix video-library run dev",
+    "server:image": "npm --prefix image-library run server",
+    "server:video": "npm --prefix video-library run server",
+    "db:up": "docker compose up -d"
+  },
+  "keywords": [
+    "topk",
+    "pgvector",
+    "image-search",
+    "video-search",
+    "scene-retrieval",
+    "multimodal-ai",
+    "vector-search",
+    "hnsw",
+    "postgresql",
+    "react",
+    "typescript",
+    "tailwind"
+  ],
+  "author": "harshaarmin",
+  "license": "MIT"
+}
