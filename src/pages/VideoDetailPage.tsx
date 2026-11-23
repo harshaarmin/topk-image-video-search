@@ -273,7 +273,7 @@ export const VideoDetailPage: React.FC = () => {
   return (
     <div className="flex-1 flex flex-col min-h-0 bg-[#0b0c0e] text-[#ededed] overflow-y-auto overflow-x-hidden">
       {/* Top Header & Breadcrumbs Bar (Reference B) */}
-      <div className="px-4 sm:px-6 py-3 border-b border-[#181922] bg-[#0c0d11]/80 backdrop-blur-xs flex items-center justify-between shrink-0 sticky top-0 z-20">
+      <div className="px-4 sm:px-6 py-3 border-b border-[#181922] bg-[#0c0d11]/80 backdrop-blur-xs flex items-center justify-between shrink-0 sticky top-0 z-10">
         <div className="flex items-center gap-3">
           {/* Back button */}
           <button

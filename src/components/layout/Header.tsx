@@ -28,7 +28,7 @@ export const Header: React.FC = () => {
   }, []);
 
   return (
-    <header className="h-14 px-4 sm:px-6 border-b border-[#181920] flex items-center justify-between bg-[#0b0c0e] shrink-0 text-[13px] relative z-20">
+    <header className="h-14 px-4 sm:px-6 border-b border-[#181920] flex items-center justify-between bg-[#0b0c0e] shrink-0 text-[13px] relative z-40">
       {/* Left: Hamburger (visible on tablet < 1180px) & Top Dropdown Media Switcher */}
       <div className="flex items-center gap-3 sm:gap-4">
         <button

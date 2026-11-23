@@ -81,7 +81,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({ onOpenFilters }) => 
   };
 
   return (
-    <header className="md:hidden flex flex-col bg-[#0b0c0e] border-b border-[#181920] shrink-0 sticky top-0 z-30 shadow-md">
+    <header className="md:hidden flex flex-col bg-[#0b0c0e] border-b border-[#181920] shrink-0 sticky top-0 z-40 shadow-md">
       {/* Top Bar: TopK Logo + Video/Image Dropdown Switcher + Upload Button */}
       <div className="flex items-center justify-between px-3.5 py-2.5">
         {/* TopK Brand + Top Dropdown Media Switcher */}

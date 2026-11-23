@@ -73,7 +73,7 @@ export const AppLayout: React.FC = () => {
       {/* Main Center Workspace Column */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden relative h-full">
         {/* Desktop & Tablet Header (>= 768px) */}
-        <div className="hidden md:block">
+        <div className="hidden md:block relative z-40">
           <Header />
         </div>
 
