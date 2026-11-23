@@ -48,7 +48,7 @@ export class TopKHybridSearchProvider implements SearchProvider {
           return {
             assets: data.assets,
             totalMatches: data.totalMatches,
-            totalIndexed: 50,
+            totalIndexed: 402,
             searchTimeMs: data.searchTimeMs,
             interpretedAttributes: data.interpretedAttributes,
             queryExplanation: data.queryExplanation,

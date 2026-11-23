@@ -24,14 +24,14 @@ from server.topk_service import (
     SCENE_COLLECTION
 )
 from server.embeddings import generate_semantic_embedding
-from server.query_parser import extract_image_query_attributes, parse_video_query
+from server.query_parser import extract_image_query_attributes, parse_video_query, asset_matches_color
 
 # Load seed data
 SEED_DATA_PATH = Path(__file__).parent / "seed_data.json"
 with open(SEED_DATA_PATH, "r") as f:
     RAW_DATA = json.load(f)
 
-STORED_ASSETS = RAW_DATA.get("assets", [])[:50]
+STORED_ASSETS = RAW_DATA.get("assets", [])
 STORED_VIDEOS = RAW_DATA.get("videos", [])
 STORED_SCENES = RAW_DATA.get("scenes", [])
 
@@ -156,7 +156,7 @@ async def search_images(req: ImageSearchRequest):
     topk_hits = search_topk_images(
         query_vector=query_vector,
         category=target_category,
-        limit=50
+        limit=100
     )
     topk_sim_map = {h["id"]: h["similarity"] for h in topk_hits}
 
@@ -181,7 +181,7 @@ async def search_images(req: ImageSearchRequest):
     for asset in STORED_ASSETS:
         if target_category and asset.get("category", "").lower() != target_category.lower():
             continue
-        if target_color and asset.get("dominantColor", "").lower() != target_color.lower():
+        if target_color and not asset_matches_color(asset, target_color):
             continue
         if target_background and asset.get("background", "").lower() != target_background.lower():
             continue
@@ -227,7 +227,7 @@ async def search_images(req: ImageSearchRequest):
     elapsed_ms = int((time.perf_counter() - start_time) * 1000)
     match_count = len(mapped_assets)
     top_loaded = min(match_count, 24)
-    total_in_db = 50
+    total_in_db = len(STORED_ASSETS)
 
     if has_active_search:
         if match_count > 0:

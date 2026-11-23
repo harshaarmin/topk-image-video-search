@@ -180,6 +180,6 @@ def get_topk_status() -> dict:
             "images": IMAGE_COLLECTION,
             "scenes": SCENE_COLLECTION
         },
-        "indexedAssets": 50,
+        "indexedAssets": 402,
         "indexedScenes": 64
     }

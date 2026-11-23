@@ -94,7 +94,7 @@ TopK serves as the cloud retrieval backbone, managing dedicated collections for 
 │                 TopK Cloud Retrieval Engine (topk.io)                  │
 │  Region: aws-us-east-1-elastica | SDK: topk-sdk (Python)               │
 │                                                                        │
-│  Collection: topk_image_assets (50 Curated Visual Assets)              │
+│  Collection: topk_image_assets (402 Curated Visual Assets)             │
 │  • 512-dim cosine distance vector index                                │
 │  • Keyword-indexed attributes: category, title, color, background      │
 │                                                                        │
@@ -265,7 +265,7 @@ The FastAPI backend exposes the following REST endpoints on port `3001`:
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
 | `GET` | `/api/health` | TopK Cloud status, region, collection metadata, and asset counts |
-| `POST` | `/api/search` | Multimodal semantic search across 50 image assets in TopK |
+| `POST` | `/api/search` | Multimodal semantic search across 402 balanced image assets in TopK |
 | `GET` | `/api/videos` | List all 9 video titles with duration and scene metadata |
 | `GET` | `/api/videos/{id}` | Detailed metadata for a single video including all temporal scenes |
 | `GET` | `/api/videos/{id}/scenes` | List temporal scenes partitioned for an individual video |
@@ -284,7 +284,7 @@ topk-image-video-search/
 │   ├── topk_service.py          # TopK Cloud client using topk-sdk
 │   ├── embeddings.py            # 512-dim multimodal semantic vector generator
 │   ├── query_parser.py          # Natural language intent & attribute extractor
-│   └── seed_data.json           # 50 image assets & 64 video scenes
+│   └── seed_data.json           # 402 image assets & 64 video scenes
 ├── scripts/
 │   ├── topk-inspect.py          # TopK Cloud diagnostic & verification script
 │   ├── download-videos.mjs      # Video asset asset downloader

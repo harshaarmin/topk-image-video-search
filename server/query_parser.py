@@ -263,3 +263,32 @@ def parse_video_query(text: str, previous_context: dict = None) -> dict:
         },
         "detectedCategory": detected_category
     }
+
+def asset_matches_color(asset: dict, target_color: str) -> bool:
+    if not target_color:
+        return True
+    norm_target = target_color.lower().strip()
+    asset_color = (asset.get("dominantColor") or "").lower().strip()
+    if asset_color == norm_target:
+        return True
+    
+    tags = [t.lower() for t in asset.get("tags", [])]
+    if norm_target in tags:
+        return True
+        
+    aliases = list(COLOR_ALIASES.get(norm_target, [norm_target]))
+    for canon, alias_list in COLOR_ALIASES.items():
+        if norm_target in alias_list:
+            aliases.extend(alias_list)
+            aliases.append(canon)
+            
+    title = (asset.get("title") or "").lower()
+    for alias in set(aliases):
+        if alias == asset_color:
+            return True
+        if re.search(rf"\b{re.escape(alias)}\b", title, re.IGNORECASE):
+            return True
+        if any(re.search(rf"\b{re.escape(alias)}\b", t, re.IGNORECASE) for t in tags):
+            return True
+
+    return False
