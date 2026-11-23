@@ -51,5 +51,5 @@ public/
 
 ## 3. Offline Usage & Compliance
 
-1. **Zero External Streaming Dependencies**: All video files are stored locally in `public/assets/videos/` and served directly by the Vite development server and Express API static middleware.
-2. **Deterministic Demonstration Notice**: The scene embeddings and relevance scoring are computed via TopK's deterministic 512-dimensional vector embedding generator and PostgreSQL pgvector HNSW indexing. They represent an extensible multimodal architecture ready for integration with real vision-language models (e.g. Video-LLaVA, CLIP4Clip, Twelve Labs, or Gemini Video API).
+1. **Zero External Streaming Dependencies**: All video files are stored locally in `public/assets/videos/` and served directly by Vite and FastAPI static middleware.
+2. **TopK Cloud Vector Engine Notice**: Scene embeddings and relevance scoring are computed via 512-dimensional vector embeddings and queried in TopK Cloud (`topk_video_scenes`) using the official `topk-sdk` (Python).

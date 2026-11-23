@@ -1,16 +1,16 @@
 # TopK Video Library & AI Scene Retrieval — Demo Scenarios
 
-This document outlines the demonstration scenarios available in the TopK AI Video Library and Scene Retrieval module. Each scenario showcases semantic retrieval across 512-dimensional vector embeddings stored in PostgreSQL with pgvector and indexed via HNSW cosine similarity.
+This document outlines the demonstration scenarios available in the TopK AI Video Library and Scene Retrieval module. Each scenario showcases semantic retrieval across 512-dimensional vector embeddings stored directly in TopK Cloud (`topk_video_scenes`) and indexed via cosine similarity with `topk-sdk` (Python).
 
 ---
 
 ## Architecture Overview
 
 - **Storage**: Real local stock MP4 video files stored in `public/assets/videos/`.
-- **Database**: PostgreSQL 16 with the `pgvector` extension running in the Docker container `topk-postgres-vector`.
-- **Vector Indexing**: HNSW index (`vector_cosine_ops`) over 512-dimensional normalized unit vector embeddings.
+- **Vector Engine**: TopK Cloud Vector Database (`topk.io`) with official `topk-sdk` (Python).
+- **Collection**: `topk_video_scenes` indexed via `vector_index(metric="cosine")` over 512-dimensional normalized unit vector embeddings.
 - **Scene-Level Precision**: Every video is partitioned into temporal scenes with start/end timestamps, descriptions, shot types, subject tags, and speech/visual transcripts.
-- **Dual-Engine Search**: Production pgvector backend at `/api/video-search` with client-side fallback provider in `src/features/video-search/videoSearchEngine.ts`.
+- **API Server**: Python FastAPI backend at `/api/video-search` powered by `topk-sdk`.
 
 ---
 
@@ -58,55 +58,8 @@ This document outlines the demonstration scenarios available in the TopK AI Vide
 ### Scenario 4: Coastal Waves & Nature
 - **Natural Language Query**:
   > `"Ocean waves crashing against rocks, dramatic sunset."`
-- **Top Match**: `VID-0215.mp4` (Pacific Coast Shoreline & Dramatic Waves)
+- **Top Match**: `VID-0215.mp4` (Pacific Coast Waves & Rugged Shoreline)
 - **Overall Match**: `96.2%`
 - **Key Scenes**:
-  - `00:00 – 00:28`: Crashing surf over coastal sea rocks
-  - `01:10 – 01:35`: Golden hour horizon sunset panorama
-
----
-
-### Scenario 5: Luxury Handbags & Studio Lighting
-- **Natural Language Query**:
-  > `"Handbag product close-ups with clean lighting."`
-- **Top Match**: `VID-0598.mp4` (Luxury Handbags & Leather Goods)
-- **Overall Match**: `95.1%`
-- **Key Scenes**:
-  - `00:18 – 00:38`: Macro stitch detail under diffuse softbox lighting
-  - `00:50 – 01:12`: Hardware clasp & leather finish rotation
-
----
-
-### Scenario 6: Architectural Workspace & Daylight
-- **Natural Language Query**:
-  > `"Office workspace interior with natural daylight."`
-- **Top Match**: `VID-0149.mp4` (Contemporary Studio Workspace & Interior)
-- **Overall Match**: `93.7%`
-- **Key Scenes**:
-  - `00:00 – 00:24`: Wide floor-to-ceiling daylight architectural pan
-  - `00:42 – 01:04`: Collaborative table arrangement
-
----
-
-## Interactive Features on Video Detail Screen (`/video-library/:videoId`)
-
-1. **Integrated Video Player**: HTML5 video playback with play/pause, volume slider, fullscreen, seeking, and playback speed control.
-2. **Timeline Scrubbing & Scene Synchronization**:
-   - Draggable playhead indicating current playback timecode.
-   - Orange-highlighted segment blocks on the timeline representing matching scenes.
-   - Clicking any timeline segment immediately seeks the player to that timestamp.
-3. **Scenes Carousel & Browser**:
-   - `Scenes (3 of 12)` horizontal carousel with navigation arrows.
-   - `View all scenes (12)` slide-out drawer with real-time text filter and sorting by timecode or relevance score.
-4. **Multi-Scene Selection & Timestamp Export**:
-   - Multi-select scene checkboxes.
-   - Sticky floating selection toolbar:
-     - **Copy Timestamps**: Formats selected scene timestamps to clipboard.
-     - **Export CSV**: Downloads structured CSV with scene metadata.
-     - **Export JSON**: Downloads structured JSON payload for NLE (Premiere, DaVinci Resolve, Final Cut).
-5. **Interactive Transcript**:
-   - Timestamp pills that immediately jump the video player to the corresponding scene when clicked.
-6. **AI Assistant Refinements**:
-   - Right-side collapsible AI panel with resize handle.
-   - Dynamic query interpretation card (Subjects, Actions, Locations, Shot Types).
-   - Instant refinement chips to narrow scenes.
+  - `00:00 – 00:18`: Drone aerial view of surf breaks
+  - `00:36 – 00:58`: Slow-motion breaker hitting coastal boulders

@@ -12,14 +12,14 @@ export interface SearchProvider {
   search(query: SearchQuery, allAssets: Asset[]): Promise<SearchResult>;
 }
 
-export class PgVectorHybridSearchProvider implements SearchProvider {
+export class TopKHybridSearchProvider implements SearchProvider {
   private fallbackProvider = new DemoSearchProvider();
 
   async search(query: SearchQuery, allAssets: Asset[]): Promise<SearchResult> {
     const rawText = query.rawText?.trim() || '';
     const isAI = query.isAI ?? false;
 
-    // Attempt live pgvector API server first
+    // Attempt live TopK Cloud API server first
     try {
       const response = await fetch('/api/search', {
         method: 'POST',
@@ -43,12 +43,12 @@ export class PgVectorHybridSearchProvider implements SearchProvider {
 
       if (response.ok) {
         const data = await response.json();
-        // If results returned from pgvector, return them directly
+        // If results returned from TopK Cloud, return them directly
         if (data && Array.isArray(data.assets)) {
           return {
             assets: data.assets,
             totalMatches: data.totalMatches,
-            totalIndexed: DEMO_CONFIG.simulatedTotalIndexedAssets,
+            totalIndexed: 50,
             searchTimeMs: data.searchTimeMs,
             interpretedAttributes: data.interpretedAttributes,
             queryExplanation: data.queryExplanation,
@@ -366,4 +366,4 @@ export class DemoSearchProvider implements SearchProvider {
   }
 }
 
-export const searchProvider: SearchProvider = new PgVectorHybridSearchProvider();
+export const searchProvider: SearchProvider = new TopKHybridSearchProvider();

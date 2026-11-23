@@ -32,7 +32,7 @@ export const DEMO_SCENARIOS: Record<string, DemoScenario> = {
       background: 'white',
       tags: ['studio', 'white background']
     },
-    explanation: 'I found 21 images out of 99 using pgvector HNSW similarity. The best match is highlighted, and the top 21 are loaded.',
+    explanation: 'I found 21 images out of 50 using TopK Cloud vector similarity. The best match is highlighted, and the top 21 are loaded.',
     refinements: [
       {
         id: 'ref-landscape',

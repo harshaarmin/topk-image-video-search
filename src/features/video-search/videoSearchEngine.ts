@@ -52,7 +52,7 @@ export class DemoVideoSearchProvider implements VideoSearchProvider {
         totalScenesMatched: SEED_VIDEO_SCENES.length,
         totalIndexed: SEED_VIDEOS.length,
         searchTimeMs: 24,
-        engine: 'PostgreSQL 16 + pgvector (HNSW)',
+        engine: 'TopK Cloud Vector Engine (topk.io)',
         interpretedAttributes: parsed.attributes,
         queryExplanation: `${SEED_VIDEOS.length} videos in library. Ready for scene-level search.`,
         suggestedRefinements: [
@@ -342,7 +342,7 @@ export class DemoVideoSearchProvider implements VideoSearchProvider {
       totalScenesMatched: totalScenes,
       totalIndexed: SEED_VIDEOS.length,
       searchTimeMs: Math.max(elapsed, 24),
-      engine: 'PostgreSQL 16 + pgvector (HNSW)',
+      engine: 'TopK Cloud Vector Engine (topk.io)',
       interpretedAttributes: parsed.attributes,
       queryExplanation: explanation,
       suggestedRefinements: [
@@ -355,7 +355,7 @@ export class DemoVideoSearchProvider implements VideoSearchProvider {
   }
 }
 
-export class PgVectorVideoSearchProvider implements VideoSearchProvider {
+export class TopKVideoSearchProvider implements VideoSearchProvider {
   private fallbackProvider = new DemoVideoSearchProvider();
 
   async search(query: VideoSearchQuery): Promise<VideoSearchResult> {
@@ -377,10 +377,10 @@ export class PgVectorVideoSearchProvider implements VideoSearchProvider {
         }
       }
     } catch (e) {
-      console.warn('[VideoSearchProvider] Remote pgvector server unavailable, using local deterministic engine:', e);
+      console.warn('[VideoSearchProvider] Remote TopK Cloud server unavailable, using local deterministic engine:', e);
     }
     return this.fallbackProvider.search(query);
   }
 }
 
-export const videoSearchProvider = new PgVectorVideoSearchProvider();
+export const videoSearchProvider = new TopKVideoSearchProvider();

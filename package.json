@@ -1,6 +1,6 @@
 {
   "name": "topk-image-video-search",
-  "description": "Unified AI-powered multimodal image discovery and temporal video scene retrieval platform",
+  "description": "Unified AI-powered multimodal image discovery and temporal video scene retrieval platform powered by TopK Cloud Vector Engine (Python SDK)",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -9,15 +9,11 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "server": "node server/server.mjs",
-    "server:build": "esbuild server/index.ts --bundle --platform=node --format=esm --packages=external --outfile=server/server.mjs",
-    "topk:inspect": "node scripts/topk-inspect.mjs"
+    "server": "uvicorn server.main:app --port 3001 --reload",
+    "topk:inspect": "python3 scripts/topk-inspect.py"
   },
   "dependencies": {
-    "cors": "^2.8.6",
     "dexie": "^4.0.11",
-    "dotenv": "^18.0.10",
-    "express": "^5.3.0",
     "jszip": "^3.10.1",
     "lucide-react": "^1.16.0",
     "react": "^19.0.0",
@@ -26,8 +22,6 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.12",
-    "@types/cors": "^2.8.19",
-    "@types/express": "^5.0.6",
     "@types/node": "^22.13.10",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
