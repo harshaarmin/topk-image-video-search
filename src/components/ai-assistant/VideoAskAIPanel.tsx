@@ -165,7 +165,7 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({ currentVideoId
             <h2 className="font-semibold text-white text-[14px] tracking-tight flex items-center gap-2">
               <span>Ask AI</span>
               <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-[#FF5500]/15 text-[#FF5500] border border-[#FF5500]/30">
-                pgvector
+                TopK Cloud
               </span>
             </h2>
             <p className="text-[11px] text-[#717686] mt-0.5">

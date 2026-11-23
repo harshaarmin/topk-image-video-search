@@ -676,7 +676,7 @@ export const VideoDetailPage: React.FC = () => {
                     <div className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
                     <div>
                       <span className="font-semibold text-white text-xs block">AI Vector Indexing Active</span>
-                      <span className="text-[11px] text-[#717688]">512-dim multimodal vectors mapped via PostgreSQL pgvector</span>
+                      <span className="text-[11px] text-[#717688]">512-dim multimodal vectors mapped via TopK Cloud Vector Index</span>
                     </div>
                   </div>
                   <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10.5px] font-bold">

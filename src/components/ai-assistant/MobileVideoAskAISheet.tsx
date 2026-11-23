@@ -79,7 +79,7 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
               <div className="flex items-center gap-1.5">
                 <h2 className="font-semibold text-white text-[14px]">Ask AI</h2>
                 <span className="text-[9.5px] font-semibold px-1.5 py-0.2 rounded bg-[#FF5500]/15 text-[#FF5500] border border-[#FF5500]/30">
-                  pgvector
+                  TopK Cloud
                 </span>
               </div>
               <p className="text-[10px] text-[#6d717e]">

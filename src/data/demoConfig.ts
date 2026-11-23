@@ -10,8 +10,8 @@ export interface DemoConfig {
 }
 
 export const DEMO_CONFIG: DemoConfig = {
-  // Real dynamic asset count in the TopK indexed library
-  simulatedTotalIndexedAssets: 99,
+  // Stored asset count in the TopK Cloud indexed library (capped at 50)
+  simulatedTotalIndexedAssets: 50,
   defaultQueryTimeMs: 24,
   initialQuery: 'red sneakers on a white background, studio shots only',
   initialFilters: {

@@ -119,7 +119,7 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
   // Stats
   const [matchCount, setMatchCount] = useState(0);
   const [queryTimeMs, setQueryTimeMs] = useState(DEMO_CONFIG.defaultQueryTimeMs);
-  const totalIndexed = allAssets.length > 0 ? allAssets.length : 99;
+  const totalIndexed = allAssets.length > 0 ? allAssets.length : 50;
 
   const favouriteAssets = useMemo(() => {
     return allAssets.filter(a => a.isFavourite);

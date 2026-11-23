@@ -105,14 +105,14 @@ export const SearchBar: React.FC = () => {
             <span className="text-[#686c78] text-[10.5px] sm:text-[11px]">Selected</span>
           </div>
 
-          {/* Real-time Query / pgvector Engine Metric */}
+          {/* Real-time Query / TopK Cloud Engine Metric */}
           <div className="flex items-center gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-[#14151a] border border-[#242733] shadow-xs hover:border-[#333748] transition-all">
             <Zap className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${isSearchActive ? 'text-[#FF5500]' : 'text-emerald-400'}`} />
             <span className="text-white text-[12px] sm:text-[13px] font-bold tracking-tight">
               {isSearchActive ? `${queryTimeMs} ms` : 'Active'}
             </span>
             <span className="text-[#686c78] text-[10.5px] sm:text-[11px]">
-              {isSearchActive ? 'Query time' : 'pgvector'}
+              {isSearchActive ? 'Query time' : 'TopK Cloud'}
             </span>
           </div>
         </div>

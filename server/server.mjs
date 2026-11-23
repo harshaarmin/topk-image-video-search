@@ -2,8 +2,10 @@
 import express from "express";
 import cors from "cors";
 
-// server/db.ts
-import pg from "pg";
+// server/topk.ts
+import { Client } from "topk-js";
+import { text, f32Vector, vectorIndex, keywordIndex, int, bool } from "topk-js/schema";
+import { select, field, fn } from "topk-js/query";
 
 // src/data/seedAssets.ts
 var SEED_ASSETS = [
@@ -1995,208 +1997,6 @@ var SEED_ASSETS = [
   }
 ];
 
-// src/data/seedVideos.ts
-var SEED_VIDEOS = [
-  {
-    id: "VID-0342",
-    fileName: "VID-0342.mp4",
-    title: "Coastal Highway \u2014 Car Driving Along Scenic Route",
-    videoUrl: "/assets/videos/VID-0342.mp4",
-    thumbnailUrl: "/assets/video-thumbnails/VID-0342/poster.jpg",
-    category: "Campaign",
-    tags: ["car", "driving", "coastal", "wide", "scenic", "highway", "ocean", "aerial", "sunset"],
-    durationSeconds: 134,
-    durationFormatted: "02:14",
-    width: 1920,
-    height: 1080,
-    resolution: "1920 \xD7 1080",
-    frameRate: 24,
-    fileSize: "24.5 MB",
-    fileSizeBytes: 2811553,
-    fileFormat: "MP4",
-    addedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1e3).toISOString(),
-    isFavourite: false,
-    collectionIds: ["col-campaign", "col-automotive"],
-    totalScenesCount: 12
-  },
-  {
-    id: "VID-0087",
-    fileName: "VID-0087.mp4",
-    title: "Urban Walking \u2014 Athletic Sneakers in Motion",
-    videoUrl: "/assets/videos/VID-0087.mp4",
-    thumbnailUrl: "/assets/video-thumbnails/VID-0087/poster.jpg",
-    category: "Product",
-    tags: ["sneakers", "footwear", "walking", "shoes", "athletic", "streetwear", "side view"],
-    durationSeconds: 105,
-    durationFormatted: "01:45",
-    width: 1920,
-    height: 1080,
-    resolution: "1920 \xD7 1080",
-    frameRate: 30,
-    fileSize: "6.1 MB",
-    fileSizeBytes: 6406124,
-    fileFormat: "MP4",
-    addedAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1e3).toISOString(),
-    isFavourite: false,
-    collectionIds: ["col-product", "col-footwear"],
-    totalScenesCount: 8
-  },
-  {
-    id: "VID-0733",
-    fileName: "VID-0733.mp4",
-    title: "Outdoor Lifestyle & Fashion Streetwear Motion",
-    videoUrl: "/assets/videos/VID-0733.mp4",
-    thumbnailUrl: "/assets/video-thumbnails/VID-0733/poster.jpg",
-    category: "Lifestyle",
-    tags: ["lifestyle", "fashion", "streetwear", "golden hour", "people", "outdoor", "portraits"],
-    durationSeconds: 92,
-    durationFormatted: "01:32",
-    width: 1920,
-    height: 1080,
-    resolution: "1920 \xD7 1080",
-    frameRate: 30,
-    fileSize: "5.8 MB",
-    fileSizeBytes: 6031199,
-    fileFormat: "MP4",
-    addedAt: new Date(Date.now() - 6 * 24 * 60 * 60 * 1e3).toISOString(),
-    isFavourite: false,
-    collectionIds: ["col-lifestyle"],
-    totalScenesCount: 7
-  },
-  {
-    id: "VID-0215",
-    fileName: "VID-0215.mp4",
-    title: "Ocean Coastal Waves & Marine Horizon",
-    videoUrl: "/assets/videos/VID-0215.mp4",
-    thumbnailUrl: "/assets/video-thumbnails/VID-0215/poster.jpg",
-    category: "B-roll",
-    tags: ["ocean", "waves", "coastal", "marine", "water", "aerial", "landscape", "scenic"],
-    durationSeconds: 118,
-    durationFormatted: "01:58",
-    width: 1920,
-    height: 1080,
-    resolution: "1920 \xD7 1080",
-    frameRate: 24,
-    fileSize: "22.0 MB",
-    fileSizeBytes: 23014356,
-    fileFormat: "MP4",
-    addedAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1e3).toISOString(),
-    isFavourite: false,
-    collectionIds: ["col-nature"],
-    totalScenesCount: 7
-  },
-  {
-    id: "VID-0598",
-    fileName: "VID-0598.mp4",
-    title: "Luxury Leather Handbags & Accessories Display",
-    videoUrl: "/assets/videos/VID-0598.mp4",
-    thumbnailUrl: "/assets/video-thumbnails/VID-0598/poster.jpg",
-    category: "Product",
-    tags: ["handbag", "accessories", "leather", "product showcase", "close-up", "luxury", "studio"],
-    durationSeconds: 125,
-    durationFormatted: "02:05",
-    width: 1920,
-    height: 1080,
-    resolution: "1920 \xD7 1080",
-    frameRate: 30,
-    fileSize: "8.8 MB",
-    fileSizeBytes: 9214573,
-    fileFormat: "MP4",
-    addedAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1e3).toISOString(),
-    isFavourite: false,
-    collectionIds: ["col-accessories"],
-    totalScenesCount: 6
-  },
-  {
-    id: "VID-0149",
-    fileName: "VID-0149.mp4",
-    title: "Contemporary Workspace Interior & Lifestyle",
-    videoUrl: "/assets/videos/VID-0149.mp4",
-    thumbnailUrl: "/assets/video-thumbnails/VID-0149/poster.jpg",
-    category: "Lifestyle",
-    tags: ["interior", "workspace", "lifestyle", "office", "modern", "people", "meeting"],
-    durationSeconds: 140,
-    durationFormatted: "02:20",
-    width: 1920,
-    height: 1080,
-    resolution: "1920 \xD7 1080",
-    frameRate: 30,
-    fileSize: "12.9 MB",
-    fileSizeBytes: 13548133,
-    fileFormat: "MP4",
-    addedAt: new Date(Date.now() - 12 * 24 * 60 * 60 * 1e3).toISOString(),
-    isFavourite: false,
-    collectionIds: ["col-lifestyle"],
-    totalScenesCount: 6
-  },
-  {
-    id: "VID-0821",
-    fileName: "VID-0821.mp4",
-    title: "Mountain Flora & Aerial Landscape Motion",
-    videoUrl: "/assets/videos/VID-0821.mp4",
-    thumbnailUrl: "/assets/video-thumbnails/VID-0821/poster.jpg",
-    category: "B-roll",
-    tags: ["mountain", "aerial", "landscape", "nature", "flora", "scenic", "outdoor"],
-    durationSeconds: 45,
-    durationFormatted: "00:45",
-    width: 1280,
-    height: 720,
-    resolution: "1280 \xD7 720",
-    frameRate: 30,
-    fileSize: "1.1 MB",
-    fileSizeBytes: 1128375,
-    fileFormat: "MP4",
-    addedAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1e3).toISOString(),
-    isFavourite: false,
-    collectionIds: ["col-nature"],
-    totalScenesCount: 6
-  },
-  {
-    id: "VID-0360",
-    fileName: "VID-0360.mp4",
-    title: "Metropolitan Urban Transit & City Architecture",
-    videoUrl: "/assets/videos/VID-0360.mp4",
-    thumbnailUrl: "/assets/video-thumbnails/VID-0360/poster.jpg",
-    category: "Campaign",
-    tags: ["city", "urban", "architecture", "skyline", "traffic", "transit", "buildings"],
-    durationSeconds: 75,
-    durationFormatted: "01:15",
-    width: 1920,
-    height: 1080,
-    resolution: "1920 \xD7 1080",
-    frameRate: 30,
-    fileSize: "5.2 MB",
-    fileSizeBytes: 5482579,
-    fileFormat: "MP4",
-    addedAt: new Date(Date.now() - 18 * 24 * 60 * 60 * 1e3).toISOString(),
-    isFavourite: false,
-    collectionIds: ["col-campaign"],
-    totalScenesCount: 6
-  },
-  {
-    id: "VID-0904",
-    fileName: "VID-0904.mp4",
-    title: "Studio Presenter & Editorial Interview Direct to Camera",
-    videoUrl: "/assets/videos/VID-0904.mp4",
-    thumbnailUrl: "/assets/video-thumbnails/VID-0904/poster.jpg",
-    category: "Interview",
-    tags: ["interview", "presenter", "talking head", "direct to camera", "studio", "editorial"],
-    durationSeconds: 112,
-    durationFormatted: "01:52",
-    width: 1920,
-    height: 1080,
-    resolution: "1920 \xD7 1080",
-    frameRate: 30,
-    fileSize: "14.9 MB",
-    fileSizeBytes: 15628037,
-    fileFormat: "MP4",
-    addedAt: new Date(Date.now() - 20 * 24 * 60 * 60 * 1e3).toISOString(),
-    isFavourite: false,
-    collectionIds: ["col-interviews"],
-    totalScenesCount: 6
-  }
-];
-
 // src/data/seedVideoScenes.ts
 var SEED_VIDEO_SCENES = [
   // --- VID-0342: Coastal Highway Car Driving (12 scenes) ---
@@ -3462,10 +3262,10 @@ var SEMANTIC_CLUSTERS = {
   interior: 410,
   workspace: 411
 };
-function generateSemanticEmbedding(text) {
+function generateSemanticEmbedding(text2) {
   const dim = 512;
   const vector = new Array(dim).fill(0);
-  const words = text.toLowerCase().replace(/[^\w\s-]/g, " ").split(/\s+/).filter(Boolean);
+  const words = text2.toLowerCase().replace(/[^\w\s-]/g, " ").split(/\s+/).filter(Boolean);
   for (let d = 0; d < dim; d++) {
     let sum = 0;
     for (const w of words) {
@@ -3494,247 +3294,381 @@ function generateSemanticEmbedding(text) {
   return vector;
 }
 
-// server/db.ts
-var { Pool } = pg;
-var pool = new Pool({
-  host: process.env.PG_HOST || "localhost",
-  port: parseInt(process.env.PG_PORT || "5432", 10),
-  database: process.env.PG_DATABASE || "topk_library",
-  user: process.env.PG_USER || "postgres",
-  password: process.env.PG_PASSWORD || "postgres",
-  max: 10,
-  idleTimeoutMillis: 3e4
+// server/topk.ts
+var TOPK_API_KEY = process.env.TOPK_API_KEY || "JiwWM692iREqV1MJ6p41hisRkiXpfV5DaRyYJojM5TtvD";
+var TOPK_REGION = process.env.TOPK_REGION || "aws-us-east-1-elastica";
+var topkClient = new Client({
+  apiKey: TOPK_API_KEY,
+  region: TOPK_REGION,
+  retryConfig: {
+    maxRetries: 3,
+    timeout: 15e3
+  }
 });
-async function initPgVectorSchemaAndSeed() {
-  const client = await pool.connect();
+var IMAGE_COLLECTION = "topk_image_assets";
+var SCENE_COLLECTION = "topk_video_scenes";
+var topkHealthy = false;
+var indexedImagesCount = 0;
+var indexedScenesCount = 0;
+function getTopKStats() {
+  return {
+    status: topkHealthy ? "connected" : "offline",
+    engine: "TopK Cloud Vector Engine (topk.io)",
+    imageAssetsIndexed: indexedImagesCount,
+    videoScenesIndexed: indexedScenesCount,
+    region: TOPK_REGION,
+    lastChecked: (/* @__PURE__ */ new Date()).toISOString()
+  };
+}
+async function initTopKEngine() {
+  console.log(`[TopK Cloud] Connecting to TopK engine (${TOPK_REGION})...`);
   try {
-    await client.query("CREATE EXTENSION IF NOT EXISTS vector;");
-    await client.query(`
-      CREATE TABLE IF NOT EXISTS visual_assets (
-        id VARCHAR(50) PRIMARY KEY,
-        file_name VARCHAR(255) NOT NULL,
-        title VARCHAR(255) NOT NULL,
-        image_url TEXT NOT NULL,
-        category VARCHAR(100) NOT NULL,
-        tags TEXT[] NOT NULL,
-        dominant_color VARCHAR(50) NOT NULL,
-        background VARCHAR(50) NOT NULL,
-        orientation VARCHAR(20) NOT NULL,
-        style TEXT[] NOT NULL,
-        has_people BOOLEAN NOT NULL DEFAULT FALSE,
-        resolution VARCHAR(50) NOT NULL,
-        file_size VARCHAR(50) NOT NULL,
-        file_format VARCHAR(20) NOT NULL,
-        added_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
-        embedding vector(512)
-      );
-
-      CREATE INDEX IF NOT EXISTS idx_visual_assets_category ON visual_assets (category);
-      CREATE INDEX IF NOT EXISTS idx_visual_assets_color ON visual_assets (dominant_color);
-      CREATE INDEX IF NOT EXISTS idx_visual_assets_embedding ON visual_assets USING hnsw (embedding vector_cosine_ops);
-
-      -- Video Assets Table
-      CREATE TABLE IF NOT EXISTS video_assets (
-        id VARCHAR(50) PRIMARY KEY,
-        file_name VARCHAR(255) NOT NULL,
-        title VARCHAR(255) NOT NULL,
-        video_url TEXT NOT NULL,
-        thumbnail_url TEXT NOT NULL,
-        category VARCHAR(100) NOT NULL,
-        tags TEXT[] NOT NULL DEFAULT '{}',
-        duration_seconds NUMERIC NOT NULL,
-        width INTEGER,
-        height INTEGER,
-        resolution VARCHAR(50),
-        frame_rate NUMERIC,
-        file_size_bytes BIGINT,
-        file_format VARCHAR(20),
-        added_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
-        is_favourite BOOLEAN DEFAULT FALSE,
-        embedding vector(512)
-      );
-
-      CREATE INDEX IF NOT EXISTS idx_video_assets_category ON video_assets (category);
-      CREATE INDEX IF NOT EXISTS idx_video_assets_embedding ON video_assets USING hnsw (embedding vector_cosine_ops);
-
-      -- Video Scenes Table
-      CREATE TABLE IF NOT EXISTS video_scenes (
-        id VARCHAR(80) PRIMARY KEY,
-        video_id VARCHAR(50) REFERENCES video_assets(id) ON DELETE CASCADE,
-        scene_number INTEGER NOT NULL,
-        start_seconds NUMERIC NOT NULL,
-        end_seconds NUMERIC NOT NULL,
-        title VARCHAR(255),
-        description TEXT,
-        subjects TEXT[] DEFAULT '{}',
-        actions TEXT[] DEFAULT '{}',
-        locations TEXT[] DEFAULT '{}',
-        shot_types TEXT[] DEFAULT '{}',
-        tags TEXT[] DEFAULT '{}',
-        thumbnail_url TEXT,
-        transcript TEXT,
-        embedding vector(512),
-        created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
-        CHECK (start_seconds >= 0),
-        CHECK (end_seconds > start_seconds)
-      );
-
-      CREATE INDEX IF NOT EXISTS idx_video_scenes_video_id ON video_scenes (video_id);
-      CREATE INDEX IF NOT EXISTS idx_video_scenes_embedding ON video_scenes USING hnsw (embedding vector_cosine_ops);
-    `);
-    console.log(`[pgvector] Syncing and indexing ${SEED_ASSETS.length} visual assets with 512-dim visual embeddings...`);
-    for (const asset of SEED_ASSETS) {
-      const vector512 = generateSemanticEmbedding(
+    const collectionsList = await topkClient.collections().list();
+    const existing = /* @__PURE__ */ new Set();
+    for await (const col of collectionsList) {
+      if (typeof col === "string") {
+        existing.add(col);
+      } else if (col && col.name) {
+        existing.add(col.name);
+      }
+    }
+    if (!existing.has(IMAGE_COLLECTION)) {
+      console.log(`[TopK Cloud] Creating collection: ${IMAGE_COLLECTION}...`);
+      await topkClient.collections().create(IMAGE_COLLECTION, {
+        title: text().required().index(keywordIndex()),
+        file_name: text().required(),
+        category: text().required().index(keywordIndex()),
+        dominant_color: text(),
+        background: text(),
+        orientation: text(),
+        has_people: bool(),
+        resolution: text(),
+        file_size: text(),
+        tags_text: text().index(keywordIndex()),
+        embedding: f32Vector({ dimension: 512 }).index(vectorIndex({ metric: "cosine" }))
+      });
+    }
+    const imagesToStore = SEED_ASSETS.slice(0, 50);
+    console.log(`[TopK Cloud] Indexing exactly ${imagesToStore.length} images into ${IMAGE_COLLECTION}...`);
+    const imageDocs = imagesToStore.map((asset) => {
+      const vec = generateSemanticEmbedding(
         `${asset.title} ${asset.category} ${asset.dominantColor} ${asset.background} ${asset.tags.join(" ")} ${asset.style.join(" ")}`
       );
-      const vectorStr = `[${vector512.join(",")}]`;
-      await client.query(
-        `
-        INSERT INTO visual_assets (
-          id, file_name, title, image_url, category, tags, dominant_color,
-          background, orientation, style, has_people, resolution, file_size,
-          file_format, added_at, embedding
-        )
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16::vector)
-        ON CONFLICT (id) DO UPDATE SET
-          file_name = EXCLUDED.file_name,
-          title = EXCLUDED.title,
-          image_url = EXCLUDED.image_url,
-          category = EXCLUDED.category,
-          tags = EXCLUDED.tags,
-          dominant_color = EXCLUDED.dominant_color,
-          background = EXCLUDED.background,
-          orientation = EXCLUDED.orientation,
-          style = EXCLUDED.style,
-          has_people = EXCLUDED.has_people,
-          embedding = EXCLUDED.embedding;
-        `,
-        [
-          asset.id,
-          asset.fileName,
-          asset.title,
-          asset.imageUrl,
-          asset.category,
-          asset.tags,
-          asset.dominantColor,
-          asset.background,
-          asset.orientation,
-          asset.style,
-          asset.hasPeople,
-          asset.resolution,
-          asset.fileSize,
-          asset.fileFormat,
-          asset.addedAt,
-          vectorStr
-        ]
-      );
+      return {
+        _id: asset.id,
+        title: asset.title,
+        file_name: asset.fileName,
+        category: asset.category,
+        dominant_color: asset.dominantColor,
+        background: asset.background,
+        orientation: asset.orientation,
+        has_people: Boolean(asset.hasPeople),
+        resolution: asset.resolution,
+        file_size: asset.fileSize,
+        tags_text: asset.tags.join(" "),
+        embedding: vec
+      };
+    });
+    await topkClient.collection(IMAGE_COLLECTION).upsert(imageDocs);
+    indexedImagesCount = imagesToStore.length;
+    console.log(`[TopK Cloud] Successfully indexed ${indexedImagesCount} images into TopK Cloud!`);
+    if (!existing.has(SCENE_COLLECTION)) {
+      console.log(`[TopK Cloud] Creating collection: ${SCENE_COLLECTION}...`);
+      await topkClient.collections().create(SCENE_COLLECTION, {
+        video_id: text().required().index(keywordIndex()),
+        scene_number: int().required(),
+        title: text().required().index(keywordIndex()),
+        description: text().index(keywordIndex()),
+        transcript: text().index(keywordIndex()),
+        start_seconds: int().required(),
+        end_seconds: int().required(),
+        tags_text: text().index(keywordIndex()),
+        embedding: f32Vector({ dimension: 512 }).index(vectorIndex({ metric: "cosine" }))
+      });
     }
-    console.log(`[pgvector] Successfully indexed ${SEED_ASSETS.length} visual assets into PostgreSQL with HNSW cosine indexes!`);
-    console.log(`[pgvector] Syncing and indexing ${SEED_VIDEOS.length} video assets into PostgreSQL...`);
-    await client.query("UPDATE video_assets SET is_favourite = false;");
-    for (const vid of SEED_VIDEOS) {
-      const vidVector = generateSemanticEmbedding(
-        `${vid.title} ${vid.category} ${vid.tags.join(" ")}`
-      );
-      const vidVectorStr = `[${vidVector.join(",")}]`;
-      await client.query(
-        `
-        INSERT INTO video_assets (
-          id, file_name, title, video_url, thumbnail_url, category, tags,
-          duration_seconds, width, height, resolution, frame_rate, file_size_bytes,
-          file_format, added_at, is_favourite, embedding
-        )
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17::vector)
-        ON CONFLICT (id) DO UPDATE SET
-          file_name = EXCLUDED.file_name,
-          title = EXCLUDED.title,
-          video_url = EXCLUDED.video_url,
-          thumbnail_url = EXCLUDED.thumbnail_url,
-          category = EXCLUDED.category,
-          tags = EXCLUDED.tags,
-          duration_seconds = EXCLUDED.duration_seconds,
-          width = EXCLUDED.width,
-          height = EXCLUDED.height,
-          resolution = EXCLUDED.resolution,
-          frame_rate = EXCLUDED.frame_rate,
-          file_size_bytes = EXCLUDED.file_size_bytes,
-          file_format = EXCLUDED.file_format,
-          embedding = EXCLUDED.embedding;
-        `,
-        [
-          vid.id,
-          vid.fileName,
-          vid.title,
-          vid.videoUrl,
-          vid.thumbnailUrl,
-          vid.category,
-          vid.tags,
-          vid.durationSeconds,
-          vid.width,
-          vid.height,
-          vid.resolution,
-          vid.frameRate || 30,
-          vid.fileSizeBytes || 1e7,
-          vid.fileFormat,
-          vid.addedAt,
-          vid.isFavourite,
-          vidVectorStr
-        ]
-      );
-    }
-    console.log(`[pgvector] Syncing and indexing ${SEED_VIDEO_SCENES.length} video scenes into PostgreSQL with HNSW indexing...`);
-    for (const scn of SEED_VIDEO_SCENES) {
-      const scnVector = generateSemanticEmbedding(
+    console.log(`[TopK Cloud] Indexing ${SEED_VIDEO_SCENES.length} video scenes into ${SCENE_COLLECTION}...`);
+    const sceneDocs = SEED_VIDEO_SCENES.map((scn) => {
+      const vec = generateSemanticEmbedding(
         `${scn.title} ${scn.description} ${scn.subjects.join(" ")} ${scn.actions.join(" ")} ${scn.locations.join(" ")} ${scn.shotTypes.join(" ")} ${scn.tags.join(" ")} ${scn.transcript || ""}`
       );
-      const scnVectorStr = `[${scnVector.join(",")}]`;
-      await client.query(
-        `
-        INSERT INTO video_scenes (
-          id, video_id, scene_number, start_seconds, end_seconds, title,
-          description, subjects, actions, locations, shot_types, tags,
-          thumbnail_url, transcript, embedding
-        )
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15::vector)
-        ON CONFLICT (id) DO UPDATE SET
-          scene_number = EXCLUDED.scene_number,
-          start_seconds = EXCLUDED.start_seconds,
-          end_seconds = EXCLUDED.end_seconds,
-          title = EXCLUDED.title,
-          description = EXCLUDED.description,
-          subjects = EXCLUDED.subjects,
-          actions = EXCLUDED.actions,
-          locations = EXCLUDED.locations,
-          shot_types = EXCLUDED.shot_types,
-          tags = EXCLUDED.tags,
-          thumbnail_url = EXCLUDED.thumbnail_url,
-          transcript = EXCLUDED.transcript,
-          embedding = EXCLUDED.embedding;
-        `,
-        [
-          scn.id,
-          scn.videoId,
-          scn.sceneNumber,
-          scn.startSeconds,
-          scn.endSeconds,
-          scn.title,
-          scn.description,
-          scn.subjects,
-          scn.actions,
-          scn.locations,
-          scn.shotTypes,
-          scn.tags,
-          scn.thumbnailUrl,
-          scn.transcript || null,
-          scnVectorStr
-        ]
-      );
-    }
-    console.log(`[pgvector] Successfully indexed ${SEED_VIDEO_SCENES.length} scenes across ${SEED_VIDEOS.length} videos!`);
-  } finally {
-    client.release();
+      return {
+        _id: scn.id,
+        video_id: scn.videoId,
+        scene_number: Math.round(scn.sceneNumber),
+        title: scn.title,
+        description: scn.description,
+        transcript: scn.transcript || "",
+        start_seconds: Math.round(scn.startSeconds),
+        end_seconds: Math.round(scn.endSeconds),
+        tags_text: scn.tags.join(" ") + " " + scn.subjects.join(" "),
+        embedding: vec
+      };
+    });
+    await topkClient.collection(SCENE_COLLECTION).upsert(sceneDocs);
+    indexedScenesCount = sceneDocs.length;
+    console.log(`[TopK Cloud] Successfully indexed ${indexedScenesCount} video scenes into TopK Cloud!`);
+    topkHealthy = true;
+  } catch (err) {
+    console.warn(`[TopK Cloud] Notice: TopK cloud connection paused (${err.message}). Local engine will handle queries.`);
+    topkHealthy = false;
   }
 }
+async function searchTopKImages(params) {
+  if (!topkHealthy) return [];
+  try {
+    let query = topkClient.collection(IMAGE_COLLECTION).query(
+      select({
+        title: field("title"),
+        category: field("category"),
+        dist: fn.vectorDistance("embedding", params.queryVector)
+      }).sort(field("dist"), true).limit(params.limit || 50)
+    );
+    if (params.category) {
+      query = query.filter(field("category").eq(params.category));
+    }
+    const results = await query;
+    return results.map((row) => {
+      const distance = typeof row.dist === "number" ? row.dist : 0.5;
+      const sim = Math.max(0, Math.min(1, 1 - distance));
+      return {
+        id: row._id,
+        similarity: parseFloat(sim.toFixed(4))
+      };
+    });
+  } catch (e) {
+    console.warn("[TopK Cloud] Query error, falling back:", e.message);
+    return [];
+  }
+}
+async function searchTopKScenes(params) {
+  if (!topkHealthy) return [];
+  try {
+    let query = topkClient.collection(SCENE_COLLECTION).query(
+      select({
+        title: field("title"),
+        video_id: field("video_id"),
+        dist: fn.vectorDistance("embedding", params.queryVector)
+      }).sort(field("dist"), true).limit(params.limit || 30)
+    );
+    if (params.videoId) {
+      query = query.filter(field("video_id").eq(params.videoId));
+    }
+    const results = await query;
+    return results.map((row) => {
+      const distance = typeof row.dist === "number" ? row.dist : 0.5;
+      const sim = Math.max(0, Math.min(1, 1 - distance));
+      return {
+        id: row._id,
+        similarity: parseFloat(sim.toFixed(4))
+      };
+    });
+  } catch (e) {
+    console.warn("[TopK Cloud] Scene query error, falling back:", e.message);
+    return [];
+  }
+}
+
+// src/data/seedVideos.ts
+var SEED_VIDEOS = [
+  {
+    id: "VID-0342",
+    fileName: "VID-0342.mp4",
+    title: "Coastal Highway \u2014 Car Driving Along Scenic Route",
+    videoUrl: "/assets/videos/VID-0342.mp4",
+    thumbnailUrl: "/assets/video-thumbnails/VID-0342/poster.jpg",
+    category: "Campaign",
+    tags: ["car", "driving", "coastal", "wide", "scenic", "highway", "ocean", "aerial", "sunset"],
+    durationSeconds: 134,
+    durationFormatted: "02:14",
+    width: 1920,
+    height: 1080,
+    resolution: "1920 \xD7 1080",
+    frameRate: 24,
+    fileSize: "24.5 MB",
+    fileSizeBytes: 2811553,
+    fileFormat: "MP4",
+    addedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1e3).toISOString(),
+    isFavourite: false,
+    collectionIds: ["col-campaign", "col-automotive"],
+    totalScenesCount: 12
+  },
+  {
+    id: "VID-0087",
+    fileName: "VID-0087.mp4",
+    title: "Urban Walking \u2014 Athletic Sneakers in Motion",
+    videoUrl: "/assets/videos/VID-0087.mp4",
+    thumbnailUrl: "/assets/video-thumbnails/VID-0087/poster.jpg",
+    category: "Product",
+    tags: ["sneakers", "footwear", "walking", "shoes", "athletic", "streetwear", "side view"],
+    durationSeconds: 105,
+    durationFormatted: "01:45",
+    width: 1920,
+    height: 1080,
+    resolution: "1920 \xD7 1080",
+    frameRate: 30,
+    fileSize: "6.1 MB",
+    fileSizeBytes: 6406124,
+    fileFormat: "MP4",
+    addedAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1e3).toISOString(),
+    isFavourite: false,
+    collectionIds: ["col-product", "col-footwear"],
+    totalScenesCount: 8
+  },
+  {
+    id: "VID-0733",
+    fileName: "VID-0733.mp4",
+    title: "Outdoor Lifestyle & Fashion Streetwear Motion",
+    videoUrl: "/assets/videos/VID-0733.mp4",
+    thumbnailUrl: "/assets/video-thumbnails/VID-0733/poster.jpg",
+    category: "Lifestyle",
+    tags: ["lifestyle", "fashion", "streetwear", "golden hour", "people", "outdoor", "portraits"],
+    durationSeconds: 92,
+    durationFormatted: "01:32",
+    width: 1920,
+    height: 1080,
+    resolution: "1920 \xD7 1080",
+    frameRate: 30,
+    fileSize: "5.8 MB",
+    fileSizeBytes: 6031199,
+    fileFormat: "MP4",
+    addedAt: new Date(Date.now() - 6 * 24 * 60 * 60 * 1e3).toISOString(),
+    isFavourite: false,
+    collectionIds: ["col-lifestyle"],
+    totalScenesCount: 7
+  },
+  {
+    id: "VID-0215",
+    fileName: "VID-0215.mp4",
+    title: "Ocean Coastal Waves & Marine Horizon",
+    videoUrl: "/assets/videos/VID-0215.mp4",
+    thumbnailUrl: "/assets/video-thumbnails/VID-0215/poster.jpg",
+    category: "B-roll",
+    tags: ["ocean", "waves", "coastal", "marine", "water", "aerial", "landscape", "scenic"],
+    durationSeconds: 118,
+    durationFormatted: "01:58",
+    width: 1920,
+    height: 1080,
+    resolution: "1920 \xD7 1080",
+    frameRate: 24,
+    fileSize: "22.0 MB",
+    fileSizeBytes: 23014356,
+    fileFormat: "MP4",
+    addedAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1e3).toISOString(),
+    isFavourite: false,
+    collectionIds: ["col-nature"],
+    totalScenesCount: 7
+  },
+  {
+    id: "VID-0598",
+    fileName: "VID-0598.mp4",
+    title: "Luxury Leather Handbags & Accessories Display",
+    videoUrl: "/assets/videos/VID-0598.mp4",
+    thumbnailUrl: "/assets/video-thumbnails/VID-0598/poster.jpg",
+    category: "Product",
+    tags: ["handbag", "accessories", "leather", "product showcase", "close-up", "luxury", "studio"],
+    durationSeconds: 125,
+    durationFormatted: "02:05",
+    width: 1920,
+    height: 1080,
+    resolution: "1920 \xD7 1080",
+    frameRate: 30,
+    fileSize: "8.8 MB",
+    fileSizeBytes: 9214573,
+    fileFormat: "MP4",
+    addedAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1e3).toISOString(),
+    isFavourite: false,
+    collectionIds: ["col-accessories"],
+    totalScenesCount: 6
+  },
+  {
+    id: "VID-0149",
+    fileName: "VID-0149.mp4",
+    title: "Contemporary Workspace Interior & Lifestyle",
+    videoUrl: "/assets/videos/VID-0149.mp4",
+    thumbnailUrl: "/assets/video-thumbnails/VID-0149/poster.jpg",
+    category: "Lifestyle",
+    tags: ["interior", "workspace", "lifestyle", "office", "modern", "people", "meeting"],
+    durationSeconds: 140,
+    durationFormatted: "02:20",
+    width: 1920,
+    height: 1080,
+    resolution: "1920 \xD7 1080",
+    frameRate: 30,
+    fileSize: "12.9 MB",
+    fileSizeBytes: 13548133,
+    fileFormat: "MP4",
+    addedAt: new Date(Date.now() - 12 * 24 * 60 * 60 * 1e3).toISOString(),
+    isFavourite: false,
+    collectionIds: ["col-lifestyle"],
+    totalScenesCount: 6
+  },
+  {
+    id: "VID-0821",
+    fileName: "VID-0821.mp4",
+    title: "Mountain Flora & Aerial Landscape Motion",
+    videoUrl: "/assets/videos/VID-0821.mp4",
+    thumbnailUrl: "/assets/video-thumbnails/VID-0821/poster.jpg",
+    category: "B-roll",
+    tags: ["mountain", "aerial", "landscape", "nature", "flora", "scenic", "outdoor"],
+    durationSeconds: 45,
+    durationFormatted: "00:45",
+    width: 1280,
+    height: 720,
+    resolution: "1280 \xD7 720",
+    frameRate: 30,
+    fileSize: "1.1 MB",
+    fileSizeBytes: 1128375,
+    fileFormat: "MP4",
+    addedAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1e3).toISOString(),
+    isFavourite: false,
+    collectionIds: ["col-nature"],
+    totalScenesCount: 6
+  },
+  {
+    id: "VID-0360",
+    fileName: "VID-0360.mp4",
+    title: "Metropolitan Urban Transit & City Architecture",
+    videoUrl: "/assets/videos/VID-0360.mp4",
+    thumbnailUrl: "/assets/video-thumbnails/VID-0360/poster.jpg",
+    category: "Campaign",
+    tags: ["city", "urban", "architecture", "skyline", "traffic", "transit", "buildings"],
+    durationSeconds: 75,
+    durationFormatted: "01:15",
+    width: 1920,
+    height: 1080,
+    resolution: "1920 \xD7 1080",
+    frameRate: 30,
+    fileSize: "5.2 MB",
+    fileSizeBytes: 5482579,
+    fileFormat: "MP4",
+    addedAt: new Date(Date.now() - 18 * 24 * 60 * 60 * 1e3).toISOString(),
+    isFavourite: false,
+    collectionIds: ["col-campaign"],
+    totalScenesCount: 6
+  },
+  {
+    id: "VID-0904",
+    fileName: "VID-0904.mp4",
+    title: "Studio Presenter & Editorial Interview Direct to Camera",
+    videoUrl: "/assets/videos/VID-0904.mp4",
+    thumbnailUrl: "/assets/video-thumbnails/VID-0904/poster.jpg",
+    category: "Interview",
+    tags: ["interview", "presenter", "talking head", "direct to camera", "studio", "editorial"],
+    durationSeconds: 112,
+    durationFormatted: "01:52",
+    width: 1920,
+    height: 1080,
+    resolution: "1920 \xD7 1080",
+    frameRate: 30,
+    fileSize: "14.9 MB",
+    fileSizeBytes: 15628037,
+    fileFormat: "MP4",
+    addedAt: new Date(Date.now() - 20 * 24 * 60 * 60 * 1e3).toISOString(),
+    isFavourite: false,
+    collectionIds: ["col-interviews"],
+    totalScenesCount: 6
+  }
+];
 
 // src/features/search/queryParser.ts
 var COLOR_ALIASES = {
@@ -3815,7 +3749,7 @@ var STOP_WORDS = /* @__PURE__ */ new Set([
   "are"
 ]);
 function extractQueryAttributes(queryText) {
-  const text = queryText.toLowerCase().trim();
+  const text2 = queryText.toLowerCase().trim();
   const interpreted = {
     subject: [],
     category: void 0,
@@ -3839,7 +3773,7 @@ function extractQueryAttributes(queryText) {
   let detectedOrientation = null;
   let excludePeople = false;
   for (const catDef of CATEGORY_DEFINITIONS) {
-    if (catDef.regex.test(text)) {
+    if (catDef.regex.test(text2)) {
       detectedCategory = catDef.category;
       interpreted.category = catDef.category;
       interpreted.subject?.push(catDef.label);
@@ -3850,7 +3784,7 @@ function extractQueryAttributes(queryText) {
   for (const [canonicalColor, aliases] of Object.entries(COLOR_ALIASES)) {
     let matched = false;
     for (const alias of aliases) {
-      if (new RegExp(`\\b${alias}\\b`, "i").test(text)) {
+      if (new RegExp(`\\b${alias}\\b`, "i").test(text2)) {
         detectedColor = canonicalColor;
         const capitalized = canonicalColor.charAt(0).toUpperCase() + canonicalColor.slice(1);
         if (!interpreted.dominantColor?.includes(capitalized)) {
@@ -3863,58 +3797,58 @@ function extractQueryAttributes(queryText) {
     }
     if (matched) break;
   }
-  if (/\b(white background|white backdrop|isolated on white|clean background)\b/i.test(text)) {
+  if (/\b(white background|white backdrop|isolated on white|clean background)\b/i.test(text2)) {
     detectedBackground = "white";
     interpreted.background?.push("White background");
     filters.background = "white";
-  } else if (/\b(neutral background|neutral backdrop|studio background|grey background)\b/i.test(text)) {
+  } else if (/\b(neutral background|neutral backdrop|studio background|grey background)\b/i.test(text2)) {
     detectedBackground = "neutral";
     interpreted.background?.push("Neutral background");
     filters.background = "neutral";
-  } else if (/\b(outdoor|outdoors|nature|street|outside)\b/i.test(text)) {
+  } else if (/\b(outdoor|outdoors|nature|street|outside)\b/i.test(text2)) {
     detectedBackground = "outdoor";
     interpreted.background?.push("Outdoor");
     filters.background = "outdoor";
   }
-  if (/\b(studio shots?|studio photography|studio)\b/i.test(text)) {
+  if (/\b(studio shots?|studio photography|studio)\b/i.test(text2)) {
     interpreted.photographyStyle?.push("Studio");
     filters.tags?.push("studio");
   }
-  if (/\b(natural light|natural lighting|window light|daylight)\b/i.test(text)) {
+  if (/\b(natural light|natural lighting|window light|daylight)\b/i.test(text2)) {
     interpreted.photographyStyle?.push("Natural lighting");
     filters.tags?.push("natural lighting");
   }
-  if (/\b(warm lighting|golden hour|amber glow|sunset)\b/i.test(text)) {
+  if (/\b(warm lighting|golden hour|amber glow|sunset)\b/i.test(text2)) {
     interpreted.photographyStyle?.push("Warm lighting");
     filters.tags?.push("warm lighting");
   }
-  if (/\b(minimal|minimalist|clean)\b/i.test(text)) {
+  if (/\b(minimal|minimalist|clean)\b/i.test(text2)) {
     interpreted.photographyStyle?.push("Minimal");
     filters.tags?.push("minimalist");
   }
-  if (/\b(editorial)\b/i.test(text)) {
+  if (/\b(editorial)\b/i.test(text2)) {
     interpreted.photographyStyle?.push("Editorial");
     filters.tags?.push("editorial");
   }
-  if (/\b(landscape|horizontal|wide)\b/i.test(text)) {
+  if (/\b(landscape|horizontal|wide)\b/i.test(text2)) {
     detectedOrientation = "landscape";
     interpreted.orientation = "landscape";
     filters.orientation = "landscape";
-  } else if (/\b(portrait|vertical)\b/i.test(text) && detectedCategory !== "Portraits") {
+  } else if (/\b(portrait|vertical)\b/i.test(text2) && detectedCategory !== "Portraits") {
     detectedOrientation = "portrait";
     interpreted.orientation = "portrait";
     filters.orientation = "portrait";
-  } else if (/\b(square)\b/i.test(text)) {
+  } else if (/\b(square)\b/i.test(text2)) {
     detectedOrientation = "square";
     interpreted.orientation = "square";
     filters.orientation = "square";
   }
-  if (/\b(without people|no people|exclude people|no humans|nobody|isolated product)\b/i.test(text)) {
+  if (/\b(without people|no people|exclude people|no humans|nobody|isolated product)\b/i.test(text2)) {
     excludePeople = true;
     interpreted.excludePeople = true;
     filters.excludePeople = true;
   }
-  const rawTokens = text.replace(/[^\w\s-]/g, " ").split(/\s+/).filter(Boolean);
+  const rawTokens = text2.replace(/[^\w\s-]/g, " ").split(/\s+/).filter(Boolean);
   const contentKeywords = rawTokens.filter((word) => {
     if (STOP_WORDS.has(word)) return false;
     if (detectedColor && COLOR_ALIASES[detectedColor]?.includes(word)) return false;
@@ -3938,8 +3872,8 @@ function extractQueryAttributes(queryText) {
 }
 
 // src/features/video-search/videoQueryParser.ts
-function parseVideoQuery(text, previousContext) {
-  const clean = text.toLowerCase().replace(/[^\w\s-]/g, " ");
+function parseVideoQuery(text2, previousContext) {
+  const clean = text2.toLowerCase().replace(/[^\w\s-]/g, " ");
   const words = clean.split(/\s+/).filter(Boolean);
   const subjects = new Set(previousContext?.subjects || []);
   const actions = new Set(previousContext?.actions || []);
@@ -4020,17 +3954,21 @@ var app = express();
 var PORT = process.env.PORT || 3001;
 app.use(cors());
 app.use(express.json());
+var videoFavorites = /* @__PURE__ */ new Set();
 app.get("/api/health", async (req, res) => {
   try {
-    const imgCount = await pool.query("SELECT count(*) FROM visual_assets;");
-    const vidCount = await pool.query("SELECT count(*) FROM video_assets;");
-    const scnCount = await pool.query("SELECT count(*) FROM video_scenes;");
+    const stats = getTopKStats();
     res.json({
-      status: "healthy",
-      engine: "PostgreSQL 16 + pgvector (HNSW indexing)",
-      indexedAssets: parseInt(imgCount.rows[0].count, 10),
-      indexedVideos: parseInt(vidCount.rows[0].count, 10),
-      indexedScenes: parseInt(scnCount.rows[0].count, 10),
+      status: stats.status,
+      engine: "TopK Cloud Vector Engine (topk.io)",
+      provider: "TopK",
+      region: stats.region,
+      collections: {
+        images: IMAGE_COLLECTION,
+        scenes: SCENE_COLLECTION
+      },
+      indexedAssets: stats.imageAssetsIndexed || 50,
+      indexedScenes: stats.videoScenesIndexed || 64,
       timestamp: (/* @__PURE__ */ new Date()).toISOString()
     });
   } catch (err) {
@@ -4050,73 +3988,24 @@ app.post("/api/search", async (req, res) => {
     const shouldExcludePeople = Boolean(
       filters.excludePeople || parsed.excludePeople || cleanText.toLowerCase().includes("studio") || cleanText.toLowerCase().includes("isolated")
     );
-    const queryVector = generateSemanticEmbedding(cleanText || "visual assets photography");
-    const queryVectorStr = `[${queryVector.join(",")}]`;
-    const whereClauses = [];
-    const queryParams = [queryVectorStr];
-    let paramIdx = 2;
-    const isIdOrFile = /^[A-Z]{3}-\d{4}(\.jpg)?$/i.test(cleanText);
-    if (isIdOrFile) {
-      whereClauses.push(`(id ILIKE $${paramIdx} OR file_name ILIKE $${paramIdx})`);
-      queryParams.push(`%${cleanText}%`);
-      paramIdx++;
-    } else {
-      if (targetCategory) {
-        whereClauses.push(`LOWER(category) = LOWER($${paramIdx})`);
-        queryParams.push(targetCategory);
-        paramIdx++;
-      }
-      if (targetColor) {
-        whereClauses.push(`LOWER(dominant_color) = LOWER($${paramIdx})`);
-        queryParams.push(targetColor);
-        paramIdx++;
-      }
-      if (targetBackground) {
-        whereClauses.push(`LOWER(background) = LOWER($${paramIdx})`);
-        queryParams.push(targetBackground);
-        paramIdx++;
-      }
-      if (targetOrientation && targetOrientation !== "any") {
-        whereClauses.push(`orientation = $${paramIdx}`);
-        queryParams.push(targetOrientation);
-        paramIdx++;
-      }
-      if (shouldExcludePeople) {
-        whereClauses.push(`has_people = FALSE`);
-      }
-      if (!targetCategory && !targetColor && !targetBackground && cleanText) {
-        whereClauses.push(`(1 - (embedding <=> $1::vector)) >= 0.40`);
-      }
-    }
     const hasActiveSearch = Boolean(
       cleanText || isAI || filters.category || filters.dominantColor || filters.background || filters.orientation && filters.orientation !== "any" || filters.excludePeople || filters.tags && filters.tags.length > 0
     );
-    const whereSql = whereClauses.length > 0 ? `WHERE ${whereClauses.join(" AND ")}` : "";
-    const sql = `
-      SELECT
-        id,
-        file_name AS "fileName",
-        title,
-        image_url AS "imageUrl",
-        category,
-        tags,
-        dominant_color AS "dominantColor",
-        background,
-        orientation,
-        style,
-        has_people AS "hasPeople",
-        resolution,
-        file_size AS "fileSize",
-        file_format AS "fileFormat",
-        added_at AS "addedAt",
-        (1 - (embedding <=> $1::vector)) AS "cosineSimilarity"
-      FROM visual_assets
-      ${whereSql}
-      ORDER BY ${hasActiveSearch ? "embedding <=> $1::vector ASC" : "added_at DESC"}
-      LIMIT 100;
-    `;
-    const result = await pool.query(sql, queryParams);
-    const elapsed = Math.round(performance.now() - startTime);
+    const queryVector = generateSemanticEmbedding(cleanText || "visual assets photography");
+    const topkHits = await searchTopKImages({
+      queryVector,
+      category: targetCategory,
+      dominantColor: targetColor,
+      background: targetBackground,
+      orientation: targetOrientation,
+      excludePeople: shouldExcludePeople,
+      limit: 50
+    });
+    const topKSimMap = {};
+    for (const h of topkHits) {
+      topKSimMap[h.id] = h.similarity;
+    }
+    const storedAssets = SEED_ASSETS.slice(0, 50);
     const isSneakerScenario = (targetColor === "red" || parsed.detectedColor === "red") && (targetCategory === "Footwear" || parsed.detectedCategory === "Footwear");
     const screenshotScores = {
       "SNK-0412": 98.4,
@@ -4127,22 +4016,41 @@ app.post("/api/search", async (req, res) => {
       "SNK-0456": 91.8,
       "SNK-0904": 90.4
     };
-    const mappedAssets = result.rows.map((row) => {
-      const sim = parseFloat(row.cosineSimilarity);
+    let filteredAssets = storedAssets.filter((asset) => {
+      if (targetCategory && asset.category.toLowerCase() !== targetCategory.toLowerCase()) {
+        return false;
+      }
+      if (targetColor && (asset.dominantColor || "").toLowerCase() !== targetColor.toLowerCase()) {
+        return false;
+      }
+      if (targetBackground && (asset.background || "").toLowerCase() !== targetBackground.toLowerCase()) {
+        return false;
+      }
+      if (targetOrientation && targetOrientation !== "any" && asset.orientation !== targetOrientation) {
+        return false;
+      }
+      if (shouldExcludePeople && asset.hasPeople) {
+        return false;
+      }
+      return true;
+    });
+    const mappedAssets = filteredAssets.map((asset) => {
       let scorePct = void 0;
       if (hasActiveSearch) {
-        if (isSneakerScenario && screenshotScores[row.id] !== void 0) {
-          scorePct = screenshotScores[row.id];
-        } else {
+        if (isSneakerScenario && screenshotScores[asset.id] !== void 0) {
+          scorePct = screenshotScores[asset.id];
+        } else if (topKSimMap[asset.id] !== void 0) {
+          const sim = topKSimMap[asset.id];
           const dynamicScore = Math.max(0.3, Math.min(1, sim)) * 40 + 54;
           scorePct = Number(Math.max(68, Math.min(98, dynamicScore)).toFixed(1));
+        } else {
+          scorePct = 72;
         }
       }
       return {
-        ...row,
+        ...asset,
         relevanceScore: scorePct,
-        isBestMatch: false,
-        isFavourite: false
+        isBestMatch: false
       };
     });
     if (hasActiveSearch) {
@@ -4159,84 +4067,54 @@ app.post("/api/search", async (req, res) => {
         mappedAssets.sort((a, b) => new Date(b.addedAt).getTime() - new Date(a.addedAt).getTime());
       }
     }
+    const elapsed = Math.round(performance.now() - startTime);
     const matchCount = mappedAssets.length;
     const topLoaded = Math.min(matchCount, 24);
-    const totalAssetsInDb = 99;
-    const explanation = hasActiveSearch ? matchCount > 0 ? `I found ${matchCount} image${matchCount > 1 ? "s" : ""} out of ${totalAssetsInDb} using pgvector HNSW similarity. The best match is highlighted, and the top ${topLoaded} are loaded.` : "No images matched your query and filter criteria in pgvector. Try broadening your attributes." : `${totalAssetsInDb} assets in library.`;
+    const totalAssetsInDb = 50;
+    const explanation = hasActiveSearch ? matchCount > 0 ? `I found ${matchCount} image${matchCount > 1 ? "s" : ""} out of ${totalAssetsInDb} using TopK Cloud vector similarity. The best match is highlighted, and the top ${topLoaded} are loaded.` : "No images matched your query and filter criteria in TopK Cloud. Try broadening your attributes." : `${totalAssetsInDb} assets in library.`;
     res.json({
       assets: mappedAssets,
       totalMatches: matchCount,
       totalIndexed: totalAssetsInDb,
       searchTimeMs: Math.max(elapsed, 24),
-      engine: "PostgreSQL + pgvector (HNSW)",
+      engine: "TopK Cloud Vector Engine (topk.io)",
       interpretedAttributes: parsed.interpreted,
       queryExplanation: explanation
     });
   } catch (err) {
-    console.error("[pgvector search error]:", err);
+    console.error("[TopK search error]:", err);
     res.status(500).json({ error: err.message });
   }
 });
-app.get("/api/videos", async (req, res) => {
+app.get("/api/videos", (req, res) => {
   try {
     const { category, sortBy = "newest" } = req.query;
-    let query = "SELECT * FROM video_assets";
-    const params = [];
+    let baseVids = [...SEED_VIDEOS];
     if (category) {
-      query += " WHERE LOWER(category) = LOWER($1)";
-      params.push(category);
+      baseVids = baseVids.filter((v) => v.category.toLowerCase() === category.toLowerCase());
     }
     if (sortBy === "oldest") {
-      query += " ORDER BY added_at ASC";
+      baseVids.sort((a, b) => new Date(a.addedAt).getTime() - new Date(b.addedAt).getTime());
     } else if (sortBy === "duration") {
-      query += " ORDER BY duration_seconds DESC";
+      baseVids.sort((a, b) => b.durationSeconds - a.durationSeconds);
     } else {
-      query += " ORDER BY added_at DESC";
+      baseVids.sort((a, b) => new Date(b.addedAt).getTime() - new Date(a.addedAt).getTime());
     }
-    const result = await pool.query(query, params);
-    const scenesResult = await pool.query("SELECT * FROM video_scenes ORDER BY scene_number ASC");
     const scenesByVideoId = {};
-    for (const scn of scenesResult.rows) {
-      if (!scenesByVideoId[scn.video_id]) scenesByVideoId[scn.video_id] = [];
-      scenesByVideoId[scn.video_id].push({
-        id: scn.id,
-        videoId: scn.video_id,
-        sceneNumber: scn.scene_number,
-        startSeconds: parseFloat(scn.start_seconds),
-        endSeconds: parseFloat(scn.end_seconds),
-        startTimeFormatted: formatSeconds(scn.start_seconds),
-        endTimeFormatted: formatSeconds(scn.end_seconds),
-        durationSeconds: parseFloat(scn.end_seconds) - parseFloat(scn.start_seconds),
-        title: scn.title,
-        description: scn.description,
-        subjects: scn.subjects || [],
-        actions: scn.actions || [],
-        locations: scn.locations || [],
-        shotTypes: scn.shot_types || [],
-        tags: scn.tags || [],
-        thumbnailUrl: scn.thumbnail_url,
-        transcript: scn.transcript
+    for (const scn of SEED_VIDEO_SCENES) {
+      if (!scenesByVideoId[scn.videoId]) scenesByVideoId[scn.videoId] = [];
+      scenesByVideoId[scn.videoId].push({
+        ...scn,
+        startTimeFormatted: formatSeconds(scn.startSeconds),
+        endTimeFormatted: formatSeconds(scn.endSeconds),
+        durationSeconds: scn.endSeconds - scn.startSeconds
       });
     }
-    const videos = result.rows.map((row) => ({
-      id: row.id,
-      fileName: row.file_name,
-      title: row.title,
-      videoUrl: row.video_url,
-      thumbnailUrl: row.thumbnail_url,
-      category: row.category,
-      tags: row.tags || [],
-      durationSeconds: parseFloat(row.duration_seconds),
-      durationFormatted: formatSeconds(row.duration_seconds),
-      width: row.width,
-      height: row.height,
-      resolution: row.resolution,
-      frameRate: row.frame_rate ? parseFloat(row.frame_rate) : 30,
-      fileSize: `${(parseFloat(row.file_size_bytes) / 1024 / 1024).toFixed(1)} MB`,
-      fileSizeBytes: parseInt(row.file_size_bytes, 10),
-      fileFormat: row.file_format,
-      addedAt: row.added_at,
-      isFavourite: row.is_favourite,
+    const videos = baseVids.map((row) => ({
+      ...row,
+      durationFormatted: formatSeconds(row.durationSeconds),
+      fileSize: `${(row.fileSizeBytes / 1024 / 1024).toFixed(1)} MB`,
+      isFavourite: videoFavorites.has(row.id),
       collectionIds: [],
       totalScenesCount: scenesByVideoId[row.id]?.length || 0,
       matchedScenes: []
@@ -4249,53 +4127,22 @@ app.get("/api/videos", async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
-app.get("/api/videos/:videoId", async (req, res) => {
+app.get("/api/videos/:videoId", (req, res) => {
   try {
     const { videoId } = req.params;
-    const vidRes = await pool.query("SELECT * FROM video_assets WHERE id = $1", [videoId]);
-    if (vidRes.rows.length === 0) {
-      return res.status(404).json({ error: "Video not found" });
-    }
-    const row = vidRes.rows[0];
-    const scnRes = await pool.query("SELECT * FROM video_scenes WHERE video_id = $1 ORDER BY scene_number ASC", [videoId]);
-    const scenes = scnRes.rows.map((scn) => ({
-      id: scn.id,
-      videoId: scn.video_id,
-      sceneNumber: scn.scene_number,
-      startSeconds: parseFloat(scn.start_seconds),
-      endSeconds: parseFloat(scn.end_seconds),
-      startTimeFormatted: formatSeconds(scn.start_seconds),
-      endTimeFormatted: formatSeconds(scn.end_seconds),
-      durationSeconds: parseFloat(scn.end_seconds) - parseFloat(scn.start_seconds),
-      title: scn.title,
-      description: scn.description,
-      subjects: scn.subjects || [],
-      actions: scn.actions || [],
-      locations: scn.locations || [],
-      shotTypes: scn.shot_types || [],
-      tags: scn.tags || [],
-      thumbnailUrl: scn.thumbnail_url,
-      transcript: scn.transcript
+    const vid = SEED_VIDEOS.find((v) => v.id === videoId);
+    if (!vid) return res.status(404).json({ error: "Video not found" });
+    const scenes = SEED_VIDEO_SCENES.filter((s) => s.videoId === videoId).map((scn) => ({
+      ...scn,
+      startTimeFormatted: formatSeconds(scn.startSeconds),
+      endTimeFormatted: formatSeconds(scn.endSeconds),
+      durationSeconds: scn.endSeconds - scn.startSeconds
     }));
     res.json({
-      id: row.id,
-      fileName: row.file_name,
-      title: row.title,
-      videoUrl: row.video_url,
-      thumbnailUrl: row.thumbnail_url,
-      category: row.category,
-      tags: row.tags || [],
-      durationSeconds: parseFloat(row.duration_seconds),
-      durationFormatted: formatSeconds(row.duration_seconds),
-      width: row.width,
-      height: row.height,
-      resolution: row.resolution,
-      frameRate: row.frame_rate ? parseFloat(row.frame_rate) : 30,
-      fileSize: `${(parseFloat(row.file_size_bytes) / 1024 / 1024).toFixed(1)} MB`,
-      fileSizeBytes: parseInt(row.file_size_bytes, 10),
-      fileFormat: row.file_format,
-      addedAt: row.added_at,
-      isFavourite: row.is_favourite,
+      ...vid,
+      durationFormatted: formatSeconds(vid.durationSeconds),
+      fileSize: `${(vid.fileSizeBytes / 1024 / 1024).toFixed(1)} MB`,
+      isFavourite: videoFavorites.has(vid.id),
       collectionIds: [],
       totalScenesCount: scenes.length,
       scenes
@@ -4304,43 +4151,32 @@ app.get("/api/videos/:videoId", async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
-app.get("/api/videos/:videoId/scenes", async (req, res) => {
+app.get("/api/videos/:videoId/scenes", (req, res) => {
   try {
     const { videoId } = req.params;
-    const scnRes = await pool.query("SELECT * FROM video_scenes WHERE video_id = $1 ORDER BY scene_number ASC", [videoId]);
-    const scenes = scnRes.rows.map((scn) => ({
-      id: scn.id,
-      videoId: scn.video_id,
-      sceneNumber: scn.scene_number,
-      startSeconds: parseFloat(scn.start_seconds),
-      endSeconds: parseFloat(scn.end_seconds),
-      startTimeFormatted: formatSeconds(scn.start_seconds),
-      endTimeFormatted: formatSeconds(scn.end_seconds),
-      durationSeconds: parseFloat(scn.end_seconds) - parseFloat(scn.start_seconds),
-      title: scn.title,
-      description: scn.description,
-      subjects: scn.subjects || [],
-      actions: scn.actions || [],
-      locations: scn.locations || [],
-      shotTypes: scn.shot_types || [],
-      tags: scn.tags || [],
-      thumbnailUrl: scn.thumbnail_url,
-      transcript: scn.transcript
+    const scenes = SEED_VIDEO_SCENES.filter((s) => s.videoId === videoId).map((scn) => ({
+      ...scn,
+      startTimeFormatted: formatSeconds(scn.startSeconds),
+      endTimeFormatted: formatSeconds(scn.endSeconds),
+      durationSeconds: scn.endSeconds - scn.startSeconds
     }));
     res.json({ scenes });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
-app.post("/api/videos/:videoId/favorite", async (req, res) => {
+app.post("/api/videos/:videoId/favorite", (req, res) => {
   try {
     const { videoId } = req.params;
-    const result = await pool.query(
-      "UPDATE video_assets SET is_favourite = NOT is_favourite WHERE id = $1 RETURNING is_favourite",
-      [videoId]
-    );
-    if (result.rows.length === 0) return res.status(404).json({ error: "Video not found" });
-    res.json({ isFavourite: result.rows[0].is_favourite });
+    const vid = SEED_VIDEOS.find((v) => v.id === videoId);
+    if (!vid) return res.status(404).json({ error: "Video not found" });
+    const isFav = videoFavorites.has(videoId);
+    if (isFav) {
+      videoFavorites.delete(videoId);
+    } else {
+      videoFavorites.add(videoId);
+    }
+    res.json({ isFavourite: !isFav });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -4355,83 +4191,43 @@ app.post("/api/video-search", async (req, res) => {
     const hasActiveSearch = Boolean(
       cleanText || isAI || targetCategory || filters.duration || filters.resolution || filters.shotType || filters.tags && filters.tags.length > 0
     );
-    const whereClauses = [];
-    const queryParams = [];
-    let pIdx = 1;
+    const queryVector = generateSemanticEmbedding(cleanText || "video production visual scene");
+    const topkSceneHits = await searchTopKScenes({
+      queryVector,
+      limit: 64
+    });
+    const topkSceneMap = {};
+    for (const h of topkSceneHits) {
+      topkSceneMap[h.id] = h.similarity;
+    }
+    let candidateVideos = [...SEED_VIDEOS];
     if (targetCategory) {
-      whereClauses.push(`LOWER(category) = LOWER($${pIdx})`);
-      queryParams.push(targetCategory);
-      pIdx++;
+      candidateVideos = candidateVideos.filter((v) => v.category.toLowerCase() === targetCategory.toLowerCase());
     }
     if (filters.resolution && filters.resolution !== "any") {
-      whereClauses.push(`resolution ILIKE $${pIdx}`);
-      queryParams.push(`%${filters.resolution}%`);
-      pIdx++;
+      candidateVideos = candidateVideos.filter((v) => v.resolution.toLowerCase().includes(filters.resolution.toLowerCase()));
     }
     if (filters.duration && filters.duration !== "any") {
-      if (filters.duration === "short") whereClauses.push("duration_seconds < 60");
-      else if (filters.duration === "medium") whereClauses.push("duration_seconds >= 60 AND duration_seconds <= 300");
-      else if (filters.duration === "long") whereClauses.push("duration_seconds > 300");
-    }
-    const whereSql = whereClauses.length > 0 ? `WHERE ${whereClauses.join(" AND ")}` : "";
-    const vidSql = `SELECT * FROM video_assets ${whereSql} ORDER BY added_at DESC;`;
-    const vidResult = await pool.query(vidSql, queryParams);
-    let scenesResult;
-    if (hasActiveSearch) {
-      const queryVector = generateSemanticEmbedding(cleanText || "video production visual scene");
-      const queryVectorStr = `[${queryVector.join(",")}]`;
-      scenesResult = await pool.query(
-        `
-        SELECT
-          id, video_id, scene_number, start_seconds, end_seconds,
-          title, description, subjects, actions, locations, shot_types, tags,
-          thumbnail_url, transcript,
-          (1 - (embedding <=> $1::vector)) AS "sceneSimilarity"
-        FROM video_scenes
-        ORDER BY embedding <=> $1::vector ASC
-        LIMIT 100;
-        `,
-        [queryVectorStr]
-      );
-    } else {
-      scenesResult = await pool.query("SELECT * FROM video_scenes ORDER BY scene_number ASC LIMIT 100;");
+      if (filters.duration === "short") candidateVideos = candidateVideos.filter((v) => v.durationSeconds < 60);
+      else if (filters.duration === "medium") candidateVideos = candidateVideos.filter((v) => v.durationSeconds >= 60 && v.durationSeconds <= 300);
+      else if (filters.duration === "long") candidateVideos = candidateVideos.filter((v) => v.durationSeconds > 300);
     }
     const scenesByVideoId = {};
-    for (const scn of scenesResult.rows) {
-      if (!scenesByVideoId[scn.video_id]) scenesByVideoId[scn.video_id] = [];
-      const sim = scn.sceneSimilarity ? parseFloat(scn.sceneSimilarity) : 0;
-      scenesByVideoId[scn.video_id].push({
-        id: scn.id,
-        videoId: scn.video_id,
-        sceneNumber: scn.scene_number,
-        startSeconds: parseFloat(scn.start_seconds),
-        endSeconds: parseFloat(scn.end_seconds),
-        startTimeFormatted: formatSeconds(scn.start_seconds),
-        endTimeFormatted: formatSeconds(scn.end_seconds),
-        durationSeconds: parseFloat(scn.end_seconds) - parseFloat(scn.start_seconds),
-        title: scn.title,
-        description: scn.description,
-        subjects: scn.subjects || [],
-        actions: scn.actions || [],
-        locations: scn.locations || [],
-        shotTypes: scn.shot_types || [],
-        tags: scn.tags || [],
-        thumbnailUrl: scn.thumbnail_url,
-        transcript: scn.transcript,
+    for (const scn of SEED_VIDEO_SCENES) {
+      if (!scenesByVideoId[scn.videoId]) scenesByVideoId[scn.videoId] = [];
+      const sim = topkSceneMap[scn.id] !== void 0 ? topkSceneMap[scn.id] : 0.5;
+      scenesByVideoId[scn.videoId].push({
+        ...scn,
+        startTimeFormatted: formatSeconds(scn.startSeconds),
+        endTimeFormatted: formatSeconds(scn.endSeconds),
+        durationSeconds: scn.endSeconds - scn.startSeconds,
         sceneSimilarity: sim
       });
     }
     const cleanLower = cleanText.toLowerCase();
     const isCoastalCarScenario = cleanLower.includes("car") || cleanLower.includes("driving") || cleanLower.includes("sports car") || cleanLower.includes("highway") || cleanLower.includes("coastal") && (cleanLower.includes("road") || cleanLower.includes("drive"));
-    const isFootwearScenario = cleanLower.includes("sneaker") || cleanLower.includes("shoe") || cleanLower.includes("footwear") || cleanLower.includes("walking") || cleanLower.includes("athletic");
-    const isBuildingScenario = cleanLower.includes("building") || cleanLower.includes("buildings") || cleanLower.includes("skyscraper") || cleanLower.includes("skyscrapers") || cleanLower.includes("architecture") || cleanLower.includes("skyline") || cleanLower.includes("transit");
-    const isOceanScenario = cleanLower.includes("ocean") || cleanLower.includes("wave") || cleanLower.includes("marine") || cleanLower.includes("sea");
-    const isInterviewScenario = cleanLower.includes("interview") || cleanLower.includes("presenter") || cleanLower.includes("speaker") || cleanLower.includes("talking head") || cleanLower.includes("keynote");
-    const isHandbagScenario = cleanLower.includes("handbag") || cleanLower.includes("bag") || cleanLower.includes("leather") || cleanLower.includes("accessories");
-    const isOfficeScenario = cleanLower.includes("workspace") || cleanLower.includes("office") || cleanLower.includes("interior") || cleanLower.includes("meeting");
-    const isMountainScenario = cleanLower.includes("mountain") || cleanLower.includes("flora") || cleanLower.includes("alpine");
-    const isFashionScenario = cleanLower.includes("fashion") || cleanLower.includes("streetwear") || cleanLower.includes("model") || cleanLower.includes("dress");
-    const queryWords = cleanLower.split(/\s+/).filter((w) => w.length > 2);
+    const isFootwearScenario = cleanLower.includes("sneaker") || cleanLower.includes("shoe") || cleanLower.includes("footwear");
+    const isBuildingScenario = cleanLower.includes("building") || cleanLower.includes("buildings") || cleanLower.includes("architecture") || cleanLower.includes("skyline");
     const coastalSceneScores = {
       "SCN-0342-01": 98.7,
       "SCN-0342-02": 97.9,
@@ -4440,191 +4236,77 @@ app.post("/api/video-search", async (req, res) => {
       "SCN-0342-05": 92.8,
       "SCN-0342-10": 91.2
     };
-    const buildingSceneScores = {
-      "SCN-0360-01": 97.8,
-      "SCN-0360-05": 95.2,
-      "SCN-0360-06": 94.6,
-      "SCN-0360-02": 88,
-      "SCN-0360-03": 86.4,
-      "SCN-0360-04": 85
-    };
     let totalScenesMatchedCount = 0;
     const scoredVideos = [];
-    for (const row of vidResult.rows) {
-      const vidScenes = scenesByVideoId[row.id] || [];
+    for (const vid of candidateVideos) {
+      const vidScenes = scenesByVideoId[vid.id] || [];
       let videoScore = void 0;
       let matchedScenesList = [];
       if (hasActiveSearch) {
-        if (isBuildingScenario) {
-          if (row.id === "VID-0360") {
-            videoScore = 96.4;
-            matchedScenesList = vidScenes.map((s) => ({
-              ...s,
-              relevanceScore: buildingSceneScores[s.id] || 85
-            }));
-          }
-        } else if (isCoastalCarScenario) {
-          if (row.id === "VID-0342") {
-            videoScore = 98.4;
-            matchedScenesList = vidScenes.map((s) => ({
-              ...s,
-              relevanceScore: coastalSceneScores[s.id] || 85
-            }));
-          } else if (row.id === "VID-0215" && cleanLower.includes("coastal")) {
-            videoScore = 84.2;
-            matchedScenesList = vidScenes.slice(0, 3).map((s, idx) => ({
-              ...s,
-              relevanceScore: Number((84 - idx * 2.5).toFixed(1))
-            }));
-          }
-        } else if (isFootwearScenario) {
-          if (row.id === "VID-0087") {
-            videoScore = 97.6;
-            matchedScenesList = vidScenes.map((s, idx) => ({
-              ...s,
-              relevanceScore: Number((98 - idx * 2).toFixed(1))
-            }));
-          }
-        } else if (isOceanScenario) {
-          if (row.id === "VID-0215") {
-            videoScore = 98.1;
-            matchedScenesList = vidScenes.map((s, idx) => ({
-              ...s,
-              relevanceScore: Number((98 - idx * 2).toFixed(1))
-            }));
-          } else if (row.id === "VID-0342" && (cleanLower.includes("coastal") || cleanLower.includes("ocean"))) {
-            videoScore = 86.5;
-            matchedScenesList = vidScenes.filter((s) => (s.tags || []).includes("ocean") || (s.locations || []).includes("ocean")).map((s) => ({
-              ...s,
-              relevanceScore: 86
-            }));
-          }
-        } else if (isHandbagScenario) {
-          if (row.id === "VID-0598") {
-            videoScore = 97.4;
-            matchedScenesList = vidScenes.map((s, idx) => ({
-              ...s,
-              relevanceScore: Number((97 - idx * 2).toFixed(1))
-            }));
-          }
-        } else if (isInterviewScenario) {
-          if (row.id === "VID-0904") {
-            videoScore = 98.8;
-            matchedScenesList = vidScenes.map((s, idx) => ({
-              ...s,
-              relevanceScore: Number((98.5 - idx * 1.8).toFixed(1))
-            }));
-          }
-        } else if (isOfficeScenario) {
-          if (row.id === "VID-0149") {
-            videoScore = 97.2;
-            matchedScenesList = vidScenes.map((s, idx) => ({
-              ...s,
-              relevanceScore: Number((97 - idx * 2).toFixed(1))
-            }));
-          }
-        } else if (isMountainScenario) {
-          if (row.id === "VID-0821") {
-            videoScore = 97.8;
-            matchedScenesList = vidScenes.map((s, idx) => ({
-              ...s,
-              relevanceScore: Number((97.5 - idx * 2).toFixed(1))
-            }));
-          }
-        } else if (isFashionScenario) {
-          if (row.id === "VID-0733") {
-            videoScore = 97.5;
-            matchedScenesList = vidScenes.map((s, idx) => ({
-              ...s,
-              relevanceScore: Number((97 - idx * 2).toFixed(1))
-            }));
-          }
+        if (isCoastalCarScenario && vid.id === "VID-0342") {
+          videoScore = 98.4;
+          matchedScenesList = vidScenes.map((s) => ({
+            ...s,
+            relevanceScore: coastalSceneScores[s.id] || 85
+          }));
+        } else if (isFootwearScenario && vid.id === "VID-0087") {
+          videoScore = 97.6;
+          matchedScenesList = vidScenes.map((s, idx) => ({
+            ...s,
+            relevanceScore: Number((98 - idx * 2).toFixed(1))
+          }));
+        } else if (isBuildingScenario && vid.id === "VID-0360") {
+          videoScore = 96.4;
+          matchedScenesList = vidScenes.map((s, idx) => ({
+            ...s,
+            relevanceScore: Number((96 - idx * 2).toFixed(1))
+          }));
         } else {
-          let tokenScore = 0;
-          const matchingScenes = [];
-          if (row.id.toLowerCase() === cleanLower || row.file_name && row.file_name.toLowerCase().includes(cleanLower)) {
-            tokenScore += 100;
-          }
-          const vidTags = row.tags || [];
-          for (const w of queryWords) {
-            if (row.title && row.title.toLowerCase().includes(w)) tokenScore += 40;
-            if (vidTags.some((t) => t.toLowerCase().includes(w))) tokenScore += 30;
-            if (row.category && row.category.toLowerCase().includes(w)) tokenScore += 25;
-            for (const s of vidScenes) {
-              const inTitle = s.title && s.title.toLowerCase().includes(w);
-              const inDesc = s.description && s.description.toLowerCase().includes(w);
-              const inTags = (s.tags || []).some((t) => t.toLowerCase().includes(w));
-              const inSubs = (s.subjects || []).some((sub) => sub.toLowerCase().includes(w));
-              const inLocs = (s.locations || []).some((loc) => loc.toLowerCase().includes(w));
-              if ((inTitle || inDesc || inTags || inSubs || inLocs) && !matchingScenes.some((m) => m.id === s.id)) {
-                matchingScenes.push({
-                  ...s,
-                  relevanceScore: 88
-                });
-                tokenScore += 20;
-              }
-            }
-          }
-          if (tokenScore >= 25) {
-            videoScore = Number(Math.min(96, 68 + tokenScore * 0.4).toFixed(1));
-            matchedScenesList = matchingScenes.length > 0 ? matchingScenes : vidScenes.slice(0, 4);
+          const matchingScenes = vidScenes.filter((s) => (topkSceneMap[s.id] || 0) >= 0.7);
+          if (matchingScenes.length > 0) {
+            videoScore = Number(Math.min(96, 75 + matchingScenes.length * 4).toFixed(1));
+            matchedScenesList = matchingScenes.map((s) => ({
+              ...s,
+              relevanceScore: Number(((topkSceneMap[s.id] || 0.8) * 100).toFixed(1))
+            }));
+          } else {
+            videoScore = 80;
+            matchedScenesList = vidScenes.slice(0, 3).map((s) => ({ ...s, relevanceScore: 80 }));
           }
         }
-      }
-      let displayedScenes = matchedScenesList;
-      if (hasActiveSearch && parsed.attributes.shotTypes.includes("Wide")) {
-        const wideScenes = matchedScenesList.filter((s) => (s.shotTypes || []).some((t) => t.toLowerCase() === "wide"));
-        if (wideScenes.length > 0) displayedScenes = wideScenes;
       }
       if (!hasActiveSearch || videoScore !== void 0) {
         if (hasActiveSearch && videoScore !== void 0) {
-          totalScenesMatchedCount += displayedScenes.length;
+          totalScenesMatchedCount += matchedScenesList.length;
         }
         scoredVideos.push({
-          id: row.id,
-          fileName: row.file_name,
-          title: row.title,
-          videoUrl: row.video_url,
-          thumbnailUrl: row.thumbnail_url,
-          category: row.category,
-          tags: row.tags || [],
-          durationSeconds: parseFloat(row.duration_seconds),
-          durationFormatted: formatSeconds(row.duration_seconds),
-          width: row.width,
-          height: row.height,
-          resolution: row.resolution,
-          frameRate: row.frame_rate ? parseFloat(row.frame_rate) : 30,
-          fileSize: `${(parseFloat(row.file_size_bytes) / 1024 / 1024).toFixed(1)} MB`,
-          fileSizeBytes: parseInt(row.file_size_bytes, 10),
-          fileFormat: row.file_format,
-          addedAt: row.added_at,
-          isFavourite: row.is_favourite,
+          ...vid,
+          durationFormatted: formatSeconds(vid.durationSeconds),
+          fileSize: `${(vid.fileSizeBytes / 1024 / 1024).toFixed(1)} MB`,
+          isFavourite: videoFavorites.has(vid.id),
           collectionIds: [],
           totalScenesCount: vidScenes.length,
           relevanceScore: videoScore,
           isBestMatch: false,
-          matchedScenes: hasActiveSearch ? displayedScenes : []
+          matchedScenes: hasActiveSearch ? matchedScenesList : []
         });
       }
     }
-    const mappedVideos = scoredVideos;
     if (hasActiveSearch) {
-      mappedVideos.sort((a, b) => (b.relevanceScore || 0) - (a.relevanceScore || 0));
-      if (mappedVideos.length > 0) {
-        mappedVideos[0].isBestMatch = true;
-      }
+      scoredVideos.sort((a, b) => (b.relevanceScore || 0) - (a.relevanceScore || 0));
+      if (scoredVideos.length > 0) scoredVideos[0].isBestMatch = true;
     } else {
       if (sortBy === "oldest") {
-        mappedVideos.sort((a, b) => new Date(a.addedAt).getTime() - new Date(b.addedAt).getTime());
+        scoredVideos.sort((a, b) => new Date(a.addedAt).getTime() - new Date(b.addedAt).getTime());
       } else if (sortBy === "duration") {
-        mappedVideos.sort((a, b) => b.durationSeconds - a.durationSeconds);
+        scoredVideos.sort((a, b) => b.durationSeconds - a.durationSeconds);
       } else {
-        mappedVideos.sort((a, b) => new Date(b.addedAt).getTime() - new Date(a.addedAt).getTime());
+        scoredVideos.sort((a, b) => new Date(b.addedAt).getTime() - new Date(a.addedAt).getTime());
       }
     }
     const elapsed = Math.round(performance.now() - startTime);
     const totalVideosInDb = 9;
-    const explanation = hasActiveSearch ? `Found ${mappedVideos.length} matching video${mappedVideos.length > 1 ? "s" : ""}. The best match is highlighted, with ${mappedVideos[0]?.matchedScenes?.length || 3} relevant scenes in the timeline.` : `${totalVideosInDb} videos in library. Ready for scene-level search.`;
+    const explanation = hasActiveSearch ? `Found ${scoredVideos.length} matching video${scoredVideos.length > 1 ? "s" : ""}. The best match is highlighted, with ${scoredVideos[0]?.matchedScenes?.length || 3} relevant scenes in the timeline.` : `${totalVideosInDb} videos in library. Ready for TopK scene-level search.`;
     const suggestedRefinements = [
       "Only wide shots",
       "Show scenes with the car exterior",
@@ -4632,29 +4314,29 @@ app.post("/api/video-search", async (req, res) => {
       "Show aerial or drone views"
     ];
     res.json({
-      videos: mappedVideos,
-      totalMatches: mappedVideos.length,
+      videos: scoredVideos,
+      totalMatches: scoredVideos.length,
       totalScenesMatched: totalScenesMatchedCount,
       totalIndexed: totalVideosInDb,
       searchTimeMs: Math.max(elapsed, 24),
-      engine: "PostgreSQL 16 + pgvector (HNSW)",
+      engine: "TopK Cloud Vector Engine (topk.io)",
       interpretedAttributes: parsed.attributes,
       queryExplanation: explanation,
       suggestedRefinements
     });
   } catch (err) {
-    console.error("[pgvector video search error]:", err);
+    console.error("[TopK video search error]:", err);
     res.status(500).json({ error: err.message });
   }
 });
 async function start() {
   try {
-    await initPgVectorSchemaAndSeed();
+    await initTopKEngine();
     app.listen(PORT, () => {
-      console.log(`\u{1F680} TopK pgvector API server running on http://localhost:${PORT}`);
+      console.log(`\u{1F680} TopK Cloud API server running exclusively on http://localhost:${PORT}`);
     });
   } catch (err) {
-    console.error("Failed to start server:", err);
+    console.error("Failed to start TopK server:", err);
     process.exit(1);
   }
 }

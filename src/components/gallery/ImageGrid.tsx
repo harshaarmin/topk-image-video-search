@@ -38,8 +38,9 @@ export const ImageGrid: React.FC = () => {
   // List View Mode
   if (viewMode === 'list') {
     return (
-      <div className="bg-[#121317] border border-[#20222a] rounded-xl overflow-hidden text-[12px]">
-        <div className="grid grid-cols-12 px-4 py-2.5 bg-[#0f1013] border-b border-[#1c1d24] text-[11px] font-medium text-[#737785]">
+      <div className="bg-[#121317] border border-[#20222a] rounded-xl overflow-hidden text-[12px] mb-24">
+        {/* Desktop & Tablet Table Header (>= 768px) */}
+        <div className="hidden md:grid grid-cols-12 px-4 py-2.5 bg-[#0f1013] border-b border-[#1c1d24] text-[11px] font-medium text-[#737785]">
           <div className="col-span-1">Select</div>
           <div className="col-span-4">Asset</div>
           <div className="col-span-2">Category</div>
@@ -48,7 +49,8 @@ export const ImageGrid: React.FC = () => {
           <div className="col-span-2 text-right">Actions</div>
         </div>
 
-        <div className="divide-y divide-[#1a1b22]">
+        {/* Desktop & Tablet Table Rows (>= 768px) */}
+        <div className="hidden md:block divide-y divide-[#1a1b22]">
           {displayAssets.map(asset => {
             const isSelected = selectedAssetIds.includes(asset.id);
             return (
@@ -104,6 +106,81 @@ export const ImageGrid: React.FC = () => {
                   <button
                     onClick={() => downloadSingleAsset(asset)}
                     className="p-1 hover:text-white hover:bg-[#20222b] rounded cursor-pointer"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Mobile View Compact Rows (< 768px): Clear hierarchy, zero overlapping, ellipsis truncation */}
+        <div className="md:hidden divide-y divide-[#181922]">
+          {displayAssets.map(asset => {
+            const isSelected = selectedAssetIds.includes(asset.id);
+            return (
+              <div
+                key={asset.id}
+                className={`flex items-center gap-2.5 p-2.5 hover:bg-[#16171d] transition-colors ${
+                  isSelected ? 'bg-[#181922]' : ''
+                }`}
+              >
+                {/* Select Checkbox */}
+                <div className="shrink-0">
+                  <input
+                    type="checkbox"
+                    checked={isSelected}
+                    onChange={() => toggleSelectAsset(asset.id)}
+                    className="w-4 h-4 rounded border border-[#333644] bg-transparent checked:bg-white checked:border-white focus:ring-0 text-black cursor-pointer"
+                  />
+                </div>
+
+                {/* Thumbnail */}
+                <div className="relative w-11 h-9 rounded-lg bg-black/40 overflow-hidden shrink-0">
+                  <img
+                    src={asset.imageUrl}
+                    alt={asset.title}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+
+                {/* Metadata: Truncate with ellipsis if it exceeds */}
+                <div className="min-w-0 flex-1 pr-1.5">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <p className="font-semibold text-white text-[12px] truncate hover:text-[#FF5500] transition-colors">
+                      {asset.fileName}
+                    </p>
+                    {asset.relevanceScore !== undefined && (
+                      <span className="shrink-0 px-1 py-0.2 rounded bg-[#FF5500]/15 border border-[#FF5500]/30 text-[#FF5500] text-[9.5px] font-bold">
+                        {asset.relevanceScore}%
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[10.5px] text-[#717584] truncate mt-0.5">
+                    {asset.category} · {asset.resolution}
+                  </p>
+                </div>
+
+                {/* Mobile Actions */}
+                <div className="flex items-center gap-1 shrink-0 text-[#717584]">
+                  <button
+                    onClick={() => toggleFavourite(asset.id)}
+                    className={`p-1.5 rounded-lg hover:bg-[#20222b] cursor-pointer ${
+                      asset.isFavourite ? 'text-red-500' : 'hover:text-white'
+                    }`}
+                  >
+                    <Heart className={`w-3.5 h-3.5 ${asset.isFavourite ? 'fill-current' : ''}`} />
+                  </button>
+                  <button
+                    onClick={() => setPreviewAsset(asset)}
+                    className="p-1.5 hover:text-white hover:bg-[#20222b] rounded-lg cursor-pointer"
+                  >
+                    <Eye className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    onClick={() => downloadSingleAsset(asset)}
+                    className="p-1.5 hover:text-white hover:bg-[#20222b] rounded-lg cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                   </button>

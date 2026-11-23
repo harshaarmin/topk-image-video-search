@@ -19,15 +19,17 @@ export class TopKDatabase extends Dexie {
 
   async initializeSeedData(forceReset = false): Promise<void> {
     const assetCount = await this.assets.count();
-    const hasResetAssets = localStorage.getItem('topk_assets_v2');
-    if (assetCount === 0 || forceReset || !hasResetAssets) {
+    const hasResetAssets = localStorage.getItem('topk_assets_v3_50');
+    if (assetCount === 0 || forceReset || !hasResetAssets || assetCount !== 50) {
       await this.assets.clear();
       await this.collections.clear();
       await this.activity.clear();
 
-      await this.assets.bulkAdd(SEED_ASSETS);
+      // Store exactly 50 image assets as instructed
+      const assetsToStore = SEED_ASSETS.slice(0, 50);
+      await this.assets.bulkAdd(assetsToStore);
       await this.collections.bulkAdd(SEED_COLLECTIONS);
-      localStorage.setItem('topk_assets_v2', 'true');
+      localStorage.setItem('topk_assets_v3_50', 'true');
       localStorage.setItem('topk_unhearted_v1', 'true');
 
       // Seed initial activity history
