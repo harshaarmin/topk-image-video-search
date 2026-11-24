@@ -12,7 +12,7 @@ import {
   X,
   SlidersHorizontal,
   RotateCcw
-} from 'lucide-react';
+} from '../ui/icons';
 import { useLibrary } from '../../context/LibraryContext';
 import { useVideoLibrary } from '../../context/VideoLibraryContext';
 import { DominantColor, Orientation } from '../../types';
@@ -124,19 +124,17 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
   ];
 
   return (
-    <aside className="w-60 shrink-0 bg-[#090a0f] border-r border-[#191b24] h-full flex flex-col select-none text-[13px]">
+    <aside className="sidebar-shell w-[268px] shrink-0 bg-[#10131a] border-r border-[#272d3a] h-full flex flex-col select-none text-[13px] shadow-[18px_0_44px_rgba(0,0,0,0.18)]">
       {/* Brand Header */}
-      <div className="h-14 px-4 flex items-center justify-between border-b border-[#191b24]">
+      <div className="h-16 px-5 flex items-center justify-between border-b border-[#20232e] bg-[#0c0e14]">
         <NavLink
           to="/library"
           onClick={onCloseMobile}
           className="flex items-center gap-2.5 group"
         >
-          <img
-            src="/branding/topk-logo.png"
-            alt="TopK"
-            className="w-5 h-5 object-contain"
-          />
+          <div className="w-8 h-8 rounded-xl bg-[#ff5500]/12 border border-[#ff5500]/30 flex items-center justify-center shadow-[0_0_18px_rgba(255,85,0,0.12)]">
+            <img src="/branding/topk-logo.png" alt="TopK" className="w-5 h-5 object-contain" />
+          </div>
           <div className="flex items-center gap-1.5">
             <span className="font-semibold text-base tracking-tight text-white group-hover:text-white/90">TopK</span>
             <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-[#ff5500]/15 text-[#ff8a24] font-semibold border border-[#ff5500]/25">
@@ -146,7 +144,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
         </NavLink>
 
         {onCloseMobile && (
-          <button
+          <button type="button"
             onClick={onCloseMobile}
             className="p-1 rounded-md text-[#787c8b] hover:text-white lg:hidden cursor-pointer"
             aria-label="Close navigation"
@@ -164,7 +162,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
           className={({ isActive }) =>
             `flex items-center justify-between px-3 py-2 rounded-xl font-medium transition-all ${
               isActive && !isVideoRoute
-                ? 'bg-[#151722] text-white border border-[#26293a] shadow-xs'
+              ? 'relative bg-[#181b26] text-white border border-[#303548] shadow-[inset_3px_0_0_#ff6b1c,0_8px_22px_rgba(0,0,0,0.18)]'
                 : 'text-[#8e93a4] hover:text-white hover:bg-[#111219]'
             }`
           }
@@ -183,7 +181,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
           className={({ isActive }) =>
             `flex items-center justify-between px-3 py-2 rounded-xl font-medium transition-all ${
               isActive || isVideoRoute
-                ? 'bg-[#151722] text-white border border-[#26293a] shadow-xs'
+                ? 'relative bg-[#181b26] text-white border border-[#303548] shadow-[inset_3px_0_0_#ff6b1c,0_8px_22px_rgba(0,0,0,0.18)]'
                 : 'text-[#8e93a4] hover:text-white hover:bg-[#111219]'
             }`
           }
@@ -206,7 +204,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
           className={({ isActive }) =>
             `flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium transition-all ${
               isActive
-                ? 'bg-[#151722] text-white border border-[#26293a] shadow-xs'
+                ? 'relative bg-[#181b26] text-white border border-[#303548] shadow-[inset_3px_0_0_#ff6b1c,0_8px_22px_rgba(0,0,0,0.18)]'
                 : 'text-[#8e93a4] hover:text-white hover:bg-[#111219]'
             }`
           }
@@ -221,7 +219,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
           className={({ isActive }) =>
             `flex items-center justify-between px-3 py-2 rounded-xl font-medium transition-all ${
               isActive
-                ? 'bg-[#151722] text-white border border-[#26293a] shadow-xs'
+                ? 'relative bg-[#181b26] text-white border border-[#303548] shadow-[inset_3px_0_0_#ff6b1c,0_8px_22px_rgba(0,0,0,0.18)]'
                 : 'text-[#8e93a4] hover:text-white hover:bg-[#111219]'
             }`
           }
@@ -243,7 +241,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
           className={({ isActive }) =>
             `flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium transition-all ${
               isActive
-                ? 'bg-[#151722] text-white border border-[#26293a] shadow-xs'
+                ? 'relative bg-[#181b26] text-white border border-[#303548] shadow-[inset_3px_0_0_#ff6b1c,0_8px_22px_rgba(0,0,0,0.18)]'
                 : 'text-[#8e93a4] hover:text-white hover:bg-[#111219]'
             }`
           }
@@ -258,7 +256,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
           className={({ isActive }) =>
             `flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium transition-all ${
               isActive
-                ? 'bg-[#151722] text-white border border-[#26293a] shadow-xs'
+                ? 'relative bg-[#181b26] text-white border border-[#303548] shadow-[inset_3px_0_0_#ff6b1c,0_8px_22px_rgba(0,0,0,0.18)]'
                 : 'text-[#8e93a4] hover:text-white hover:bg-[#111219]'
             }`
           }
@@ -280,7 +278,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
           )}
         </div>
         {activeCount > 0 && (
-          <button
+          <button type="button"
             onClick={isVideoRoute ? resetAllVideoFilters : resetAllFilters}
             className="flex items-center gap-1 text-[11px] text-[#8e93a4] hover:text-white transition-colors cursor-pointer"
             title="Reset active filters"
@@ -298,7 +296,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
           <>
             {/* Video Category Accordion */}
             <div className="border-b border-[#171922] pb-3">
-              <button
+              <button type="button"
                 onClick={() => toggleSection('category')}
                 className="w-full flex items-center justify-between text-[#d6d8df] font-medium py-1 hover:text-white cursor-pointer"
               >
@@ -337,7 +335,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
 
             {/* Video Duration Accordion */}
             <div className="border-b border-[#171922] pb-3">
-              <button
+              <button type="button"
                 onClick={() => toggleSection('duration')}
                 className="w-full flex items-center justify-between text-[#d6d8df] font-medium py-1 hover:text-white cursor-pointer"
               >
@@ -376,7 +374,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
 
             {/* Video Resolution Accordion */}
             <div className="border-b border-[#171922] pb-3">
-              <button
+              <button type="button"
                 onClick={() => toggleSection('resolution')}
                 className="w-full flex items-center justify-between text-[#d6d8df] font-medium py-1 hover:text-white cursor-pointer"
               >
@@ -414,7 +412,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
 
             {/* Video Added Date Accordion */}
             <div className="pb-2">
-              <button
+              <button type="button"
                 onClick={() => toggleSection('added')}
                 className="w-full flex items-center justify-between text-[#d6d8df] font-medium py-1 hover:text-white cursor-pointer"
               >
@@ -456,7 +454,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
           <>
             {/* Category Accordion */}
             <div className="border-b border-[#171922] pb-3">
-              <button
+              <button type="button"
                 onClick={() => toggleSection('category')}
                 className="w-full flex items-center justify-between text-[#d6d8df] font-medium py-1 hover:text-white cursor-pointer"
               >
@@ -495,7 +493,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
 
             {/* Orientation Accordion */}
             <div className="border-b border-[#171922] pb-3">
-              <button
+              <button type="button"
                 onClick={() => toggleSection('orientation')}
                 className="w-full flex items-center justify-between text-[#d6d8df] font-medium py-1 hover:text-white cursor-pointer"
               >
@@ -508,7 +506,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
                   {(['any', 'landscape', 'portrait'] as Orientation[]).map(ori => {
                     const isActive = (activeFilters.orientation || 'any') === ori;
                     return (
-                      <button
+                      <button type="button"
                         key={ori}
                         onClick={() => setFilter('orientation', ori)}
                         className={`flex-1 py-1 text-center text-[11px] rounded-lg capitalize transition-all font-medium cursor-pointer ${
@@ -527,7 +525,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
 
             {/* Dominant Color Accordion */}
             <div className="border-b border-[#171922] pb-3">
-              <button
+              <button type="button"
                 onClick={() => toggleSection('color')}
                 className="w-full flex items-center justify-between text-[#d6d8df] font-medium py-1 hover:text-white cursor-pointer"
               >
@@ -540,7 +538,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
                   {colors.map(c => {
                     const isSelected = activeFilters.dominantColor === c.name;
                     return (
-                      <button
+                      <button type="button"
                         key={c.name}
                         onClick={() => setFilter('dominantColor', isSelected ? null : c.name)}
                         className={`w-6 h-6 rounded-lg transition-all cursor-pointer relative ${c.bgClass} ${
@@ -556,7 +554,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
 
             {/* Added Date Accordion */}
             <div className="pb-2">
-              <button
+              <button type="button"
                 onClick={() => toggleSection('added')}
                 className="w-full flex items-center justify-between text-[#d6d8df] font-medium py-1 hover:text-white cursor-pointer"
               >

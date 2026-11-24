@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Layers } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Layers } from '../ui/icons';
 import { VideoScene } from '../../types/video';
 import { SceneCard } from './SceneCard';
 
@@ -64,7 +64,7 @@ export const SceneCarousel: React.FC<SceneCarouselProps> = ({
 
         <div className="flex items-center gap-2">
           {/* View All Scenes Button */}
-          <button
+          <button type="button"
             onClick={onOpenSceneBrowser}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#14151b] border border-[#242633] text-[#cfd2de] hover:text-white hover:border-[#383c50] text-xs font-medium transition-all cursor-pointer shadow-xs active:scale-95"
           >
@@ -74,7 +74,7 @@ export const SceneCarousel: React.FC<SceneCarouselProps> = ({
 
           {/* Previous / Next Arrow Controls */}
           <div className="flex items-center gap-1 bg-[#121318] border border-[#22242f] rounded-xl p-0.5">
-            <button
+            <button type="button"
               onClick={() => scrollByDirection('left')}
               disabled={!canScrollLeft}
               className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
@@ -84,7 +84,7 @@ export const SceneCarousel: React.FC<SceneCarouselProps> = ({
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <button
+            <button type="button"
               onClick={() => scrollByDirection('right')}
               disabled={!canScrollRight}
               className={`p-1.5 rounded-lg transition-colors cursor-pointer ${

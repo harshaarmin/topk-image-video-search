@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useLibrary } from '../../context/LibraryContext';
 import { useToast } from '../../context/ToastContext';
-import { X, UploadCloud, Image as ImageIcon, Trash2, CheckCircle2 } from 'lucide-react';
+import { X, UploadCloud, Image as ImageIcon, Trash2, CheckCircle2 } from '../ui/icons';
 import { Category } from '../../types';
 
 export const UploadModal: React.FC = () => {
@@ -83,7 +83,7 @@ export const UploadModal: React.FC = () => {
         className="relative w-full max-w-xl bg-[#111218] border border-[#262838] rounded-3xl shadow-2xl overflow-hidden p-6 text-[13px]"
         onClick={e => e.stopPropagation()}
       >
-        <button
+        <button type="button"
           onClick={() => setIsUploadModalOpen(false)}
           className="absolute top-5 right-5 text-[#757989] hover:text-white p-1 rounded-lg cursor-pointer"
           aria-label="Close modal"
@@ -139,7 +139,7 @@ export const UploadModal: React.FC = () => {
                   {previews.map((url, idx) => (
                     <div key={idx} className="relative w-16 h-16 rounded-xl overflow-hidden border border-[#2b2d39] shrink-0 bg-black">
                       <img src={url} alt="preview" className="w-full h-full object-cover" />
-                      <button
+                      <button type="button"
                         onClick={e => {
                           e.stopPropagation();
                           removeFile(idx);
@@ -183,13 +183,13 @@ export const UploadModal: React.FC = () => {
 
             {/* Submit */}
             <div className="pt-2 flex justify-end gap-2.5">
-              <button
+              <button type="button"
                 onClick={() => setIsUploadModalOpen(false)}
                 className="px-4 py-2 rounded-xl border border-[#262833] text-[#8e929e] hover:text-white cursor-pointer text-xs"
               >
                 Cancel
               </button>
-              <button
+              <button type="button"
                 onClick={handleUpload}
                 disabled={selectedFiles.length === 0 || isUploading}
                 className="px-4 py-2 rounded-xl bg-white text-black font-semibold text-xs hover:bg-neutral-200 disabled:opacity-40 cursor-pointer shadow-xs active:scale-95"

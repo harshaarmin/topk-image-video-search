@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Search, Check, Play, ArrowUpDown, Download } from 'lucide-react';
+import { X, Search, Check, Play, ArrowUpDown, Download } from '../ui/icons';
 import { VideoScene } from '../../types/video';
 
 interface SceneBrowserProps {
@@ -65,7 +65,7 @@ export const SceneBrowser: React.FC<SceneBrowserProps> = ({
             </p>
           </div>
 
-          <button
+          <button type="button"
             onClick={onClose}
             className="p-2 rounded-xl bg-[#161720] hover:bg-[#20222f] text-[#8e92a2] hover:text-white transition-colors cursor-pointer"
             title="Close"
@@ -88,7 +88,7 @@ export const SceneBrowser: React.FC<SceneBrowserProps> = ({
           </div>
 
           <div className="flex items-center gap-1 bg-[#13141a] border border-[#242633] rounded-xl p-0.5">
-            <button
+            <button type="button"
               onClick={() => setSortOrder('time')}
               className={`px-2.5 py-1 rounded-lg cursor-pointer transition-colors ${
                 sortOrder === 'time' ? 'bg-[#FF8A24] text-white font-bold' : 'text-[#8e92a2] hover:text-white'
@@ -96,7 +96,7 @@ export const SceneBrowser: React.FC<SceneBrowserProps> = ({
             >
               Time
             </button>
-            <button
+            <button type="button"
               onClick={() => setSortOrder('relevance')}
               className={`px-2.5 py-1 rounded-lg cursor-pointer transition-colors ${
                 sortOrder === 'relevance' ? 'bg-[#FF8A24] text-white font-bold' : 'text-[#8e92a2] hover:text-white'
@@ -158,7 +158,7 @@ export const SceneBrowser: React.FC<SceneBrowserProps> = ({
                 {/* Details */}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10.5px] font-bold text-[#FF8A24] uppercase">
+                    <span className="text-[10px] font-bold text-[#FF8A24] uppercase">
                       Scene {scene.sceneNumber}
                     </span>
                     {scene.relevanceScore !== undefined && (
@@ -177,7 +177,7 @@ export const SceneBrowser: React.FC<SceneBrowserProps> = ({
 
                 <div className="flex items-center gap-1.5 shrink-0">
                   {onDownloadScene && (
-                    <button
+                    <button type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         onDownloadScene(scene);
@@ -207,7 +207,7 @@ export const SceneBrowser: React.FC<SceneBrowserProps> = ({
             <span className="text-xs text-[#a0a4b4]">
               <strong className="text-white">{selectedSceneIds.length}</strong> scenes selected
             </span>
-            <button
+            <button type="button"
               onClick={onDownloadSelected}
               className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#FF8A24] hover:bg-[#ff983d] text-white text-xs font-bold transition-all cursor-pointer shadow-md"
             >

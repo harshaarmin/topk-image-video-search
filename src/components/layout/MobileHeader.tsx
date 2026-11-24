@@ -9,7 +9,7 @@ import {
   Image as ImageIcon,
   Film,
   Check
-} from 'lucide-react';
+} from '../ui/icons';
 import { useLibrary } from '../../context/LibraryContext';
 import { useVideoLibrary } from '../../context/VideoLibraryContext';
 import { Link, useLocation } from 'react-router-dom';
@@ -81,9 +81,9 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({ onOpenFilters }) => 
   };
 
   return (
-    <header className="md:hidden flex flex-col bg-[#0b0c0e] border-b border-[#181920] shrink-0 sticky top-0 z-50 shadow-md">
+    <header className="site-mobile-header md:hidden flex flex-col bg-[#0b0c0e]/95 border-b border-[#181920] shrink-0 sticky top-0 z-50 shadow-md backdrop-blur-xl">
       {/* Top Bar: TopK Logo + Video/Image Dropdown Switcher + Upload Button */}
-      <div className="flex items-center justify-between px-3.5 py-2.5">
+      <div className="flex items-center justify-between px-4 py-3">
         {/* TopK Brand + Top Dropdown Media Switcher */}
         <div className="flex items-center gap-2.5">
           <Link to="/library" className="flex items-center gap-1.5" title="TopK Home">
@@ -97,9 +97,9 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({ onOpenFilters }) => 
 
           {/* Top Dropdown Button to Switch Between Image and Video */}
           <div className="relative" ref={dropdownRef}>
-            <button
+            <button type="button"
               onClick={() => setIsMediaDropdownOpen(!isMediaDropdownOpen)}
-              className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#14151b] border border-[#242634] hover:border-[#FF8A24]/60 text-white font-medium text-[11.5px] transition-all cursor-pointer shadow-xs active:scale-95"
+              className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#14151b] border border-[#242634] hover:border-[#FF8A24]/60 text-white font-medium text-[12px] transition-all cursor-pointer shadow-xs active:scale-95"
               title="Switch Media Library"
             >
               {isVideoRoute ? (
@@ -118,8 +118,8 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({ onOpenFilters }) => 
             </button>
 
             {isMediaDropdownOpen && (
-              <div className="absolute left-0 mt-1.5 w-44 bg-[#121319] border border-[#262836] rounded-xl shadow-2xl py-1.5 z-[100] animate-fade-in text-[11.5px]">
-                <div className="px-3 py-1 text-[9.5px] uppercase font-semibold text-[#666a7a] tracking-wider">
+              <div className="absolute left-0 mt-1.5 w-44 bg-[#121319] border border-[#262836] rounded-xl shadow-2xl py-1.5 z-[100] animate-fade-in text-[12px]">
+                <div className="px-3 py-1 text-[10px] uppercase font-semibold text-[#666a7a] tracking-wider">
                   Select Library
                 </div>
                 <Link
@@ -159,9 +159,9 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({ onOpenFilters }) => 
         </div>
 
         {/* Right Action: Permanent Upload Button (never goes away in scroll) */}
-        <button
+        <button type="button"
           onClick={() => setIsUploadModalOpen(true)}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-black font-semibold text-[11.5px] shadow-xs active:scale-95 transition-all cursor-pointer hover:bg-neutral-200"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-black font-semibold text-[12px] shadow-xs active:scale-95 transition-all cursor-pointer hover:bg-neutral-200"
           title="Upload Video Assets"
         >
           <Upload className="w-3 h-3" />
@@ -170,7 +170,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({ onOpenFilters }) => 
       </div>
 
       {/* Fixed Sticky Section Below Top Bar: Search Bar + Filter Icon with Count Badge (Active for Video and Image!) */}
-      <div className="px-3 pb-2.5 flex items-center gap-2">
+      <div className="px-4 pb-3 flex items-center gap-2">
         {/* Mobile Search Form */}
         <form onSubmit={handleSearchSubmit} className="flex-1 relative">
           <div className="relative flex items-center w-full bg-[#14151a] border border-[#242632] hover:border-[#383b4b] focus-within:border-[#4d5166] rounded-xl px-3 py-1.5 transition-all">
@@ -209,7 +209,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({ onOpenFilters }) => 
 
               <button
                 type="submit"
-                className="w-6 h-6 rounded-full bg-white text-black hover:bg-neutral-200 flex items-center justify-center transition-all cursor-pointer"
+                className="w-8 h-8 rounded-xl bg-white text-black hover:bg-neutral-200 flex items-center justify-center transition-all cursor-pointer"
                 title="Submit search"
               >
                 <ArrowRight className="w-3 h-3" />
@@ -235,7 +235,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({ onOpenFilters }) => 
           <span className="hidden xs:inline">Filters</span>
 
           {filterCount > 0 && (
-            <span className="flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#FF5500] text-white text-[10.5px] font-extrabold shadow-sm">
+            <span className="flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#FF5500] text-white text-[10px] font-extrabold shadow-sm">
               {filterCount}
             </span>
           )}

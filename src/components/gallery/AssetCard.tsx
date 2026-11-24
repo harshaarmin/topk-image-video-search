@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Asset } from '../../types';
 import { useLibrary } from '../../context/LibraryContext';
 import { useToast } from '../../context/ToastContext';
-import { Eye, Download, Heart, Check, Copy, Sparkles } from 'lucide-react';
+import { Eye, Download, Heart, Check, Copy, Sparkles } from '../ui/icons';
 
 interface AssetCardProps {
   asset: Asset;
@@ -51,14 +51,14 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
   return (
     <div
       onClick={() => setPreviewAsset(asset)}
-      className={`group relative flex flex-col bg-[#111218] border rounded-2xl overflow-hidden transition-all duration-200 cursor-pointer select-none ${
+      className={`asset-card group relative flex flex-col bg-[#13151c] border rounded-[18px] overflow-hidden transition-all duration-200 cursor-pointer select-none ${
         isSelected
           ? 'border-[#ff5500] ring-1 ring-[#ff5500]/60 bg-[#161822] shadow-[0_0_20px_rgba(255,85,0,0.15)]'
-          : 'border-[#1e202b] hover:border-[#34384b] hover:bg-[#151720] hover:shadow-lg'
+          : 'border-[#292d3a] hover:border-[#4a5062] hover:bg-[#191c25] hover:shadow-[0_16px_34px_rgba(0,0,0,0.28)]'
       } ${isFeatured ? 'h-full min-h-[360px] md:min-h-[400px]' : 'h-full'}`}
     >
       {/* Top Floating Badge Bar */}
-      <div className="absolute top-2.5 left-2.5 right-2.5 z-20 flex items-center justify-between pointer-events-none">
+      <div className="asset-card-badgebar absolute top-2.5 left-2.5 right-2.5 z-20 flex items-center justify-between pointer-events-none">
         {/* Selection Checkbox */}
         <div
           onClick={(e) => {
@@ -79,7 +79,7 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
           </div>
 
           {isAiSearchActive && asset.isBestMatch && asset.relevanceScore !== undefined && (
-            <span className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#ff5500] text-white text-[9.5px] font-bold tracking-wider uppercase shadow-xs">
+            <span className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#e94d08] text-white text-[10px] font-bold tracking-wider uppercase shadow-xs">
               <Sparkles className="w-2.5 h-2.5" />
               <span>BEST MATCH</span>
             </span>
@@ -88,15 +88,15 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
 
         {/* Relevance Score Badge - Only rendered on genuine AI search match */}
         {isAiSearchActive && asset.relevanceScore !== undefined && (
-          <div className="pointer-events-auto px-2 py-0.5 rounded-lg bg-[#0d0e14]/85 backdrop-blur-md border border-[#2b2e3e] text-[11px] font-mono font-semibold text-[#f1f3f8]">
+          <div className="pointer-events-auto px-2 py-0.5 rounded-lg bg-[#0d0e14]/90 backdrop-blur-md border border-[#343849] text-[11px] font-mono font-semibold text-[#f1f3f8]">
             <span className="text-[#ff8a24]">{asset.relevanceScore}%</span>
           </div>
         )}
       </div>
 
       {/* Image Viewport */}
-      <div
-        className={`relative w-full overflow-hidden bg-[#090a0f] flex items-center justify-center ${
+        <div
+          className={`asset-card-media relative w-full overflow-hidden bg-[#0b0c11] flex items-center justify-center ${
           isFeatured ? 'aspect-4/3' : 'aspect-square'
         }`}
       >
@@ -108,7 +108,7 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
           alt={asset.title}
           loading="lazy"
           onLoad={() => setImageLoaded(true)}
-          className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 ${
+          className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.025] ${
             imageLoaded ? 'opacity-100' : 'opacity-0'
           }`}
           onError={e => {
@@ -120,7 +120,7 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
         {/* Hover Quick Action Overlay */}
         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center gap-2 pointer-events-none">
           <div className="pointer-events-auto flex items-center gap-2 bg-[#0d0e14]/90 backdrop-blur-md border border-[#2a2d3d] p-1.5 rounded-xl shadow-xl">
-            <button
+            <button type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 setPreviewAsset(asset);
@@ -130,14 +130,14 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
             >
               <Eye className="w-4 h-4" />
             </button>
-            <button
+            <button type="button"
               onClick={handleDownload}
               className="p-1.5 rounded-lg text-[#9ea3b5] hover:text-white hover:bg-[#1e212d] transition-colors"
               title="Download image"
             >
               <Download className="w-4 h-4" />
             </button>
-            <button
+            <button type="button"
               onClick={handleCopyId}
               className="p-1.5 rounded-lg text-[#9ea3b5] hover:text-white hover:bg-[#1e212d] transition-colors"
               title="Copy Asset ID"
@@ -149,12 +149,15 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
       </div>
 
       {/* Bottom Metadata Hierarchy */}
-      <div className="px-3.5 py-2.5 bg-[#0e0f15] border-t border-[#1a1c25] flex items-center justify-between text-[11.5px] shrink-0">
+      <div className="asset-card-meta px-3.5 py-3 bg-[#101117] border-t border-[#1d202b] flex items-center justify-between text-[12px] shrink-0">
         <div className="min-w-0 pr-2">
-          <p className="font-medium text-[#e2e5ee] truncate tracking-tight group-hover:text-white">
+          <p className="asset-card-file-name font-medium text-[#e2e5ee] truncate tracking-tight group-hover:text-white">
             {asset.fileName}
           </p>
-          <div className="flex items-center gap-1.5 text-[10px] text-[#6b7082] mt-0.5 truncate">
+          <p className="asset-card-title md:hidden text-[14px] leading-5 text-[#858b9d] truncate">
+            {asset.title}
+          </p>
+          <div className="asset-card-details flex items-center gap-1.5 text-[10px] text-[#6b7082] mt-0.5 truncate">
             <span className="font-medium text-[#9ea3b4]">{asset.category}</span>
             <span>·</span>
             <span>{asset.resolution}</span>
@@ -164,15 +167,24 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
         </div>
 
         {/* Heart Favorite Action */}
-        <button
-          onClick={handleToggleFavorite}
-          className={`p-1.5 rounded-lg hover:bg-[#1a1c26] transition-colors cursor-pointer shrink-0 ${
-            asset.isFavourite ? 'text-red-500' : 'text-[#6c7182] hover:text-white'
-          }`}
-          title={asset.isFavourite ? 'Remove from favorites' : 'Add to favorites'}
-        >
-          <Heart className={`w-3.5 h-3.5 ${asset.isFavourite ? 'fill-current' : ''}`} />
-        </button>
+        <div className="asset-card-actions flex items-center gap-1 shrink-0">
+          <button type="button"
+            onClick={handleToggleFavorite}
+            className={`p-1.5 rounded-lg hover:bg-[#1a1c26] transition-colors cursor-pointer ${
+              asset.isFavourite ? 'text-red-500' : 'text-[#6c7182] hover:text-white'
+            }`}
+            title={asset.isFavourite ? 'Remove from favorites' : 'Add to favorites'}
+          >
+            <Heart className={`w-3.5 h-3.5 ${asset.isFavourite ? 'fill-current' : ''}`} />
+          </button>
+          <button type="button"
+            onClick={handleDownload}
+            className="asset-card-mobile-download md:hidden p-1.5 rounded-lg text-[#6c7182] hover:text-white hover:bg-[#1a1c26] transition-colors cursor-pointer"
+            title="Download image"
+          >
+            <Download className="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
     </div>
   );

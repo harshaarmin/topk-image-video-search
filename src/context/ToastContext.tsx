@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useCallback } from 'react';
-import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
+import { CheckCircle2, AlertCircle, Info, X } from '../components/ui/icons';
 
 export type ToastType = 'success' | 'error' | 'info';
 
@@ -47,7 +47,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         {toasts.map(toast => (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border shadow-xl text-[12.5px] font-medium animate-slide-up transition-all ${
+            className={`pointer-events-auto flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border shadow-xl text-[12px] font-medium animate-slide-up transition-all ${
               toast.type === 'success'
                 ? 'bg-[#12141a]/95 border-emerald-500/30 text-emerald-300 shadow-[0_4px_24px_rgba(16,185,129,0.15)]'
                 : toast.type === 'error'
@@ -61,7 +61,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               {toast.type === 'info' && <Info className="w-4 h-4 text-[#ff8a24] shrink-0" />}
               <span className="truncate">{toast.message}</span>
             </div>
-            <button
+            <button type="button"
               onClick={() => removeToast(toast.id)}
               className="text-[#727686] hover:text-white p-1 rounded-md transition-colors cursor-pointer shrink-0"
               title="Dismiss"

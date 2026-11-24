@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useLibrary } from '../context/LibraryContext';
 import { useToast } from '../context/ToastContext';
 import { assetRepository } from '../services/repositories/AssetRepository';
-import { Database, RotateCcw, Server, Check, Cpu, Zap } from 'lucide-react';
+import { Database, RotateCcw, Server, Check, Cpu, Zap } from '../components/ui/icons';
 import { DEMO_CONFIG } from '../data/demoConfig';
 
 export const SettingsPage: React.FC = () => {
@@ -22,7 +22,7 @@ export const SettingsPage: React.FC = () => {
   };
 
   return (
-    <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6 space-y-6 text-[13px] max-w-4xl bg-[#090a0f] pb-24">
+    <div className="studio-page flex-1 overflow-y-auto px-4 sm:px-6 py-6 space-y-6 text-[13px] max-w-4xl bg-[#090a0f] pb-24">
       {/* Header */}
       <div className="border-b border-[#181923] pb-4">
         <h1 className="text-2xl font-bold tracking-tight text-white">System Settings</h1>
@@ -38,7 +38,7 @@ export const SettingsPage: React.FC = () => {
             <Cpu className="w-4 h-4 text-[#ff8a24]" />
             <span>TopK Cloud Vector Engine (topk.io)</span>
           </div>
-          <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10.5px] font-bold">
+          <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
             <span>CONNECTED</span>
           </span>
@@ -108,7 +108,7 @@ export const SettingsPage: React.FC = () => {
           <div className="text-xs text-[#7e8292]">
             Restore default 402 balanced images and sample collections.
           </div>
-          <button
+          <button type="button"
             onClick={handleReset}
             disabled={resetting}
             className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-red-500/30 bg-red-500/10 text-red-400 hover:bg-red-500/20 text-xs font-semibold cursor-pointer transition-colors active:scale-95"

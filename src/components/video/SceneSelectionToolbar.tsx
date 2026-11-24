@@ -1,5 +1,5 @@
 import React from 'react';
-import { Download, Copy, FolderPlus, X, FileSpreadsheet, FileCode } from 'lucide-react';
+import { Download, Copy, FolderPlus, X, FileSpreadsheet, FileCode } from '../ui/icons';
 import { VideoScene, VideoAsset } from '../../types/video';
 import { useVideoLibrary } from '../../context/VideoLibraryContext';
 
@@ -35,7 +35,7 @@ export const SceneSelectionToolbar: React.FC<SceneSelectionToolbarProps> = ({ sc
 
       <div className="flex items-center gap-2">
         {/* Copy Timestamps */}
-        <button
+        <button type="button"
           onClick={handleCopyTimestamps}
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1d1f2a] border border-[#2d3040] text-[#d0d3de] hover:text-white hover:border-[#42465c] transition-all cursor-pointer shadow-xs active:scale-95"
           title="Copy Timestamps"
@@ -45,7 +45,7 @@ export const SceneSelectionToolbar: React.FC<SceneSelectionToolbarProps> = ({ sc
         </button>
 
         {/* Export CSV */}
-        <button
+        <button type="button"
           onClick={() => exportSelectedScenesCSV(scenes, video)}
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1d1f2a] border border-[#2d3040] text-[#d0d3de] hover:text-white hover:border-[#42465c] transition-all cursor-pointer shadow-xs active:scale-95"
           title="Export as CSV"
@@ -55,7 +55,7 @@ export const SceneSelectionToolbar: React.FC<SceneSelectionToolbarProps> = ({ sc
         </button>
 
         {/* Export JSON */}
-        <button
+        <button type="button"
           onClick={() => exportSelectedScenesJSON(scenes, video)}
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1d1f2a] border border-[#2d3040] text-[#d0d3de] hover:text-white hover:border-[#42465c] transition-all cursor-pointer shadow-xs active:scale-95"
           title="Export as JSON"
@@ -65,7 +65,7 @@ export const SceneSelectionToolbar: React.FC<SceneSelectionToolbarProps> = ({ sc
         </button>
 
         {/* Add Scenes to Collection */}
-        <button
+        <button type="button"
           onClick={() => alert(`Added ${selectedSceneIds.length} scene(s) to collection`)}
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1d1f2a] border border-[#2d3040] text-[#d0d3de] hover:text-white hover:border-[#42465c] transition-all cursor-pointer shadow-xs active:scale-95"
           title="Add to Collection"
@@ -75,7 +75,7 @@ export const SceneSelectionToolbar: React.FC<SceneSelectionToolbarProps> = ({ sc
         </button>
 
         {/* Clear */}
-        <button
+        <button type="button"
           onClick={clearSceneSelection}
           className="p-1.5 text-[#727685] hover:text-white rounded-lg hover:bg-[#20222e] transition-colors cursor-pointer ml-1"
           title="Clear scene selection"

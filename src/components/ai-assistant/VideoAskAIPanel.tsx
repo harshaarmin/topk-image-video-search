@@ -13,7 +13,7 @@ import {
   Sliders,
   User,
   Filter
-} from 'lucide-react';
+} from '../ui/icons';
 import { useVideoLibrary } from '../../context/VideoLibraryContext';
 import { useToast } from '../../context/ToastContext';
 
@@ -121,7 +121,7 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({ currentVideoId
   return (
     <aside
       style={{ width: `${panelWidth}px`, minWidth: `${panelWidth}px`, maxWidth: `${panelWidth}px` }}
-      className={`shrink-0 bg-[#0e0f13] border-l border-[#1a1b20] h-full flex flex-col text-[12px] relative overflow-hidden transition-[width] ${
+      className={`ai-dock shrink-0 bg-[#0e0f13] border-l border-[#252936] h-full flex flex-col text-[12px] relative overflow-hidden transition-[width] ${
         isResizing ? 'transition-none select-none' : 'duration-75'
       }`}
     >
@@ -166,7 +166,7 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({ currentVideoId
       </div>
 
       {/* AI Panel Header */}
-      <div className="p-4 border-b border-[#181920] flex items-center justify-between relative z-10">
+      <div className="ai-dock-header p-4 border-b border-[#181920] flex items-center justify-between relative z-10">
         <div className="flex items-start gap-2.5">
           <div className="mt-0.5 p-1.5 rounded-lg bg-[#1f1612] border border-[#FF5500]/40 text-[#FF5500] shadow-xs">
             <Sparkles className="w-3.5 h-3.5 fill-[#FF5500]" />
@@ -180,7 +180,7 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({ currentVideoId
             </h2>
             <div className="flex items-center gap-1.5 mt-1">
               <span className={`w-1.5 h-1.5 rounded-full ${currentVideoId ? 'bg-[#ff8a24]' : 'bg-emerald-400'}`} />
-              <span className="text-[10.5px] font-medium text-[#8e93a6]">
+              <span className="text-[10px] font-medium text-[#8e93a6]">
                 {currentVideoId ? `Scope: Current Video (${currentVideoId})` : 'Scope: All Videos (9 titles / 64 scenes)'}
               </span>
             </div>
@@ -189,14 +189,14 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({ currentVideoId
 
         {/* Header Action Buttons (+ and x) */}
         <div className="flex items-center gap-1.5 text-[#717584]">
-          <button
+          <button type="button"
             onClick={clearAiConversation}
             className="w-6 h-6 flex items-center justify-center rounded-md bg-[#16171d]/90 hover:bg-[#20222b] border border-[#262836] hover:text-white transition-colors cursor-pointer"
             title="Reset conversation & timeline markers"
           >
             <Plus className="w-3 h-3" />
           </button>
-          <button
+          <button type="button"
             onClick={() => setIsAiPanelOpen(false)}
             className="w-6 h-6 flex items-center justify-center rounded-md bg-[#16171d]/90 hover:bg-[#20222b] border border-[#262836] hover:text-white transition-colors cursor-pointer"
             title="Close panel"
@@ -227,7 +227,7 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({ currentVideoId
 
             {/* Clickable Example Scenarios tailored to scope */}
             <div className="space-y-2">
-              <div className="text-[10.5px] font-semibold text-[#6e7280] uppercase tracking-wider px-1">
+              <div className="text-[10px] font-semibold text-[#6e7280] uppercase tracking-wider px-1">
                 {currentVideoId ? 'Try asking for moments in this video' : 'Try natural language queries'}
               </div>
               {(currentVideoId
@@ -268,7 +268,7 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({ currentVideoId
                     }
                   ]
               ).map((item) => (
-                <button
+                <button type="button"
                   key={item.label}
                   onClick={() => executeAISceneSearch(item.prompt, currentVideoId)}
                   className="w-full text-left p-2.5 rounded-xl bg-[#131418] hover:bg-[#1c1613] border border-[#20222a] hover:border-[#FF5500]/40 text-[11px] transition-all cursor-pointer group flex items-center justify-between"
@@ -301,7 +301,7 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({ currentVideoId
                 )}
 
                 <div
-                  className={`max-w-[85%] rounded-xl p-3 text-[11.5px] leading-relaxed ${
+                  className={`max-w-[85%] rounded-xl p-3 text-[12px] leading-relaxed ${
                     msg.sender === 'user'
                       ? 'bg-[#181922] border border-[#292c3a] text-white shadow-xs'
                       : 'bg-[#131419] border border-[#20222c] text-[#d6d9e4]'
@@ -328,7 +328,7 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({ currentVideoId
 
                 <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1">
                   {matchedScenesForContext.map((scene) => (
-                    <button
+                    <button type="button"
                       key={scene.id}
                       onClick={() => handleSeekScene(scene.startSeconds, scene.sceneNumber, scene.title)}
                       className="w-full text-left p-2 rounded-xl bg-[#14151c] hover:bg-[#1d1f2b] border border-[#232635] hover:border-[#ff5500]/60 transition-all cursor-pointer group flex items-center justify-between"
@@ -338,7 +338,7 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({ currentVideoId
                           <span className="text-[10px] font-bold text-[#ff8a24] font-mono uppercase">
                             Scene {scene.sceneNumber}
                           </span>
-                          <span className="text-[10.5px] font-medium text-white truncate">
+                          <span className="text-[10px] font-medium text-white truncate">
                             {scene.title}
                           </span>
                         </div>
@@ -390,7 +390,7 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({ currentVideoId
                 <div className="text-[11px] font-medium text-[#7d8190]">Refine scene results</div>
                 <div className="space-y-1.5">
                   {currentRefinements.map((ref, idx) => (
-                    <button
+                    <button type="button"
                       key={idx}
                       onClick={() => applyRefinement(ref)}
                       className="w-full flex items-center justify-between p-2 rounded-xl bg-[#14151a] hover:bg-[#1c1511] border border-[#22242f] hover:border-[#FF5500]/40 text-left transition-all cursor-pointer group"
@@ -412,7 +412,7 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({ currentVideoId
       {/* AI Composer Bottom Input */}
       <div className="p-3 border-t border-[#181920] bg-[#0c0d10] relative z-10">
         <form onSubmit={handleSend} className="relative">
-          <div className="flex items-center w-full bg-[#14151a] border border-[#242733] focus-within:border-[#3e4256] focus-within:bg-[#12141c] focus-within:shadow-[0_0_0_1px_rgba(62,66,86,0.55),0_4px_18px_rgba(0,0,0,0.22)] rounded-xl pr-2 transition-all shadow-xs">
+          <div className="flex items-center w-full bg-[#171b24] border border-[#303746] hover:border-[#4a5366] focus-within:border-[#68748b] focus-within:bg-[#1b202b] focus-within:shadow-[0_0_0_1px_rgba(104,116,139,0.42),0_12px_28px_rgba(0,0,0,0.3)] rounded-2xl pr-2 transition-all shadow-[0_8px_20px_rgba(0,0,0,0.16)]">
             <input
               type="text"
               value={inputPrompt}

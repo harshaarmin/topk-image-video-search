@@ -2,7 +2,7 @@ import React from 'react';
 import { VideoCard } from './VideoCard';
 import { useVideoLibrary } from '../../context/VideoLibraryContext';
 import { useToast } from '../../context/ToastContext';
-import { Film, Heart, Download, Play, Check, RotateCcw } from 'lucide-react';
+import { Film, Heart, Download, Play, Check, RotateCcw } from '../ui/icons';
 import { useNavigate } from 'react-router-dom';
 
 export const VideoGrid: React.FC = () => {
@@ -44,11 +44,11 @@ export const VideoGrid: React.FC = () => {
           <Film className="w-7 h-7" />
         </div>
         <h3 className="text-base font-bold text-white mb-1.5">No matching video scenes found</h3>
-        <p className="text-[12.5px] text-[#7d8294] leading-relaxed mb-6">
+        <p className="text-[12px] text-[#7d8294] leading-relaxed mb-6">
           We couldn't find any video scenes matching your search terms or filter criteria. Try adjusting your query or resetting filters.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-2.5">
-          <button
+          <button type="button"
             onClick={() => {
               resetAllFilters();
               setSearchQuery('');
@@ -58,7 +58,7 @@ export const VideoGrid: React.FC = () => {
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset All Filters</span>
           </button>
-          <button
+          <button type="button"
             onClick={() => setSearchQuery('sports car')}
             className="px-3.5 py-2 rounded-xl bg-[#14151e] border border-[#252837] hover:border-[#383c50] text-[#c2c5d3] text-[12px] transition-colors cursor-pointer"
           >
@@ -72,7 +72,7 @@ export const VideoGrid: React.FC = () => {
   // List View Mode
   if (viewMode === 'list') {
     return (
-      <div className="bg-[#101116] border border-[#1d1f2a] rounded-2xl overflow-hidden text-[12.5px] mb-24 shadow-sm">
+      <div className="bg-[#101116] border border-[#1d1f2a] rounded-2xl overflow-hidden text-[12px] mb-24 shadow-sm">
         {/* Mobile List View (< md) */}
         <div className="md:hidden divide-y divide-[#171822]">
           {displayVideos.map((video) => {
@@ -119,7 +119,7 @@ export const VideoGrid: React.FC = () => {
                 {/* Info Column */}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <p className="font-semibold text-white truncate text-[12.5px]">{video.fileName}</p>
+                    <p className="font-semibold text-white truncate text-[12px]">{video.fileName}</p>
                     {video.relevanceScore !== undefined && (
                       <span className="font-mono font-bold text-[#ff8a24] text-[10px] px-1.5 py-0.5 rounded bg-[#ff5500]/15 shrink-0 border border-[#ff5500]/30">
                         {video.relevanceScore}%
@@ -127,7 +127,7 @@ export const VideoGrid: React.FC = () => {
                     )}
                   </div>
                   <p className="text-[11px] text-[#717688] truncate mt-0.5">{video.title}</p>
-                  <div className="flex items-center gap-1.5 mt-1 text-[10.5px] text-[#696e80]">
+                  <div className="flex items-center gap-1.5 mt-1 text-[10px] text-[#696e80]">
                     <span className="px-1.5 py-0.2 rounded bg-[#161822] text-[#9ea3b4] font-medium border border-[#232635]">
                       {video.category}
                     </span>
@@ -138,7 +138,7 @@ export const VideoGrid: React.FC = () => {
 
                 {/* Actions */}
                 <div className="flex items-center gap-1 text-[#727686] shrink-0">
-                  <button
+                  <button type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       toggleFavoriteVideo(video.id);
@@ -227,16 +227,16 @@ export const VideoGrid: React.FC = () => {
                         </div>
                       </div>
                       <div className="truncate min-w-0">
-                        <p className="font-semibold text-white truncate text-[12.5px] hover:text-[#ff8a24] transition-colors">
+                        <p className="font-semibold text-white truncate text-[12px] hover:text-[#ff8a24] transition-colors">
                           {video.fileName}
                         </p>
-                        <p className="text-[10.5px] text-[#696d7d] truncate">{video.title}</p>
+                        <p className="text-[10px] text-[#696d7d] truncate">{video.title}</p>
                       </div>
                     </div>
 
                     <div className="col-span-2 text-[#9ea3b4] font-medium truncate">{video.category}</div>
 
-                    <div className="col-span-2 text-[#717686] font-mono text-[11.5px] truncate">
+                    <div className="col-span-2 text-[#717686] font-mono text-[12px] truncate">
                       {video.durationFormatted} · {video.resolution}
                     </div>
 
@@ -251,7 +251,7 @@ export const VideoGrid: React.FC = () => {
                     </div>
 
                     <div className="col-span-2 flex items-center justify-end gap-2 text-[#727686]">
-                      <button
+                      <button type="button"
                         onClick={(e) => {
                           e.stopPropagation();
                           toggleFavoriteVideo(video.id);

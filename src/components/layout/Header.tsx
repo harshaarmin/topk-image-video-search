@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { ChevronDown, Upload, Check, Menu, Image as ImageIcon, Film, Activity, Cpu } from 'lucide-react';
+import { ChevronDown, Upload, Check, Menu, Image as ImageIcon, Film, Activity, Cpu } from '../ui/icons';
 import { useLibrary } from '../../context/LibraryContext';
 import { Link, useLocation } from 'react-router-dom';
 
@@ -65,10 +65,10 @@ export const Header: React.FC = () => {
   };
 
   return (
-    <header className="h-14 px-4 sm:px-6 border-b border-[#191b24] flex items-center justify-between bg-[#0a0b10] shrink-0 text-[13px] relative z-50 backdrop-blur-md">
+    <header className="site-header h-16 px-4 sm:px-7 border-b border-[#20232e] flex items-center justify-between bg-[#0b0d12]/90 shrink-0 text-[13px] relative z-50 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.16)]">
       {/* Left: Navigation Menu & Media Switcher */}
       <div className="flex items-center gap-3 sm:gap-4">
-        <button
+        <button type="button"
           onClick={() => setIsSidebarOpen(!isSidebarOpen)}
           className="p-1.5 rounded-lg border border-[#232635] bg-[#12131a] text-[#8e93a4] hover:text-white hover:border-[#33374b] xl:hidden cursor-pointer transition-colors"
           title="Toggle Navigation Menu"
@@ -79,9 +79,9 @@ export const Header: React.FC = () => {
 
         {/* Media Mode Selector */}
         <div className="relative" ref={dropdownRef}>
-          <button
+          <button type="button"
             onClick={() => setIsMediaDropdownOpen(!isMediaDropdownOpen)}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#13141c] hover:bg-[#181a24] border border-[#252838] hover:border-[#ff5500]/50 text-white font-medium text-[12.5px] transition-all cursor-pointer shadow-xs focus-visible:ring-2 focus-visible:ring-[#ff5500]"
+            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#13141c] hover:bg-[#181a24] border border-[#252838] hover:border-[#ff5500]/50 text-white font-medium text-[12px] transition-all cursor-pointer shadow-xs focus-visible:ring-2 focus-visible:ring-[#ff5500]"
             title="Switch Media Mode"
             aria-expanded={isMediaDropdownOpen}
           >
@@ -144,9 +144,9 @@ export const Header: React.FC = () => {
         </div>
 
         {/* Clean Breadcrumb Hierarchy */}
-        <div className="hidden sm:flex items-center gap-2 text-[#7e8396] text-xs">
-          <span>/</span>
-          <span className="text-[#d8dbe5] font-medium truncate max-w-[200px] md:max-w-none">
+        <div className="hidden sm:flex items-center gap-2 text-[#686e80] text-xs">
+          <span className="text-[#ff8a24]">/</span>
+          <span className="text-[#e2e5ed] font-medium truncate max-w-[200px] md:max-w-none">
             {getBreadcrumb()}
           </span>
         </div>
@@ -166,7 +166,7 @@ export const Header: React.FC = () => {
         </div>
 
         {/* Upload Action */}
-        <button
+        <button type="button"
           onClick={() => setIsUploadModalOpen(true)}
           className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white text-black hover:bg-neutral-200 transition-colors font-semibold text-[12px] cursor-pointer shadow-xs active:scale-95 focus-visible:ring-2 focus-visible:ring-white"
           title="Upload Visual Assets"

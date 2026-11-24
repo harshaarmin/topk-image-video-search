@@ -5,7 +5,7 @@ import { useToast } from '../context/ToastContext';
 import { assetRepository } from '../services/repositories/AssetRepository';
 import { Collection } from '../types';
 import { AssetCard } from '../components/gallery/AssetCard';
-import { ArrowLeft, Trash2, Edit3, Check, Folder } from 'lucide-react';
+import { ArrowLeft, Trash2, Edit3, Check, Folder } from '../components/ui/icons';
 
 export const CollectionDetailPage: React.FC = () => {
   const { collectionId } = useParams<{ collectionId: string }>();
@@ -59,7 +59,7 @@ export const CollectionDetailPage: React.FC = () => {
   };
 
   return (
-    <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6 space-y-6 text-[13px] bg-[#090a0f] pb-24">
+    <div className="studio-page flex-1 overflow-y-auto px-4 sm:px-6 py-6 space-y-6 text-[13px] bg-[#090a0f] pb-24">
       {/* Back button and title */}
       <div>
         <Link
@@ -85,13 +85,13 @@ export const CollectionDetailPage: React.FC = () => {
               className="text-xs text-[#c4c7d2] bg-[#161822] px-3.5 py-2 rounded-xl border border-[#2c3042] w-full focus:outline-none focus:border-[#ff5500]"
             />
             <div className="flex gap-2 justify-end pt-1">
-              <button
+              <button type="button"
                 onClick={() => setIsEditing(false)}
                 className="px-3.5 py-1.5 rounded-xl border border-[#2c2e3c] text-xs text-[#8e929e] hover:text-white cursor-pointer"
               >
                 Cancel
               </button>
-              <button
+              <button type="button"
                 onClick={handleSaveRename}
                 className="px-4 py-1.5 rounded-xl bg-white text-black font-semibold text-xs hover:bg-neutral-200 cursor-pointer shadow-xs active:scale-95"
               >
@@ -104,7 +104,7 @@ export const CollectionDetailPage: React.FC = () => {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-2xl font-bold text-white tracking-tight">{collection.name}</h1>
-                <button
+                <button type="button"
                   onClick={() => setIsEditing(true)}
                   className="p-1.5 text-[#646876] hover:text-white rounded-lg hover:bg-[#161822] cursor-pointer transition-colors"
                   title="Rename collection"
@@ -118,7 +118,7 @@ export const CollectionDetailPage: React.FC = () => {
               </p>
             </div>
 
-            <button
+            <button type="button"
               onClick={handleDelete}
               className="p-2 text-[#727685] hover:text-red-400 rounded-xl hover:bg-red-500/10 border border-transparent hover:border-red-500/20 transition-colors cursor-pointer"
               title="Delete collection"
@@ -141,7 +141,7 @@ export const CollectionDetailPage: React.FC = () => {
           {assetsInCollection.map(asset => (
             <div key={asset.id} className="relative group">
               <AssetCard asset={asset} />
-              <button
+              <button type="button"
                 onClick={async () => {
                   await assetRepository.removeAssetFromCollection(collection.id, asset.id);
                   setCollection(prev =>

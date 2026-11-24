@@ -10,7 +10,7 @@ import {
   Maximize,
   Sliders,
   ArrowUpRight
-} from 'lucide-react';
+} from '../ui/icons';
 import { useLibrary } from '../../context/LibraryContext';
 import { RefinementOption } from '../../types';
 
@@ -92,15 +92,16 @@ export const MobileAskAISheet: React.FC<MobileAskAISheetProps> = ({ isOpen, onCl
           </div>
 
           <div className="flex items-center gap-1.5">
-            <button
+            <button type="button"
               onClick={clearAiConversation}
               className="px-2 py-1 rounded-md bg-[#181922] text-[#8e929e] hover:text-white text-[11px]"
             >
               Reset
             </button>
-            <button
+            <button type="button"
               onClick={onClose}
               className="p-1.5 rounded-full bg-[#181922] text-[#8e929e] hover:text-white"
+              aria-label="Close Ask AI"
             >
               <X className="w-4 h-4" />
             </button>
@@ -126,7 +127,7 @@ export const MobileAskAISheet: React.FC<MobileAskAISheetProps> = ({ isOpen, onCl
                   { label: 'Brown leather handbags', prompt: 'Find brown leather handbags with a neutral background' },
                   { label: 'Editorial portraits with natural window light', prompt: 'Find portraits with natural window light and a neutral background' }
                 ].map(item => (
-                  <button
+                  <button type="button"
                     key={item.label}
                     onClick={() => {
                       executeAISearch(item.prompt);
@@ -186,7 +187,7 @@ export const MobileAskAISheet: React.FC<MobileAskAISheetProps> = ({ isOpen, onCl
                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#16171d] border border-[#252836] text-[#d4d7e1] text-[11px]"
                       >
                         <span className="capitalize">{s}</span>
-                        <button onClick={() => removeFilterChip(s)} className="text-[#686c78]">×</button>
+                        <button type="button" onClick={() => removeFilterChip(s)} className="text-[#686c78]">×</button>
                       </span>
                     ))}
                     {currentInterpretedAttributes.dominantColor?.map(c => (
@@ -195,7 +196,7 @@ export const MobileAskAISheet: React.FC<MobileAskAISheetProps> = ({ isOpen, onCl
                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#16171d] border border-[#252836] text-[#d4d7e1] text-[11px]"
                       >
                         <span className="capitalize">{c}</span>
-                        <button onClick={() => removeFilterChip(c)} className="text-[#686c78]">×</button>
+                        <button type="button" onClick={() => removeFilterChip(c)} className="text-[#686c78]">×</button>
                       </span>
                     ))}
                     {currentInterpretedAttributes.background?.map(b => (
@@ -204,7 +205,7 @@ export const MobileAskAISheet: React.FC<MobileAskAISheetProps> = ({ isOpen, onCl
                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#16171d] border border-[#252836] text-[#d4d7e1] text-[11px]"
                       >
                         <span className="capitalize">{b}</span>
-                        <button onClick={() => removeFilterChip(b)} className="text-[#686c78]">×</button>
+                        <button type="button" onClick={() => removeFilterChip(b)} className="text-[#686c78]">×</button>
                       </span>
                     ))}
                   </div>
@@ -217,7 +218,7 @@ export const MobileAskAISheet: React.FC<MobileAskAISheetProps> = ({ isOpen, onCl
                   <div className="text-[11px] font-medium text-[#7d8190]">Refine results</div>
                   <div className="space-y-1.5">
                     {currentRefinements.map(ref => (
-                      <button
+                      <button type="button"
                         key={ref.id}
                         onClick={() => {
                           applyRefinement(ref);
@@ -253,6 +254,7 @@ export const MobileAskAISheet: React.FC<MobileAskAISheetProps> = ({ isOpen, onCl
                 type="submit"
                 disabled={!inputPrompt.trim()}
                 className="w-7 h-7 rounded-lg bg-[#FF5500] text-white hover:bg-[#ff6a1a] disabled:opacity-30 flex items-center justify-center shrink-0 cursor-pointer shadow-xs"
+                aria-label="Send message"
               >
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>

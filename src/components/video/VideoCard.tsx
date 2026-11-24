@@ -1,5 +1,5 @@
 import React from 'react';
-import { Play, Heart, Download, Check, Sparkles, Clock, Film } from 'lucide-react';
+import { Play, Heart, Download, Check, Sparkles, Clock, Film } from '../ui/icons';
 import { useNavigate } from 'react-router-dom';
 import { VideoAsset } from '../../types/video';
 import { useVideoLibrary } from '../../context/VideoLibraryContext';
@@ -40,20 +40,20 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
 
   return (
     <div
-      className={`group relative flex flex-col rounded-2xl bg-[#111218] border transition-all duration-200 overflow-hidden cursor-pointer select-none ${
+      className={`video-card group relative flex flex-col rounded-[18px] bg-[#13151c] border transition-all duration-200 overflow-hidden cursor-pointer select-none ${
         isSelected
           ? 'border-[#ff5500] ring-1 ring-[#ff5500]/50 bg-[#151722] shadow-[0_0_24px_rgba(255,85,0,0.18)]'
-          : 'border-[#1e202b] hover:border-[#35394d] hover:bg-[#141620] hover:shadow-xl'
+        : 'border-[#292d3a] hover:border-[#4a5062] hover:bg-[#191c25] hover:shadow-[0_16px_34px_rgba(0,0,0,0.28)]'
       }`}
       onClick={handleCardClick}
     >
       {/* Media Section: Clean 16:9 Aspect Ratio */}
-      <div className="relative w-full aspect-video bg-black overflow-hidden flex items-center justify-center">
+      <div className="video-card-media relative w-full aspect-video bg-black overflow-hidden flex items-center justify-center">
         <img
           src={video.thumbnailUrl}
           alt={video.title}
           loading="lazy"
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
           onError={(e) => {
             (e.target as HTMLImageElement).src = '/branding/topk-logo.png';
           }}
@@ -90,7 +90,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
 
             {/* STRICT RULE: Only show BEST MATCH badge when AI search actually ran */}
             {showAiMatch && video.isBestMatch && (
-              <span className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#ff5500] text-white text-[9.5px] font-extrabold tracking-wider uppercase shadow-md">
+              <span className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#ff5500] text-white text-[10px] font-extrabold tracking-wider uppercase shadow-md">
                 <Sparkles className="w-2.5 h-2.5" />
                 <span>BEST MATCH</span>
               </span>
@@ -128,20 +128,20 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
       </div>
 
       {/* Information Section */}
-      <div className="p-3.5 bg-[#0d0e14] flex flex-col gap-1.5 flex-1">
+      <div className="video-card-info p-3.5 bg-[#101117] flex flex-col gap-1.5 flex-1">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0 flex-1">
             <p className="font-semibold text-white text-[13px] truncate group-hover:text-[#ff8a24] transition-colors tracking-tight">
               {video.fileName}
             </p>
-            <p className="text-[11.5px] text-[#868b9d] truncate mt-0.5">
+            <p className="text-[12px] text-[#868b9d] truncate mt-0.5">
               {video.title}
             </p>
           </div>
 
           {/* Quick Action Icons */}
           <div className="flex items-center gap-1 text-[#6e7284] shrink-0">
-            <button
+            <button type="button"
               onClick={handleToggleFavorite}
               className={`p-1.5 rounded-lg hover:bg-[#1c1e29] transition-colors cursor-pointer ${
                 video.isFavourite ? 'text-red-500' : 'hover:text-white'
@@ -164,7 +164,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
         </div>
 
         {/* Structured Media Metadata Badges */}
-        <div className="flex items-center gap-1.5 text-[10.5px] text-[#6e7284] font-medium pt-1 border-t border-[#191b24] mt-auto">
+        <div className="flex items-center gap-1.5 text-[10px] text-[#6e7284] font-medium pt-1 border-t border-[#191b24] mt-auto">
           <span className="px-1.5 py-0.5 rounded bg-[#161722] text-[#9ea3b5] border border-[#232635]">
             {video.category}
           </span>

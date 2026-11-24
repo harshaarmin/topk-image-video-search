@@ -9,7 +9,7 @@ import {
   Film,
   Play,
   RotateCcw
-} from 'lucide-react';
+} from '../ui/icons';
 import { useVideoLibrary } from '../../context/VideoLibraryContext';
 import { useToast } from '../../context/ToastContext';
 
@@ -92,7 +92,7 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
             <div>
               <div className="flex items-center gap-1.5">
                 <h2 className="font-semibold text-white text-[14px]">Ask AI</h2>
-                <span className="text-[9.5px] font-semibold px-1.5 py-0.2 rounded bg-[#FF5500]/15 text-[#FF5500] border border-[#FF5500]/30 font-mono">
+                <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-[#FF5500]/15 text-[#FF5500] border border-[#FF5500]/30 font-mono">
                   TopK Cloud
                 </span>
               </div>
@@ -103,7 +103,7 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
           </div>
 
           <div className="flex items-center gap-1.5">
-            <button
+            <button type="button"
               onClick={clearAiConversation}
               className="flex items-center gap-1 px-2 py-1 rounded-md bg-[#181922] text-[#8e929e] hover:text-white text-[11px] cursor-pointer"
               title="Reset conversation"
@@ -111,7 +111,7 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
               <RotateCcw className="w-3 h-3" />
               <span>Reset</span>
             </button>
-            <button
+            <button type="button"
               onClick={onClose}
               className="p-1 rounded-md text-[#787c8d] hover:text-white hover:bg-[#181922] cursor-pointer"
               title="Close"
@@ -183,7 +183,7 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
                       }
                     ]
                 ).map((scenario, i) => (
-                  <button
+                  <button type="button"
                     key={i}
                     onClick={() => handleScenarioClick(scenario.title)}
                     className="w-full p-2.5 rounded-xl bg-[#13141a] hover:bg-[#1a1b22] border border-[#21232d] hover:border-[#FF5500]/50 transition-all text-left flex items-center justify-between group cursor-pointer"
@@ -192,7 +192,7 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
                       <p className="font-medium text-white text-[12px] group-hover:text-[#FF5500] transition-colors truncate">
                         {scenario.title}
                       </p>
-                      <p className="text-[10.5px] text-[#717585] mt-0.5 line-clamp-1">{scenario.desc}</p>
+                      <p className="text-[10px] text-[#717585] mt-0.5 line-clamp-1">{scenario.desc}</p>
                     </div>
                     <ArrowUpRight className="w-3.5 h-3.5 text-[#5e6272] group-hover:text-white shrink-0 transition-transform group-hover:translate-x-0.5" />
                   </button>
@@ -213,7 +213,7 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
                   )}
 
                   <div
-                    className={`max-w-[85%] rounded-2xl p-3 leading-relaxed text-[11.5px] ${
+                    className={`max-w-[85%] rounded-2xl p-3 leading-relaxed text-[12px] ${
                       msg.sender === 'user'
                         ? 'bg-[#1e202b] text-white border border-[#2a2d3c]'
                         : 'bg-[#13141a] border border-[#22242f] text-[#cfd2de]'
@@ -222,7 +222,7 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
                     <p>{msg.text}</p>
 
                     {msg.resultCount !== undefined && (
-                      <div className="mt-2 pt-2 border-t border-[#1e202a] flex items-center gap-3 text-[10.5px] text-[#787c8c]">
+                      <div className="mt-2 pt-2 border-t border-[#1e202a] flex items-center gap-3 text-[10px] text-[#787c8c]">
                         <span className="flex items-center gap-1">
                           <Film className="w-3 h-3 text-[#FF5500]" />
                           <strong className="text-white">{msg.resultCount}</strong> results
@@ -248,7 +248,7 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
                   </div>
                   <div className="space-y-1.5 max-h-48 overflow-y-auto">
                     {matchedScenesForContext.map((scene) => (
-                      <button
+                      <button type="button"
                         key={scene.id}
                         onClick={() => handleSeekScene(scene.startSeconds, scene.sceneNumber, scene.title)}
                         className="w-full text-left p-2 rounded-xl bg-[#171922] hover:bg-[#202330] border border-[#262838] transition-all cursor-pointer flex items-center justify-between"
@@ -278,7 +278,7 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {currentRefinements.map((ref, idx) => (
-                      <button
+                      <button type="button"
                         key={idx}
                         onClick={() => applyRefinement(ref)}
                         className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#14151a] hover:bg-[#1d1f27] border border-[#22242f] text-[11px] text-[#cfd2de] active:scale-95 transition-all cursor-pointer"
@@ -313,6 +313,7 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
                 type="submit"
                 disabled={!inputPrompt.trim() || aiSearchState.isSearching}
                 className="w-7 h-7 rounded-lg bg-[#FF5500] text-white disabled:opacity-25 flex items-center justify-center shrink-0 cursor-pointer"
+                aria-label="Send message"
               >
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>

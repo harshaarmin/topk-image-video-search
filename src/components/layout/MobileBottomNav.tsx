@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { Image as ImageIcon, Film, Folder, Heart, Settings, Download, FolderPlus, Link as LinkIcon } from 'lucide-react';
+import { Image as ImageIcon, Film, Folder, Heart, Settings, Download, FolderPlus, Link as LinkIcon } from '../ui/icons';
 import { useLibrary } from '../../context/LibraryContext';
 import { useToast } from '../../context/ToastContext';
 
@@ -35,7 +35,7 @@ export const MobileBottomNav: React.FC = () => {
         <div className="mx-3 mb-2 px-4 py-2.5 rounded-2xl bg-[#141520] border border-[#2b2f42] shadow-2xl flex items-center justify-between animate-slide-up text-xs">
           <div className="flex items-center gap-2">
             <span className="font-semibold text-white">{selectedAssetIds.length} selected</span>
-            <button
+            <button type="button"
               onClick={clearSelection}
               className="text-[#8e929e] hover:text-white underline text-[11px]"
             >
@@ -44,14 +44,14 @@ export const MobileBottomNav: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-3 text-[#d0d3de]">
-            <button
+            <button type="button"
               onClick={handleDownloadZip}
               className="p-1 hover:text-white cursor-pointer"
               title="Download selected"
             >
               <Download className="w-4 h-4" />
             </button>
-            <button
+            <button type="button"
               onClick={() => {
                 if (collections[0]) {
                   addSelectedToCollection(collections[0].id);
@@ -63,7 +63,7 @@ export const MobileBottomNav: React.FC = () => {
             >
               <FolderPlus className="w-4 h-4" />
             </button>
-            <button
+            <button type="button"
               onClick={handleCopyIds}
               className="p-1 hover:text-white cursor-pointer"
               title="Copy IDs"
@@ -75,52 +75,52 @@ export const MobileBottomNav: React.FC = () => {
       )}
 
       {/* Fixed Bottom Navigation Tabs */}
-      <nav className="h-14 bg-[#090a0f]/95 backdrop-blur-md border-t border-[#181923] px-4 flex items-center justify-between pb-safe">
+      <nav className="mobile-bottom-nav h-16 bg-[#090a0f]/95 backdrop-blur-md border-t border-[#181923] px-4 flex items-center justify-between pb-safe">
         <NavLink
           to="/library"
           className={({ isActive }) =>
-            `flex flex-col items-center gap-1 text-[10px] font-medium transition-colors ${
+            `flex flex-col items-center gap-1 text-[12px] font-medium transition-colors ${
               isActive ? 'text-[#ff5500]' : 'text-[#6c707f]'
             }`
           }
         >
-          <ImageIcon className="w-4 h-4" />
+          <ImageIcon className="w-5 h-5" />
           <span>Images</span>
         </NavLink>
 
         <NavLink
           to="/video-library"
           className={({ isActive }) =>
-            `flex flex-col items-center gap-1 text-[10px] font-medium transition-colors ${
+            `flex flex-col items-center gap-1 text-[12px] font-medium transition-colors ${
               isActive ? 'text-[#ff5500]' : 'text-[#6c707f]'
             }`
           }
         >
-          <Film className="w-4 h-4" />
+          <Film className="w-5 h-5" />
           <span>Videos</span>
         </NavLink>
 
         <NavLink
           to="/collections"
           className={({ isActive }) =>
-            `flex flex-col items-center gap-1 text-[10px] font-medium transition-colors ${
+            `flex flex-col items-center gap-1 text-[12px] font-medium transition-colors ${
               isActive ? 'text-[#ff5500]' : 'text-[#6c707f]'
             }`
           }
         >
-          <Folder className="w-4 h-4" />
+          <Folder className="w-5 h-5" />
           <span>Collections</span>
         </NavLink>
 
         <NavLink
           to="/favorites"
           className={({ isActive }) =>
-            `flex flex-col items-center gap-1 text-[10px] font-medium transition-colors relative ${
+            `flex flex-col items-center gap-1 text-[12px] font-medium transition-colors relative ${
               isActive ? 'text-[#ff5500]' : 'text-[#6c707f]'
             }`
           }
         >
-          <Heart className={`w-4 h-4 ${favouriteAssets.length > 0 ? 'text-red-500 fill-current' : ''}`} />
+          <Heart className={`w-5 h-5 ${favouriteAssets.length > 0 ? 'text-red-500 fill-current' : ''}`} />
           <span>Favorites</span>
           {favouriteAssets.length > 0 && (
             <span className="absolute -top-1 right-2 w-2 h-2 rounded-full bg-red-500" />
@@ -130,12 +130,12 @@ export const MobileBottomNav: React.FC = () => {
         <NavLink
           to="/settings"
           className={({ isActive }) =>
-            `flex flex-col items-center gap-1 text-[10px] font-medium transition-colors ${
+            `flex flex-col items-center gap-1 text-[12px] font-medium transition-colors ${
               isActive ? 'text-[#ff5500]' : 'text-[#6c707f]'
             }`
           }
         >
-          <Settings className="w-4 h-4" />
+          <Settings className="w-5 h-5" />
           <span>Settings</span>
         </NavLink>
       </nav>

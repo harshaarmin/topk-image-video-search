@@ -21,7 +21,7 @@ import {
   LayoutGrid,
   X,
   FileCode
-} from 'lucide-react';
+} from '../components/ui/icons';
 import { useVideoLibrary } from '../context/VideoLibraryContext';
 import { useToast } from '../context/ToastContext';
 import { VideoPlayer } from '../components/video/VideoPlayer';
@@ -161,7 +161,7 @@ export const VideoDetailPage: React.FC = () => {
         <p className="text-xs text-[#7e8292] mb-4">
           The requested video ID "{videoId}" could not be located in your library.
         </p>
-        <button
+        <button type="button"
           onClick={() => navigate('/video-library')}
           className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#16171f] border border-[#2b2e3e] text-white text-xs hover:border-[#ff5500] transition-all cursor-pointer"
         >
@@ -321,7 +321,7 @@ export const VideoDetailPage: React.FC = () => {
       {/* Top Header & Breadcrumbs Bar */}
       <div className="px-4 sm:px-6 py-3 border-b border-[#181923] bg-[#0c0d13]/85 backdrop-blur-md flex items-center justify-between shrink-0 sticky top-0 z-20">
         <div className="flex items-center gap-3 min-w-0">
-          <button
+          <button type="button"
             onClick={() => navigate('/video-library')}
             className="w-8 h-8 flex items-center justify-center rounded-xl bg-[#13141c] hover:bg-[#1a1c27] border border-[#232635] text-[#9ea3b5] hover:text-white transition-all cursor-pointer shadow-xs group shrink-0"
             title="Return to Video Library"
@@ -349,7 +349,7 @@ export const VideoDetailPage: React.FC = () => {
 
         {/* Header Actions */}
         <div className="flex items-center gap-2 shrink-0">
-          <button
+          <button type="button"
             onClick={handleDownload}
             disabled={isDownloading}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#141620] hover:bg-[#1c1e2a] border border-[#252838] hover:border-[#ff5500]/60 text-[#cfd3e2] hover:text-white text-xs font-semibold transition-all cursor-pointer shadow-xs active:scale-95 disabled:opacity-50"
@@ -368,7 +368,7 @@ export const VideoDetailPage: React.FC = () => {
             <span className="sm:hidden">Export</span>
           </button>
 
-          <button
+          <button type="button"
             onClick={() => {
               toggleFavoriteVideo(video.id);
               showToast(
@@ -386,7 +386,7 @@ export const VideoDetailPage: React.FC = () => {
             <Heart className={`w-3.5 h-3.5 ${video.isFavourite ? 'fill-current text-red-500' : ''}`} />
           </button>
 
-          <button
+          <button type="button"
             onClick={handleShareLink}
             className="p-2 rounded-xl bg-[#141620] hover:bg-[#1c1e2a] border border-[#252838] text-[#787d90] hover:text-white transition-all cursor-pointer"
             title="Copy scene workspace link"
@@ -408,7 +408,7 @@ export const VideoDetailPage: React.FC = () => {
             </span>
           </div>
 
-          <button
+          <button type="button"
             onClick={clearAISearch}
             className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#201614] hover:bg-[#2c1d1a] border border-[#ff5500]/40 text-[#ff8a24] hover:text-white text-[11px] font-semibold transition-all cursor-pointer shrink-0 ml-2"
           >
@@ -419,7 +419,7 @@ export const VideoDetailPage: React.FC = () => {
       )}
 
       {/* Main Video Presentation Body */}
-      <div className="flex-1 p-4 sm:p-6 max-w-7xl mx-auto w-full space-y-5 pb-24">
+      <div className="studio-page flex-1 p-4 sm:p-6 max-w-7xl mx-auto w-full space-y-5 pb-24">
         {/* Dedicated Video Player + Interactive Scrubbing Timeline */}
         <div className="bg-[#0f1016] border border-[#1d1f2b] rounded-3xl p-3 sm:p-5 shadow-2xl space-y-4 overflow-hidden">
           {/* 16:9 Video Player */}
@@ -464,7 +464,7 @@ export const VideoDetailPage: React.FC = () => {
             <div className="flex items-center justify-between border-b border-[#1a1c26] pb-2">
               <div className="flex items-center gap-4">
                 {hasActiveAIQuery && (
-                  <button
+                  <button type="button"
                     onClick={() => setActiveTab('matched_scenes')}
                     className={`pb-2 text-xs font-semibold transition-all cursor-pointer relative ${
                       activeTab === 'matched_scenes'
@@ -482,7 +482,7 @@ export const VideoDetailPage: React.FC = () => {
                   </button>
                 )}
 
-                <button
+                <button type="button"
                   onClick={() => setActiveTab('details')}
                   className={`pb-2 text-xs font-semibold transition-all cursor-pointer relative ${
                     activeTab === 'details'
@@ -496,7 +496,7 @@ export const VideoDetailPage: React.FC = () => {
                   )}
                 </button>
 
-                <button
+                <button type="button"
                   onClick={() => setActiveTab('transcript')}
                   className={`pb-2 text-xs font-semibold transition-all cursor-pointer relative ${
                     activeTab === 'transcript'
@@ -518,7 +518,7 @@ export const VideoDetailPage: React.FC = () => {
                 <div className="flex items-center justify-between text-xs text-[#717688]">
                   <span>Showing matched moments {carouselIndex + 1}–{Math.min(carouselIndex + 3, matchedScenesList.length)} of {matchedScenesList.length}</span>
                   <div className="flex items-center gap-1 bg-[#121319] border border-[#212330] rounded-xl p-0.5">
-                    <button
+                    <button type="button"
                       onClick={() => setCarouselIndex((prev) => Math.max(0, prev - 3))}
                       disabled={carouselIndex === 0}
                       className={`p-1 rounded-lg transition-colors cursor-pointer ${
@@ -528,7 +528,7 @@ export const VideoDetailPage: React.FC = () => {
                     >
                       <ChevronLeft className="w-3.5 h-3.5" />
                     </button>
-                    <button
+                    <button type="button"
                       onClick={() => setCarouselIndex((prev) => Math.min(matchedScenesList.length - 3, prev + 3))}
                       disabled={carouselIndex + 3 >= matchedScenesList.length}
                       className={`p-1 rounded-lg transition-colors cursor-pointer ${
@@ -599,7 +599,7 @@ export const VideoDetailPage: React.FC = () => {
                             </div>
 
                             <div className="flex items-center gap-1.5 pointer-events-auto">
-                              <button
+                              <button type="button"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   downloadSingleSceneClip(scene);
@@ -611,7 +611,7 @@ export const VideoDetailPage: React.FC = () => {
                               </button>
 
                               {isMatch && matchScore && (
-                                <div className="px-2 py-0.5 rounded-lg bg-[#101117]/90 backdrop-blur-xs border border-[#2b2e3e] text-[10.5px] font-mono font-bold text-[#ff8a24] shadow-sm">
+                                <div className="px-2 py-0.5 rounded-lg bg-[#101117]/90 backdrop-blur-xs border border-[#2b2e3e] text-[10px] font-mono font-bold text-[#ff8a24] shadow-sm">
                                   {matchScore}%
                                 </div>
                               )}
@@ -620,7 +620,7 @@ export const VideoDetailPage: React.FC = () => {
 
                           {/* Time Range - ONLY shown if user searched and this scene matches */}
                           {isMatch && (
-                            <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md text-[10.5px] font-mono font-semibold text-[#ff8a24] border border-[#ff5500]/40 shadow-xs flex items-center gap-1">
+                            <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md text-[10px] font-mono font-semibold text-[#ff8a24] border border-[#ff5500]/40 shadow-xs flex items-center gap-1">
                               <Sparkles className="w-3 h-3 text-[#ff5500]" />
                               <span>{scene.startTimeFormatted} – {scene.endTimeFormatted}</span>
                             </div>
@@ -652,7 +652,7 @@ export const VideoDetailPage: React.FC = () => {
                           {scene.tags && scene.tags.length > 0 && (
                             <div className="flex flex-wrap gap-1 pt-1">
                               {scene.tags.slice(0, 2).map((t) => (
-                                <span key={t} className="px-1.5 py-0.5 rounded bg-[#171924] text-[9.5px] text-[#9ea3b5]">
+                                <span key={t} className="px-1.5 py-0.5 rounded bg-[#171924] text-[10px] text-[#9ea3b5]">
                                   #{t}
                                 </span>
                               ))}
@@ -667,7 +667,7 @@ export const VideoDetailPage: React.FC = () => {
                 {/* Pagination Dots */}
                 <div className="flex items-center justify-center gap-1.5 pt-1">
                   {Array.from({ length: maxCarouselPages }).map((_, idx) => (
-                    <button
+                    <button type="button"
                       key={idx}
                       onClick={() => setCarouselIndex(idx * 3)}
                       className={`h-1.5 rounded-full transition-all cursor-pointer ${
@@ -687,7 +687,7 @@ export const VideoDetailPage: React.FC = () => {
               <div className="bg-[#101117] border border-[#1f212d] rounded-3xl p-5 space-y-5 text-xs shadow-md">
                 <div>
                   <h4 className="font-bold text-white text-sm mb-1">Asset Technical Specifications</h4>
-                  <p className="text-[#7c8192] text-[11.5px]">Detailed video stream parameters and vector embedding health.</p>
+                  <p className="text-[#7c8192] text-[12px]">Detailed video stream parameters and vector embedding health.</p>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-[12px] pt-1">
@@ -749,7 +749,7 @@ export const VideoDetailPage: React.FC = () => {
                 <div className="flex items-center justify-between border-b border-[#1c1d28] pb-3">
                   <div>
                     <h4 className="font-bold text-white text-sm">Synchronized Dialogue & Audio Cues</h4>
-                    <p className="text-[11.5px] text-[#727688] mt-0.5">Click any entry to jump video playback to that exact timestamp.</p>
+                    <p className="text-[12px] text-[#727688] mt-0.5">Click any entry to jump video playback to that exact timestamp.</p>
                   </div>
                   <span className="text-[#ff8a24] text-[11px] font-mono font-medium">
                     {hasDialogue ? `${dialogueScenes.length} speech segments` : `${allScenes.length} scene cues`}
@@ -800,7 +800,7 @@ export const VideoDetailPage: React.FC = () => {
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 text-[11.5px]">
+              <div className="grid grid-cols-2 gap-3 text-[12px]">
                 <div>
                   <span className="text-[#6b7082] flex items-center gap-1.5 mb-0.5">
                     <Film className="w-3.5 h-3.5 text-[#8e93a6]" /> Resolution
@@ -849,7 +849,7 @@ export const VideoDetailPage: React.FC = () => {
 
               {/* Add to Collection Button */}
               <div className="pt-2">
-                <button
+                <button type="button"
                   onClick={() => showToast(`Added ${video.fileName} to Curated Videos collection`, 'success')}
                   className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#151722] hover:bg-[#1d202e] border border-[#272b3c] hover:border-[#383d54] text-white font-semibold transition-all cursor-pointer shadow-xs active:scale-98"
                 >
@@ -868,7 +868,7 @@ export const VideoDetailPage: React.FC = () => {
                 </div>
                 <div className="grid grid-cols-3 gap-2">
                   {matchedScenesList.map((s) => (
-                    <button
+                    <button type="button"
                       key={s.id}
                       onClick={() => handlePlayScene(s)}
                       className={`px-2 py-2 rounded-xl border text-[11px] font-mono transition-all text-center cursor-pointer ${

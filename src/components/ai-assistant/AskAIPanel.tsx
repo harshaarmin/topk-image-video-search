@@ -12,7 +12,7 @@ import {
   Sliders,
   ArrowUpRight,
   GripVertical
-} from 'lucide-react';
+} from '../ui/icons';
 import { useLibrary } from '../../context/LibraryContext';
 import { RefinementOption } from '../../types';
 
@@ -113,7 +113,7 @@ export const AskAIPanel: React.FC = () => {
   return (
     <aside
       style={{ width: `${panelWidth}px` }}
-      className={`shrink-0 bg-[#0e0f13] border-l border-[#1a1b20] h-full flex flex-col text-[12px] relative overflow-hidden transition-[width] ${
+      className={`ai-dock shrink-0 bg-[#0e0f13] border-l border-[#252936] h-full flex flex-col text-[12px] relative overflow-hidden transition-[width] ${
         isResizing ? 'transition-none select-none' : 'duration-75'
       }`}
     >
@@ -168,7 +168,7 @@ export const AskAIPanel: React.FC = () => {
       </div>
 
       {/* AI Panel Header */}
-      <div className="p-4 border-b border-[#181920] flex items-center justify-between relative z-10">
+      <div className="ai-dock-header p-4 border-b border-[#181920] flex items-center justify-between relative z-10">
         <div className="flex items-start gap-2.5">
           <div className="mt-0.5 p-1.5 rounded-lg bg-[#1f1612] border border-[#FF5500]/40 text-[#FF5500] shadow-xs">
             <Sparkles className="w-3.5 h-3.5 fill-[#FF5500]" />
@@ -186,14 +186,14 @@ export const AskAIPanel: React.FC = () => {
 
         {/* Header Action Buttons (+ and x) */}
         <div className="flex items-center gap-1.5 text-[#717584]">
-          <button
+          <button type="button"
             onClick={clearAiConversation}
             className="w-6 h-6 flex items-center justify-center rounded-md bg-[#16171d]/90 hover:bg-[#20222b] border border-[#262836] hover:text-white transition-colors cursor-pointer"
             title="New conversation"
           >
             <Plus className="w-3 h-3" />
           </button>
-          <button
+          <button type="button"
             onClick={() => setIsAiPanelOpen(false)}
             className="w-6 h-6 flex items-center justify-center rounded-md bg-[#16171d]/90 hover:bg-[#20222b] border border-[#262836] hover:text-white transition-colors cursor-pointer"
             title="Close panel"
@@ -255,7 +255,7 @@ export const AskAIPanel: React.FC = () => {
                   tag: 'Lifestyle'
                 }
               ].map(item => (
-                <button
+                <button type="button"
                   key={item.label}
                   onClick={() => executeAISearch(item.prompt)}
                   className="w-full text-left p-2.5 rounded-xl bg-[#131418] hover:bg-[#1c1613] border border-[#20222a] hover:border-[#FF5500]/40 text-[11px] transition-all cursor-pointer group flex items-center justify-between"
@@ -323,7 +323,7 @@ export const AskAIPanel: React.FC = () => {
                       className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#16171d] border border-[#252836] text-[#d4d7e1] text-[11px]"
                     >
                       <span className="capitalize">{s}</span>
-                      <button
+                      <button type="button"
                         onClick={() => removeFilterChip(s)}
                         className="text-[#686c78] hover:text-white cursor-pointer"
                       >
@@ -338,7 +338,7 @@ export const AskAIPanel: React.FC = () => {
                       className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#1e1511] border border-[#FF5500]/30 text-[#ff8f59] text-[11px]"
                     >
                       <span className="capitalize">{c}</span>
-                      <button
+                      <button type="button"
                         onClick={() => removeFilterChip(c)}
                         className="text-[#8a4a2b] hover:text-white cursor-pointer"
                       >
@@ -353,7 +353,7 @@ export const AskAIPanel: React.FC = () => {
                       className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#16171d] border border-[#252836] text-[#d4d7e1] text-[11px]"
                     >
                       <span className="capitalize">{b}</span>
-                      <button
+                      <button type="button"
                         onClick={() => removeFilterChip(b)}
                         className="text-[#686c78] hover:text-white cursor-pointer"
                       >
@@ -368,7 +368,7 @@ export const AskAIPanel: React.FC = () => {
                       className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#16171d] border border-[#252836] text-[#d4d7e1] text-[11px]"
                     >
                       <span className="capitalize">{p}</span>
-                      <button
+                      <button type="button"
                         onClick={() => removeFilterChip(p)}
                         className="text-[#686c78] hover:text-white cursor-pointer"
                       >
@@ -386,7 +386,7 @@ export const AskAIPanel: React.FC = () => {
                 <div className="text-[11px] font-medium text-[#7d8190]">Refine results</div>
                 <div className="space-y-1.5">
                   {currentRefinements.map(ref => (
-                    <button
+                    <button type="button"
                       key={ref.id}
                       onClick={() => applyRefinement(ref)}
                       className="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#14151a] hover:bg-[#1c1511] border border-[#22242f] hover:border-[#FF5500]/40 text-left transition-all cursor-pointer group"
@@ -408,7 +408,7 @@ export const AskAIPanel: React.FC = () => {
       {/* AI Composer Bottom Input */}
       <div className="p-3 border-t border-[#181920] bg-[#0c0d10] relative z-10">
         <form onSubmit={handleSend} className="relative">
-          <div className="flex items-center w-full bg-[#14151a] border border-[#242733] focus-within:border-[#3e4256] focus-within:bg-[#12141c] focus-within:shadow-[0_0_0_1px_rgba(62,66,86,0.55),0_4px_18px_rgba(0,0,0,0.22)] rounded-xl pr-2 transition-all shadow-xs">
+          <div className="flex items-center w-full bg-[#171b24] border border-[#303746] hover:border-[#4a5366] focus-within:border-[#68748b] focus-within:bg-[#1b202b] focus-within:shadow-[0_0_0_1px_rgba(104,116,139,0.42),0_12px_28px_rgba(0,0,0,0.3)] rounded-2xl pr-2 transition-all shadow-[0_8px_20px_rgba(0,0,0,0.16)]">
             <input
               type="text"
               value={inputPrompt}

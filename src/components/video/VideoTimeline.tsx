@@ -110,7 +110,7 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
               <button
                 type="button"
                 onClick={() => onSeek(activeScene.startSeconds)}
-                className="flex items-center gap-2 px-3 py-1 rounded-xl bg-[#141620] border border-[#ff5500]/40 text-[11.5px] font-semibold text-white shadow-xs cursor-pointer hover:border-[#ff5500] transition-all truncate"
+                className="flex items-center gap-2 px-3 py-1 rounded-xl bg-[#141620] border border-[#ff5500]/40 text-[12px] font-semibold text-white shadow-xs cursor-pointer hover:border-[#ff5500] transition-all truncate"
               >
                 <span className="w-2 h-2 rounded-full bg-[#ff5500] shadow-[0_0_8px_#ff5500] animate-pulse" />
                 <span className="text-[#ff8a24]">
@@ -118,7 +118,7 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
                 </span>
                 <span className="text-[#555a6d]">·</span>
                 <span className="text-[#cfd3e2] truncate max-w-[200px] sm:max-w-xs">{activeScene.title}</span>
-                <span className="text-[#ff8a24] font-mono text-[10.5px]">
+                <span className="text-[#ff8a24] font-mono text-[10px]">
                   ({activeScene.startTimeFormatted} – {activeScene.endTimeFormatted})
                 </span>
               </button>
@@ -136,7 +136,7 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
       {/* Main Interactive Timeline Scrubber */}
       <div className="flex items-center gap-3">
         {/* Left Current Timecode */}
-        <span className="text-[11.5px] font-mono text-[#a4a9bb] shrink-0 font-medium">
+        <span className="text-[12px] font-mono text-[#a4a9bb] shrink-0 font-medium">
           {formatTime(currentTime)}
         </span>
 
@@ -228,7 +228,7 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
                   className="w-24 h-14 object-cover rounded-lg border border-[#232635]"
                 />
               )}
-              <div className="flex items-center gap-1.5 text-[10.5px] font-mono text-white px-1">
+              <div className="flex items-center gap-1.5 text-[10px] font-mono text-white px-1">
                 <span className="text-[#ff8a24] font-semibold">{formatTime(hoverTime)}</span>
                 {hoverScene && (
                   <span className="text-[#8e93a6] truncate max-w-[120px]">· Scene {hoverScene.sceneNumber}</span>
@@ -239,7 +239,7 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
         </div>
 
         {/* Right Total Duration Timecode */}
-        <span className="text-[11.5px] font-mono text-[#a4a9bb] shrink-0 font-medium">
+        <span className="text-[12px] font-mono text-[#a4a9bb] shrink-0 font-medium">
           {formatTime(durationSec)}
         </span>
       </div>

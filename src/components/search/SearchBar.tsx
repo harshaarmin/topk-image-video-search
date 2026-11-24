@@ -18,7 +18,7 @@ import {
   Sparkles,
   Camera,
   RotateCcw
-} from 'lucide-react';
+} from '../ui/icons';
 import { useLibrary } from '../../context/LibraryContext';
 import { useToast } from '../../context/ToastContext';
 
@@ -85,17 +85,21 @@ export const SearchBar: React.FC = () => {
   };
 
   return (
-    <div className="space-y-4" ref={searchContainerRef}>
+    <div className="workspace-toolbar hidden md:block space-y-4" ref={searchContainerRef}>
       {/* Title & Live Metric Cards */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="workspace-hero flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white">Image Library</h1>
+          <div className="flex items-center gap-3">
+            <div className="w-1 h-8 rounded-full bg-[#ff6b1c] shadow-[0_0_14px_rgba(255,107,28,0.45)]" />
+            <div>
+            <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#ff8a24] mb-0.5">Asset intelligence</div>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-white">Image Library</h1>
+            </div>
             <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#161824] text-[#8e93a8] border border-[#262939]">
               402 Assets
             </span>
           </div>
-          <p className="text-[12px] text-[#787d90] mt-1">
+          <p className="text-[12px] text-[#858b9d] mt-1 ml-4">
             {isSearchActive
               ? `Showing ${matchCount} matching visual assets across 6 categories`
               : 'Direct multimodal vector retrieval powered by TopK Cloud'}
@@ -107,7 +111,7 @@ export const SearchBar: React.FC = () => {
           {/* Catalog Size */}
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#111218] border border-[#202230] shadow-xs">
             <Layers className="w-3.5 h-3.5 text-[#ff8a24]" />
-            <span className="text-white text-[12.5px] font-bold font-mono">
+            <span className="text-white text-[12px] font-bold font-mono">
               {currentCatalogSize}
             </span>
             <span className="text-[#686d7e] text-[11px]">Assets</span>
@@ -116,7 +120,7 @@ export const SearchBar: React.FC = () => {
           {/* Matches / Indexed */}
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#111218] border border-[#202230] shadow-xs">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-            <span className="text-white text-[12.5px] font-bold font-mono">
+            <span className="text-white text-[12px] font-bold font-mono">
               {isSearchActive ? matchCount : currentCatalogSize}
             </span>
             <span className="text-[#686d7e] text-[11px]">
@@ -127,7 +131,7 @@ export const SearchBar: React.FC = () => {
           {/* TopK Cloud Latency */}
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#111218] border border-[#202230] shadow-xs">
             <Zap className={`w-3.5 h-3.5 ${isSearchActive ? 'text-[#ff5500]' : 'text-emerald-400'}`} />
-            <span className="text-white text-[12.5px] font-bold font-mono">
+            <span className="text-white text-[12px] font-bold font-mono">
               {queryTimeMs} ms
             </span>
             <span className="text-[#686d7e] text-[11px]">TopK Cloud</span>
@@ -136,7 +140,7 @@ export const SearchBar: React.FC = () => {
       </div>
 
       {/* Main Search Input Form */}
-      <div className="relative">
+      <div className="workspace-search relative">
         <form onSubmit={handleSearchSubmit} className="relative w-full">
           <div className="relative flex items-center w-full bg-[#101117] border border-[#252837] hover:border-[#383c50] focus-within:border-[#3e4256] focus-within:bg-[#12141c] focus-within:shadow-[0_0_0_1px_rgba(62,66,86,0.55),0_4px_18px_rgba(0,0,0,0.22)] rounded-2xl p-1 shadow-lg transition-all">
             <div className="pl-3.5 pr-2.5 text-[#6f7486]">
@@ -199,10 +203,10 @@ export const SearchBar: React.FC = () => {
             {activeFilterChips.map(chip => (
               <div
                 key={chip.id}
-                className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#141620] border border-[#26293a] text-[#d6d8df] hover:border-[#383d54] transition-colors text-[11.5px]"
+                className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#141620] border border-[#26293a] text-[#d6d8df] hover:border-[#383d54] transition-colors text-[12px]"
               >
                 <span>{chip.label}</span>
-                <button
+                <button type="button"
                   onClick={() => removeFilterChip(chip.label)}
                   className="text-[#6c707d] hover:text-white transition-colors cursor-pointer p-0.5"
                   title={`Remove ${chip.label}`}
@@ -213,7 +217,7 @@ export const SearchBar: React.FC = () => {
             ))}
 
             {activeFilterChips.length > 0 && (
-              <button
+              <button type="button"
                 onClick={resetAllFilters}
                 className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#1a1215] border border-red-500/30 text-red-400 hover:text-red-300 text-[11px] font-medium transition-colors cursor-pointer"
                 title="Reset all active filters"
@@ -225,9 +229,9 @@ export const SearchBar: React.FC = () => {
 
             {/* Quick Add Filter Button */}
             <div className="relative">
-              <button
+              <button type="button"
                 onClick={() => setIsAddFilterOpen(!isAddFilterOpen)}
-                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-xl border transition-colors cursor-pointer text-[11.5px] ${
+                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-xl border transition-colors cursor-pointer text-[12px] ${
                   activeFilterChips.length > 0
                     ? 'border-[#ff5500]/50 text-white bg-[#ff5500]/10'
                     : 'border-[#222533] text-[#8e93a4] hover:text-white hover:bg-[#13141c]'
@@ -244,7 +248,7 @@ export const SearchBar: React.FC = () => {
                   </div>
                   <div className="py-1">
                     {['Footwear', 'Apparel', 'Accessories', 'Lifestyle', 'Portraits', 'Architecture'].map(cat => (
-                      <button
+                      <button type="button"
                         key={cat}
                         onClick={() => {
                           setFilter('category', cat);
@@ -265,9 +269,9 @@ export const SearchBar: React.FC = () => {
           <div className="flex items-center gap-2 ml-auto">
             {/* Sort Dropdown */}
             <div className="relative">
-              <button
+              <button type="button"
                 onClick={() => setIsSortOpen(!isSortOpen)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#111218] border border-[#222533] text-[#c4c7d2] hover:text-white transition-colors cursor-pointer text-[11.5px]"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#111218] border border-[#222533] text-[#c4c7d2] hover:text-white transition-colors cursor-pointer text-[12px]"
               >
                 <span className="text-[#6c7182]">Sort:</span>
                 <span className="capitalize font-medium text-white">{sortBy}</span>
@@ -277,7 +281,7 @@ export const SearchBar: React.FC = () => {
               {isSortOpen && (
                 <div className="absolute right-0 mt-1.5 w-40 bg-[#111219] border border-[#262939] rounded-xl shadow-xl py-1 z-30 animate-fade-in">
                   {(['relevance', 'newest', 'oldest', 'resolution'] as const).map(option => (
-                    <button
+                    <button type="button"
                       key={option}
                       onClick={() => {
                         setSortBy(option);
@@ -296,7 +300,7 @@ export const SearchBar: React.FC = () => {
 
             {/* Layout Toggle (Grid / List) */}
             <div className="flex items-center border border-[#222533] rounded-xl p-0.5 bg-[#101117]">
-              <button
+              <button type="button"
                 onClick={() => setViewMode('grid')}
                 className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                   viewMode === 'grid' ? 'bg-[#1e212d] text-white shadow-xs' : 'text-[#6f7485] hover:text-white'
@@ -306,7 +310,7 @@ export const SearchBar: React.FC = () => {
               >
                 <LayoutGrid className="w-3.5 h-3.5" />
               </button>
-              <button
+              <button type="button"
                 onClick={() => setViewMode('list')}
                 className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                   viewMode === 'list' ? 'bg-[#1e212d] text-white shadow-xs' : 'text-[#6f7485] hover:text-white'
@@ -327,18 +331,18 @@ export const SearchBar: React.FC = () => {
               <span className="font-mono font-bold text-white px-2 py-0.5 bg-[#25293a] rounded-lg text-[11px] border border-[#353a50]">
                 {selectedAssetIds.length} SELECTED
               </span>
-              <button
+              <button type="button"
                 onClick={clearSelection}
-                className="text-[#8e93a4] hover:text-white text-[11.5px] hover:underline cursor-pointer"
+                className="text-[#8e93a4] hover:text-white text-[12px] hover:underline cursor-pointer"
               >
                 Clear selection
               </button>
             </div>
 
             <div className="flex items-center gap-2">
-              <button
+              <button type="button"
                 onClick={handleDownloadZip}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-black font-semibold text-[11.5px] hover:bg-neutral-200 cursor-pointer shadow-xs active:scale-95 transition-all"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-black font-semibold text-[12px] hover:bg-neutral-200 cursor-pointer shadow-xs active:scale-95 transition-all"
                 title="Download selected assets as ZIP archive"
               >
                 <Download className="w-3.5 h-3.5" />
@@ -347,9 +351,9 @@ export const SearchBar: React.FC = () => {
 
               {/* Add to Collection Popover */}
               <div className="relative">
-                <button
+                <button type="button"
                   onClick={() => setIsCollectionMenuOpen(!isCollectionMenuOpen)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1c1e29] border border-[#2f3346] text-[#cfd3e2] hover:text-white text-[11.5px] cursor-pointer hover:border-[#42475e] transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1c1e29] border border-[#2f3346] text-[#cfd3e2] hover:text-white text-[12px] cursor-pointer hover:border-[#42475e] transition-colors"
                 >
                   <FolderPlus className="w-3.5 h-3.5 text-[#ff8a24]" />
                   <span>Add to Collection</span>
@@ -362,7 +366,7 @@ export const SearchBar: React.FC = () => {
                       Select Collection
                     </div>
                     {collections.map(col => (
-                      <button
+                      <button type="button"
                         key={col.id}
                         onClick={async () => {
                           await addSelectedToCollection(col.id);
@@ -381,7 +385,7 @@ export const SearchBar: React.FC = () => {
 
               {/* More Actions Dropdown (CSV Export & Copy IDs) */}
               <div className="relative">
-                <button
+                <button type="button"
                   onClick={() => setIsMoreMenuOpen(!isMoreMenuOpen)}
                   className="p-2 rounded-xl bg-[#1c1e29] border border-[#2f3346] text-[#cfd3e2] hover:text-white cursor-pointer hover:border-[#42475e] transition-colors"
                   title="More selection actions"
@@ -391,14 +395,14 @@ export const SearchBar: React.FC = () => {
 
                 {isMoreMenuOpen && (
                   <div className="absolute right-0 mt-1.5 w-44 bg-[#12131b] border border-[#292c3d] rounded-xl shadow-2xl py-1 z-30 animate-fade-in">
-                    <button
+                    <button type="button"
                       onClick={handleExportCSV}
                       className="w-full flex items-center gap-2 px-3 py-2 text-xs text-[#cfd3e2] hover:text-white hover:bg-[#1a1c27] cursor-pointer"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>Export Metadata (CSV)</span>
                     </button>
-                    <button
+                    <button type="button"
                       onClick={handleCopyIds}
                       className="w-full flex items-center gap-2 px-3 py-2 text-xs text-[#cfd3e2] hover:text-white hover:bg-[#1a1c27] cursor-pointer"
                     >
@@ -422,7 +426,7 @@ export const SearchBar: React.FC = () => {
                 <Camera className="w-4 h-4 text-[#ff8a24]" />
                 <h3 className="text-base font-bold text-white">Visual Similarity Search</h3>
               </div>
-              <button
+              <button type="button"
                 onClick={() => setIsVisualSearchModalOpen(false)}
                 className="text-[#727685] hover:text-white p-1 rounded-lg"
               >
@@ -441,7 +445,7 @@ export const SearchBar: React.FC = () => {
               </span>
               <div className="grid grid-cols-4 gap-2">
                 {allAssets.slice(0, 8).map(sample => (
-                  <button
+                  <button type="button"
                     key={sample.id}
                     onClick={() => {
                       setSearchQuery(sample.title);
@@ -465,7 +469,7 @@ export const SearchBar: React.FC = () => {
             </div>
 
             <div className="border-t border-[#1f212f] pt-3 flex justify-end">
-              <button
+              <button type="button"
                 onClick={() => setIsVisualSearchModalOpen(false)}
                 className="px-4 py-1.5 rounded-xl bg-[#1b1d28] hover:bg-[#232635] text-[#cfd3e2] text-[12px] font-medium transition-colors"
               >

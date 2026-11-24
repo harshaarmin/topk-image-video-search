@@ -13,7 +13,7 @@ import {
   Trash2,
   ArrowRight,
   Clock
-} from 'lucide-react';
+} from '../components/ui/icons';
 import { ActivityType } from '../types';
 
 export const ActivityPage: React.FC = () => {
@@ -61,7 +61,7 @@ export const ActivityPage: React.FC = () => {
   };
 
   return (
-    <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6 space-y-6 text-[13px] bg-[#090a0f] pb-24">
+    <div className="studio-page flex-1 overflow-y-auto px-4 sm:px-6 py-6 space-y-6 text-[13px] bg-[#090a0f] pb-24">
       {/* Header */}
       <div className="flex items-center justify-between border-b border-[#181923] pb-4">
         <div>
@@ -72,7 +72,7 @@ export const ActivityPage: React.FC = () => {
         </div>
 
         {activity.length > 0 && (
-          <button
+          <button type="button"
             onClick={handleClear}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#2b2d39] text-xs text-[#8e929e] hover:text-red-400 hover:border-red-500/30 transition-colors cursor-pointer"
           >
@@ -103,7 +103,7 @@ export const ActivityPage: React.FC = () => {
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-white text-xs">{item.title}</span>
-                    <span className="text-[10.5px] text-[#5e6273] font-mono">
+                    <span className="text-[10px] text-[#5e6273] font-mono">
                       {new Date(item.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </span>
                   </div>
@@ -112,7 +112,7 @@ export const ActivityPage: React.FC = () => {
               </div>
 
               {item.metadata?.query && (
-                <button
+                <button type="button"
                   onClick={() => handleRerun(item)}
                   className="px-2.5 py-1 rounded-xl bg-[#161822] hover:bg-[#202230] border border-[#262835] text-[11px] text-[#9ea3b5] hover:text-white flex items-center gap-1 transition-colors cursor-pointer shrink-0"
                 >

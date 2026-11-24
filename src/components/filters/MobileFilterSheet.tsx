@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, ChevronDown, ChevronUp } from 'lucide-react';
+import { X, ChevronDown, ChevronUp } from '../ui/icons';
 import { useLibrary } from '../../context/LibraryContext';
 import { DominantColor, Orientation } from '../../types';
 
@@ -45,15 +45,16 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
         <div className="px-4 py-3 border-b border-[#181920] flex items-center justify-between">
           <h2 className="font-semibold text-white text-[14px]">Filters</h2>
           <div className="flex items-center gap-3">
-            <button
+            <button type="button"
               onClick={resetAllFilters}
               className="text-xs text-[#717684] hover:text-white"
             >
               Reset all
             </button>
-            <button
+            <button type="button"
               onClick={onClose}
               className="p-1.5 rounded-full bg-[#181922] text-[#8e929e] hover:text-white"
+              aria-label="Close filters"
             >
               <X className="w-4 h-4" />
             </button>
@@ -91,7 +92,7 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
             <div className="font-medium text-white mb-2 text-xs">Orientation</div>
             <div className="flex items-center gap-1 bg-[#131418] p-1 rounded-lg border border-[#20222a]">
               {(['any', 'landscape', 'portrait'] as Orientation[]).map(ori => (
-                <button
+                <button type="button"
                   key={ori}
                   onClick={() => setFilter('orientation', ori)}
                   className={`flex-1 py-1.5 text-center text-xs rounded-md capitalize font-medium ${
@@ -113,7 +114,7 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
               {colors.map(c => {
                 const isSelected = activeFilters.dominantColor === c.name;
                 return (
-                  <button
+                  <button type="button"
                     key={c.name}
                     onClick={() => setFilter('dominantColor', isSelected ? null : c.name)}
                     className={`w-7 h-7 rounded-md ${c.bgClass} ${
@@ -128,7 +129,7 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
 
         {/* Footer Button */}
         <div className="p-4 border-t border-[#181920] bg-[#0c0d10]">
-          <button
+          <button type="button"
             onClick={onClose}
             className="w-full py-2.5 rounded-xl bg-white text-black font-semibold text-xs shadow-xs"
           >

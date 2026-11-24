@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useLibrary } from '../../context/LibraryContext';
 import { useToast } from '../../context/ToastContext';
-import { X, Download, Heart, FolderPlus, Tag, Calendar, Layers, Check, Copy, Sparkles } from 'lucide-react';
+import { X, Download, Heart, FolderPlus, Tag, Calendar, Layers, Check, Copy, Sparkles } from '../ui/icons';
 
 export const AssetDetailModal: React.FC = () => {
   const {
@@ -63,7 +63,7 @@ export const AssetDetailModal: React.FC = () => {
         onClick={e => e.stopPropagation()}
       >
         {/* Close Button */}
-        <button
+        <button type="button"
           onClick={() => setPreviewAsset(null)}
           className="absolute top-4 right-4 z-20 p-2 rounded-xl bg-[#181923]/90 hover:bg-[#252837] text-[#8e93a4] hover:text-white transition-colors cursor-pointer border border-[#2b2e3e]"
           title="Close modal (Esc)"
@@ -90,9 +90,9 @@ export const AssetDetailModal: React.FC = () => {
             {/* Asset Identifier & Match Score */}
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <button
+                <button type="button"
                   onClick={handleCopyId}
-                  className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#181a24] border border-[#2a2d3d] text-[10.5px] font-mono text-[#9ea3b5] hover:text-white transition-colors cursor-pointer"
+                  className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#181a24] border border-[#2a2d3d] text-[10px] font-mono text-[#9ea3b5] hover:text-white transition-colors cursor-pointer"
                   title="Click to copy Asset ID"
                 >
                   {isCopied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
@@ -144,7 +144,7 @@ export const AssetDetailModal: React.FC = () => {
             {/* Tags */}
             {previewAsset.tags && previewAsset.tags.length > 0 && (
               <div>
-                <span className="text-[10.5px] uppercase font-semibold text-[#666b7d] tracking-wider block mb-2">
+                <span className="text-[10px] uppercase font-semibold text-[#666b7d] tracking-wider block mb-2">
                   Semantic Attributes
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -163,16 +163,16 @@ export const AssetDetailModal: React.FC = () => {
 
           {/* Modal Actions */}
           <div className="pt-6 border-t border-[#1e202d] space-y-2 mt-6">
-            <button
+            <button type="button"
               onClick={handleDownload}
-              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-black font-semibold text-[12.5px] hover:bg-neutral-200 transition-all cursor-pointer shadow-xs active:scale-98"
+              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-black font-semibold text-[12px] hover:bg-neutral-200 transition-all cursor-pointer shadow-xs active:scale-98"
             >
               <Download className="w-4 h-4" />
               <span>Download Image</span>
             </button>
 
             <div className="grid grid-cols-2 gap-2">
-              <button
+              <button type="button"
                 onClick={handleToggleFavorite}
                 className={`flex items-center justify-center gap-2 px-3 py-2 rounded-xl border text-[12px] font-medium transition-colors cursor-pointer ${
                   previewAsset.isFavourite
@@ -184,7 +184,7 @@ export const AssetDetailModal: React.FC = () => {
                 <span>{previewAsset.isFavourite ? 'Favorited' : 'Favorite'}</span>
               </button>
 
-              <button
+              <button type="button"
                 onClick={() => {
                   toggleSelectAsset(previewAsset.id);
                   showToast(isSelected ? 'Deselected asset' : 'Selected asset', 'info');

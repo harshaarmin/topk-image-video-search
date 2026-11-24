@@ -2,7 +2,7 @@ import React from 'react';
 import { useLibrary } from '../../context/LibraryContext';
 import { useToast } from '../../context/ToastContext';
 import { AssetCard } from './AssetCard';
-import { Eye, Download, Heart, Check, Sparkles, RotateCcw, Image as ImageIcon } from 'lucide-react';
+import { Eye, Download, Heart, Check, Sparkles, RotateCcw, Image as ImageIcon } from '../ui/icons';
 
 export const ImageGrid: React.FC = () => {
   const {
@@ -46,11 +46,11 @@ export const ImageGrid: React.FC = () => {
           <ImageIcon className="w-7 h-7" />
         </div>
         <h3 className="text-base font-bold text-white mb-1.5">No matching visual assets found</h3>
-        <p className="text-[12.5px] text-[#7d8294] leading-relaxed mb-6">
+        <p className="text-[12px] text-[#7d8294] leading-relaxed mb-6">
           We couldn't find any images matching your current search terms and filter criteria. Try adjusting your query or resetting filters.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-2.5">
-          <button
+          <button type="button"
             onClick={() => {
               resetAllFilters();
               setSearchQuery('');
@@ -60,7 +60,7 @@ export const ImageGrid: React.FC = () => {
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset All Filters</span>
           </button>
-          <button
+          <button type="button"
             onClick={() => setSearchQuery('minimalist architecture')}
             className="px-3.5 py-2 rounded-xl bg-[#14151e] border border-[#252837] hover:border-[#383c50] text-[#c2c5d3] text-[12px] transition-colors cursor-pointer"
           >
@@ -74,7 +74,7 @@ export const ImageGrid: React.FC = () => {
   // List View Mode
   if (viewMode === 'list') {
     return (
-      <div className="bg-[#101116] border border-[#1d1f2a] rounded-2xl overflow-hidden text-[12.5px] mb-24 shadow-sm">
+      <div className="bg-[#101116] border border-[#1d1f2a] rounded-2xl overflow-hidden text-[12px] mb-24 shadow-sm">
         {/* Mobile List View (< md) */}
         <div className="md:hidden divide-y divide-[#171822]">
           {displayAssets.map(asset => {
@@ -116,7 +116,7 @@ export const ImageGrid: React.FC = () => {
                 {/* Info Column */}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <p className="font-semibold text-white truncate text-[12.5px]">{asset.fileName}</p>
+                    <p className="font-semibold text-white truncate text-[12px]">{asset.fileName}</p>
                     {isAiSearchActive && asset.relevanceScore !== undefined && (
                       <span className="font-mono font-bold text-[#ff8a24] text-[10px] px-1.5 py-0.5 rounded bg-[#ff5500]/15 shrink-0 border border-[#ff5500]/30">
                         {asset.relevanceScore}%
@@ -124,7 +124,7 @@ export const ImageGrid: React.FC = () => {
                     )}
                   </div>
                   <p className="text-[11px] text-[#717688] truncate mt-0.5">{asset.title}</p>
-                  <div className="flex items-center gap-1.5 mt-1 text-[10.5px] text-[#696e80]">
+                  <div className="flex items-center gap-1.5 mt-1 text-[10px] text-[#696e80]">
                     <span className="px-1.5 py-0.2 rounded bg-[#161822] text-[#9ea3b4] font-medium border border-[#232635]">
                       {asset.category}
                     </span>
@@ -135,7 +135,7 @@ export const ImageGrid: React.FC = () => {
 
                 {/* Actions */}
                 <div className="flex items-center gap-1 text-[#727686] shrink-0">
-                  <button
+                  <button type="button"
                     onClick={e => {
                       e.stopPropagation();
                       toggleFavourite(asset.id);
@@ -151,7 +151,7 @@ export const ImageGrid: React.FC = () => {
                   >
                     <Heart className={`w-4 h-4 ${asset.isFavourite ? 'fill-current' : ''}`} />
                   </button>
-                  <button
+                  <button type="button"
                     onClick={e => {
                       e.stopPropagation();
                       downloadSingleAsset(asset);
@@ -218,14 +218,14 @@ export const ImageGrid: React.FC = () => {
                         className="w-10 h-10 object-cover rounded-lg bg-black/40 shrink-0 border border-[#222432]"
                       />
                       <div className="truncate min-w-0">
-                        <p className="font-semibold text-white truncate text-[12.5px]">{asset.fileName}</p>
-                        <p className="text-[10.5px] text-[#696d7d] truncate">{asset.title}</p>
+                        <p className="font-semibold text-white truncate text-[12px]">{asset.fileName}</p>
+                        <p className="text-[10px] text-[#696d7d] truncate">{asset.title}</p>
                       </div>
                     </div>
 
                     <div className="col-span-2 text-[#9ea3b4] font-medium truncate">{asset.category}</div>
 
-                    <div className="col-span-2 text-[#717686] font-mono text-[11.5px] truncate">
+                    <div className="col-span-2 text-[#717686] font-mono text-[12px] truncate">
                       {asset.resolution} · {asset.fileFormat.toUpperCase()}
                     </div>
 
@@ -240,7 +240,7 @@ export const ImageGrid: React.FC = () => {
                     </div>
 
                     <div className="col-span-2 flex items-center justify-end gap-2 text-[#727686]">
-                      <button
+                      <button type="button"
                         onClick={e => {
                           e.stopPropagation();
                           toggleFavourite(asset.id);
@@ -256,7 +256,7 @@ export const ImageGrid: React.FC = () => {
                       >
                         <Heart className={`w-3.5 h-3.5 ${asset.isFavourite ? 'fill-current' : ''}`} />
                       </button>
-                      <button
+                      <button type="button"
                         onClick={e => {
                           e.stopPropagation();
                           downloadSingleAsset(asset);
@@ -267,7 +267,7 @@ export const ImageGrid: React.FC = () => {
                       >
                         <Download className="w-3.5 h-3.5" />
                       </button>
-                      <button
+                      <button type="button"
                         onClick={e => {
                           e.stopPropagation();
                           setPreviewAsset(asset);

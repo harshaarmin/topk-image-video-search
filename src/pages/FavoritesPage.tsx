@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useLibrary } from '../context/LibraryContext';
 import { useToast } from '../context/ToastContext';
 import { AssetCard } from '../components/gallery/AssetCard';
-import { Heart, Download, FileSpreadsheet, ArrowLeft, CheckCircle2, Layers } from 'lucide-react';
+import { Heart, Download, FileSpreadsheet, ArrowLeft, CheckCircle2, Layers } from '../components/ui/icons';
 
 export const FavoritesPage: React.FC = () => {
   const {
@@ -28,7 +28,7 @@ export const FavoritesPage: React.FC = () => {
   };
 
   return (
-    <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6 space-y-6 text-[13px] bg-[#090a0f] pb-24">
+    <div className="studio-page flex-1 overflow-y-auto px-4 sm:px-6 py-6 space-y-6 text-[13px] bg-[#090a0f] pb-24">
       {/* Breadcrumb & Navigation */}
       <div>
         <div className="flex items-center gap-2 text-[11px] text-[#6e7280] mb-2">
@@ -67,7 +67,7 @@ export const FavoritesPage: React.FC = () => {
                   <span className="text-[#686c78] text-[11px]">Selected</span>
                 </div>
 
-                <button
+                <button type="button"
                   onClick={handleDownloadZip}
                   className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white text-black font-semibold hover:bg-neutral-200 transition-colors cursor-pointer text-xs shadow-xs active:scale-95"
                 >
@@ -75,7 +75,7 @@ export const FavoritesPage: React.FC = () => {
                   <span>Download ZIP</span>
                 </button>
 
-                <button
+                <button type="button"
                   onClick={handleExportCSV}
                   className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#161722] border border-[#262838] text-[#d4d6e0] hover:text-white hover:bg-[#1c1d28] transition-colors cursor-pointer text-xs"
                 >
@@ -83,7 +83,7 @@ export const FavoritesPage: React.FC = () => {
                   <span>Export CSV</span>
                 </button>
 
-                <button
+                <button type="button"
                   onClick={clearSelection}
                   className="text-xs text-[#8a8e9d] hover:text-white underline cursor-pointer"
                 >

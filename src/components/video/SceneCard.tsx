@@ -1,5 +1,5 @@
 import React from 'react';
-import { Play, Check } from 'lucide-react';
+import { Play, Check } from '../ui/icons';
 import { VideoScene } from '../../types/video';
 
 interface SceneCardProps {
@@ -70,7 +70,7 @@ export const SceneCard: React.FC<SceneCardProps> = ({
 
           {/* Match Score */}
           {scene.relevanceScore !== undefined && (
-            <div className="px-2 py-0.5 rounded-md bg-[#131419]/90 backdrop-blur-xs border border-[#2b2d39] text-[10.5px] font-bold text-white shadow-sm">
+            <div className="px-2 py-0.5 rounded-md bg-[#131419]/90 backdrop-blur-xs border border-[#2b2d39] text-[10px] font-bold text-white shadow-sm">
               {scene.relevanceScore}%
             </div>
           )}
@@ -78,7 +78,7 @@ export const SceneCard: React.FC<SceneCardProps> = ({
 
         {/* Bottom Time Stamp Pill - Only when match score present */}
         {scene.relevanceScore !== undefined && (
-          <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/80 backdrop-blur-md text-[10.5px] font-mono font-medium text-[#FF8A24]">
+          <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/80 backdrop-blur-md text-[10px] font-mono font-medium text-[#FF8A24]">
             {scene.startTimeFormatted} – {scene.endTimeFormatted}
           </div>
         )}

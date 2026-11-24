@@ -9,7 +9,7 @@ import {
   RotateCcw,
   RotateCw,
   Sparkles
-} from 'lucide-react';
+} from '../ui/icons';
 
 interface VideoPlayerProps {
   videoUrl: string;
@@ -231,7 +231,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
         <div className="flex items-center justify-between text-white text-xs gap-3">
           {/* Left Controls */}
           <div className="flex items-center gap-2 sm:gap-3">
-            <button
+            <button type="button"
               onClick={togglePlay}
               className="p-1.5 rounded-xl hover:bg-white/10 text-white cursor-pointer transition-colors"
               title={isPlaying ? 'Pause (Space)' : 'Play (Space)'}
@@ -240,14 +240,14 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             </button>
 
             {/* Skip 5s Back & Forward */}
-            <button
+            <button type="button"
               onClick={() => skipSeconds(-5)}
               className="p-1.5 rounded-xl hover:bg-white/10 text-[#c2c5d3] hover:text-white cursor-pointer transition-colors"
               title="Skip -5 seconds (Left Arrow)"
             >
               <RotateCcw className="w-4 h-4" />
             </button>
-            <button
+            <button type="button"
               onClick={() => skipSeconds(5)}
               className="p-1.5 rounded-xl hover:bg-white/10 text-[#c2c5d3] hover:text-white cursor-pointer transition-colors"
               title="Skip +5 seconds (Right Arrow)"
@@ -256,13 +256,13 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             </button>
 
             {/* Time Stamp */}
-            <span className="font-mono text-[11.5px] text-[#cfd2de] shrink-0 font-medium">
+            <span className="font-mono text-[12px] text-[#cfd2de] shrink-0 font-medium">
               {formatTime(currentTime)} / {formatTime(duration)}
             </span>
 
             {/* Volume Control */}
             <div className="hidden sm:flex items-center gap-1.5">
-              <button
+              <button type="button"
                 onClick={toggleMute}
                 className="p-1.5 rounded-xl hover:bg-white/10 text-white cursor-pointer transition-colors"
                 title={isMuted ? 'Unmute (M)' : 'Mute (M)'}
@@ -286,7 +286,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             {/* Playback Speed */}
             <div className="hidden sm:flex items-center bg-black/60 border border-white/15 rounded-xl p-0.5 text-[11px]">
               {[1, 1.25, 1.5, 2].map((rate) => (
-                <button
+                <button type="button"
                   key={rate}
                   onClick={() => handleRateChange(rate)}
                   className={`px-2 py-0.5 rounded-lg transition-colors cursor-pointer ${
@@ -299,7 +299,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             </div>
 
             {/* Fullscreen Button */}
-            <button
+            <button type="button"
               onClick={toggleFullscreen}
               className="p-1.5 rounded-xl hover:bg-white/10 text-white cursor-pointer transition-colors"
               title={isFullscreen ? 'Exit Fullscreen (F)' : 'Fullscreen (F)'}

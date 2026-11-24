@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useLibrary } from '../context/LibraryContext';
 import { useToast } from '../context/ToastContext';
 import { assetRepository } from '../services/repositories/AssetRepository';
-import { Folder, Plus, Trash2, ArrowUpRight, Image as ImageIcon } from 'lucide-react';
+import { Folder, Plus, Trash2, ArrowUpRight, Image as ImageIcon } from '../components/ui/icons';
 import { Link } from 'react-router-dom';
 
 export const CollectionsPage: React.FC = () => {
@@ -32,7 +32,7 @@ export const CollectionsPage: React.FC = () => {
   };
 
   return (
-    <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6 space-y-6 text-[13px] bg-[#090a0f] pb-24">
+    <div className="studio-page flex-1 overflow-y-auto px-4 sm:px-6 py-6 space-y-6 text-[13px] bg-[#090a0f] pb-24">
       {/* Header */}
       <div className="flex items-center justify-between border-b border-[#181923] pb-4">
         <div>
@@ -42,7 +42,7 @@ export const CollectionsPage: React.FC = () => {
           </p>
         </div>
 
-        <button
+        <button type="button"
           onClick={() => setIsCreating(true)}
           className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-black font-semibold text-xs hover:bg-neutral-200 transition-colors shadow-xs cursor-pointer active:scale-95"
         >
@@ -122,7 +122,7 @@ export const CollectionsPage: React.FC = () => {
                   </div>
                 )}
 
-                <div className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-lg bg-black/80 backdrop-blur-md text-[10.5px] font-semibold text-white border border-white/10">
+                <div className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-lg bg-black/80 backdrop-blur-md text-[10px] font-semibold text-white border border-white/10">
                   {count} {count === 1 ? 'asset' : 'assets'}
                 </div>
               </div>
@@ -130,7 +130,7 @@ export const CollectionsPage: React.FC = () => {
               <div className="p-4 flex flex-col justify-between flex-1">
                 <div>
                   <div className="flex items-center justify-between">
-                    <h3 className="font-semibold text-white text-[13.5px] group-hover:text-[#ff8a24] transition-colors truncate">
+                    <h3 className="font-semibold text-white text-[14px] group-hover:text-[#ff8a24] transition-colors truncate">
                       {col.name}
                     </h3>
                     <ArrowUpRight className="w-3.5 h-3.5 text-[#5e6372] group-hover:text-white group-hover:translate-x-0.5 transition-all" />
@@ -142,7 +142,7 @@ export const CollectionsPage: React.FC = () => {
 
                 <div className="pt-3 mt-3 border-t border-[#181a24] flex items-center justify-between text-[11px] text-[#606473]">
                   <span>Updated {new Date(col.updatedAt).toLocaleDateString()}</span>
-                  <button
+                  <button type="button"
                     onClick={e => handleDelete(col.id, col.name, e)}
                     className="p-1.5 text-[#606473] hover:text-red-400 rounded-lg hover:bg-red-500/10 transition-colors"
                     title="Delete collection"

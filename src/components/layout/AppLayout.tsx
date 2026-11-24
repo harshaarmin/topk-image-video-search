@@ -13,7 +13,7 @@ import { AssetDetailModal } from '../gallery/AssetDetailModal';
 import { UploadModal } from '../upload/UploadModal';
 import { useLibrary } from '../../context/LibraryContext';
 import { useVideoLibrary } from '../../context/VideoLibraryContext';
-import { X, Sparkles } from 'lucide-react';
+import { X, Sparkles } from '../ui/icons';
 
 export const AppLayout: React.FC = () => {
   const location = useLocation();
@@ -51,7 +51,7 @@ export const AppLayout: React.FC = () => {
   const isMobileAiOpen = isVideoRoute ? isMobileVideoAskAIOpen : isMobileAskAIOpen;
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-[#0b0c0e] text-[#ededed]">
+    <div className="app-shell fresh-design flex h-screen w-screen overflow-hidden bg-[#0b0c0e] text-[#ededed]">
       {/* Permanent Desktop Left Sidebar (>= 1180px) */}
       <div className="hidden xl:block shrink-0 h-full">
         <Sidebar />
@@ -90,7 +90,7 @@ export const AppLayout: React.FC = () => {
 
       {/* Floating Ask AI Button for Mobile (< 768px) */}
       {!isMobileAiOpen && (
-        <button
+        <button type="button"
           onClick={() => {
             if (isVideoRoute) {
               setIsMobileVideoAskAIOpen(true);
@@ -108,7 +108,7 @@ export const AppLayout: React.FC = () => {
 
       {/* Floating Ask AI Button for Tablet & Desktop (>= 768px when panel is closed) */}
       {!isCurrentAiOpen && (
-        <button
+        <button type="button"
           onClick={toggleCurrentAi}
           className="hidden md:flex fixed bottom-6 right-6 z-40 items-center gap-3 px-5 py-3.5 rounded-full bg-[#FF5500] hover:bg-[#ff6a1a] text-white font-bold text-[14px] shadow-[0_0_28px_rgba(255,85,0,0.45)] hover:shadow-[0_0_40px_rgba(255,85,0,0.65)] hover:scale-105 active:scale-95 transition-all cursor-pointer group"
           title="Open Ask AI Retrieval"

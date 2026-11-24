@@ -1,5 +1,5 @@
 import React from 'react';
-import { Download, FolderPlus, Link as LinkIcon, X } from 'lucide-react';
+import { Download, FolderPlus, Link as LinkIcon, X } from '../ui/icons';
 import { useVideoLibrary } from '../../context/VideoLibraryContext';
 import { useToast } from '../../context/ToastContext';
 
@@ -28,7 +28,7 @@ export const VideoSelectionToolbar: React.FC = () => {
       </div>
 
       <div className="flex items-center gap-2">
-        <button
+        <button type="button"
           onClick={downloadSelectedVideosZip}
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-black font-semibold hover:bg-neutral-200 transition-all cursor-pointer shadow-xs active:scale-95"
           title="Download selected videos ZIP"
@@ -37,7 +37,7 @@ export const VideoSelectionToolbar: React.FC = () => {
           <span>Download</span>
         </button>
 
-        <button
+        <button type="button"
           onClick={handleAddToCollection}
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1d1f2a] border border-[#2d3040] text-[#d0d3de] hover:text-white hover:border-[#ff5500]/50 transition-all cursor-pointer"
           title="Add to Collection"
@@ -46,7 +46,7 @@ export const VideoSelectionToolbar: React.FC = () => {
           <span>Add to Collection</span>
         </button>
 
-        <button
+        <button type="button"
           onClick={copySelectedVideoLinks}
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1d1f2a] border border-[#2d3040] text-[#d0d3de] hover:text-white hover:border-[#ff5500]/50 transition-all cursor-pointer"
           title="Copy Links"
@@ -55,7 +55,7 @@ export const VideoSelectionToolbar: React.FC = () => {
           <span>Copy Links</span>
         </button>
 
-        <button
+        <button type="button"
           onClick={clearVideoSelection}
           className="p-1.5 text-[#727685] hover:text-white rounded-lg hover:bg-[#20222e] transition-colors cursor-pointer ml-1"
           title="Clear selection"

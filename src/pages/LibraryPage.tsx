@@ -4,7 +4,7 @@ import { ImageGrid } from '../components/gallery/ImageGrid';
 
 export const LibraryPage: React.FC = () => {
   return (
-    <div className="flex-1 px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6">
+    <div className="library-page library-page--images content-canvas flex-1 px-4 sm:px-6 py-5 sm:py-7 space-y-5 sm:space-y-7">
       <SearchBar />
       <ImageGrid />
     </div>
