@@ -138,7 +138,7 @@ export const SearchBar: React.FC = () => {
       {/* Main Search Input Form */}
       <div className="relative">
         <form onSubmit={handleSearchSubmit} className="relative w-full">
-          <div className="relative flex items-center w-full bg-[#101117] border border-[#252837] hover:border-[#383c50] focus-within:border-[#3e4256] focus-within:bg-[#12141c] focus-within:ring-1 focus-within:ring-[#3e4256]/40 rounded-2xl p-1 shadow-lg transition-all">
+          <div className="relative flex items-center w-full bg-[#101117] border border-[#252837] hover:border-[#383c50] focus-within:border-[#3e4256] focus-within:bg-[#12141c] focus-within:shadow-[0_0_0_1px_rgba(62,66,86,0.55),0_4px_18px_rgba(0,0,0,0.22)] rounded-2xl p-1 shadow-lg transition-all">
             <div className="pl-3.5 pr-2.5 text-[#6f7486]">
               <Search className="w-4 h-4 text-[#8e93a6]" />
             </div>

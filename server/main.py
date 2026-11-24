@@ -24,7 +24,6 @@ from server.topk_service import (
     IMAGE_COLLECTION,
     SCENE_COLLECTION
 )
-from server.embeddings import generate_semantic_embedding
 from server.query_parser import extract_image_query_attributes, parse_video_query, asset_matches_color
 
 # Load seed data
@@ -142,7 +141,7 @@ async def search_images(req: ImageSearchRequest):
 
     parsed = extract_image_query_attributes(clean_text)
 
-    target_category = (
+    parsed_category = (
         filters.get("category")
         or parsed.get("detectedCategory")
         or (parsed.get("interpreted", {}).get("category"))
@@ -168,14 +167,13 @@ async def search_images(req: ImageSearchRequest):
         else parsed.get("detectedOrientation")
     )
 
+    is_ai = bool(req.isAI)
     should_exclude_people = bool(
         filters.get("excludePeople")
-        or parsed.get("excludePeople")
+        or (not is_ai and (parsed.get("excludePeople")
         or "studio" in clean_text.lower()
-        or "isolated" in clean_text.lower()
+        or "isolated" in clean_text.lower()))
     )
-
-    is_ai = bool(req.isAI)
 
     # 1. MODE A: METADATA SEARCH / CATEGORY FILTER (isAI == False)
     if not is_ai:
@@ -187,7 +185,7 @@ async def search_images(req: ImageSearchRequest):
                 continue
 
             # Exact filters
-            if target_category and asset.get("category", "").lower() != target_category.lower():
+            if parsed_category and asset.get("category", "").lower() != parsed_category.lower():
                 continue
             if target_color and not asset_matches_color(asset, target_color):
                 continue
@@ -217,8 +215,8 @@ async def search_images(req: ImageSearchRequest):
 
         if clean_text:
             explanation = f"Found {match_count} image{'s' if match_count != 1 else ''} matching '{clean_text}' in metadata."
-        elif target_category:
-            explanation = f"Showing {match_count} images in {target_category}."
+        elif parsed_category:
+            explanation = f"Showing {match_count} images in {parsed_category}."
         else:
             explanation = f"{total_in_db} assets in library."
 
@@ -235,27 +233,41 @@ async def search_images(req: ImageSearchRequest):
 
     # 2. MODE B: ASK AI MULTIMODAL SEARCH (isAI == True)
     # Uses genuine TopK Cloud semantic neural vector search via official Python SDK
+    # Parser output is explanatory for AI mode. Only explicit filters constrain
+    # semantic retrieval; inferred keywords must not turn it into hard matching.
+    # AI image retrieval is driven by the actual TopK image embedding. Parser
+    # attributes are explanatory only; inferred catalog labels must not hide or
+    # admit images whose local file content disagrees with those labels.
+    ai_category = filters.get("category")
+    ai_topk_filters = {
+        "dominant_color": filters.get("dominantColor"),
+        "background": filters.get("background"),
+        "orientation": filters.get("orientation") if filters.get("orientation") != "any" else None,
+        "has_people": False if should_exclude_people else None,
+    }
     topk_hits = search_topk_images(
         query_text=clean_text,
-        category=target_category,
+        category=ai_category,
+        filters=ai_topk_filters,
         limit=30
     )
     topk_score_map = {h["id"]: h["score"] for h in topk_hits}
+    best_topk_score = max(topk_score_map.values(), default=0.0)
 
     scored_assets = []
     for asset in STORED_ASSETS:
         aid = asset.get("id")
 
         # Category filter
-        if target_category and asset.get("category", "").lower() != target_category.lower():
+        if ai_category and asset.get("category", "").lower() != ai_category.lower():
             continue
         if should_exclude_people and asset.get("hasPeople"):
             continue
 
         if aid in topk_score_map:
             score = topk_score_map[aid]
-            # Calibrated mapping from TopK semantic_similarity score (1.6 to 3.5 -> 72% to 98.5%)
-            score_pct = round(min(98.5, max(72.0, (score - 1.6) / (3.5 - 1.6) * 26 + 72.0)), 1)
+            # TopK semantic_similarity is a native 0..1 similarity score.
+            score_pct = round((score / best_topk_score) * 100.0, 1) if best_topk_score else None
             scored_assets.append({
                 **asset,
                 "relevanceScore": score_pct,
@@ -270,8 +282,11 @@ async def search_images(req: ImageSearchRequest):
     match_count = len(scored_assets)
     total_in_db = len(STORED_ASSETS)
 
+    topk_ready = get_topk_status()["status"] == "ready"
     if match_count > 0:
         explanation = f"I found {match_count} image{'s' if match_count > 1 else ''} matching your query using TopK Cloud vector similarity."
+    elif not topk_ready:
+        explanation = "AI search is unavailable because TopK Cloud is not configured or connected. Add TOPK_API_KEY and TOPK_REGION, then restart the backend."
     else:
         explanation = f"No images matched your query '{clean_text}' in TopK Cloud. Try describing different visual elements or style."
 
@@ -280,7 +295,7 @@ async def search_images(req: ImageSearchRequest):
         "totalMatches": match_count,
         "totalIndexed": total_in_db,
         "searchTimeMs": max(elapsed_ms, 24),
-        "engine": "TopK Cloud Vector Engine (topk.io)",
+        "engine": "TopK Cloud semantic index" if get_topk_status()["status"] == "ready" else "TopK Cloud unavailable",
         "sdk": "topk-sdk (Python)",
         "interpretedAttributes": parsed.get("interpreted"),
         "queryExplanation": explanation
@@ -641,9 +656,6 @@ async def search_videos(req: VideoSearchRequest):
     if not query_tokens:
         query_tokens = raw_tokens
 
-    # Generate query embedding vector
-    query_vector = generate_semantic_embedding(clean_text)
-
     # Search TopK Cloud collection via official Python SDK
     # If scoped to current video, passes video_id to TopK Cloud filter
     topk_scenes = search_topk_scenes(
@@ -652,6 +664,7 @@ async def search_videos(req: VideoSearchRequest):
         limit=30
     )
     topk_scene_map = {s["id"]: s["score"] for s in topk_scenes}
+    best_scene_score = max(topk_scene_map.values(), default=0.0)
 
     scored_videos = []
     total_scenes_matched_count = 0
@@ -664,8 +677,8 @@ async def search_videos(req: VideoSearchRequest):
             sid = scn.get("id")
             if sid in topk_scene_map:
                 raw_score = topk_scene_map[sid]
-                # Calibrated mapping for TopK semantic_similarity on scenes (2.0 to 3.8 -> 75% to 98.5%)
-                score_pct = round(min(98.5, max(75.0, (raw_score - 2.0) / (3.8 - 2.0) * 23.5 + 75.0)), 1)
+                # TopK semantic_similarity is a native 0..1 similarity score.
+                score_pct = round((raw_score / best_scene_score) * 100.0, 1) if best_scene_score else None
                 matched_scenes_list.append({
                     **scn,
                     "relevanceScore": score_pct

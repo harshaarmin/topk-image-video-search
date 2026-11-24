@@ -38,6 +38,12 @@
     outline: none;
     box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--brand-orange);
   }
+
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
 }
 
 /* Custom modern subtle scrollbars */

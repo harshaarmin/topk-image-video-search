@@ -5,7 +5,6 @@ import {
   assetMatchesCategory
 } from './queryParser';
 import { calculateRelevance, normalizeRelevanceScore } from './relevanceScoring';
-import { DEMO_SCENARIOS } from './demoQueries';
 import { DEMO_CONFIG } from '../../data/demoConfig';
 
 export interface SearchProvider {
@@ -82,7 +81,20 @@ export class TopKHybridSearchProvider implements SearchProvider {
       // Backend not running or offline: seamless zero-downtime fallback
     }
 
-    // Fallback to client-side deterministic search engine
+    // AI retrieval must not silently fall back to hardcoded demo scenarios.
+    if (isAI) {
+      return {
+        assets: [],
+        totalMatches: 0,
+        totalIndexed: allAssets.length,
+        searchTimeMs: 0,
+        interpretedAttributes: undefined,
+        queryExplanation: 'AI search is unavailable because the TopK service did not respond. No local fallback was used.',
+        suggestedRefinements: []
+      };
+    }
+
+    // Metadata search can remain usable locally when the API is unavailable.
     return this.fallbackProvider.search(query, allAssets);
   }
 }
@@ -103,56 +115,14 @@ export class DemoSearchProvider implements SearchProvider {
 
     // 1. Natural Language / AI Search branch
     if (isAI && rawText) {
-      const lowerText = rawText.toLowerCase().trim();
-
-      // Check for matching predefined demo scenario
-      let matchedScenario = undefined;
-      if (
-        (lowerText.includes('sneaker') || lowerText.includes('shoe')) &&
-        (lowerText.includes('white background') || lowerText.includes('red') || lowerText.includes('studio'))
-      ) {
-        matchedScenario = DEMO_SCENARIOS.sneakers;
-      } else if (
-        lowerText.includes('jacket') ||
-        (lowerText.includes('apparel') && lowerText.includes('black'))
-      ) {
-        matchedScenario = DEMO_SCENARIOS.jackets;
-      } else if (
-        lowerText.includes('handbag') ||
-        lowerText.includes('leather bag') ||
-        (lowerText.includes('accessories') && lowerText.includes('bag'))
-      ) {
-        matchedScenario = DEMO_SCENARIOS.handbags;
-      } else if (
-        lowerText.includes('portrait') ||
-        lowerText.includes('window light') ||
-        lowerText.includes('face')
-      ) {
-        matchedScenario = DEMO_SCENARIOS.portraits;
-      } else if (
-        lowerText.includes('architecture') ||
-        lowerText.includes('coastal') ||
-        lowerText.includes('building')
-      ) {
-        matchedScenario = DEMO_SCENARIOS.architecture;
-      }
-
-      if (matchedScenario) {
-        interpretedAttributes = matchedScenario.interpreted;
-        queryExplanation = matchedScenario.explanation;
-        suggestedRefinements = matchedScenario.refinements;
-        appliedFilters = {
-          ...matchedScenario.filters,
-          ...appliedFilters // user explicit overrides
-        };
-      } else {
-        // Dynamic AI query parsing
-        interpretedAttributes = parsed.interpreted;
-        appliedFilters = {
-          ...parsed.filters,
-          ...appliedFilters
-        };
-        suggestedRefinements = [
+      // Dynamic parsing is for UI interpretation only; live AI retrieval is
+      // performed by the FastAPI TopK endpoint.
+      interpretedAttributes = parsed.interpreted;
+      appliedFilters = {
+        ...parsed.filters,
+        ...appliedFilters
+      };
+      suggestedRefinements = [
           {
             id: 'ref-landscape',
             label: 'Only landscape images',
@@ -174,8 +144,7 @@ export class DemoSearchProvider implements SearchProvider {
             apply: { addedDate: 'last_30_days' },
             aiPrompt: 'Added in the last 30 days'
           }
-        ];
-      }
+      ];
     } else if (rawText) {
       // Traditional Search with rawText: provide interpreted attributes for UI reflection
       if (parsed.detectedCategory || parsed.detectedColor || parsed.detectedBackground) {

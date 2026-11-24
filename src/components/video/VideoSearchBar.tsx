@@ -21,7 +21,6 @@ export const VideoSearchBar: React.FC = () => {
     aiSearchState,
     isAISearchActive,
     clearAISearch,
-    setIsAiPanelOpen,
     activeFilters,
     setFilter,
     resetAllFilters,
@@ -42,14 +41,6 @@ export const VideoSearchBar: React.FC = () => {
   const handleMetadataSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     executeMetadataSearch(metadataQuery);
-  };
-
-  const handleOpenAskAI = () => {
-    setIsAiPanelOpen(true);
-    const aiInput = document.querySelector('textarea[name="ai-prompt"]') as HTMLTextAreaElement | null;
-    if (aiInput) {
-      aiInput.focus();
-    }
   };
 
   const currentDurationLabel =
@@ -116,9 +107,9 @@ export const VideoSearchBar: React.FC = () => {
       {/* 3.2 Main Search and Action Area: Distinct Metadata Search vs Ask AI */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
         {/* Mode A: Primary Metadata Search ("Find a video") */}
-        <div className="lg:col-span-8">
+        <div className="lg:col-span-12">
           <form onSubmit={handleMetadataSubmit} className="relative w-full">
-            <div className="relative flex items-center w-full bg-[#101117] border border-[#252837] hover:border-[#383c50] focus-within:border-[#3e4256] focus-within:bg-[#12141c] focus-within:ring-1 focus-within:ring-[#3e4256]/40 rounded-2xl p-1 shadow-lg transition-all">
+            <div className="relative flex items-center w-full bg-[#101117] border border-[#252837] hover:border-[#383c50] focus-within:border-[#3e4256] focus-within:bg-[#12141c] focus-within:shadow-[0_0_0_1px_rgba(62,66,86,0.55),0_4px_18px_rgba(0,0,0,0.22)] rounded-2xl p-1 shadow-lg transition-all">
               <div className="pl-3.5 pr-2.5 text-[#6f7486]">
                 <Search className="w-4 h-4 text-[#8e93a6]" />
               </div>
@@ -148,28 +139,6 @@ export const VideoSearchBar: React.FC = () => {
           </form>
         </div>
 
-        {/* Mode B: Distinct Ask AI Action Button ("Ask AI to find a moment") */}
-        <div className="lg:col-span-4">
-          <button
-            type="button"
-            onClick={handleOpenAskAI}
-            className="w-full h-full min-h-[46px] px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#17141f] via-[#1a1523] to-[#1e1526] border border-[#ff5500]/30 hover:border-[#ff5500]/60 text-white flex items-center justify-between shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_0_24px_rgba(255,85,0,0.22)] transition-all cursor-pointer group"
-            title="Open Ask AI to search moments across videos"
-          >
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-7 h-7 rounded-lg bg-[#ff5500]/15 border border-[#ff5500]/30 flex items-center justify-center text-[#ff8a24] shrink-0 group-hover:scale-110 transition-transform">
-                <Sparkles className="w-3.5 h-3.5" />
-              </div>
-              <div className="text-left truncate">
-                <p className="text-[12px] font-bold text-white tracking-tight">Ask AI to find a moment</p>
-                <p className="text-[10px] text-[#8e93a6] truncate">Natural language scene discovery</p>
-              </div>
-            </div>
-            <span className="text-[11px] font-semibold text-[#ff8a24] group-hover:translate-x-0.5 transition-transform shrink-0">
-              Ask AI →
-            </span>
-          </button>
-        </div>
       </div>
 
       {/* 3.4 Dedicated AI Search Results Banner (Shows when AI search actually occurred) */}

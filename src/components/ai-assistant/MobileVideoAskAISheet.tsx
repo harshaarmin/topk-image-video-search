@@ -297,7 +297,7 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
         {/* Input Bar */}
         <div className="p-3 border-t border-[#181920] bg-[#0c0d10] relative z-10">
           <form onSubmit={handleSend} className="relative">
-            <div className="flex items-center w-full bg-[#14151a] border border-[#242733] focus-within:border-[#3e4256] focus-within:bg-[#12141c] focus-within:ring-1 focus-within:ring-[#3e4256]/40 rounded-xl pr-2 transition-all">
+            <div className="flex items-center w-full bg-[#14151a] border border-[#242733] focus-within:border-[#3e4256] focus-within:bg-[#12141c] focus-within:shadow-[0_0_0_1px_rgba(62,66,86,0.55),0_4px_18px_rgba(0,0,0,0.22)] rounded-xl pr-2 transition-all">
               <input
                 type="text"
                 value={inputPrompt}

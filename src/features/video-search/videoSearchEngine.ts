@@ -248,7 +248,20 @@ export class TopKVideoSearchProvider implements VideoSearchProvider {
         }
       }
     } catch (e) {
-      console.warn('[VideoSearchProvider] Remote TopK Cloud server unavailable, using local deterministic engine:', e);
+      console.warn('[VideoSearchProvider] Remote TopK Cloud server unavailable:', e);
+    }
+    if (query.isAI) {
+      return {
+        videos: [],
+        totalMatches: 0,
+        totalScenesMatched: 0,
+        totalIndexed: SEED_VIDEOS.length,
+        searchTimeMs: 0,
+        engine: 'TopK Cloud unavailable',
+        interpretedAttributes: parseVideoQuery(query.rawText || '').attributes,
+        queryExplanation: 'AI scene search is unavailable because the TopK service did not respond. No local fallback was used.',
+        suggestedRefinements: []
+      };
     }
     return this.fallbackProvider.search(query);
   }
