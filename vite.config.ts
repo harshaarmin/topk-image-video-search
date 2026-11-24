@@ -7,6 +7,9 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+const VITE_PORT = parseInt(process.env.VITE_PORT || '3000', 10);
+const BACKEND_PORT = process.env.BACKEND_PORT || '3001';
+
 export default defineConfig({
   plugins: [
     react(),
@@ -18,11 +21,11 @@ export default defineConfig({
     },
   },
   server: {
-    port: 3000,
+    port: VITE_PORT,
     open: false,
     proxy: {
       '/api': {
-        target: 'http://localhost:3001',
+        target: `http://localhost:${BACKEND_PORT}`,
         changeOrigin: true,
       },
     },
