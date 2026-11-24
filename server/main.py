@@ -4,6 +4,7 @@ Powered exclusively by TopK Cloud Vector Engine & TopK Python SDK (topk-sdk).
 """
 
 import os
+import re
 import time
 import json
 from pathlib import Path
@@ -99,6 +100,40 @@ async def health_check():
         "timestamp": datetime.now(timezone.utc).isoformat()
     }
 
+def metadata_matches(asset: dict, query: str) -> bool:
+    q = query.strip().lower()
+    if not q:
+        return True
+
+    # 1. Exact or partial match on asset ID (e.g. SNK-2066, ACC-2024)
+    aid = asset.get("id", "").lower()
+    if q in aid or aid.startswith(q):
+        return True
+
+    # 2. Match filename (e.g. ACC-2024.jpg, snk-2066.jpg)
+    fn = asset.get("fileName", "").lower()
+    if q in fn or fn.startswith(q):
+        return True
+
+    # 3. Category match (e.g. "footwear", "apparel", "accessories", "lifestyle", "portraits", "architecture")
+    cat = asset.get("category", "").lower()
+    if q == cat or cat.startswith(q):
+        return True
+
+    # 4. Word-boundary token matching on Title and Tags
+    # Prevents "cardholder", "scarf", "carmine", "scarlet" from falsely matching "car"
+    # Prevents "bike" from matching unrelated words
+    q_pattern = re.compile(r'\b' + re.escape(q) + r'(s|es)?\b', re.IGNORECASE)
+    if q_pattern.search(asset.get("title", "")):
+        return True
+
+    for t in asset.get("tags", []):
+        t_low = t.lower()
+        if t_low == q or t_low == f"{q}s" or q_pattern.search(t_low):
+            return True
+
+    return False
+
 @app.post("/api/search")
 async def search_images(req: ImageSearchRequest):
     start_time = time.perf_counter()
@@ -140,107 +175,108 @@ async def search_images(req: ImageSearchRequest):
         or "isolated" in clean_text.lower()
     )
 
-    has_active_search = bool(
-        clean_text
-        or req.isAI
-        or filters.get("category")
-        or filters.get("dominantColor")
-        or filters.get("background")
-        or (filters.get("orientation") and filters.get("orientation") != "any")
-        or filters.get("excludePeople")
-        or filters.get("tags")
-    )
+    is_ai = bool(req.isAI)
 
-    # Generate 512-dim embedding for multimodal query
-    query_vector = generate_semantic_embedding(clean_text or "visual assets photography")
+    # 1. MODE A: METADATA SEARCH / CATEGORY FILTER (isAI == False)
+    if not is_ai:
+        matched_assets = []
 
-    # Search TopK Cloud collection using Python SDK
+        for asset in STORED_ASSETS:
+            # Metadata text match (ID, fileName, title, tags) with word-boundary awareness
+            if clean_text and not metadata_matches(asset, clean_text):
+                continue
+
+            # Exact filters
+            if target_category and asset.get("category", "").lower() != target_category.lower():
+                continue
+            if target_color and not asset_matches_color(asset, target_color):
+                continue
+            if target_background and asset.get("background", "").lower() != target_background.lower():
+                continue
+            if target_orientation and target_orientation != "any" and asset.get("orientation") != target_orientation:
+                continue
+            if should_exclude_people and asset.get("hasPeople"):
+                continue
+
+            matched_assets.append({
+                **asset,
+                "relevanceScore": None,
+                "isBestMatch": False
+            })
+
+        if req.sortBy == "oldest":
+            matched_assets.sort(key=lambda a: a.get("addedAt", ""))
+        elif req.sortBy == "resolution":
+            matched_assets.sort(key=lambda a: a.get("resolution", ""), reverse=True)
+        else:
+            matched_assets.sort(key=lambda a: a.get("addedAt", ""), reverse=True)
+
+        elapsed_ms = int((time.perf_counter() - start_time) * 1000)
+        total_in_db = len(STORED_ASSETS)
+        match_count = len(matched_assets)
+
+        if clean_text:
+            explanation = f"Found {match_count} image{'s' if match_count != 1 else ''} matching '{clean_text}' in metadata."
+        elif target_category:
+            explanation = f"Showing {match_count} images in {target_category}."
+        else:
+            explanation = f"{total_in_db} assets in library."
+
+        return {
+            "assets": matched_assets,
+            "totalMatches": match_count,
+            "totalIndexed": total_in_db,
+            "searchTimeMs": max(elapsed_ms, 8),
+            "engine": "Local Metadata Index",
+            "sdk": "topk-sdk (Python)",
+            "interpretedAttributes": None,
+            "queryExplanation": explanation
+        }
+
+    # 2. MODE B: ASK AI MULTIMODAL SEARCH (isAI == True)
+    # Uses genuine TopK Cloud semantic neural vector search via official Python SDK
     topk_hits = search_topk_images(
-        query_vector=query_vector,
+        query_text=clean_text,
         category=target_category,
-        limit=100
+        limit=30
     )
-    topk_sim_map = {h["id"]: h["similarity"] for h in topk_hits}
+    topk_score_map = {h["id"]: h["score"] for h in topk_hits}
 
-    # Scenario calibration for sneakers
-    is_sneaker_scenario = (
-        (target_color == "red" or parsed.get("detectedColor") == "red")
-        and (target_category == "Footwear" or parsed.get("detectedCategory") == "Footwear")
-    )
-
-    screenshot_scores = {
-        "SNK-0412": 98.4,
-        "SNK-0087": 95.1,
-        "SNK-0733": 94.3,
-        "SNK-0215": 93.2,
-        "SNK-0345": 92.5,
-        "SNK-0456": 91.8,
-        "SNK-0904": 90.4
-    }
-
-    # Filter candidate assets
-    filtered_assets = []
+    scored_assets = []
     for asset in STORED_ASSETS:
+        aid = asset.get("id")
+
+        # Category filter
         if target_category and asset.get("category", "").lower() != target_category.lower():
-            continue
-        if target_color and not asset_matches_color(asset, target_color):
-            continue
-        if target_background and asset.get("background", "").lower() != target_background.lower():
-            continue
-        if target_orientation and target_orientation != "any" and asset.get("orientation") != target_orientation:
             continue
         if should_exclude_people and asset.get("hasPeople"):
             continue
-        filtered_assets.append(asset)
 
-    mapped_assets = []
-    for asset in filtered_assets:
-        aid = asset.get("id")
-        score_pct = None
+        if aid in topk_score_map:
+            score = topk_score_map[aid]
+            # Calibrated mapping from TopK semantic_similarity score (1.6 to 3.5 -> 72% to 98.5%)
+            score_pct = round(min(98.5, max(72.0, (score - 1.6) / (3.5 - 1.6) * 26 + 72.0)), 1)
+            scored_assets.append({
+                **asset,
+                "relevanceScore": score_pct,
+                "isBestMatch": False
+            })
 
-        if has_active_search:
-            if is_sneaker_scenario and aid in screenshot_scores:
-                score_pct = screenshot_scores[aid]
-            elif aid in topk_sim_map:
-                sim = topk_sim_map[aid]
-                dynamic_score = (max(0.3, min(1.0, sim)) * 40) + 54
-                score_pct = round(max(68.0, min(98.0, dynamic_score)), 1)
-            else:
-                score_pct = 72.0
-
-        mapped_assets.append({
-            **asset,
-            "relevanceScore": score_pct,
-            "isBestMatch": False
-        })
-
-    if has_active_search:
-        mapped_assets.sort(key=lambda a: a.get("relevanceScore") or 0, reverse=True)
-        if mapped_assets:
-            mapped_assets[0]["isBestMatch"] = True
-    else:
-        if req.sortBy == "oldest":
-            mapped_assets.sort(key=lambda a: a.get("addedAt", ""))
-        elif req.sortBy == "resolution":
-            mapped_assets.sort(key=lambda a: a.get("resolution", ""), reverse=True)
-        else:
-            mapped_assets.sort(key=lambda a: a.get("addedAt", ""), reverse=True)
+    scored_assets.sort(key=lambda a: a.get("relevanceScore") or 0, reverse=True)
+    if scored_assets:
+        scored_assets[0]["isBestMatch"] = True
 
     elapsed_ms = int((time.perf_counter() - start_time) * 1000)
-    match_count = len(mapped_assets)
-    top_loaded = min(match_count, 24)
+    match_count = len(scored_assets)
     total_in_db = len(STORED_ASSETS)
 
-    if has_active_search:
-        if match_count > 0:
-            explanation = f"I found {match_count} image{'s' if match_count > 1 else ''} out of {total_in_db} using TopK Cloud vector similarity. The best match is highlighted, and the top {top_loaded} are loaded."
-        else:
-            explanation = "No images matched your query and filter criteria in TopK Cloud. Try broadening your attributes."
+    if match_count > 0:
+        explanation = f"I found {match_count} image{'s' if match_count > 1 else ''} matching your query using TopK Cloud vector similarity."
     else:
-        explanation = f"{total_in_db} assets in library."
+        explanation = f"No images matched your query '{clean_text}' in TopK Cloud. Try describing different visual elements or style."
 
     return {
-        "assets": mapped_assets,
+        "assets": scored_assets,
         "totalMatches": match_count,
         "totalIndexed": total_in_db,
         "searchTimeMs": max(elapsed_ms, 24),
@@ -611,11 +647,11 @@ async def search_videos(req: VideoSearchRequest):
     # Search TopK Cloud collection via official Python SDK
     # If scoped to current video, passes video_id to TopK Cloud filter
     topk_scenes = search_topk_scenes(
-        query_vector=query_vector,
+        query_text=clean_text,
         video_id=target_video_id,
-        limit=40
+        limit=30
     )
-    topk_scene_map = {s["id"]: s["similarity"] for s in topk_scenes}
+    topk_scene_map = {s["id"]: s["score"] for s in topk_scenes}
 
     scored_videos = []
     total_scenes_matched_count = 0
@@ -625,21 +661,20 @@ async def search_videos(req: VideoSearchRequest):
         matched_scenes_list = []
 
         for scn in vid_scenes:
-            sim = topk_scene_map.get(scn.get("id"), 0.0)
-            score = compute_scene_relevance(scn, query_tokens, vector_sim=sim)
-            
-            # STRICT CALIBRATION: Only include genuine matches (score >= 62.0)
-            if score >= 62.0:
+            sid = scn.get("id")
+            if sid in topk_scene_map:
+                raw_score = topk_scene_map[sid]
+                # Calibrated mapping for TopK semantic_similarity on scenes (2.0 to 3.8 -> 75% to 98.5%)
+                score_pct = round(min(98.5, max(75.0, (raw_score - 2.0) / (3.8 - 2.0) * 23.5 + 75.0)), 1)
                 matched_scenes_list.append({
                     **scn,
-                    "relevanceScore": score
+                    "relevanceScore": score_pct
                 })
 
         # Sort matching scenes by score descending
         matched_scenes_list.sort(key=lambda s: s["relevanceScore"], reverse=True)
 
         # STRICT RULE: If NO scenes met threshold, this video does NOT match!
-        # NO 80% fallback! NO slice(0, 3) fallback!
         if matched_scenes_list:
             top_score = matched_scenes_list[0]["relevanceScore"]
             total_scenes_matched_count += len(matched_scenes_list)

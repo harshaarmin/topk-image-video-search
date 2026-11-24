@@ -118,7 +118,7 @@ export const VideoSearchBar: React.FC = () => {
         {/* Mode A: Primary Metadata Search ("Find a video") */}
         <div className="lg:col-span-8">
           <form onSubmit={handleMetadataSubmit} className="relative w-full">
-            <div className="relative flex items-center w-full bg-[#101117] border border-[#252837] hover:border-[#383c50] focus-within:border-[#ff5500]/70 rounded-2xl p-1 shadow-[0_4px_24px_rgba(0,0,0,0.4)] focus-within:shadow-[0_0_24px_rgba(255,85,0,0.14)] transition-all">
+            <div className="relative flex items-center w-full bg-[#101117] border border-[#252837] hover:border-[#383c50] focus-within:border-[#3e4256] focus-within:bg-[#12141c] focus-within:ring-1 focus-within:ring-[#3e4256]/40 rounded-2xl p-1 shadow-lg transition-all">
               <div className="pl-3.5 pr-2.5 text-[#6f7486]">
                 <Search className="w-4 h-4 text-[#8e93a6]" />
               </div>

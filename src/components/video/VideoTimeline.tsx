@@ -101,43 +101,37 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
     : [];
 
   return (
-    <div className="w-full pt-1 pb-1 select-none space-y-2">
-      {/* Active Scene Bar: Neutral when no AI query, highlights AI match when active */}
-      <div className="flex items-center justify-between text-xs px-1">
-        <div className="flex items-center gap-2 min-w-0">
-          {activeScene ? (
-            <button
-              type="button"
-              onClick={() => onSeek(activeScene.startSeconds)}
-              className="flex items-center gap-2 px-3 py-1 rounded-xl bg-[#141620] border border-[#2b2f42] text-[11.5px] font-semibold text-white shadow-xs cursor-pointer hover:border-[#ff5500]/60 transition-all truncate"
-            >
-              <span className={`w-2 h-2 rounded-full ${matchedSceneIds.includes(activeScene.id) ? 'bg-[#ff5500] shadow-[0_0_8px_#ff5500] animate-pulse' : 'bg-[#555a6d]'}`} />
-              <span className={matchedSceneIds.includes(activeScene.id) ? 'text-[#ff8a24]' : 'text-[#8e93a8]'}>
-                Scene {activeScene.sceneNumber}
-              </span>
-              <span className="text-[#555a6d]">·</span>
-              <span className="text-[#cfd3e2] truncate max-w-[200px] sm:max-w-xs">{activeScene.title}</span>
-              {hasActiveQuery && matchedSceneIds.includes(activeScene.id) && (
+    <div className="w-full pt-1 pb-1 select-none space-y-1.5">
+      {/* Top Moment Match Info: Rendered ONLY when an AI Moment Query is active */}
+      {hasActiveQuery && matchedScenes.length > 0 && (
+        <div className="flex items-center justify-between text-xs px-1">
+          <div className="flex items-center gap-2 min-w-0">
+            {activeScene && matchedSceneIds.includes(activeScene.id) && (
+              <button
+                type="button"
+                onClick={() => onSeek(activeScene.startSeconds)}
+                className="flex items-center gap-2 px-3 py-1 rounded-xl bg-[#141620] border border-[#ff5500]/40 text-[11.5px] font-semibold text-white shadow-xs cursor-pointer hover:border-[#ff5500] transition-all truncate"
+              >
+                <span className="w-2 h-2 rounded-full bg-[#ff5500] shadow-[0_0_8px_#ff5500] animate-pulse" />
+                <span className="text-[#ff8a24]">
+                  Scene {activeScene.sceneNumber}
+                </span>
+                <span className="text-[#555a6d]">·</span>
+                <span className="text-[#cfd3e2] truncate max-w-[200px] sm:max-w-xs">{activeScene.title}</span>
                 <span className="text-[#ff8a24] font-mono text-[10.5px]">
                   ({activeScene.startTimeFormatted} – {activeScene.endTimeFormatted})
                 </span>
-              )}
-            </button>
-          ) : (
-            <span className="text-[11.5px] text-[#717688]">Playback Timeline</span>
-          )}
-        </div>
+              </button>
+            )}
+          </div>
 
-        <div className="flex items-center gap-2 text-[11px] text-[#717688] shrink-0 font-medium">
-          {hasActiveQuery && matchedScenes.length > 0 ? (
+          <div className="flex items-center gap-2 text-[11px] shrink-0 font-medium">
             <span className="px-2 py-0.5 rounded-md bg-[#ff5500]/15 text-[#ff8a24] font-semibold border border-[#ff5500]/30 font-mono">
               {matchedScenes.length} matched moment{matchedScenes.length > 1 ? 's' : ''}
             </span>
-          ) : (
-            <span>{scenes.length} indexed scenes</span>
-          )}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Main Interactive Timeline Scrubber */}
       <div className="flex items-center gap-3">
@@ -146,7 +140,7 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
           {formatTime(currentTime)}
         </span>
 
-        {/* Slender Track Area */}
+        {/* Clean Slender Track Area */}
         <div
           ref={timelineRef}
           onClick={handleTimelineClick}
@@ -182,19 +176,6 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
                   />
                 );
               })}
-
-            {/* Scene Boundary Ticks */}
-            {scenes.map((scene) => {
-              const boundaryPct = (scene.startSeconds / durationSec) * 100;
-              if (boundaryPct <= 0 || boundaryPct >= 100) return null;
-              return (
-                <div
-                  key={`boundary-${scene.id}`}
-                  style={{ left: `${boundaryPct}%` }}
-                  className="absolute top-0 bottom-0 w-[1px] bg-white/15 pointer-events-none z-10"
-                />
-              );
-            })}
           </div>
 
           {/* AI Result Markers (ONLY visible when AI query is active) */}

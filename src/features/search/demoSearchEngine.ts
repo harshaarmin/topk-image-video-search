@@ -263,12 +263,12 @@ export class DemoSearchProvider implements SearchProvider {
       // In traditional search: match any remaining specific content keywords (e.g. "nike", "retro", "runner")
       if (!isAI && parsed.contentKeywords.length > 0) {
         for (const kw of parsed.contentKeywords) {
-          const kwRegex = new RegExp(`\\b${kw}`, 'i');
+          const kwRegex = new RegExp(`\\b${kw}(s|es)?\\b`, 'i');
           const inTitle = kwRegex.test(asset.title);
           const inTags = asset.tags.some(t => kwRegex.test(t));
           const inStyle = asset.style.some(s => kwRegex.test(s));
-          const inId = asset.id.toLowerCase().includes(kw);
-          const inFileName = asset.fileName.toLowerCase().includes(kw);
+          const inId = asset.id.toLowerCase() === kw.toLowerCase() || asset.id.toLowerCase().startsWith(kw.toLowerCase());
+          const inFileName = asset.fileName.toLowerCase().startsWith(kw.toLowerCase());
 
           if (!inTitle && !inTags && !inStyle && !inId && !inFileName) {
             return false;
@@ -280,67 +280,58 @@ export class DemoSearchProvider implements SearchProvider {
     });
 
     // 3. Relevance Scoring & Sorting
-    const isSneakerScenario =
-      (targetColor === 'red' || (parsed.detectedColor === 'red')) &&
-      (targetCategory === 'Footwear' || (parsed.detectedCategory === 'Footwear'));
+    if (!isAI) {
+      // MODE A: Metadata & Keyword Search (NO match percentages / scores)
+      let sortedAssets = [...filtered];
+      if (query.sortBy === 'newest') {
+        sortedAssets.sort((a, b) => new Date(b.addedAt).getTime() - new Date(a.addedAt).getTime());
+      } else if (query.sortBy === 'oldest') {
+        sortedAssets.sort((a, b) => new Date(a.addedAt).getTime() - new Date(b.addedAt).getTime());
+      } else if (query.sortBy === 'resolution') {
+        sortedAssets.sort((a, b) => b.resolution.localeCompare(a.resolution));
+      } else {
+        // Default sort: newest
+        sortedAssets.sort((a, b) => new Date(b.addedAt).getTime() - new Date(a.addedAt).getTime());
+      }
 
-    const scored = filtered.map(asset => {
-      const rawScore = calculateRelevance(asset, rawText, appliedFilters, interpretedAttributes);
-      return { asset, rawScore };
-    });
+      const resultAssets = sortedAssets.map(asset => ({
+        ...asset,
+        relevanceScore: undefined,
+        isBestMatch: false
+      }));
 
-    // Sort order
-    if (query.sortBy === 'newest') {
-      scored.sort((a, b) => new Date(b.asset.addedAt).getTime() - new Date(a.asset.addedAt).getTime());
-    } else if (query.sortBy === 'oldest') {
-      scored.sort((a, b) => new Date(a.asset.addedAt).getTime() - new Date(b.asset.addedAt).getTime());
-    } else if (query.sortBy === 'resolution') {
-      scored.sort((a, b) => b.asset.resolution.localeCompare(a.asset.resolution));
-    } else {
-      // Relevance sort (default)
-      scored.sort((a, b) => {
-        // Preferred ranking for red sneakers on white background
-        if (isSneakerScenario) {
-          const redSneakerOrder = [
-            'SNK-0412', 'SNK-0087', 'SNK-0733', 'SNK-0215',
-            'SNK-0345', 'SNK-0456', 'SNK-0904'
-          ];
-          const indexA = redSneakerOrder.indexOf(a.asset.id);
-          const indexB = redSneakerOrder.indexOf(b.asset.id);
-          if (indexA !== -1 && indexB !== -1) return indexA - indexB;
-          if (indexA !== -1) return -1;
-          if (indexB !== -1) return 1;
-        }
-        if (b.rawScore !== a.rawScore) {
-          return b.rawScore - a.rawScore;
-        }
-        return a.asset.id.localeCompare(b.asset.id); // Deterministic tie-breaker
-      });
-    }
-
-    const hasActiveSearch = Boolean(
-      rawText ||
-      isAI ||
-      targetCategory ||
-      targetColor ||
-      (targetOrientation && targetOrientation !== 'any') ||
-      (appliedFilters.tags && appliedFilters.tags.length > 0)
-    );
-
-    // Attach normalized scores & best match indicator
-    const resultAssets = scored.map((item, index) => {
-      const pct = normalizeRelevanceScore(
-        item.rawScore,
-        index,
-        scored.length,
-        isSneakerScenario,
-        item.asset.id
-      );
+      const elapsed = Math.round(performance.now() - startTime) || 8;
+      const explanation = rawText
+        ? `Found ${resultAssets.length} image${resultAssets.length !== 1 ? 's' : ''} matching "${rawText}".`
+        : `${resultAssets.length} assets in library.`;
 
       return {
+        assets: resultAssets,
+        totalMatches: resultAssets.length,
+        totalIndexed: DEMO_CONFIG.simulatedTotalIndexedAssets,
+        searchTimeMs: elapsed,
+        interpretedAttributes: undefined,
+        queryExplanation: explanation,
+        suggestedRefinements: []
+      };
+    }
+
+    // MODE B: AI Multimodal Vector Search (Genuine relevance scoring)
+    const scored = filtered
+      .map(asset => {
+        const rawScore = calculateRelevance(asset, rawText, appliedFilters, interpretedAttributes);
+        return { asset, rawScore };
+      })
+      .filter(item => item.rawScore > 25); // Only assets with genuine match
+
+    scored.sort((a, b) => b.rawScore - a.rawScore);
+
+    const resultAssets = scored.map((item, index) => {
+      const pct = Math.min(98.8, Math.max(70.0, Math.round((item.rawScore * 0.75 + 42) * 10) / 10));
+      return {
         ...item.asset,
-        relevanceScore: hasActiveSearch ? pct : undefined,
-        isBestMatch: hasActiveSearch && index === 0 && (isAI || item.rawScore > 30)
+        relevanceScore: pct,
+        isBestMatch: index === 0
       };
     });
 
@@ -348,7 +339,7 @@ export class DemoSearchProvider implements SearchProvider {
 
     if (!queryExplanation) {
       if (resultAssets.length > 0) {
-        queryExplanation = `Found ${resultAssets.length} matching image${resultAssets.length > 1 ? 's' : ''} in your library. Ranked by visual relevance.`;
+        queryExplanation = `Found ${resultAssets.length} matching image${resultAssets.length > 1 ? 's' : ''} using visual concept similarity.`;
       } else {
         queryExplanation = 'No images matched your query and filter criteria. Try broadening your attributes.';
       }

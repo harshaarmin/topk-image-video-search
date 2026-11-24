@@ -12,7 +12,8 @@ export const AssetDetailModal: React.FC = () => {
     collections,
     addSelectedToCollection,
     toggleSelectAsset,
-    selectedAssetIds
+    selectedAssetIds,
+    isAiSearchActive
   } = useLibrary();
 
   const { showToast } = useToast();
@@ -98,7 +99,7 @@ export const AssetDetailModal: React.FC = () => {
                   <span>{previewAsset.id}</span>
                 </button>
 
-                {previewAsset.relevanceScore !== undefined && (
+                {isAiSearchActive && previewAsset.relevanceScore !== undefined && (
                   <span className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#ff5500]/15 border border-[#ff5500]/30 text-[#ff8a24] text-[11px] font-mono font-bold">
                     <Sparkles className="w-3 h-3" />
                     <span>{previewAsset.relevanceScore}% MATCH</span>

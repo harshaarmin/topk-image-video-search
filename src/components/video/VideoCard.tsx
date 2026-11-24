@@ -107,8 +107,12 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
 
         {/* Bottom Media Bar Overlay: Duration in bottom-right corner + Scene count */}
         <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between pointer-events-none z-10 text-[11px]">
-          <div className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md text-[#b0b5c7] font-medium border border-white/10">
-            <Film className="w-3 h-3 text-[#ff8a24]" />
+          <div className={`flex items-center gap-1 px-2 py-0.5 rounded-md backdrop-blur-md font-medium border ${
+            showAiMatch
+              ? 'bg-[#ff5500]/15 text-[#ff8a24] border-[#ff5500]/30'
+              : 'bg-black/75 text-[#9ea3b5] border-white/10'
+          }`}>
+            <Film className={`w-3 h-3 ${showAiMatch ? 'text-[#ff8a24]' : 'text-[#727688]'}`} />
             <span>
               {showAiMatch
                 ? `${matchedScenesCount} matched moment${matchedScenesCount !== 1 ? 's' : ''}`

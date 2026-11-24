@@ -29,6 +29,7 @@ interface LibraryContextType {
   executeTraditionalSearch: (queryText?: string) => Promise<void>;
   executeAISearch: (promptText: string) => Promise<void>;
   applyRefinement: (refinement: RefinementOption) => Promise<void>;
+  isAiSearchActive: boolean;
 
   // AI Assistant State
   aiMessages: AIMessage[];
@@ -89,6 +90,7 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   // Search state - clean on start
   const [searchQuery, setSearchQuery] = useState('');
+  const [isAiSearchActive, setIsAiSearchActive] = useState(false);
   const [activeFilters, setActiveFilters] = useState<SearchFilters>({
     category: null,
     dominantColor: null,
@@ -158,6 +160,7 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
       setDisplayAssets(res.assets);
       setMatchCount(res.totalMatches);
       setQueryTimeMs(res.searchTimeMs);
+      setIsAiSearchActive(false);
     } catch (err) {
       console.error('Failed to load library:', err);
     } finally {
@@ -203,6 +206,7 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
         setDisplayAssets(res.assets);
         setMatchCount(res.totalMatches);
         setQueryTimeMs(res.searchTimeMs);
+        setIsAiSearchActive(false);
 
         if (q.trim()) {
           await assetRepository.logActivity({
@@ -284,6 +288,7 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
         setDisplayAssets(res.assets);
         setMatchCount(res.totalMatches);
         setQueryTimeMs(res.searchTimeMs);
+        setIsAiSearchActive(true);
 
         const assistantMsg: AIMessage = {
           id: `msg-a-${Date.now()}`,
@@ -344,6 +349,7 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
         setDisplayAssets(res.assets);
         setMatchCount(res.totalMatches);
         setQueryTimeMs(res.searchTimeMs);
+        setIsAiSearchActive(true);
 
         const assistantMsg: AIMessage = {
           id: `msg-a-${Date.now()}`,
@@ -397,6 +403,7 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
         setDisplayAssets(res.assets);
         setMatchCount(res.totalMatches);
         setQueryTimeMs(res.searchTimeMs);
+        setIsAiSearchActive(false);
       } finally {
         setIsLoading(false);
       }
@@ -428,6 +435,7 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
         setDisplayAssets(res.assets);
         setMatchCount(res.totalMatches);
         setQueryTimeMs(res.searchTimeMs);
+        setIsAiSearchActive(false);
       } finally {
         setIsLoading(false);
       }
@@ -464,6 +472,7 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
       setDisplayAssets(res.assets);
       setMatchCount(res.totalMatches);
       setQueryTimeMs(res.searchTimeMs);
+      setIsAiSearchActive(false);
     } finally {
       setIsLoading(false);
     }
@@ -671,6 +680,7 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
     setAiMessages([]);
     setCurrentInterpretedAttributes(undefined);
     setCurrentRefinements([]);
+    setIsAiSearchActive(false);
     resetAllFilters();
   }, [resetAllFilters]);
 
@@ -694,6 +704,7 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
         executeTraditionalSearch,
         executeAISearch,
         applyRefinement,
+        isAiSearchActive,
         aiMessages,
         isAiPanelOpen,
         setIsAiPanelOpen,

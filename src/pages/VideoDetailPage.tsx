@@ -93,8 +93,18 @@ export const VideoDetailPage: React.FC = () => {
 
   const hasActiveAIQuery = isAIActiveForThisVideo && matchedSceneIds.length > 0;
 
-  // Active tab: Defaults to 'scenes' so users can explore scenes immediately
-  const [activeTab, setActiveTab] = useState<'scenes' | 'details' | 'transcript'>('scenes');
+  // Active tab: Defaults to 'details' (Specifications) when no AI search is active.
+  // When an AI moment search is active, 'matched_scenes' tab is available and active.
+  const [activeTab, setActiveTab] = useState<'details' | 'transcript' | 'matched_scenes'>('details');
+
+  useEffect(() => {
+    if (hasActiveAIQuery) {
+      setActiveTab('matched_scenes');
+      setCarouselIndex(0);
+    } else if (activeTab === 'matched_scenes') {
+      setActiveTab('details');
+    }
+  }, [hasActiveAIQuery]);
 
   // Player state
   const [currentTime, setCurrentTime] = useState(0);
@@ -299,8 +309,12 @@ export const VideoDetailPage: React.FC = () => {
     setTimeout(() => setIsShareCopied(false), 2000);
   };
 
-  const visibleScenes = allScenes.slice(carouselIndex, carouselIndex + 3);
-  const maxCarouselPages = Math.max(1, Math.ceil(allScenes.length / 3));
+  const matchedScenesList = useMemo(() => {
+    return allScenes.filter((s) => matchedSceneIds.includes(s.id));
+  }, [allScenes, matchedSceneIds]);
+
+  const visibleScenes = matchedScenesList.slice(carouselIndex, carouselIndex + 3);
+  const maxCarouselPages = Math.max(1, Math.ceil(matchedScenesList.length / 3));
 
   return (
     <div className="flex-1 flex flex-col min-h-0 bg-[#090a0f] text-[#ededed] overflow-y-auto overflow-x-hidden">
@@ -449,22 +463,24 @@ export const VideoDetailPage: React.FC = () => {
             {/* Tab Controls Bar */}
             <div className="flex items-center justify-between border-b border-[#1a1c26] pb-2">
               <div className="flex items-center gap-4">
-                <button
-                  onClick={() => setActiveTab('scenes')}
-                  className={`pb-2 text-xs font-semibold transition-all cursor-pointer relative ${
-                    activeTab === 'scenes'
-                      ? 'text-[#ff5500]'
-                      : 'text-[#828799] hover:text-white'
-                  }`}
-                >
-                  <span className="flex items-center gap-1.5">
-                    <Layers className="w-3.5 h-3.5" />
-                    <span>Sub-Shot Scenes ({allScenes.length})</span>
-                  </span>
-                  {activeTab === 'scenes' && (
-                    <div className="absolute bottom-[-9px] left-0 right-0 h-0.5 bg-[#ff5500] rounded-full" />
-                  )}
-                </button>
+                {hasActiveAIQuery && (
+                  <button
+                    onClick={() => setActiveTab('matched_scenes')}
+                    className={`pb-2 text-xs font-semibold transition-all cursor-pointer relative ${
+                      activeTab === 'matched_scenes'
+                        ? 'text-[#ff5500]'
+                        : 'text-[#828799] hover:text-white'
+                    }`}
+                  >
+                    <span className="flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-[#ff8a24]" />
+                      <span>AI Matched Scenes ({matchedSceneIds.length})</span>
+                    </span>
+                    {activeTab === 'matched_scenes' && (
+                      <div className="absolute bottom-[-9px] left-0 right-0 h-0.5 bg-[#ff5500] rounded-full" />
+                    )}
+                  </button>
+                )}
 
                 <button
                   onClick={() => setActiveTab('details')}
@@ -494,22 +510,13 @@ export const VideoDetailPage: React.FC = () => {
                   )}
                 </button>
               </div>
-
-              {/* View all scenes button */}
-              <button
-                onClick={() => setIsSceneBrowserOpen(true)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#13141c] border border-[#232635] text-[#cfd3e2] hover:text-white hover:border-[#383d54] text-xs font-medium transition-all cursor-pointer shadow-xs"
-              >
-                <LayoutGrid className="w-3.5 h-3.5 text-[#ff8a24]" />
-                <span>All Scenes ({allScenes.length})</span>
-              </button>
             </div>
 
-            {/* TAB 1: SCENES CAROUSEL & CARDS */}
-            {activeTab === 'scenes' && (
+            {/* TAB 1: AI MATCHED SCENES CAROUSEL & CARDS (Strictly conditional: AI Query only) */}
+            {hasActiveAIQuery && activeTab === 'matched_scenes' && (
               <div className="space-y-4">
                 <div className="flex items-center justify-between text-xs text-[#717688]">
-                  <span>Showing scenes {carouselIndex + 1}–{Math.min(carouselIndex + 3, allScenes.length)} of {allScenes.length}</span>
+                  <span>Showing matched moments {carouselIndex + 1}–{Math.min(carouselIndex + 3, matchedScenesList.length)} of {matchedScenesList.length}</span>
                   <div className="flex items-center gap-1 bg-[#121319] border border-[#212330] rounded-xl p-0.5">
                     <button
                       onClick={() => setCarouselIndex((prev) => Math.max(0, prev - 3))}
@@ -522,10 +529,10 @@ export const VideoDetailPage: React.FC = () => {
                       <ChevronLeft className="w-3.5 h-3.5" />
                     </button>
                     <button
-                      onClick={() => setCarouselIndex((prev) => Math.min(allScenes.length - 3, prev + 3))}
-                      disabled={carouselIndex + 3 >= allScenes.length}
+                      onClick={() => setCarouselIndex((prev) => Math.min(matchedScenesList.length - 3, prev + 3))}
+                      disabled={carouselIndex + 3 >= matchedScenesList.length}
                       className={`p-1 rounded-lg transition-colors cursor-pointer ${
-                        carouselIndex + 3 < allScenes.length ? 'text-white hover:bg-[#1e202c]' : 'text-[#414454] cursor-not-allowed'
+                        carouselIndex + 3 < matchedScenesList.length ? 'text-white hover:bg-[#1e202c]' : 'text-[#414454] cursor-not-allowed'
                       }`}
                       title="Next scenes"
                     >
@@ -852,30 +859,30 @@ export const VideoDetailPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Quick Scene Jump Markers */}
-            <div className="bg-[#101117] border border-[#1f212d] rounded-3xl p-5 text-xs space-y-3 shadow-md">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-white">All Scene Jump Points</span>
-                <span className="text-[#6f7485] text-[11px] font-mono">{allScenes.length} scenes</span>
+            {/* Quick Scene Jump Markers - Only shown when AI search found matches */}
+            {hasActiveAIQuery && matchedScenesList.length > 0 && (
+              <div className="bg-[#101117] border border-[#1f212d] rounded-3xl p-5 text-xs space-y-3 shadow-md">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-white">Matched Moments</span>
+                  <span className="text-[#ff8a24] text-[11px] font-mono">{matchedScenesList.length} matched</span>
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  {matchedScenesList.map((s) => (
+                    <button
+                      key={s.id}
+                      onClick={() => handlePlayScene(s)}
+                      className={`px-2 py-2 rounded-xl border text-[11px] font-mono transition-all text-center cursor-pointer ${
+                        s.id === currentActiveScene?.id
+                          ? 'bg-[#ff5500]/20 border-[#ff5500] text-[#ff8a24] font-bold shadow-xs'
+                          : 'bg-[#221612] border-[#ff5500]/60 text-[#ff8a24] hover:border-[#ff5500]'
+                      }`}
+                    >
+                      Scene {s.sceneNumber}
+                    </button>
+                  ))}
+                </div>
               </div>
-              <div className="grid grid-cols-3 gap-2">
-                {allScenes.map((s, idx) => (
-                  <button
-                    key={s.id}
-                    onClick={() => handlePlayScene(s)}
-                    className={`px-2 py-2 rounded-xl border text-[11px] font-mono transition-all text-center cursor-pointer ${
-                      s.id === currentActiveScene?.id
-                        ? 'bg-[#ff5500]/20 border-[#ff5500] text-[#ff8a24] font-bold shadow-xs'
-                        : matchedSceneIds.includes(s.id)
-                        ? 'bg-[#221612] border-[#ff5500]/60 text-[#ff8a24]'
-                        : 'bg-[#141620] hover:bg-[#1b1e2c] border-[#222432] text-[#8e93a6] hover:text-white'
-                    }`}
-                  >
-                    Scene {idx + 1}
-                  </button>
-                ))}
-              </div>
-            </div>
+            )}
           </div>
         </div>
       </div>

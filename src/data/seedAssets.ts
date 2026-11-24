@@ -772,17 +772,16 @@ export const SEED_ASSETS: Asset[] = [
   {
     "id": "ACC-2024",
     "fileName": "ACC-2024.jpg",
-    "title": "Full-Grain Leather Wallet \u2014 Tan Edition",
+    "title": "Vintage Classic Car — Farmer Boy Edition",
     "imageUrl": "/assets/accessories/ACC-2024.jpg",
     "category": "Accessories",
     "tags": [
-      "wallet",
-      "leather",
-      "cardholder",
-      "pocket",
-      "minimal",
-      "tan",
-      "accessories"
+      "car",
+      "vintage",
+      "classic",
+      "automobile",
+      "vehicle",
+      "antique"
     ],
     "dominantColor": "tan",
     "background": "white",

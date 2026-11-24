@@ -22,7 +22,7 @@ export const VideoGrid: React.FC = () => {
   // Loading Skeletons
   if (isLoading && displayVideos.length === 0) {
     return (
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 pb-20">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-4 pb-20">
         {Array.from({ length: 6 }).map((_, i) => (
           <div key={i} className="flex flex-col bg-[#111218] border border-[#1d1f2b] rounded-2xl overflow-hidden animate-pulse">
             <div className="aspect-video skeleton-shimmer" />
@@ -186,9 +186,9 @@ export const VideoGrid: React.FC = () => {
     );
   }
 
-  // Grid View Mode
+  // Grid View Mode (Auto-reflows when Ask AI panel opens)
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 pb-24">
+    <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-4 pb-24">
       {displayVideos.map((video) => (
         <VideoCard key={video.id} video={video} />
       ))}

@@ -15,7 +15,8 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
     toggleSelectAsset,
     setPreviewAsset,
     downloadSingleAsset,
-    toggleFavourite
+    toggleFavourite,
+    isAiSearchActive
   } = useLibrary();
 
   const { showToast } = useToast();
@@ -77,7 +78,7 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
             <Check className="w-3.5 h-3.5 stroke-[3]" />
           </div>
 
-          {asset.isBestMatch && asset.relevanceScore !== undefined && (
+          {isAiSearchActive && asset.isBestMatch && asset.relevanceScore !== undefined && (
             <span className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#ff5500] text-white text-[9.5px] font-bold tracking-wider uppercase shadow-xs">
               <Sparkles className="w-2.5 h-2.5" />
               <span>BEST MATCH</span>
@@ -85,8 +86,8 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
           )}
         </div>
 
-        {/* Relevance Score Badge */}
-        {asset.relevanceScore !== undefined && (
+        {/* Relevance Score Badge - Only rendered on genuine AI search match */}
+        {isAiSearchActive && asset.relevanceScore !== undefined && (
           <div className="pointer-events-auto px-2 py-0.5 rounded-lg bg-[#0d0e14]/85 backdrop-blur-md border border-[#2b2e3e] text-[11px] font-mono font-semibold text-[#f1f3f8]">
             <span className="text-[#ff8a24]">{asset.relevanceScore}%</span>
           </div>

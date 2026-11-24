@@ -17,8 +17,8 @@ load_dotenv()
 TOPK_API_KEY = os.environ.get("TOPK_API_KEY", "")
 TOPK_REGION = os.environ.get("TOPK_REGION", "aws-us-east-1-elastica")
 
-IMAGE_COLLECTION = "topk_image_assets"
-SCENE_COLLECTION = "topk_video_scenes"
+IMAGE_COLLECTION = "topk_assets_v2"
+SCENE_COLLECTION = "topk_scenes_v2"
 
 client: Client = None
 is_healthy: bool = False
@@ -111,59 +111,54 @@ def init_topk_engine() -> bool:
         is_healthy = False
         return False
 
-def search_topk_images(query_vector: list[float], category: str = None, limit: int = 50) -> list[dict]:
-    if not is_healthy or not client:
+def search_topk_images(query_text: str, category: str = None, limit: int = 50) -> list[dict]:
+    if not is_healthy or not client or not query_text.strip():
         return []
     try:
-        q = (
-            client.collection(IMAGE_COLLECTION)
-            .query(
-                select("title", "category", dist=fn.vector_distance("embedding", query_vector))
-                .sort(field("dist"), asc=True)
-                .limit(limit)
-            )
-        )
+        builder = select("title", "category", score=fn.semantic_similarity("description", query_text))
         if category:
-            q = q.filter(field("category") == category)
+            builder = builder.filter(field("category") == category)
+        builder = builder.sort(field("score"), asc=False).limit(limit)
         
-        results = list(q)
+        results = list(client.collection(IMAGE_COLLECTION).query(builder))
         hits = []
         for row in results:
-            dist = row.get("dist", 0.5)
-            sim = max(0.0, min(1.0, 1.0 - dist))
-            hits.append({
-                "id": row.get("_id"),
-                "similarity": round(sim, 4)
-            })
+            score = float(row.get("score", 0.0))
+            # Calibrated minimum threshold for semantic relevance (filters out off-topic nearest neighbors)
+            if score >= 1.6:
+                hits.append({
+                    "id": row.get("_id"),
+                    "score": round(score, 3)
+                })
         return hits
     except Exception as e:
         print(f"[TopK SDK] search_topk_images query error: {e}")
         return []
 
-def search_topk_scenes(query_vector: list[float], video_id: str = None, limit: int = 30) -> list[dict]:
-    if not is_healthy or not client:
+def search_topk_scenes(query_text: str, video_id: str = None, limit: int = 30) -> list[dict]:
+    if not is_healthy or not client or not query_text.strip():
         return []
     try:
-        q = (
-            client.collection(SCENE_COLLECTION)
-            .query(
-                select("title", "video_id", dist=fn.vector_distance("embedding", query_vector))
-                .sort(field("dist"), asc=True)
-                .limit(limit)
-            )
-        )
+        builder = select("title", "video_id", "scene_number", "start_seconds", "end_seconds", score=fn.semantic_similarity("description", query_text))
         if video_id:
-            q = q.filter(field("video_id") == video_id)
+            builder = builder.filter(field("video_id") == video_id)
+        builder = builder.sort(field("score"), asc=False).limit(limit)
         
-        results = list(q)
+        results = list(client.collection(SCENE_COLLECTION).query(builder))
         hits = []
         for row in results:
-            dist = row.get("dist", 0.5)
-            sim = max(0.0, min(1.0, 1.0 - dist))
-            hits.append({
-                "id": row.get("_id"),
-                "similarity": round(sim, 4)
-            })
+            score = float(row.get("score", 0.0))
+            # Calibrated minimum threshold for scene relevance
+            if score >= 2.0:
+                hits.append({
+                    "id": row.get("_id"),
+                    "videoId": row.get("video_id"),
+                    "sceneNumber": row.get("scene_number"),
+                    "startSeconds": row.get("start_seconds"),
+                    "endSeconds": row.get("end_seconds"),
+                    "title": row.get("title"),
+                    "score": round(score, 3)
+                })
         return hits
     except Exception as e:
         print(f"[TopK SDK] search_topk_scenes query error: {e}")

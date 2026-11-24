@@ -15,7 +15,8 @@ export const ImageGrid: React.FC = () => {
     downloadSingleAsset,
     toggleFavourite,
     resetAllFilters,
-    setSearchQuery
+    setSearchQuery,
+    isAiSearchActive
   } = useLibrary();
 
   const { showToast } = useToast();
@@ -23,7 +24,7 @@ export const ImageGrid: React.FC = () => {
   // Loading Skeletons
   if (isLoading && displayAssets.length === 0) {
     return (
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3.5 pb-20">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(210px,1fr))] gap-3.5 pb-20">
         {Array.from({ length: 12 }).map((_, i) => (
           <div key={i} className="flex flex-col bg-[#111218] border border-[#1d1f2b] rounded-2xl overflow-hidden animate-pulse">
             <div className="aspect-square skeleton-shimmer" />
@@ -133,7 +134,7 @@ export const ImageGrid: React.FC = () => {
                 </div>
 
                 <div className="col-span-1">
-                  {asset.relevanceScore !== undefined ? (
+                  {isAiSearchActive && asset.relevanceScore !== undefined ? (
                     <span className="font-mono font-bold text-[#ff8a24] text-[12px]">
                       {asset.relevanceScore}%
                     </span>
@@ -189,9 +190,9 @@ export const ImageGrid: React.FC = () => {
     );
   }
 
-  // Standard Responsive Grid Mode
+  // Standard Responsive Grid Mode (Auto-reflows when Ask AI panel opens)
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4 pb-24">
+    <div className="grid grid-cols-[repeat(auto-fill,minmax(210px,1fr))] gap-3 sm:gap-4 pb-24">
       {displayAssets.map(asset => (
         <AssetCard key={asset.id} asset={asset} />
       ))}

@@ -55,42 +55,15 @@ export const SearchBar: React.FC = () => {
   const [isMoreMenuOpen, setIsMoreMenuOpen] = useState(false);
   const [isAddFilterOpen, setIsAddFilterOpen] = useState(false);
   const [isVisualSearchModalOpen, setIsVisualSearchModalOpen] = useState(false);
-  const [isSuggestionsOpen, setIsSuggestionsOpen] = useState(false);
 
   const searchContainerRef = useRef<HTMLDivElement>(null);
-
-  // Close menus on outside click
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (searchContainerRef.current && !searchContainerRef.current.contains(e.target as Node)) {
-        setIsSuggestionsOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
 
   const isSearchActive = Boolean(searchQuery.trim() || activeFilterChips.length > 0);
   const currentCatalogSize = allAssets.length > 0 ? allAssets.length : totalIndexed;
 
-  const examplePrompts = [
-    { label: 'Minimalist Architecture', query: 'minimalist modern architecture with dramatic lighting' },
-    { label: 'Cyberpunk Portrait', query: 'cyberpunk neon portrait in urban night' },
-    { label: 'Leather Accessories', query: 'vintage brown leather accessories flatlay' },
-    { label: 'Studio Footwear', query: 'studio footwear runner sneaker side view' },
-    { label: 'Outdoor Lifestyle', query: 'cinematic outdoor lifestyle golden hour' }
-  ];
-
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSuggestionsOpen(false);
     executeTraditionalSearch(searchQuery);
-  };
-
-  const handleExampleClick = (query: string) => {
-    setSearchQuery(query);
-    executeTraditionalSearch(query);
-    setIsSuggestionsOpen(false);
   };
 
   const handleCopyIds = async () => {
@@ -162,23 +135,19 @@ export const SearchBar: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Search Input Form with Prompt Suggestions Popover */}
+      {/* Main Search Input Form */}
       <div className="relative">
         <form onSubmit={handleSearchSubmit} className="relative w-full">
-          <div className="relative flex items-center w-full bg-[#101117] border border-[#252837] hover:border-[#383c50] focus-within:border-[#ff5500]/70 rounded-2xl p-1 shadow-[0_4px_24px_rgba(0,0,0,0.4)] focus-within:shadow-[0_0_28px_rgba(255,85,0,0.18)] transition-all">
+          <div className="relative flex items-center w-full bg-[#101117] border border-[#252837] hover:border-[#383c50] focus-within:border-[#3e4256] focus-within:bg-[#12141c] focus-within:ring-1 focus-within:ring-[#3e4256]/40 rounded-2xl p-1 shadow-lg transition-all">
             <div className="pl-3.5 pr-2.5 text-[#6f7486]">
-              <Search className="w-4 h-4 text-[#ff8a24]" />
+              <Search className="w-4 h-4 text-[#8e93a6]" />
             </div>
 
             <input
               type="text"
               value={searchQuery}
-              onFocus={() => setIsSuggestionsOpen(true)}
-              onChange={e => {
-                setSearchQuery(e.target.value);
-                setIsSuggestionsOpen(true);
-              }}
-              placeholder="Search 402 assets by natural language, visual concept, style, or filename..."
+              onChange={e => setSearchQuery(e.target.value)}
+              placeholder="Search by filename, asset ID, or title (e.g. ACC-2024.jpg, SNK-2066)..."
               className="w-full bg-transparent py-2.5 pr-28 text-[13px] text-white placeholder-[#585d70] focus:outline-none"
             />
 
@@ -220,57 +189,6 @@ export const SearchBar: React.FC = () => {
             </div>
           </div>
         </form>
-
-        {/* Quick Suggestions Dropdown */}
-        {isSuggestionsOpen && (
-          <div className="absolute left-0 right-0 top-full mt-2 bg-[#101118] border border-[#262837] rounded-2xl shadow-2xl p-3 z-30 animate-fade-in divide-y divide-[#1b1c28]">
-            <div className="pb-2.5">
-              <div className="flex items-center justify-between text-[11px] text-[#6b7082] uppercase font-semibold tracking-wider mb-2">
-                <span className="flex items-center gap-1.5">
-                  <Sparkles className="w-3 h-3 text-[#ff8a24]" />
-                  <span>Popular Search Prompts</span>
-                </span>
-                <span className="text-[10px] lowercase text-[#515566]">click to search</span>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {examplePrompts.map(ex => (
-                  <button
-                    key={ex.label}
-                    onClick={() => handleExampleClick(ex.query)}
-                    className="px-2.5 py-1 rounded-lg bg-[#151722] hover:bg-[#202332] border border-[#242738] text-[11.5px] text-[#cfd3e2] hover:text-white transition-all cursor-pointer text-left"
-                  >
-                    {ex.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="pt-2.5 flex items-center justify-between text-[11.5px] text-[#717688]">
-              <span>Categories: Footwear, Apparel, Accessories, Lifestyle, Portraits, Architecture</span>
-              <button
-                type="button"
-                onClick={() => setIsSuggestionsOpen(false)}
-                className="text-[11px] text-[#ff8a24] hover:underline cursor-pointer"
-              >
-                Close suggestions
-              </button>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* Suggested Prompt Tags Row Underneath Search */}
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
-        <span className="text-[11px] font-medium text-[#5c6173] shrink-0">Try:</span>
-        {examplePrompts.map(ex => (
-          <button
-            key={ex.label}
-            onClick={() => handleExampleClick(ex.query)}
-            className="shrink-0 px-2.5 py-1 rounded-lg bg-[#101217] hover:bg-[#171923] border border-[#1e202a] hover:border-[#2d3040] text-[#9da2b4] hover:text-white text-[11px] transition-colors cursor-pointer"
-          >
-            {ex.label}
-          </button>
-        ))}
       </div>
 
       {/* Filter Chips & View Controls Toolbar */}
