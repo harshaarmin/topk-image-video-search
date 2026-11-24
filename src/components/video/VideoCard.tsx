@@ -1,175 +1,175 @@
 import React from 'react';
-import { Play, Heart, Download, Check, Sparkles } from 'lucide-react';
+import { Play, Heart, Download, Check, Sparkles, Clock, Film } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { VideoAsset } from '../../types/video';
 import { useVideoLibrary } from '../../context/VideoLibraryContext';
+import { useToast } from '../../context/ToastContext';
 
 interface VideoCardProps {
   video: VideoAsset;
   isBestMatchHero?: boolean;
 }
 
-export const VideoCard: React.FC<VideoCardProps> = ({ video, isBestMatchHero = false }) => {
+export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
   const navigate = useNavigate();
-  const { selectedVideoIds, toggleSelectVideo, toggleFavoriteVideo } = useVideoLibrary();
+  const { selectedVideoIds, toggleSelectVideo, toggleFavoriteVideo, isAISearchActive } = useVideoLibrary();
+  const { showToast } = useToast();
 
   const isSelected = selectedVideoIds.includes(video.id);
-  const isSearchActive = video.relevanceScore !== undefined;
-  const hasMatchedScenes = isSearchActive && Boolean(video.matchedScenes && video.matchedScenes.length > 0);
-  const matchedScenes = hasMatchedScenes ? video.matchedScenes! : [];
-  const durationSec = video.durationSeconds || 134;
+  const showAiMatch = isAISearchActive && video.relevanceScore !== undefined;
+  const matchedScenesCount = video.matchedScenes?.length || 0;
+  const totalScenes = video.totalScenesCount || 6;
 
   const handleCardClick = () => {
     navigate(`/video-library/${video.id}`);
   };
 
+  const handleToggleFavorite = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    toggleFavoriteVideo(video.id);
+    showToast(
+      video.isFavourite ? `Removed ${video.fileName} from favorites` : `Added ${video.fileName} to favorites`,
+      'success'
+    );
+  };
+
+  const handleDownload = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    showToast(`Downloading original video ${video.fileName}`, 'info');
+  };
+
   return (
     <div
-      className={`group relative flex flex-col rounded-2xl bg-[#121317] border transition-all duration-200 overflow-hidden ${
+      className={`group relative flex flex-col rounded-2xl bg-[#111218] border transition-all duration-200 overflow-hidden cursor-pointer select-none ${
         isSelected
-          ? 'border-[#FF8A24] ring-1 ring-[#FF8A24]/40 bg-[#16171f]'
-          : 'border-[#22242c] hover:border-[#383b48] hover:bg-[#15161c]'
-      } ${isBestMatchHero ? 'col-span-1 md:col-span-2 row-span-2 shadow-2xl' : 'shadow-md'}`}
+          ? 'border-[#ff5500] ring-1 ring-[#ff5500]/50 bg-[#151722] shadow-[0_0_24px_rgba(255,85,0,0.18)]'
+          : 'border-[#1e202b] hover:border-[#35394d] hover:bg-[#141620] hover:shadow-xl'
+      }`}
+      onClick={handleCardClick}
     >
-      {/* Top Media Container */}
-      <div
-        onClick={handleCardClick}
-        className={`relative w-full bg-black cursor-pointer overflow-hidden flex items-center justify-center ${
-          isBestMatchHero ? 'aspect-video md:aspect-[16/9.5]' : 'aspect-video'
-        }`}
-      >
+      {/* Media Section: Clean 16:9 Aspect Ratio */}
+      <div className="relative w-full aspect-video bg-black overflow-hidden flex items-center justify-center">
         <img
           src={video.thumbnailUrl}
           alt={video.title}
           loading="lazy"
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           onError={(e) => {
             (e.target as HTMLImageElement).src = '/branding/topk-logo.png';
           }}
         />
 
-        {/* Dark Gradient Overlay */}
+        {/* Subtle Dark Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40 pointer-events-none" />
 
-        {/* Center Hover Play Button */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-          <div className="w-12 h-12 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-white shadow-xl hover:scale-110 active:scale-95 transition-all">
-            <Play className="w-5 h-5 fill-white ml-0.5" />
+        {/* Center Hover Play Button Affordance */}
+        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+          <div className="w-11 h-11 rounded-full bg-black/75 backdrop-blur-md border border-white/25 flex items-center justify-center text-white shadow-2xl group-hover:scale-110 active:scale-95 transition-transform">
+            <Play className="w-4 h-4 fill-white ml-0.5 text-white" />
           </div>
         </div>
 
-        {/* Top Badges Bar */}
+        {/* Top Badges: Selection checkbox + optional AI Best Match (ONLY in AI search mode) */}
         <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between z-10 pointer-events-none">
-          {/* Left: Checkbox + Best Match Tag */}
           <div className="flex items-center gap-1.5 pointer-events-auto">
-            <label
-              onClick={(e) => e.stopPropagation()}
-              className={`flex items-center justify-center w-5 h-5 rounded-md border transition-all cursor-pointer ${
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleSelectVideo(video.id);
+              }}
+              className={`flex items-center justify-center w-5 h-5 rounded-md transition-all cursor-pointer ${
                 isSelected
-                  ? 'bg-[#FF8A24] border-[#FF8A24] text-white shadow-sm'
-                  : 'bg-[#121317]/80 backdrop-blur-xs border-[#3c3f4e] hover:border-white text-transparent'
+                  ? 'bg-[#ff5500] text-white shadow-sm'
+                  : 'bg-[#0d0e14]/80 backdrop-blur-md border border-[#34384b] hover:border-white text-transparent'
               }`}
+              title={isSelected ? 'Deselect video' : 'Select video'}
             >
-              <input
-                type="checkbox"
-                checked={isSelected}
-                onChange={() => toggleSelectVideo(video.id)}
-                className="hidden"
-              />
               <Check className="w-3.5 h-3.5 stroke-[3]" />
-            </label>
+            </button>
 
-            {video.isBestMatch && video.relevanceScore !== undefined && (
-              <span className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-white text-black text-[10px] font-extrabold tracking-wider uppercase shadow-md">
-                <Sparkles className="w-3 h-3 text-black fill-black" />
+            {/* STRICT RULE: Only show BEST MATCH badge when AI search actually ran */}
+            {showAiMatch && video.isBestMatch && (
+              <span className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#ff5500] text-white text-[9.5px] font-extrabold tracking-wider uppercase shadow-md">
+                <Sparkles className="w-2.5 h-2.5" />
                 <span>BEST MATCH</span>
               </span>
             )}
           </div>
 
-          {/* Right: Relevance Score Badge (Shown strictly when search is active) */}
-          {video.relevanceScore !== undefined && (
-            <div className="pointer-events-auto px-2 py-0.5 rounded-md bg-[#131419]/90 backdrop-blur-xs border border-[#2b2d39] text-[11px] font-bold text-white shadow-sm">
-              {video.relevanceScore}%
+          {/* STRICT RULE: Only show relevance % when AI search actually ran */}
+          {showAiMatch && (
+            <div className="pointer-events-auto px-2 py-0.5 rounded-lg bg-[#0d0e14]/90 backdrop-blur-md border border-[#ff5500]/40 text-[11px] font-mono font-bold text-[#ff8a24] shadow-sm">
+              <span>{video.relevanceScore}%</span>
             </div>
           )}
         </div>
 
-        {/* Bottom Right: Duration Badge */}
-        <div className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md text-[11px] font-semibold text-white pointer-events-none z-10">
-          {video.durationFormatted}
-        </div>
-      </div>
-
-      {/* TIMELINE MARKERS SECTION */}
-      <div className="px-3 pt-2 pb-1.5 bg-[#0e0f13] border-t border-[#1b1c23]">
-        {/* Timeline Bar with Scene Markers: Neutral track by default, orange discrete dots ONLY when search matches */}
-        <div className="relative w-full h-1.5 bg-[#20222b] rounded-full overflow-hidden flex items-center">
-          {hasMatchedScenes &&
-            matchedScenes.map((scene) => {
-              const leftPct = Math.max(2, Math.min(98, (scene.startSeconds / durationSec) * 100));
-              return (
-                <div
-                  key={scene.id}
-                  style={{ left: `${leftPct}%` }}
-                  className="absolute top-1/2 transform -translate-y-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#FF8A24] shadow-[0_0_6px_#FF8A24] pointer-events-none"
-                  title={`${scene.title} (${scene.startTimeFormatted} - ${scene.endTimeFormatted})`}
-                />
-              );
-            })}
-        </div>
-
-        {/* Timestamp Labels: ONLY shown on the Best-Match Hero Card WHEN search is active and scenes are matched */}
-        {isBestMatchHero && hasMatchedScenes && (
-          <div className="relative w-full h-4 mt-1 text-[10px] text-[#FF8A24] font-mono font-medium overflow-hidden">
-            {matchedScenes.slice(0, 3).map((scene) => {
-              const leftPct = Math.max(4, Math.min(92, (scene.startSeconds / durationSec) * 100));
-              return (
-                <span
-                  key={scene.id}
-                  style={{ left: `${leftPct}%` }}
-                  className="absolute transform -translate-x-1/2 whitespace-nowrap"
-                >
-                  {scene.startTimeFormatted}
-                </span>
-              );
-            })}
+        {/* Bottom Media Bar Overlay: Duration in bottom-right corner + Scene count */}
+        <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between pointer-events-none z-10 text-[11px]">
+          <div className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md text-[#b0b5c7] font-medium border border-white/10">
+            <Film className="w-3 h-3 text-[#ff8a24]" />
+            <span>
+              {showAiMatch
+                ? `${matchedScenesCount} matched moment${matchedScenesCount !== 1 ? 's' : ''}`
+                : `${totalScenes} scenes`}
+            </span>
           </div>
-        )}
+
+          <div className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md text-white font-mono font-medium border border-white/10 shadow-xs">
+            <Clock className="w-3 h-3 text-[#8e93a8]" />
+            <span>{video.durationFormatted}</span>
+          </div>
+        </div>
       </div>
 
-      {/* Bottom Metadata Bar */}
-      <div className="px-3.5 py-2.5 bg-[#101116] border-t border-[#1a1b22] flex items-center justify-between text-[11.5px] mt-auto">
-        <div className="min-w-0 pr-2">
-          <p className="font-semibold text-white truncate group-hover:text-[#FF8A24] transition-colors">
-            {video.fileName}
-          </p>
-          <p className="text-[10.5px] text-[#717584] truncate mt-0.5">
-            {video.resolution} · {video.fileFormat} · {video.category}
-          </p>
+      {/* Information Section */}
+      <div className="p-3.5 bg-[#0d0e14] flex flex-col gap-1.5 flex-1">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0 flex-1">
+            <p className="font-semibold text-white text-[13px] truncate group-hover:text-[#ff8a24] transition-colors tracking-tight">
+              {video.fileName}
+            </p>
+            <p className="text-[11.5px] text-[#868b9d] truncate mt-0.5">
+              {video.title}
+            </p>
+          </div>
+
+          {/* Quick Action Icons */}
+          <div className="flex items-center gap-1 text-[#6e7284] shrink-0">
+            <button
+              onClick={handleToggleFavorite}
+              className={`p-1.5 rounded-lg hover:bg-[#1c1e29] transition-colors cursor-pointer ${
+                video.isFavourite ? 'text-red-500' : 'hover:text-white'
+              }`}
+              title={video.isFavourite ? 'Remove from favorites' : 'Add to favorites'}
+            >
+              <Heart className={`w-3.5 h-3.5 ${video.isFavourite ? 'fill-current' : ''}`} />
+            </button>
+
+            <a
+              href={video.videoUrl}
+              download={video.fileName}
+              onClick={handleDownload}
+              className="p-1.5 rounded-lg hover:bg-[#1c1e29] hover:text-white transition-colors cursor-pointer"
+              title="Download original video file"
+            >
+              <Download className="w-3.5 h-3.5" />
+            </a>
+          </div>
         </div>
 
-        {/* Right Actions */}
-        <div className="flex items-center gap-1.5 text-[#727685] shrink-0">
-          <button
-            onClick={() => toggleFavoriteVideo(video.id)}
-            className={`p-1.5 rounded-lg hover:bg-[#1f2029] cursor-pointer transition-colors ${
-              video.isFavourite ? 'text-red-500' : 'hover:text-white'
-            }`}
-            title="Favorite"
-          >
-            <Heart className={`w-3.5 h-3.5 ${video.isFavourite ? 'fill-current' : ''}`} />
-          </button>
-
-          <a
-            href={video.videoUrl}
-            download={video.fileName}
-            onClick={(e) => e.stopPropagation()}
-            className="p-1.5 rounded-lg hover:bg-[#1f2029] hover:text-white cursor-pointer transition-colors"
-            title="Download original video"
-          >
-            <Download className="w-3.5 h-3.5" />
-          </a>
+        {/* Structured Media Metadata Badges */}
+        <div className="flex items-center gap-1.5 text-[10.5px] text-[#6e7284] font-medium pt-1 border-t border-[#191b24] mt-auto">
+          <span className="px-1.5 py-0.5 rounded bg-[#161722] text-[#9ea3b5] border border-[#232635]">
+            {video.category}
+          </span>
+          <span>·</span>
+          <span>{video.resolution}</span>
+          <span>·</span>
+          <span className="uppercase">{video.fileFormat}</span>
+          <span>·</span>
+          <span>{video.fileSize}</span>
         </div>
       </div>
     </div>

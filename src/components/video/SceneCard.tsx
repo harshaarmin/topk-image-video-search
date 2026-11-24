@@ -76,10 +76,12 @@ export const SceneCard: React.FC<SceneCardProps> = ({
           )}
         </div>
 
-        {/* Bottom Time Stamp Pill */}
-        <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/80 backdrop-blur-md text-[10.5px] font-mono font-medium text-[#FF8A24]">
-          {scene.startTimeFormatted} – {scene.endTimeFormatted}
-        </div>
+        {/* Bottom Time Stamp Pill - Only when match score present */}
+        {scene.relevanceScore !== undefined && (
+          <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/80 backdrop-blur-md text-[10.5px] font-mono font-medium text-[#FF8A24]">
+            {scene.startTimeFormatted} – {scene.endTimeFormatted}
+          </div>
+        )}
       </div>
 
       {/* Scene Metadata Info */}
@@ -88,9 +90,11 @@ export const SceneCard: React.FC<SceneCardProps> = ({
           <span className="font-bold text-[#FF8A24] uppercase tracking-wider text-[10px]">
             Scene {scene.sceneNumber}
           </span>
-          <span className="text-[10px] text-[#6d7180] font-mono">
-            {scene.durationSeconds}s
-          </span>
+          {scene.relevanceScore !== undefined && (
+            <span className="text-[10px] text-[#6d7180] font-mono">
+              {scene.durationSeconds}s
+            </span>
+          )}
         </div>
 
         <h4 className="text-xs font-semibold text-white truncate group-hover:text-[#FF8A24] transition-colors">

@@ -1,4 +1,4 @@
-import { VideoAsset, VideoSearchQuery, VideoSearchResult, VideoScene } from '../../types/video';
+import { VideoAsset, VideoSearchQuery, VideoSearchResult, VideoScene, VideoSearchFilters } from '../../types/video';
 import { SEED_VIDEOS } from '../../data/seedVideos';
 import { SEED_VIDEO_SCENES } from '../../data/seedVideoScenes';
 import { parseVideoQuery } from './videoQueryParser';
@@ -7,6 +7,12 @@ export interface VideoSearchProvider {
   search(query: VideoSearchQuery): Promise<VideoSearchResult>;
 }
 
+const STOP_WORDS = new Set([
+  'the', 'a', 'an', 'in', 'on', 'of', 'and', 'or', 'to', 'for', 'with', 'at', 'by', 'from',
+  'show', 'find', 'me', 'where', 'is', 'are', 'scenes', 'scene', 'shots', 'shot', 'video',
+  'videos', 'moment', 'moments', 'footage', 'clip', 'clips'
+]);
+
 export class DemoVideoSearchProvider implements VideoSearchProvider {
   async search(query: VideoSearchQuery): Promise<VideoSearchResult> {
     const startTime = performance.now();
@@ -14,340 +20,205 @@ export class DemoVideoSearchProvider implements VideoSearchProvider {
     const cleanLower = rawText.toLowerCase();
     const isAI = Boolean(query.isAI);
     const filters = query.filters || {};
+    const targetVideoId = query.videoId;
 
     const parsed = parseVideoQuery(rawText);
     const targetCategory = filters.category || parsed.detectedCategory || null;
 
-    const hasActiveSearch = Boolean(
-      rawText ||
-      isAI ||
-      targetCategory ||
-      filters.duration ||
-      filters.resolution ||
-      filters.shotType ||
-      (filters.tags && filters.tags.length > 0)
-    );
+    let candidateVideos = targetVideoId
+      ? SEED_VIDEOS.filter((v) => v.id === targetVideoId)
+      : [...SEED_VIDEOS];
 
-    // If search is inactive (default browse), return all videos in pristine state
-    if (!hasActiveSearch) {
-      const sortedVideos = [...SEED_VIDEOS];
-      if (query.sortBy === 'oldest') {
-        sortedVideos.sort((a, b) => new Date(a.addedAt).getTime() - new Date(b.addedAt).getTime());
-      } else if (query.sortBy === 'duration') {
-        sortedVideos.sort((a, b) => b.durationSeconds - a.durationSeconds);
+    // Filter by category
+    if (targetCategory && targetCategory.toLowerCase() !== 'all') {
+      candidateVideos = candidateVideos.filter(
+        (v) => v.category.toLowerCase() === targetCategory.toLowerCase()
+      );
+    }
+
+    // Filter by duration
+    if (filters.duration && filters.duration !== 'any') {
+      if (filters.duration === 'under_1_min' || filters.duration === 'short') {
+        candidateVideos = candidateVideos.filter((v) => v.durationSeconds < 60);
+      } else if (filters.duration === '1_to_3_min' || filters.duration === 'medium') {
+        candidateVideos = candidateVideos.filter((v) => v.durationSeconds >= 60 && v.durationSeconds <= 180);
+      } else if (filters.duration === 'over_3_min' || filters.duration === 'long') {
+        candidateVideos = candidateVideos.filter((v) => v.durationSeconds > 180);
+      }
+    }
+
+    // Filter by resolution
+    if (filters.resolution && filters.resolution !== 'any') {
+      candidateVideos = candidateVideos.filter((v) =>
+        v.resolution.toLowerCase().includes(filters.resolution!.toLowerCase())
+      );
+    }
+
+    // ------------------------------------------------------------------------
+    // MODE A: NORMAL METADATA SEARCH
+    // ------------------------------------------------------------------------
+    if (!isAI) {
+      let matchedVideos: VideoAsset[] = [];
+
+      if (!rawText) {
+        matchedVideos = candidateVideos.map((v) => ({
+          ...v,
+          relevanceScore: undefined,
+          isBestMatch: false,
+          matchedScenes: []
+        }));
       } else {
-        sortedVideos.sort((a, b) => new Date(b.addedAt).getTime() - new Date(a.addedAt).getTime());
+        matchedVideos = candidateVideos
+          .filter((v) => {
+            return (
+              v.id.toLowerCase().includes(cleanLower) ||
+              v.fileName.toLowerCase().includes(cleanLower) ||
+              v.title.toLowerCase().includes(cleanLower) ||
+              v.tags.some((t) => t.toLowerCase().includes(cleanLower)) ||
+              v.category.toLowerCase().includes(cleanLower)
+            );
+          })
+          .map((v) => ({
+            ...v,
+            relevanceScore: undefined, // STRICT: No fake scores in normal search
+            isBestMatch: false,
+            matchedScenes: []
+          }));
       }
 
-      const defaultVideos: VideoAsset[] = sortedVideos.map((v) => ({
-        ...v,
-        relevanceScore: undefined,
-        isBestMatch: false,
-        matchedScenes: []
-      }));
+      // Sort
+      if (query.sortBy === 'oldest') {
+        matchedVideos.sort((a, b) => new Date(a.addedAt).getTime() - new Date(b.addedAt).getTime());
+      } else if (query.sortBy === 'duration') {
+        matchedVideos.sort((a, b) => b.durationSeconds - a.durationSeconds);
+      } else {
+        matchedVideos.sort((a, b) => new Date(b.addedAt).getTime() - new Date(a.addedAt).getTime());
+      }
 
       return {
-        videos: defaultVideos,
-        totalMatches: defaultVideos.length,
-        totalScenesMatched: SEED_VIDEO_SCENES.length,
+        videos: matchedVideos,
+        totalMatches: matchedVideos.length,
+        totalScenesMatched: 0,
         totalIndexed: SEED_VIDEOS.length,
-        searchTimeMs: 24,
+        searchTimeMs: 12,
+        engine: 'Local Metadata Index',
+        interpretedAttributes: parsed.attributes,
+        queryExplanation: rawText
+          ? `Found ${matchedVideos.length} video${matchedVideos.length !== 1 ? 's' : ''} matching "${rawText}".`
+          : `${matchedVideos.length} videos in library.`,
+        suggestedRefinements: []
+      };
+    }
+
+    // ------------------------------------------------------------------------
+    // MODE B: ASK AI / NATURAL LANGUAGE SCENE DISCOVERY
+    // ------------------------------------------------------------------------
+    if (!rawText) {
+      return {
+        videos: candidateVideos.map((v) => ({ ...v, relevanceScore: undefined, isBestMatch: false, matchedScenes: [] })),
+        totalMatches: candidateVideos.length,
+        totalScenesMatched: 0,
+        totalIndexed: SEED_VIDEOS.length,
+        searchTimeMs: 10,
         engine: 'TopK Cloud Vector Engine (topk.io)',
         interpretedAttributes: parsed.attributes,
-        queryExplanation: `${SEED_VIDEOS.length} videos in library. Ready for scene-level search.`,
+        queryExplanation: 'Enter a natural language prompt to find scene moments.',
         suggestedRefinements: [
-          'Only wide shots',
-          'Show scenes with the car exterior',
-          'Shorter clips (< 1 min)',
-          'Show aerial or drone views'
+          'Find coastal driving shots',
+          'Show presenter speaking on stage',
+          'Find aerial or drone views',
+          'Show close-up product details'
         ]
       };
     }
 
-    // --- ACTIVE SEARCH BRANCH: Strict Relevance & True Semantic Matching ---
+    // Tokenize query
+    const queryTokens = cleanLower
+      .split(/\s+/)
+      .map((w) => w.replace(/[^a-z0-9]/g, ''))
+      .filter((w) => w.length > 1 && !STOP_WORDS.has(w));
 
-    // 1. Initial filter by explicit UI filters
-    let candidateVideos = SEED_VIDEOS.filter((vid) => {
-      if (targetCategory && vid.category.toLowerCase() !== targetCategory.toLowerCase()) {
-        return false;
-      }
-      if (filters.resolution && filters.resolution !== 'any') {
-        if (!vid.resolution.toLowerCase().includes(filters.resolution.toLowerCase())) {
-          return false;
-        }
-      }
-      if (filters.duration && filters.duration !== 'any') {
-        if (filters.duration === 'short' && vid.durationSeconds >= 60) return false;
-        if (filters.duration === 'medium' && (vid.durationSeconds < 60 || vid.durationSeconds > 300)) return false;
-        if (filters.duration === 'long' && vid.durationSeconds <= 300) return false;
-      }
-      return true;
-    });
-
-    // 2. Scenario flags based on query text
-    const isCoastalCarScenario =
-      cleanLower.includes('car') ||
-      cleanLower.includes('driving') ||
-      cleanLower.includes('sports car') ||
-      cleanLower.includes('highway') ||
-      (cleanLower.includes('coastal') && (cleanLower.includes('road') || cleanLower.includes('drive')));
-
-    const isFootwearScenario =
-      cleanLower.includes('sneaker') ||
-      cleanLower.includes('shoe') ||
-      cleanLower.includes('footwear') ||
-      cleanLower.includes('walking') ||
-      cleanLower.includes('athletic');
-
-    const isBuildingScenario =
-      cleanLower.includes('building') ||
-      cleanLower.includes('buildings') ||
-      cleanLower.includes('skyscraper') ||
-      cleanLower.includes('skyscrapers') ||
-      cleanLower.includes('architecture') ||
-      cleanLower.includes('skyline') ||
-      cleanLower.includes('transit');
-
-    const isOceanScenario =
-      cleanLower.includes('ocean') ||
-      cleanLower.includes('wave') ||
-      cleanLower.includes('marine') ||
-      cleanLower.includes('sea');
-
-    const isInterviewScenario =
-      cleanLower.includes('interview') ||
-      cleanLower.includes('presenter') ||
-      cleanLower.includes('speaker') ||
-      cleanLower.includes('talking head') ||
-      cleanLower.includes('keynote');
-
-    const isHandbagScenario =
-      cleanLower.includes('handbag') ||
-      cleanLower.includes('bag') ||
-      cleanLower.includes('leather') ||
-      cleanLower.includes('accessories');
-
-    const isOfficeScenario =
-      cleanLower.includes('workspace') ||
-      cleanLower.includes('office') ||
-      cleanLower.includes('interior') ||
-      cleanLower.includes('meeting');
-
-    const isMountainScenario =
-      cleanLower.includes('mountain') ||
-      cleanLower.includes('flora') ||
-      cleanLower.includes('alpine');
-
-    const isFashionScenario =
-      cleanLower.includes('fashion') ||
-      cleanLower.includes('streetwear') ||
-      cleanLower.includes('model') ||
-      cleanLower.includes('dress');
-
-    const queryWords = cleanLower.split(/\s+/).filter((w) => w.length > 2);
-
-    interface ScoredItem {
-      video: VideoAsset;
-      score: number;
-      scenes: VideoScene[];
-    }
-
-    const scoredItems: ScoredItem[] = [];
+    const scoredVideos: VideoAsset[] = [];
+    let totalScenesMatched = 0;
 
     for (const vid of candidateVideos) {
-      const allVidScenes = SEED_VIDEO_SCENES.filter((s) => s.videoId === vid.id);
-      let matchScore = 0;
-      let matchedScenes: VideoScene[] = [];
+      const vidScenes = SEED_VIDEO_SCENES.filter((s) => s.videoId === vid.id);
+      const matchedScenes: VideoScene[] = [];
 
-      // Check specific scenarios first
-      if (isBuildingScenario) {
-        if (vid.id === 'VID-0360') {
-          matchScore = 96.4;
-          const buildingScores: Record<string, number> = {
-            'SCN-0360-01': 97.8, // Downtown skyscraper towers
-            'SCN-0360-05': 95.2, // Rooftop skyline vista
-            'SCN-0360-06': 94.6, // Neon nightfall architecture
-            'SCN-0360-02': 88.0, // Avenue traffic motion blur
-            'SCN-0360-03': 86.4,
-            'SCN-0360-04': 85.0
-          };
-          matchedScenes = allVidScenes.map((s) => ({
-            ...s,
-            relevanceScore: buildingScores[s.id] || 85.0
-          }));
-        }
-      } else if (isCoastalCarScenario) {
-        if (vid.id === 'VID-0342') {
-          matchScore = 98.4;
-          const coastalScores: Record<string, number> = {
-            'SCN-0342-01': 98.7,
-            'SCN-0342-02': 97.9,
-            'SCN-0342-03': 96.1,
-            'SCN-0342-07': 95.4,
-            'SCN-0342-05': 92.8,
-            'SCN-0342-10': 91.2
-          };
-          matchedScenes = allVidScenes.map((s) => ({
-            ...s,
-            relevanceScore: coastalScores[s.id] || 85.0
-          }));
-        } else if (vid.id === 'VID-0215' && cleanLower.includes('coastal')) {
-          matchScore = 84.2;
-          matchedScenes = allVidScenes.slice(0, 3).map((s, idx) => ({
-            ...s,
-            relevanceScore: Number((84 - idx * 2.5).toFixed(1))
-          }));
-        }
-      } else if (isFootwearScenario) {
-        if (vid.id === 'VID-0087') {
-          matchScore = 97.6;
-          matchedScenes = allVidScenes.map((s, idx) => ({
-            ...s,
-            relevanceScore: Number((98 - idx * 2.0).toFixed(1))
-          }));
-        }
-      } else if (isOceanScenario) {
-        if (vid.id === 'VID-0215') {
-          matchScore = 98.1;
-          matchedScenes = allVidScenes.map((s, idx) => ({
-            ...s,
-            relevanceScore: Number((98 - idx * 2).toFixed(1))
-          }));
-        } else if (vid.id === 'VID-0342' && (cleanLower.includes('coastal') || cleanLower.includes('ocean'))) {
-          matchScore = 86.5;
-          matchedScenes = allVidScenes.filter((s) => s.tags.includes('ocean') || s.locations.includes('ocean')).map((s) => ({
-            ...s,
-            relevanceScore: 86.0
-          }));
-        }
-      } else if (isHandbagScenario) {
-        if (vid.id === 'VID-0598') {
-          matchScore = 97.4;
-          matchedScenes = allVidScenes.map((s, idx) => ({
-            ...s,
-            relevanceScore: Number((97 - idx * 2).toFixed(1))
-          }));
-        }
-      } else if (isInterviewScenario) {
-        if (vid.id === 'VID-0904') {
-          matchScore = 98.8;
-          matchedScenes = allVidScenes.map((s, idx) => ({
-            ...s,
-            relevanceScore: Number((98.5 - idx * 1.8).toFixed(1))
-          }));
-        }
-      } else if (isOfficeScenario) {
-        if (vid.id === 'VID-0149') {
-          matchScore = 97.2;
-          matchedScenes = allVidScenes.map((s, idx) => ({
-            ...s,
-            relevanceScore: Number((97 - idx * 2).toFixed(1))
-          }));
-        }
-      } else if (isMountainScenario) {
-        if (vid.id === 'VID-0821') {
-          matchScore = 97.8;
-          matchedScenes = allVidScenes.map((s, idx) => ({
-            ...s,
-            relevanceScore: Number((97.5 - idx * 2).toFixed(1))
-          }));
-        }
-      } else if (isFashionScenario) {
-        if (vid.id === 'VID-0733') {
-          matchScore = 97.5;
-          matchedScenes = allVidScenes.map((s, idx) => ({
-            ...s,
-            relevanceScore: Number((97 - idx * 2).toFixed(1))
-          }));
-        }
-      } else {
-        // General keyword, tag, title, and scene matching (Identical to Image Library logic)
-        let tokenScore = 0;
-        const matchingVidScenes: VideoScene[] = [];
+      for (const scn of vidScenes) {
+        const textToSearch = [
+          scn.title,
+          scn.description,
+          ...scn.tags,
+          ...scn.subjects,
+          ...scn.actions,
+          ...scn.locations,
+          ...scn.shotTypes,
+          scn.transcript || ''
+        ].join(' ').toLowerCase();
 
-        // Exact ID / fileName match
-        if (vid.id.toLowerCase() === cleanLower || vid.fileName.toLowerCase().includes(cleanLower)) {
-          tokenScore += 100;
-        }
+        let matchCount = 0;
+        let weight = 0;
 
-        for (const w of queryWords) {
-          if (vid.title.toLowerCase().includes(w)) tokenScore += 40;
-          if (vid.tags.some((t) => t.toLowerCase().includes(w))) tokenScore += 30;
-          if (vid.category.toLowerCase().includes(w)) tokenScore += 25;
-
-          for (const s of allVidScenes) {
-            const matchesScene =
-              s.title.toLowerCase().includes(w) ||
-              s.description.toLowerCase().includes(w) ||
-              s.tags.some((t) => t.toLowerCase().includes(w)) ||
-              s.subjects.some((sub) => sub.toLowerCase().includes(w)) ||
-              s.locations.some((loc) => loc.toLowerCase().includes(w));
-
-            if (matchesScene && !matchingVidScenes.some((m) => m.id === s.id)) {
-              matchingVidScenes.push({
-                ...s,
-                relevanceScore: 88.0
-              });
-              tokenScore += 20;
+        for (const tok of queryTokens) {
+          if (textToSearch.includes(tok)) {
+            matchCount++;
+            if (scn.title.toLowerCase().includes(tok) || scn.tags.some((t) => t.toLowerCase().includes(tok))) {
+              weight += 1.6;
+            } else {
+              weight += 1.0;
             }
           }
         }
 
-        if (tokenScore >= 25) {
-          matchScore = Math.min(96, 68 + tokenScore * 0.4);
-          matchedScenes = matchingVidScenes.length > 0 ? matchingVidScenes : allVidScenes.slice(0, 4);
+        // STRICT: Zero fallback if no keywords matched
+        if (matchCount > 0) {
+          const score = Math.min(99, Math.round((weight / Math.max(queryTokens.length, 1)) * 85 + (matchCount / queryTokens.length) * 12));
+          if (score >= 60) {
+            matchedScenes.push({
+              ...scn,
+              relevanceScore: score
+            });
+          }
         }
       }
 
-      // ONLY include videos that actually matched!
-      if (matchScore > 0) {
-        scoredItems.push({
-          video: vid,
-          score: Number(matchScore.toFixed(1)),
-          scenes: matchedScenes
+      matchedScenes.sort((a, b) => (b.relevanceScore || 0) - (a.relevanceScore || 0));
+
+      if (matchedScenes.length > 0) {
+        totalScenesMatched += matchedScenes.length;
+        scoredVideos.push({
+          ...vid,
+          relevanceScore: matchedScenes[0].relevanceScore,
+          isBestMatch: false,
+          matchedScenes
         });
       }
     }
 
-    // Sort by relevance score descending
-    scoredItems.sort((a, b) => b.score - a.score);
+    scoredVideos.sort((a, b) => (b.relevanceScore || 0) - (a.relevanceScore || 0));
+    if (scoredVideos.length > 0) {
+      scoredVideos[0].isBestMatch = true;
+    }
 
-    // Filter matched scenes if user asked for specific shot types (e.g. wide)
-    const resultVideos: VideoAsset[] = scoredItems.map((item, index) => {
-      let finalScenes = item.scenes;
-      if (parsed.attributes.shotTypes.includes('Wide')) {
-        const wideScenes = finalScenes.filter((s) => s.shotTypes.some((t) => t.toLowerCase() === 'wide'));
-        if (wideScenes.length > 0) finalScenes = wideScenes;
-      }
-
-      return {
-        ...item.video,
-        relevanceScore: item.score,
-        isBestMatch: index === 0,
-        matchedScenes: finalScenes
-      };
-    });
-
-    const elapsed = Math.round(performance.now() - startTime) || 24;
-    const totalScenes = resultVideos.reduce((acc, v) => acc + (v.matchedScenes?.length || 0), 0);
-
-    const explanation =
-      resultVideos.length > 0
-        ? `Found ${resultVideos.length} matching video${resultVideos.length > 1 ? 's' : ''}. The best match is highlighted, with ${resultVideos[0]?.matchedScenes?.length || 0} relevant scenes in the timeline.`
-        : 'No videos matched your query and filter criteria. Try broadening your terms.';
+    const elapsed = Math.round(performance.now() - startTime) || 16;
+    const scopeStr = targetVideoId ? `in this video` : `across ${scoredVideos.length} video(s)`;
+    const explanation = scoredVideos.length > 0
+      ? `Found ${totalScenesMatched} relevant scene${totalScenesMatched > 1 ? 's' : ''} ${scopeStr}. Top moment: Scene ${scoredVideos[0].matchedScenes?.[0]?.sceneNumber} ("${scoredVideos[0].matchedScenes?.[0]?.title}").`
+      : `No scenes matched your prompt "${rawText}" ${scopeStr}. Try describing different visual objects, actions, or dialogue.`;
 
     return {
-      videos: resultVideos,
-      totalMatches: resultVideos.length,
-      totalScenesMatched: totalScenes,
+      videos: scoredVideos,
+      totalMatches: scoredVideos.length,
+      totalScenesMatched,
       totalIndexed: SEED_VIDEOS.length,
-      searchTimeMs: Math.max(elapsed, 24),
+      searchTimeMs: Math.max(elapsed, 16),
       engine: 'TopK Cloud Vector Engine (topk.io)',
       interpretedAttributes: parsed.attributes,
       queryExplanation: explanation,
       suggestedRefinements: [
         'Only wide shots',
-        'Show scenes with the car exterior',
+        'Show close-up details',
         'Shorter clips (< 1 min)',
         'Show aerial or drone views'
       ]

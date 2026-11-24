@@ -4,19 +4,40 @@ import {
   VideoScene,
   VideoSearchFilters,
   VideoQueryAttributes,
-  VideoSearchResult
+  VideoSearchResult,
+  VideoAISearchState,
+  AISceneMatch
 } from '../types/video';
 import { AIMessage } from '../types';
 import { videoSearchProvider } from '../features/video-search/videoSearchEngine';
 import { SEED_VIDEOS } from '../data/seedVideos';
 import { SEED_VIDEO_SCENES } from '../data/seedVideoScenes';
+import { useToast } from './ToastContext';
+import JSZip from 'jszip';
 
 interface VideoLibraryContextType {
   allVideos: VideoAsset[];
   displayVideos: VideoAsset[];
   isLoading: boolean;
+
+  // Mode A: Normal Metadata Search
+  metadataQuery: string;
+  setMetadataQuery: (query: string) => void;
+  executeMetadataSearch: (queryText?: string) => Promise<void>;
+  clearMetadataSearch: () => void;
+
+  // Compatibility aliases
   searchQuery: string;
   setSearchQuery: (query: string) => void;
+  executeVideoSearch: (queryText: string, isAI?: boolean, targetVideoId?: string) => Promise<void>;
+
+  // Mode B: Ask AI Scene Discovery
+  aiSearchState: VideoAISearchState;
+  isAISearchActive: boolean;
+  executeAISceneSearch: (promptText: string, targetVideoId?: string) => Promise<void>;
+  clearAISearch: () => void;
+
+  // Sorting & View
   sortBy: 'relevance' | 'newest' | 'oldest' | 'duration' | 'resolution';
   setSortBy: (sort: 'relevance' | 'newest' | 'oldest' | 'duration' | 'resolution') => void;
   viewMode: 'grid' | 'list';
@@ -24,6 +45,8 @@ interface VideoLibraryContextType {
   activeFilters: VideoSearchFilters;
   setFilter: (key: keyof VideoSearchFilters, value: any) => void;
   resetAllFilters: () => void;
+
+  // Counts & Explanations
   matchCount: number;
   totalScenesMatched: number;
   totalIndexed: number;
@@ -46,9 +69,12 @@ interface VideoLibraryContextType {
   exportSelectedScenesCSV: (scenes: VideoScene[], video: VideoAsset) => void;
   exportSelectedScenesJSON: (scenes: VideoScene[], video: VideoAsset) => void;
 
+  // Video Playback Seek Request (from AI panel or scene markers)
+  seekRequest: number | null;
+  requestSeek: (timeSeconds: number | null) => void;
+
   // Actions
   toggleFavoriteVideo: (id: string) => Promise<void>;
-  executeVideoSearch: (queryText: string, isAI?: boolean) => Promise<void>;
   applyRefinement: (refinementText: string) => Promise<void>;
 
   // AI Assistant Panel
@@ -70,54 +96,198 @@ const initialFilters: VideoSearchFilters = {
   tags: []
 };
 
+const initialAISearchState: VideoAISearchState = {
+  isActive: false,
+  query: '',
+  scope: 'all',
+  targetVideoId: undefined,
+  matchedVideos: [],
+  matchedScenes: [],
+  totalMatches: 0,
+  totalScenesMatched: 0,
+  queryExplanation: '',
+  isSearching: false,
+  suggestedRefinements: [
+    'Find coastal driving shots',
+    'Show presenter speaking on stage',
+    'Find aerial or drone views',
+    'Show close-up product details'
+  ]
+};
+
 const VideoLibraryContext = createContext<VideoLibraryContextType | undefined>(undefined);
 
 export const VideoLibraryProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { showToast } = useToast();
   const [allVideos, setAllVideos] = useState<VideoAsset[]>(SEED_VIDEOS);
-  const [displayVideos, setDisplayVideos] = useState<VideoAsset[]>(SEED_VIDEOS);
   const [isLoading, setIsLoading] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [sortBy, setSortBy] = useState<'relevance' | 'newest' | 'oldest' | 'duration' | 'resolution'>('relevance');
+
+  // Mode A: Normal Metadata Search Query
+  const [metadataQuery, setMetadataQuery] = useState('');
+
+  // Mode B: AI Scene Search State
+  const [aiSearchState, setAiSearchState] = useState<VideoAISearchState>(initialAISearchState);
+
+  // Sorting & Filtering
+  const [sortBy, setSortBy] = useState<'relevance' | 'newest' | 'oldest' | 'duration' | 'resolution'>('newest');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [activeFilters, setActiveFilters] = useState<VideoSearchFilters>(initialFilters);
 
-  const [matchCount, setMatchCount] = useState(SEED_VIDEOS.length);
-  const [totalScenesMatched, setTotalScenesMatched] = useState(64);
-  const [totalIndexed, setTotalIndexed] = useState(SEED_VIDEOS.length);
-  const [queryTimeMs, setQueryTimeMs] = useState(24);
-  const [queryExplanation, setQueryExplanation] = useState('9 videos in library. Ready for scene-level search.');
+  // Stats
+  const [queryTimeMs, setQueryTimeMs] = useState(12);
+  const [queryExplanation, setQueryExplanation] = useState('9 videos in library.');
 
+  // Selections
   const [selectedVideoIds, setSelectedVideoIds] = useState<string[]>([]);
   const [selectedSceneIds, setSelectedSceneIds] = useState<string[]>([]);
 
-  // AI Assistant
+  // Seek Request for detail player
+  const [seekRequest, setSeekRequest] = useState<number | null>(null);
+  const requestSeek = useCallback((timeSeconds: number | null) => {
+    setSeekRequest(timeSeconds);
+  }, []);
+
+  // AI Assistant Messages
   const [isAiPanelOpen, setIsAiPanelOpen] = useState(true);
   const [aiMessages, setAiMessages] = useState<AIMessage[]>([]);
   const [currentInterpretedAttributes, setCurrentInterpretedAttributes] = useState<VideoQueryAttributes | null>(null);
-  const [currentRefinements, setCurrentRefinements] = useState<string[]>([
-    'Only wide shots',
-    'Show scenes with the car exterior',
-    'Shorter clips (< 1 min)',
-    'Show aerial or drone views'
-  ]);
+  const [currentRefinements, setCurrentRefinements] = useState<string[]>(initialAISearchState.suggestedRefinements);
 
-  // Execute Search
-  const executeSearch = useCallback(
-    async (rawText: string, isAI: boolean = false, overrideFilters?: Partial<VideoSearchFilters>) => {
+  // Normal filtered catalog videos based on metadataQuery and activeFilters
+  const metadataFilteredVideos = useMemo(() => {
+    let result = [...allVideos];
+    const q = metadataQuery.trim().toLowerCase();
+
+    // 1. Text filter (filename, ID, title, tags)
+    if (q) {
+      result = result.filter(
+        (v) =>
+          v.id.toLowerCase().includes(q) ||
+          v.fileName.toLowerCase().includes(q) ||
+          v.title.toLowerCase().includes(q) ||
+          v.tags.some((t) => t.toLowerCase().includes(q)) ||
+          v.category.toLowerCase().includes(q)
+      );
+    }
+
+    // 2. Category filter
+    if (activeFilters.category && activeFilters.category.toLowerCase() !== 'all') {
+      result = result.filter(
+        (v) => v.category.toLowerCase() === activeFilters.category!.toLowerCase()
+      );
+    }
+
+    // 3. Duration filter
+    if (activeFilters.duration && activeFilters.duration !== 'any') {
+      if (activeFilters.duration === 'under_1_min' || activeFilters.duration === 'short') {
+        result = result.filter((v) => v.durationSeconds < 60);
+      } else if (activeFilters.duration === '1_to_3_min' || activeFilters.duration === 'medium') {
+        result = result.filter((v) => v.durationSeconds >= 60 && v.durationSeconds <= 180);
+      } else if (activeFilters.duration === 'over_3_min' || activeFilters.duration === 'long') {
+        result = result.filter((v) => v.durationSeconds > 180);
+      }
+    }
+
+    // 4. Resolution filter
+    if (activeFilters.resolution && activeFilters.resolution !== 'any') {
+      result = result.filter((v) =>
+        v.resolution.toLowerCase().includes(activeFilters.resolution!.toLowerCase())
+      );
+    }
+
+    // 5. Sorting
+    if (sortBy === 'oldest') {
+      result.sort((a, b) => new Date(a.addedAt).getTime() - new Date(b.addedAt).getTime());
+    } else if (sortBy === 'duration') {
+      result.sort((a, b) => b.durationSeconds - a.durationSeconds);
+    } else {
+      result.sort((a, b) => new Date(b.addedAt).getTime() - new Date(a.addedAt).getTime());
+    }
+
+    // Clean neutral state: NO fake score, NO Best Match badge, NO fake matched scenes
+    return result.map((v) => ({
+      ...v,
+      relevanceScore: undefined,
+      isBestMatch: false,
+      matchedScenes: []
+    }));
+  }, [allVideos, metadataQuery, activeFilters, sortBy]);
+
+  // Actual displayVideos: AI results when AI is active, otherwise metadataFilteredVideos
+  const displayVideos = useMemo(() => {
+    if (aiSearchState.isActive) {
+      return aiSearchState.matchedVideos;
+    }
+    return metadataFilteredVideos;
+  }, [aiSearchState.isActive, aiSearchState.matchedVideos, metadataFilteredVideos]);
+
+  const matchCount = displayVideos.length;
+  const totalScenesMatched = aiSearchState.isActive ? aiSearchState.totalScenesMatched : 0;
+  const totalIndexed = allVideos.length;
+
+  // -------------------------------------------------------------
+  // MODE A: Execute Normal Metadata Search
+  // -------------------------------------------------------------
+  const executeMetadataSearch = useCallback(async (queryText?: string) => {
+    const text = queryText !== undefined ? queryText : metadataQuery;
+    setMetadataQuery(text);
+    // If user executes a normal search, reset AI results so they see exact metadata matches
+    setAiSearchState(initialAISearchState);
+  }, [metadataQuery]);
+
+  const clearMetadataSearch = useCallback(() => {
+    setMetadataQuery('');
+  }, []);
+
+  // -------------------------------------------------------------
+  // MODE B: Execute Ask AI Natural Language Scene Discovery
+  // -------------------------------------------------------------
+  const executeAISceneSearch = useCallback(
+    async (promptText: string, targetVideoId?: string) => {
+      const cleanPrompt = promptText.trim();
+      if (!cleanPrompt) {
+        setAiSearchState(initialAISearchState);
+        return;
+      }
+
       setIsLoading(true);
+      setAiSearchState((prev) => ({ ...prev, isSearching: true, query: cleanPrompt }));
+
       try {
-        const filtersToUse = { ...activeFilters, ...(overrideFilters || {}) };
         const result: VideoSearchResult = await videoSearchProvider.search({
-          rawText,
-          isAI,
-          filters: filtersToUse,
-          sortBy
+          rawText: cleanPrompt,
+          isAI: true,
+          videoId: targetVideoId,
+          scope: targetVideoId ? 'current' : 'all',
+          filters: activeFilters,
+          sortBy: 'relevance'
         });
 
-        setDisplayVideos(result.videos);
-        setMatchCount(result.totalMatches);
-        setTotalScenesMatched(result.totalScenesMatched);
-        setTotalIndexed(result.totalIndexed);
+        // Collect all matched scenes
+        const allMatchedScenes: AISceneMatch[] = [];
+        result.videos.forEach((v) => {
+          if (v.matchedScenes) {
+            v.matchedScenes.forEach((s) => {
+              allMatchedScenes.push(s as AISceneMatch);
+            });
+          }
+        });
+
+        const newAiState: VideoAISearchState = {
+          isActive: true,
+          query: cleanPrompt,
+          scope: targetVideoId ? 'current' : 'all',
+          targetVideoId,
+          matchedVideos: result.videos,
+          matchedScenes: allMatchedScenes,
+          totalMatches: result.totalMatches,
+          totalScenesMatched: result.totalScenesMatched,
+          queryExplanation: result.queryExplanation,
+          isSearching: false,
+          suggestedRefinements: result.suggestedRefinements || initialAISearchState.suggestedRefinements
+        };
+
+        setAiSearchState(newAiState);
         setQueryTimeMs(result.searchTimeMs);
         setQueryExplanation(result.queryExplanation);
         setCurrentInterpretedAttributes(result.interpretedAttributes);
@@ -126,82 +296,101 @@ export const VideoLibraryProvider: React.FC<{ children: React.ReactNode }> = ({ 
           setCurrentRefinements(result.suggestedRefinements);
         }
 
-        if (isAI && rawText.trim()) {
-          // Add AI messages
-          const userMsg: AIMessage = {
-            id: `msg-user-${Date.now()}`,
-            sender: 'user',
-            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-            text: rawText
-          };
+        // Add to AI conversation
+        const userMsg: AIMessage = {
+          id: `msg-user-${Date.now()}`,
+          sender: 'user',
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          text: cleanPrompt
+        };
 
-          const aiMsg: AIMessage = {
-            id: `msg-ai-${Date.now() + 1}`,
-            sender: 'assistant',
-            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-            text: result.queryExplanation,
-            resultCount: result.totalMatches,
-            totalIndexed: result.totalIndexed
-          };
+        const aiMsg: AIMessage = {
+          id: `msg-ai-${Date.now() + 1}`,
+          sender: 'assistant',
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          text: result.queryExplanation,
+          resultCount: result.totalMatches,
+          totalIndexed: result.totalIndexed
+        };
 
-          setAiMessages((prev) => [...prev, userMsg, aiMsg]);
-        }
+        setAiMessages((prev) => [...prev, userMsg, aiMsg]);
       } catch (err) {
-        console.error('Failed video search:', err);
+        console.error('Failed AI scene search:', err);
+        showToast('AI search encountered an error. Please try again.', 'error');
+        setAiSearchState((prev) => ({ ...prev, isSearching: false }));
       } finally {
         setIsLoading(false);
       }
     },
-    [activeFilters, sortBy]
+    [activeFilters, showToast]
   );
 
+  const clearAISearch = useCallback(() => {
+    setAiSearchState(initialAISearchState);
+    showToast('Cleared AI scene search results', 'info');
+  }, [showToast]);
+
+  const clearAiConversation = useCallback(() => {
+    setAiMessages([]);
+    setCurrentInterpretedAttributes(null);
+    setAiSearchState(initialAISearchState);
+    showToast('Reset AI assistant conversation and timeline markers', 'info');
+  }, [showToast]);
+
+  // Compatibility Router for executeVideoSearch
   const executeVideoSearch = useCallback(
-    async (queryText: string, isAI: boolean = false) => {
-      setSearchQuery(queryText);
-      await executeSearch(queryText, isAI);
+    async (queryText: string, isAI: boolean = false, targetVideoId?: string) => {
+      if (isAI) {
+        await executeAISceneSearch(queryText, targetVideoId);
+      } else {
+        await executeMetadataSearch(queryText);
+      }
     },
-    [executeSearch]
+    [executeAISceneSearch, executeMetadataSearch]
   );
 
+  // Conversational Refinement
   const applyRefinement = useCallback(
     async (refinementText: string) => {
-      let combinedQuery = searchQuery;
-      const lower = refinementText.toLowerCase();
-
-      const newFilters: Partial<VideoSearchFilters> = {};
-      if (lower.includes('wide')) newFilters.shotType = 'wide';
-      if (lower.includes('< 1 min') || lower.includes('shorter')) newFilters.duration = 'short';
-
-      combinedQuery = combinedQuery ? `${combinedQuery}, ${refinementText}` : refinementText;
-      setSearchQuery(combinedQuery);
-      await executeSearch(combinedQuery, true, newFilters);
+      const currentQuery = aiSearchState.query;
+      const combined = currentQuery ? `${currentQuery}, ${refinementText}` : refinementText;
+      await executeAISceneSearch(combined, aiSearchState.targetVideoId);
     },
-    [searchQuery, executeSearch]
+    [aiSearchState.query, aiSearchState.targetVideoId, executeAISceneSearch]
   );
 
+  // Refresh
   const refreshVideos = useCallback(async () => {
-    await executeSearch('', false);
-  }, [executeSearch]);
+    setIsLoading(true);
+    try {
+      const res = await fetch('/api/videos');
+      if (res.ok) {
+        const data = await res.json();
+        if (data && Array.isArray(data.videos)) {
+          setAllVideos(data.videos);
+        }
+      }
+    } catch {
+      setAllVideos(SEED_VIDEOS);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
     refreshVideos();
-  }, []);
+  }, [refreshVideos]);
 
-  const setFilter = useCallback(
-    (key: keyof VideoSearchFilters, value: any) => {
-      setActiveFilters((prev) => {
-        const updated = { ...prev, [key]: value };
-        executeSearch(searchQuery, false, updated);
-        return updated;
-      });
-    },
-    [searchQuery, executeSearch]
-  );
+  const setFilter = useCallback((key: keyof VideoSearchFilters, value: any) => {
+    setActiveFilters((prev) => ({ ...prev, [key]: value }));
+  }, []);
 
   const resetAllFilters = useCallback(() => {
     setActiveFilters(initialFilters);
-    executeSearch(searchQuery, false, initialFilters);
-  }, [searchQuery, executeSearch]);
+    setMetadataQuery('');
+    setAiSearchState(initialAISearchState);
+    showToast('Reset all video filters and search criteria', 'info');
+  }, [showToast]);
 
   // Video Selections
   const toggleSelectVideo = useCallback((id: string) => {
@@ -219,16 +408,57 @@ export const VideoLibraryProvider: React.FC<{ children: React.ReactNode }> = ({ 
   }, []);
 
   const downloadSelectedVideosZip = useCallback(async () => {
-    alert(`Downloading ${selectedVideoIds.length} video(s)...`);
-  }, [selectedVideoIds]);
+    if (selectedVideoIds.length === 0) return;
+    try {
+      showToast(`Bundling ${selectedVideoIds.length} video(s) into ZIP...`, 'info');
+      const zip = new JSZip();
+      const selected = allVideos.filter((v) => selectedVideoIds.includes(v.id));
+
+      const manifest = {
+        totalExported: selected.length,
+        exportedAt: new Date().toISOString(),
+        videos: selected.map((v) => ({
+          id: v.id,
+          fileName: v.fileName,
+          title: v.title,
+          category: v.category,
+          duration: v.durationFormatted,
+          resolution: v.resolution
+        }))
+      };
+      zip.file('videos-export-manifest.json', JSON.stringify(manifest, null, 2));
+
+      for (const v of selected) {
+        try {
+          const res = await fetch(v.videoUrl);
+          const blob = await res.blob();
+          zip.file(v.fileName, blob);
+        } catch {
+          // ignore individual fetch errors
+        }
+      }
+
+      const zipBlob = await zip.generateAsync({ type: 'blob' });
+      const url = URL.createObjectURL(zipBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `topk-videos-${Date.now()}.zip`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${selected.length} video(s) successfully`, 'success');
+    } catch {
+      showToast('Failed to export selected videos bundle', 'error');
+    }
+  }, [selectedVideoIds, allVideos, showToast]);
 
   const copySelectedVideoLinks = useCallback(async () => {
+    if (selectedVideoIds.length === 0) return;
     const links = selectedVideoIds
       .map((id) => `${window.location.origin}/video-library/${id}`)
       .join('\n');
     await navigator.clipboard.writeText(links);
-    alert('Copied video links to clipboard!');
-  }, [selectedVideoIds]);
+    showToast(`Copied ${selectedVideoIds.length} video link(s) to clipboard`, 'success');
+  }, [selectedVideoIds, showToast]);
 
   // Scene Selections
   const toggleSelectScene = useCallback((id: string) => {
@@ -270,7 +500,8 @@ export const VideoLibraryProvider: React.FC<{ children: React.ReactNode }> = ({ 
     link.download = `${video.id}_scenes_export.csv`;
     link.click();
     URL.revokeObjectURL(url);
-  }, [selectedSceneIds]);
+    showToast(`Exported CSV manifest for ${targetScenes.length} scenes`, 'success');
+  }, [selectedSceneIds, showToast]);
 
   const exportSelectedScenesJSON = useCallback((scenes: VideoScene[], video: VideoAsset) => {
     const selected = scenes.filter((s) => selectedSceneIds.includes(s.id));
@@ -301,27 +532,23 @@ export const VideoLibraryProvider: React.FC<{ children: React.ReactNode }> = ({ 
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `${video.id}_scenes_export.json`;
+    link.download = `${video.id}_scenes_manifest.json`;
     link.click();
     URL.revokeObjectURL(url);
-  }, [selectedSceneIds]);
+    showToast(`Exported JSON manifest for ${targetScenes.length} scenes`, 'success');
+  }, [selectedSceneIds, showToast]);
 
   const toggleFavoriteVideo = useCallback(async (id: string) => {
-    setDisplayVideos((prev) =>
+    setAllVideos((prev) =>
       prev.map((v) => (v.id === id ? { ...v, isFavourite: !v.isFavourite } : v))
     );
     try {
       await fetch(`/api/videos/${id}/favorite`, { method: 'POST' }).catch(() =>
         fetch(`http://localhost:3001/api/videos/${id}/favorite`, { method: 'POST' })
       );
-    } catch (e) {
+    } catch {
       // offline fallback
     }
-  }, []);
-
-  const clearAiConversation = useCallback(() => {
-    setAiMessages([]);
-    setCurrentInterpretedAttributes(null);
   }, []);
 
   return (
@@ -330,8 +557,24 @@ export const VideoLibraryProvider: React.FC<{ children: React.ReactNode }> = ({ 
         allVideos,
         displayVideos,
         isLoading,
-        searchQuery,
-        setSearchQuery,
+
+        // Mode A
+        metadataQuery,
+        setMetadataQuery,
+        executeMetadataSearch,
+        clearMetadataSearch,
+
+        // Compatibility
+        searchQuery: metadataQuery,
+        setSearchQuery: setMetadataQuery,
+        executeVideoSearch,
+
+        // Mode B
+        aiSearchState,
+        isAISearchActive: aiSearchState.isActive,
+        executeAISceneSearch,
+        clearAISearch,
+
         sortBy,
         setSortBy,
         viewMode,
@@ -359,8 +602,10 @@ export const VideoLibraryProvider: React.FC<{ children: React.ReactNode }> = ({ 
         exportSelectedScenesCSV,
         exportSelectedScenesJSON,
 
+        seekRequest,
+        requestSeek,
+
         toggleFavoriteVideo,
-        executeVideoSearch,
         applyRefinement,
 
         isAiPanelOpen,
@@ -384,3 +629,4 @@ export const useVideoLibrary = (): VideoLibraryContextType => {
   }
   return context;
 };
+

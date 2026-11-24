@@ -26,8 +26,33 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
   const [hoverTime, setHoverTime] = useState<number | null>(null);
   const [isDragging, setIsDragging] = useState(false);
 
-  const durationSec = duration || 134;
+  const durationSec = Math.max(1, duration || 134);
   const playheadPercent = Math.max(0, Math.min(100, (currentTime / durationSec) * 100));
+
+  // Global window listeners for continuous scrubbing
+  React.useEffect(() => {
+    if (!isDragging) return;
+
+    const handleWindowMouseMove = (e: MouseEvent) => {
+      if (!timelineRef.current) return;
+      const rect = timelineRef.current.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const targetTime = ratio * durationSec;
+      setHoverTime(targetTime);
+      onSeek(targetTime);
+    };
+
+    const handleWindowMouseUp = () => {
+      setIsDragging(false);
+    };
+
+    window.addEventListener('mousemove', handleWindowMouseMove);
+    window.addEventListener('mouseup', handleWindowMouseUp);
+    return () => {
+      window.removeEventListener('mousemove', handleWindowMouseMove);
+      window.removeEventListener('mouseup', handleWindowMouseUp);
+    };
+  }, [isDragging, durationSec, onSeek]);
 
   const formatTime = (seconds: number) => {
     const s = Math.floor(seconds || 0);
@@ -36,78 +61,92 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
     return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
   };
 
-  // Find currently active scene
+  // Find currently active scene during playback
   const activeScene =
     scenes.find((s) => s.id === activeSceneId) ||
-    scenes.find((s) => currentTime >= s.startSeconds && currentTime <= s.endSeconds) ||
-    scenes[0];
+    scenes.find((s) => currentTime >= s.startSeconds && currentTime <= s.endSeconds);
+
+  // Find scene under hover
+  const hoverScene = hoverTime !== null
+    ? scenes.find((s) => hoverTime >= s.startSeconds && hoverTime <= s.endSeconds)
+    : null;
+
+  const handleSeekInternal = (ratio: number) => {
+    const targetTime = Math.max(0, Math.min(durationSec, ratio * durationSec));
+    onSeek(targetTime);
+  };
 
   const handleTimelineClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!timelineRef.current) return;
     const rect = timelineRef.current.getBoundingClientRect();
-    const clickX = e.clientX - rect.left;
-    const ratio = Math.max(0, Math.min(1, clickX / rect.width));
-    const targetTime = ratio * durationSec;
-
-    // Point exactly to where user clicked on the timeline (continuous scrubbing)
-    onSeek(targetTime);
+    const ratio = (e.clientX - rect.left) / rect.width;
+    handleSeekInternal(ratio);
   };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!timelineRef.current) return;
     const rect = timelineRef.current.getBoundingClientRect();
-    const mouseX = e.clientX - rect.left;
-    const ratio = Math.max(0, Math.min(1, mouseX / rect.width));
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
     const time = ratio * durationSec;
     setHoverTime(time);
 
     if (isDragging) {
-      // Smooth continuous scrubbing to wherever the user points/drags
-      onSeek(time);
+      handleSeekInternal(ratio);
     }
   };
 
-  // Filter scenes to highlight: if matchedSceneIds provided, highlight those; otherwise all scenes if query active
-  const scenesToHighlight = hasActiveQuery
-    ? matchedSceneIds.length > 0
-      ? scenes.filter((s) => matchedSceneIds.includes(s.id))
-      : scenes.slice(0, 4) // top scenes
+  // Matched scenes when AI query is actually active
+  const matchedScenes = hasActiveQuery
+    ? scenes.filter((s) => matchedSceneIds.includes(s.id))
     : [];
 
   return (
-    <div className="w-full pt-1 pb-1 select-none space-y-1.5">
-      {/* Floating Active Scene Badge (Reference B: "Scene 2 — 00:55 - 01:18") */}
-      <div className="relative w-full h-7 pointer-events-none overflow-hidden">
-        {hasActiveQuery && activeScene && (
-          <div
-            style={{
-              left: `${Math.max(
-                14,
-                Math.min(
-                  84,
-                  ((activeScene.startSeconds + activeScene.durationSeconds / 2) / durationSec) * 100
-                )
-              )}%`
-            }}
-            onClick={() => onSeek(activeScene.startSeconds)}
-            className="absolute bottom-0 transform -translate-x-1/2 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#121318] border border-[#FF8A24] text-[11px] font-semibold text-white shadow-[0_0_16px_rgba(255,138,36,0.35)] pointer-events-auto cursor-pointer transition-all hover:scale-105"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FF8A24] animate-pulse" />
-            <span>
-              Scene {activeScene.sceneNumber} — {activeScene.startTimeFormatted} - {activeScene.endTimeFormatted}
+    <div className="w-full pt-1 pb-1 select-none space-y-2">
+      {/* Active Scene Bar: Neutral when no AI query, highlights AI match when active */}
+      <div className="flex items-center justify-between text-xs px-1">
+        <div className="flex items-center gap-2 min-w-0">
+          {activeScene ? (
+            <button
+              type="button"
+              onClick={() => onSeek(activeScene.startSeconds)}
+              className="flex items-center gap-2 px-3 py-1 rounded-xl bg-[#141620] border border-[#2b2f42] text-[11.5px] font-semibold text-white shadow-xs cursor-pointer hover:border-[#ff5500]/60 transition-all truncate"
+            >
+              <span className={`w-2 h-2 rounded-full ${matchedSceneIds.includes(activeScene.id) ? 'bg-[#ff5500] shadow-[0_0_8px_#ff5500] animate-pulse' : 'bg-[#555a6d]'}`} />
+              <span className={matchedSceneIds.includes(activeScene.id) ? 'text-[#ff8a24]' : 'text-[#8e93a8]'}>
+                Scene {activeScene.sceneNumber}
+              </span>
+              <span className="text-[#555a6d]">·</span>
+              <span className="text-[#cfd3e2] truncate max-w-[200px] sm:max-w-xs">{activeScene.title}</span>
+              {hasActiveQuery && matchedSceneIds.includes(activeScene.id) && (
+                <span className="text-[#ff8a24] font-mono text-[10.5px]">
+                  ({activeScene.startTimeFormatted} – {activeScene.endTimeFormatted})
+                </span>
+              )}
+            </button>
+          ) : (
+            <span className="text-[11.5px] text-[#717688]">Playback Timeline</span>
+          )}
+        </div>
+
+        <div className="flex items-center gap-2 text-[11px] text-[#717688] shrink-0 font-medium">
+          {hasActiveQuery && matchedScenes.length > 0 ? (
+            <span className="px-2 py-0.5 rounded-md bg-[#ff5500]/15 text-[#ff8a24] font-semibold border border-[#ff5500]/30 font-mono">
+              {matchedScenes.length} matched moment{matchedScenes.length > 1 ? 's' : ''}
             </span>
-          </div>
-        )}
+          ) : (
+            <span>{scenes.length} indexed scenes</span>
+          )}
+        </div>
       </div>
 
-      {/* Main Slender Timeline Bar with Left & Right Timecodes (Reference B design) */}
+      {/* Main Interactive Timeline Scrubber */}
       <div className="flex items-center gap-3">
-        {/* Left Timecode */}
-        <span className="text-[11px] font-mono text-[#8a8e9d] shrink-0 font-medium">
+        {/* Left Current Timecode */}
+        <span className="text-[11.5px] font-mono text-[#a4a9bb] shrink-0 font-medium">
           {formatTime(currentTime)}
         </span>
 
-        {/* Slender Track with generous hit-box */}
+        {/* Slender Track Area */}
         <div
           ref={timelineRef}
           onClick={handleTimelineClick}
@@ -120,38 +159,67 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
           onMouseUp={() => setIsDragging(false)}
           className="relative flex-1 py-3 cursor-pointer group/timeline flex items-center"
         >
-          {/* Slender Track Bar */}
-          <div className="relative w-full h-2 bg-[#353846] group-hover/timeline:bg-[#3d4152] rounded-full overflow-hidden transition-colors pointer-events-none">
-            {/* Subtle Progress Fill */}
+          {/* Main Track Bar */}
+          <div className="relative w-full h-2.5 bg-[#171924] group-hover/timeline:bg-[#1f2130] rounded-full overflow-hidden transition-colors pointer-events-none border border-[#272a3b]">
+            {/* Neutral playback progress */}
             <div
               style={{ width: `${playheadPercent}%` }}
-              className="absolute top-0 bottom-0 left-0 bg-white/20 rounded-full"
+              className="absolute top-0 bottom-0 left-0 bg-[#d8dbe5]/40 rounded-full"
             />
+
+            {/* AI Result State: Actual Matched Interval Regions on Track */}
+            {hasActiveQuery &&
+              matchedScenes.map((scene) => {
+                const left = Math.max(0, Math.min(100, (scene.startSeconds / durationSec) * 100));
+                const width = Math.max(1, Math.min(100 - left, (scene.durationSeconds / durationSec) * 100));
+
+                return (
+                  <div
+                    key={`interval-${scene.id}`}
+                    style={{ left: `${left}%`, width: `${width}%` }}
+                    className="absolute top-0 bottom-0 bg-[#ff5500]/70 border-x border-[#ff8a24] shadow-[0_0_8px_rgba(255,85,0,0.5)] z-10"
+                    title={`AI Match: ${scene.title} (${scene.startTimeFormatted} - ${scene.endTimeFormatted})`}
+                  />
+                );
+              })}
+
+            {/* Scene Boundary Ticks */}
+            {scenes.map((scene) => {
+              const boundaryPct = (scene.startSeconds / durationSec) * 100;
+              if (boundaryPct <= 0 || boundaryPct >= 100) return null;
+              return (
+                <div
+                  key={`boundary-${scene.id}`}
+                  style={{ left: `${boundaryPct}%` }}
+                  className="absolute top-0 bottom-0 w-[1px] bg-white/15 pointer-events-none z-10"
+                />
+              );
+            })}
           </div>
 
-          {/* Discrete Orange Matching Scene Dots with generous 24px clickable hit-box */}
+          {/* AI Result Markers (ONLY visible when AI query is active) */}
           {hasActiveQuery &&
-            scenesToHighlight.map((scene) => {
-              const leftPct = Math.max(2, Math.min(98, (scene.startSeconds / durationSec) * 100));
+            matchedScenes.map((scene) => {
+              const leftPct = Math.max(1, Math.min(99, (scene.startSeconds / durationSec) * 100));
               const isActive = scene.id === activeScene?.id;
 
               return (
                 <div
-                  key={scene.id}
+                  key={`marker-${scene.id}`}
                   onClick={(e) => {
                     e.stopPropagation();
                     onSeek(scene.startSeconds);
                     if (onSelectScene) onSelectScene(scene);
                   }}
                   style={{ left: `${leftPct}%` }}
-                  className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-6 h-6 flex items-center justify-center cursor-pointer z-30 group/dot"
-                  title={`Scene ${scene.sceneNumber}: ${scene.title} (${scene.startTimeFormatted} – ${scene.endTimeFormatted})`}
+                  className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 flex items-center justify-center cursor-pointer z-30 group/dot"
+                  title={`Jump to Scene ${scene.sceneNumber}: ${scene.title}`}
                 >
                   <div
                     className={`rounded-full transition-all ${
                       isActive
-                        ? 'w-3.5 h-3.5 bg-[#FF8A24] ring-2 ring-white shadow-[0_0_12px_#FF8A24]'
-                        : 'w-2.5 h-2.5 bg-[#FF8A24] group-hover/dot:scale-125 shadow-[0_0_6px_#FF8A24]'
+                        ? 'w-3 h-3 bg-white ring-2 ring-[#ff5500] shadow-[0_0_12px_#ff5500]'
+                        : 'w-2 h-2 bg-[#ff8a24] group-hover/dot:scale-150 group-hover/dot:bg-white shadow-[0_0_6px_#ff8a24]'
                     }`}
                   />
                 </div>
@@ -161,22 +229,36 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
           {/* Circular Playhead Knob */}
           <div
             style={{ left: `${playheadPercent}%` }}
-            className="absolute top-1/2 transform -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-white rounded-full shadow-[0_0_8px_rgba(255,255,255,0.7)] z-20 pointer-events-none border border-black/20"
+            className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-white rounded-full shadow-[0_0_12px_rgba(255,255,255,0.9)] z-20 pointer-events-none border-2 border-[#ff5500]"
           />
 
-          {/* Hover indicator tooltip */}
+          {/* Hover Tooltip Preview */}
           {hoverTime !== null && (
             <div
-              style={{ left: `${(hoverTime / durationSec) * 100}%` }}
-              className="absolute -top-7 transform -translate-x-1/2 px-2 py-0.5 rounded bg-black/90 text-[10px] font-mono text-white pointer-events-none z-40 border border-[#333644]"
+              style={{
+                left: `${Math.max(15, Math.min(85, (hoverTime / durationSec) * 100))}%`
+              }}
+              className="absolute bottom-full mb-3 -translate-x-1/2 p-1.5 rounded-xl bg-[#101118]/95 border border-[#2b2e3e] shadow-2xl pointer-events-none z-40 flex flex-col items-center gap-1 animate-scale-in"
             >
-              {formatTime(hoverTime)}
+              {hoverScene?.thumbnailUrl && (
+                <img
+                  src={hoverScene.thumbnailUrl}
+                  alt={hoverScene.title}
+                  className="w-24 h-14 object-cover rounded-lg border border-[#232635]"
+                />
+              )}
+              <div className="flex items-center gap-1.5 text-[10.5px] font-mono text-white px-1">
+                <span className="text-[#ff8a24] font-semibold">{formatTime(hoverTime)}</span>
+                {hoverScene && (
+                  <span className="text-[#8e93a6] truncate max-w-[120px]">· Scene {hoverScene.sceneNumber}</span>
+                )}
+              </div>
             </div>
           )}
         </div>
 
-        {/* Right Duration Timecode */}
-        <span className="text-[11px] font-mono text-[#8a8e9d] shrink-0 font-medium">
+        {/* Right Total Duration Timecode */}
+        <span className="text-[11.5px] font-mono text-[#a4a9bb] shrink-0 font-medium">
           {formatTime(durationSec)}
         </span>
       </div>

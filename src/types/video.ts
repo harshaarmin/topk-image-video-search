@@ -6,7 +6,7 @@ export type VideoCategory =
   | 'Campaign'
   | string;
 
-export type VideoDurationFilter = 'any' | 'short' | 'medium' | 'long';
+export type VideoDurationFilter = 'any' | 'short' | 'medium' | 'long' | 'under_1_min' | '1_to_3_min' | 'over_3_min';
 export type VideoResolutionFilter = 'any' | '4K' | '1080p' | '720p';
 export type VideoAddedFilter = 'last_7_days' | 'last_30_days' | 'any_time';
 
@@ -80,6 +80,8 @@ export interface VideoSearchFilters {
 export interface VideoSearchQuery {
   rawText: string;
   isAI?: boolean;
+  videoId?: string;
+  scope?: 'all' | 'current';
   filters?: Partial<VideoSearchFilters>;
   sortBy?: 'relevance' | 'newest' | 'oldest' | 'duration' | 'resolution';
 }
@@ -109,4 +111,22 @@ export interface VideoTranscriptItem {
   timestampFormatted: string;
   text: string;
   speaker?: string;
+}
+
+export interface AISceneMatch extends VideoScene {
+  relevanceScore: number;
+}
+
+export interface VideoAISearchState {
+  isActive: boolean;
+  query: string;
+  scope: 'all' | 'current';
+  targetVideoId?: string;
+  matchedVideos: VideoAsset[];
+  matchedScenes: AISceneMatch[];
+  totalMatches: number;
+  totalScenesMatched: number;
+  queryExplanation: string;
+  isSearching: boolean;
+  suggestedRefinements: string[];
 }

@@ -161,9 +161,11 @@ export const SceneBrowser: React.FC<SceneBrowserProps> = ({
                     <span className="text-[10.5px] font-bold text-[#FF8A24] uppercase">
                       Scene {scene.sceneNumber}
                     </span>
-                    <span className="text-[10px] font-mono text-[#8a8e9e]">
-                      {scene.startTimeFormatted} – {scene.endTimeFormatted}
-                    </span>
+                    {scene.relevanceScore !== undefined && (
+                      <span className="text-[10px] font-mono text-[#8a8e9e]">
+                        {scene.startTimeFormatted} – {scene.endTimeFormatted}
+                      </span>
+                    )}
                   </div>
                   <h4 className="text-xs font-semibold text-white truncate mt-0.5">
                     {scene.title}

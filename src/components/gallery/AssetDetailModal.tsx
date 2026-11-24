@@ -1,6 +1,7 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLibrary } from '../../context/LibraryContext';
-import { X, Download, Heart, FolderPlus, Tag, Calendar, Layers, Check } from 'lucide-react';
+import { useToast } from '../../context/ToastContext';
+import { X, Download, Heart, FolderPlus, Tag, Calendar, Layers, Check, Copy, Sparkles } from 'lucide-react';
 
 export const AssetDetailModal: React.FC = () => {
   const {
@@ -13,6 +14,9 @@ export const AssetDetailModal: React.FC = () => {
     toggleSelectAsset,
     selectedAssetIds
   } = useLibrary();
+
+  const { showToast } = useToast();
+  const [isCopied, setIsCopied] = useState(false);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -28,141 +32,172 @@ export const AssetDetailModal: React.FC = () => {
 
   const isSelected = selectedAssetIds.includes(previewAsset.id);
 
+  const handleCopyId = () => {
+    navigator.clipboard.writeText(previewAsset.id);
+    setIsCopied(true);
+    showToast(`Copied ${previewAsset.id} to clipboard`, 'info');
+    setTimeout(() => setIsCopied(false), 2000);
+  };
+
+  const handleDownload = () => {
+    downloadSingleAsset(previewAsset);
+    showToast(`Downloading ${previewAsset.fileName}`, 'success');
+  };
+
+  const handleToggleFavorite = () => {
+    toggleFavourite(previewAsset.id);
+    showToast(
+      previewAsset.isFavourite ? `Removed from favorites` : `Added to favorites`,
+      'success'
+    );
+  };
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 sm:p-6 md:p-8 animate-fade-in">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 sm:p-6 md:p-8 animate-fade-in"
+      onClick={() => setPreviewAsset(null)}
+    >
       <div
-        className="relative w-full max-w-4xl max-h-[90vh] bg-[#121318] border border-[#242632] rounded-2xl shadow-2xl flex flex-col md:flex-row overflow-hidden"
+        className="relative w-full max-w-4xl max-h-[92vh] bg-[#111218] border border-[#262838] rounded-3xl shadow-2xl flex flex-col md:flex-row overflow-hidden"
         onClick={e => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={() => setPreviewAsset(null)}
-          className="absolute top-4 right-4 z-20 p-2 rounded-full bg-[#1c1d25]/80 hover:bg-[#252733] text-[#8e929e] hover:text-white transition-colors cursor-pointer"
+          className="absolute top-4 right-4 z-20 p-2 rounded-xl bg-[#181923]/90 hover:bg-[#252837] text-[#8e93a4] hover:text-white transition-colors cursor-pointer border border-[#2b2e3e]"
+          title="Close modal (Esc)"
+          aria-label="Close modal"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" />
         </button>
 
-        {/* Left Side: Large Image Preview */}
-        <div className="flex-1 bg-[#090a0d] p-6 flex items-center justify-center min-h-[300px] md:min-h-[500px]">
+        {/* Left: High-Resolution Viewport */}
+        <div className="flex-1 bg-[#090a0f] p-6 flex items-center justify-center min-h-[300px] md:min-h-[520px] relative">
           <img
             src={previewAsset.imageUrl}
             alt={previewAsset.title}
-            className="max-h-[70vh] max-w-full object-contain rounded-lg shadow-lg"
+            className="max-h-[72vh] max-w-full object-contain rounded-2xl shadow-2xl"
             onError={e => {
               (e.target as HTMLImageElement).src = `https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000&auto=format&fit=crop&q=80`;
             }}
           />
         </div>
 
-        {/* Right Side: Metadata Panel */}
-        <div className="w-full md:w-80 bg-[#121318] p-6 border-t md:border-t-0 md:border-l border-[#20222a] flex flex-col justify-between overflow-y-auto text-[13px]">
-          <div className="space-y-4">
-            {/* Header info */}
+        {/* Right: Technical Metadata Panel */}
+        <div className="w-full md:w-88 bg-[#111218] p-6 border-t md:border-t-0 md:border-l border-[#20222f] flex flex-col justify-between overflow-y-auto text-[13px]">
+          <div className="space-y-5">
+            {/* Asset Identifier & Match Score */}
             <div>
-              <div className="flex items-center gap-2 mb-1">
-                <span className="px-2 py-0.5 rounded bg-[#1e202a] border border-[#2d303f] text-[10px] font-mono text-[#9ea2b0]">
-                  {previewAsset.id}
-                </span>
-                {previewAsset.relevanceScore && (
-                  <span className="px-2 py-0.5 rounded bg-white text-black text-[10px] font-bold">
-                    {previewAsset.relevanceScore}% MATCH
+              <div className="flex items-center gap-2 mb-2">
+                <button
+                  onClick={handleCopyId}
+                  className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#181a24] border border-[#2a2d3d] text-[10.5px] font-mono text-[#9ea3b5] hover:text-white transition-colors cursor-pointer"
+                  title="Click to copy Asset ID"
+                >
+                  {isCopied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                  <span>{previewAsset.id}</span>
+                </button>
+
+                {previewAsset.relevanceScore !== undefined && (
+                  <span className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#ff5500]/15 border border-[#ff5500]/30 text-[#ff8a24] text-[11px] font-mono font-bold">
+                    <Sparkles className="w-3 h-3" />
+                    <span>{previewAsset.relevanceScore}% MATCH</span>
                   </span>
                 )}
               </div>
-              <h2 className="text-base font-semibold text-white tracking-tight break-all">
+
+              <h2 className="text-lg font-bold text-white tracking-tight break-all">
                 {previewAsset.fileName}
               </h2>
-              <p className="text-xs text-[#8e929e] mt-0.5">{previewAsset.title}</p>
+              <p className="text-xs text-[#8e93a4] mt-1 leading-relaxed">{previewAsset.title}</p>
             </div>
 
-            {/* Technical Specs Grid */}
-            <div className="grid grid-cols-2 gap-2 p-3 rounded-xl bg-[#16171d] border border-[#22242e] text-xs">
+            {/* Technical Specifications Grid */}
+            <div className="grid grid-cols-2 gap-2.5 p-3.5 rounded-2xl bg-[#141620] border border-[#232635] text-xs">
               <div>
-                <span className="text-[10px] text-[#636775] block uppercase font-medium">Resolution</span>
-                <span className="text-white font-medium">{previewAsset.resolution}</span>
-              </div>
-              <div>
-                <span className="text-[10px] text-[#636775] block uppercase font-medium">Format</span>
-                <span className="text-white font-medium">{previewAsset.fileFormat}</span>
-              </div>
-              <div>
-                <span className="text-[10px] text-[#636775] block uppercase font-medium">Size</span>
-                <span className="text-white font-medium">{previewAsset.fileSize}</span>
-              </div>
-              <div>
-                <span className="text-[10px] text-[#636775] block uppercase font-medium">Orientation</span>
-                <span className="text-white font-medium capitalize">{previewAsset.orientation}</span>
-              </div>
-              <div>
-                <span className="text-[10px] text-[#636775] block uppercase font-medium">Category</span>
+                <span className="text-[10px] text-[#656a7d] block uppercase font-semibold">Category</span>
                 <span className="text-white font-medium">{previewAsset.category}</span>
               </div>
               <div>
-                <span className="text-[10px] text-[#636775] block uppercase font-medium">Colorway</span>
-                <span className="text-white font-medium capitalize">{previewAsset.dominantColor}</span>
+                <span className="text-[10px] text-[#656a7d] block uppercase font-semibold">Resolution</span>
+                <span className="text-white font-mono">{previewAsset.resolution}</span>
+              </div>
+              <div>
+                <span className="text-[10px] text-[#656a7d] block uppercase font-semibold">File Format</span>
+                <span className="text-white uppercase font-mono">{previewAsset.fileFormat}</span>
+              </div>
+              <div>
+                <span className="text-[10px] text-[#656a7d] block uppercase font-semibold">Size</span>
+                <span className="text-white font-mono">{previewAsset.fileSize}</span>
+              </div>
+              <div>
+                <span className="text-[10px] text-[#656a7d] block uppercase font-semibold">Orientation</span>
+                <span className="text-white capitalize">{previewAsset.orientation}</span>
+              </div>
+              <div>
+                <span className="text-[10px] text-[#656a7d] block uppercase font-semibold">Dominant Color</span>
+                <span className="text-white capitalize">{previewAsset.dominantColor}</span>
               </div>
             </div>
 
             {/* Tags */}
-            <div>
-              <div className="flex items-center gap-1.5 text-xs text-[#757989] mb-2 font-medium">
-                <Tag className="w-3.5 h-3.5" />
-                <span>Indexed Attributes & Tags</span>
+            {previewAsset.tags && previewAsset.tags.length > 0 && (
+              <div>
+                <span className="text-[10.5px] uppercase font-semibold text-[#666b7d] tracking-wider block mb-2">
+                  Semantic Attributes
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {previewAsset.tags.map(tag => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-1 rounded-lg bg-[#161822] border border-[#252837] text-[11px] text-[#c2c6d6]"
+                    >
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
               </div>
-              <div className="flex flex-wrap gap-1.5">
-                {previewAsset.tags.map(t => (
-                  <span
-                    key={t}
-                    className="px-2 py-0.5 rounded-md bg-[#181920] border border-[#262833] text-[11px] text-[#c4c7d2]"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Photographer & Date */}
-            <div className="text-xs text-[#707482] space-y-1">
-              {previewAsset.photographer && (
-                <p>Photographer: <strong className="text-[#a5a9b7]">{previewAsset.photographer}</strong></p>
-              )}
-              <p>Added: <strong className="text-[#a5a9b7]">{new Date(previewAsset.addedAt).toLocaleDateString()}</strong></p>
-            </div>
+            )}
           </div>
 
-          {/* Action Buttons */}
-          <div className="pt-4 border-t border-[#1e2028] space-y-2 mt-4">
-            <div className="flex items-center gap-2">
+          {/* Modal Actions */}
+          <div className="pt-6 border-t border-[#1e202d] space-y-2 mt-6">
+            <button
+              onClick={handleDownload}
+              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-black font-semibold text-[12.5px] hover:bg-neutral-200 transition-all cursor-pointer shadow-xs active:scale-98"
+            >
+              <Download className="w-4 h-4" />
+              <span>Download Image</span>
+            </button>
+
+            <div className="grid grid-cols-2 gap-2">
               <button
-                onClick={() => toggleSelectAsset(previewAsset.id)}
-                className={`flex-1 py-2 rounded-lg text-xs font-medium border flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
-                  isSelected
-                    ? 'bg-white text-black border-white'
-                    : 'bg-[#181920] text-white border-[#2b2d39] hover:bg-[#20222b]'
+                onClick={handleToggleFavorite}
+                className={`flex items-center justify-center gap-2 px-3 py-2 rounded-xl border text-[12px] font-medium transition-colors cursor-pointer ${
+                  previewAsset.isFavourite
+                    ? 'bg-red-500/10 border-red-500/30 text-red-400'
+                    : 'bg-[#161823] border-[#292c3d] text-[#c4c8d8] hover:text-white hover:bg-[#1d202e]'
                 }`}
               >
-                {isSelected && <Check className="w-3.5 h-3.5" />}
-                <span>{isSelected ? 'Selected' : 'Select asset'}</span>
+                <Heart className={`w-3.5 h-3.5 ${previewAsset.isFavourite ? 'fill-current text-red-500' : ''}`} />
+                <span>{previewAsset.isFavourite ? 'Favorited' : 'Favorite'}</span>
               </button>
 
               <button
-                onClick={() => toggleFavourite(previewAsset.id)}
-                className={`p-2 rounded-lg border border-[#2b2d39] bg-[#181920] transition-colors cursor-pointer ${
-                  previewAsset.isFavourite ? 'text-red-500' : 'text-[#8e929e] hover:text-white'
+                onClick={() => {
+                  toggleSelectAsset(previewAsset.id);
+                  showToast(isSelected ? 'Deselected asset' : 'Selected asset', 'info');
+                }}
+                className={`flex items-center justify-center gap-2 px-3 py-2 rounded-xl border text-[12px] font-medium transition-colors cursor-pointer ${
+                  isSelected
+                    ? 'bg-[#ff5500]/15 border-[#ff5500]/40 text-[#ff8a24]'
+                    : 'bg-[#161823] border-[#292c3d] text-[#c4c8d8] hover:text-white hover:bg-[#1d202e]'
                 }`}
-                title="Favourite"
               >
-                <Heart className={`w-4 h-4 ${previewAsset.isFavourite ? 'fill-current' : ''}`} />
+                <Check className={`w-3.5 h-3.5 ${isSelected ? 'stroke-[3]' : 'opacity-50'}`} />
+                <span>{isSelected ? 'Selected' : 'Select'}</span>
               </button>
             </div>
-
-            <button
-              onClick={() => downloadSingleAsset(previewAsset)}
-              className="w-full py-2 rounded-lg bg-white text-black font-semibold text-xs hover:bg-neutral-200 transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Download High-Res ({previewAsset.resolution})</span>
-            </button>
           </div>
         </div>
       </div>

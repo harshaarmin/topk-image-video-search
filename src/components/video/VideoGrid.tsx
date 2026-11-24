@@ -1,7 +1,8 @@
 import React from 'react';
 import { VideoCard } from './VideoCard';
 import { useVideoLibrary } from '../../context/VideoLibraryContext';
-import { Film, Heart, Download, Play } from 'lucide-react';
+import { useToast } from '../../context/ToastContext';
+import { Film, Heart, Download, Play, Check, RotateCcw } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 export const VideoGrid: React.FC = () => {
@@ -11,66 +12,109 @@ export const VideoGrid: React.FC = () => {
     viewMode,
     selectedVideoIds,
     toggleSelectVideo,
-    toggleFavoriteVideo
+    toggleFavoriteVideo,
+    resetAllFilters,
+    setSearchQuery
   } = useVideoLibrary();
   const navigate = useNavigate();
+  const { showToast } = useToast();
 
+  // Loading Skeletons
   if (isLoading && displayVideos.length === 0) {
     return (
-      <div className="py-20 flex flex-col items-center justify-center text-[#707482]">
-        <div className="w-8 h-8 border-2 border-white/20 border-t-white rounded-full animate-spin mb-3" />
-        <p className="text-sm">Retrieving indexed video assets...</p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 pb-20">
+        {Array.from({ length: 6 }).map((_, i) => (
+          <div key={i} className="flex flex-col bg-[#111218] border border-[#1d1f2b] rounded-2xl overflow-hidden animate-pulse">
+            <div className="aspect-video skeleton-shimmer" />
+            <div className="p-3.5 space-y-2">
+              <div className="h-4 bg-[#1e202c] rounded w-3/4" />
+              <div className="h-3 bg-[#171924] rounded w-1/2" />
+            </div>
+          </div>
+        ))}
       </div>
     );
   }
 
+  // Empty State with Actionable Guidance
   if (displayVideos.length === 0) {
     return (
-      <div className="py-20 text-center text-[#707482]">
-        <p className="text-base font-medium text-white mb-1">No matching videos found</p>
-        <p className="text-xs max-w-sm mx-auto">
-          Try removing some active filters or modifying your natural language search terms.
+      <div className="py-24 px-4 text-center flex flex-col items-center justify-center max-w-md mx-auto">
+        <div className="w-14 h-14 rounded-2xl bg-[#14151e] border border-[#262838] flex items-center justify-center text-[#ff8a24] mb-4 shadow-xl">
+          <Film className="w-7 h-7" />
+        </div>
+        <h3 className="text-base font-bold text-white mb-1.5">No matching video scenes found</h3>
+        <p className="text-[12.5px] text-[#7d8294] leading-relaxed mb-6">
+          We couldn't find any video scenes matching your search terms or filter criteria. Try adjusting your query or resetting filters.
         </p>
+        <div className="flex flex-wrap items-center justify-center gap-2.5">
+          <button
+            onClick={() => {
+              resetAllFilters();
+              setSearchQuery('');
+            }}
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-black hover:bg-neutral-200 font-semibold text-[12px] transition-colors cursor-pointer shadow-xs"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Reset All Filters</span>
+          </button>
+          <button
+            onClick={() => setSearchQuery('sports car')}
+            className="px-3.5 py-2 rounded-xl bg-[#14151e] border border-[#252837] hover:border-[#383c50] text-[#c2c5d3] text-[12px] transition-colors cursor-pointer"
+          >
+            Try "sports car"
+          </button>
+        </div>
       </div>
     );
   }
 
-  // List View Mode (Exact styling match with Image Library)
+  // List View Mode
   if (viewMode === 'list') {
     return (
-      <div className="bg-[#121317] border border-[#20222a] rounded-xl overflow-hidden text-[12px] mb-24">
-        {/* Desktop & Tablet Table Header (>= 768px) */}
-        <div className="hidden md:grid grid-cols-12 px-4 py-2.5 bg-[#0f1013] border-b border-[#1c1d24] text-[11px] font-medium text-[#737785]">
+      <div className="bg-[#101116] border border-[#1d1f2a] rounded-2xl overflow-hidden text-[12.5px] mb-24 shadow-sm">
+        {/* Table Header */}
+        <div className="grid grid-cols-12 px-4 py-3 bg-[#0d0e13] border-b border-[#1b1c25] text-[11px] font-semibold text-[#6f7485] tracking-wider uppercase">
           <div className="col-span-1">Select</div>
           <div className="col-span-4">Video Asset</div>
           <div className="col-span-2">Category</div>
-          <div className="col-span-2">Duration & Specs</div>
-          <div className="col-span-1">Match</div>
+          <div className="col-span-2">Duration & Resolution</div>
+          <div className="col-span-1">Relevance</div>
           <div className="col-span-2 text-right">Actions</div>
         </div>
 
-        {/* Desktop & Tablet Table Rows (>= 768px) */}
-        <div className="hidden md:block divide-y divide-[#1a1b22]">
+        {/* Table Rows */}
+        <div className="divide-y divide-[#171822]">
           {displayVideos.map((video) => {
             const isSelected = selectedVideoIds.includes(video.id);
             return (
               <div
                 key={video.id}
                 onClick={() => navigate(`/video-library/${video.id}`)}
-                className={`grid grid-cols-12 px-4 py-2 items-center hover:bg-[#16171d] transition-colors cursor-pointer ${
-                  isSelected ? 'bg-[#181922]' : ''
+                className={`grid grid-cols-12 px-4 py-2.5 items-center hover:bg-[#141620] transition-colors cursor-pointer ${
+                  isSelected ? 'bg-[#161824]' : ''
                 }`}
               >
-                <div className="col-span-1" onClick={(e) => e.stopPropagation()}>
-                  <input
-                    type="checkbox"
-                    checked={isSelected}
-                    onChange={() => toggleSelectVideo(video.id)}
-                    className="w-3.5 h-3.5 rounded border border-[#333644] bg-transparent checked:bg-white checked:border-white focus:ring-0 text-black cursor-pointer"
-                  />
+                <div
+                  className="col-span-1"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleSelectVideo(video.id);
+                  }}
+                >
+                  <div
+                    className={`w-4 h-4 rounded flex items-center justify-center transition-all cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#ff5500] text-white shadow-xs'
+                        : 'border border-[#34384b] bg-transparent text-transparent hover:border-white'
+                    }`}
+                  >
+                    <Check className="w-3 h-3 stroke-[3]" />
+                  </div>
                 </div>
-                <div className="col-span-4 flex items-center gap-3 min-w-0 pr-2">
-                  <div className="relative w-12 h-8 rounded bg-black/40 overflow-hidden shrink-0">
+
+                <div className="col-span-4 flex items-center gap-3 min-w-0 pr-3">
+                  <div className="relative w-12 h-8 rounded-lg bg-black/40 overflow-hidden shrink-0 border border-[#222432]">
                     <img
                       src={video.thumbnailUrl}
                       alt={video.title}
@@ -81,120 +125,55 @@ export const VideoGrid: React.FC = () => {
                     </div>
                   </div>
                   <div className="truncate min-w-0">
-                    <p className="font-medium text-white truncate hover:text-[#FF8A24] transition-colors">
+                    <p className="font-semibold text-white truncate text-[12.5px] hover:text-[#ff8a24] transition-colors">
                       {video.fileName}
                     </p>
-                    <p className="text-[10px] text-[#6a6e7c] truncate">{video.title}</p>
+                    <p className="text-[10.5px] text-[#696d7d] truncate">{video.title}</p>
                   </div>
                 </div>
-                <div className="col-span-2 text-[#9a9ea9] truncate">{video.category}</div>
-                <div className="col-span-2 text-[#737785] truncate">
+
+                <div className="col-span-2 text-[#9ea3b4] font-medium truncate">{video.category}</div>
+
+                <div className="col-span-2 text-[#717686] font-mono text-[11.5px] truncate">
                   {video.durationFormatted} · {video.resolution}
                 </div>
+
                 <div className="col-span-1">
                   {video.relevanceScore !== undefined ? (
-                    <span className="font-semibold text-white">{video.relevanceScore}%</span>
+                    <span className="font-mono font-bold text-[#ff8a24] text-[12px]">
+                      {video.relevanceScore}%
+                    </span>
                   ) : (
-                    <span className="text-[#555866] text-xs">—</span>
+                    <span className="text-[#494c5a] text-xs">—</span>
                   )}
                 </div>
-                <div
-                  className="col-span-2 flex items-center justify-end gap-2 text-[#737785]"
-                  onClick={(e) => e.stopPropagation()}
-                >
+
+                <div className="col-span-2 flex items-center justify-end gap-2 text-[#727686]">
                   <button
-                    onClick={() => toggleFavoriteVideo(video.id)}
-                    className={`p-1 rounded hover:bg-[#20222b] cursor-pointer ${
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleFavoriteVideo(video.id);
+                      showToast(
+                        video.isFavourite ? `Removed ${video.fileName} from favorites` : `Added ${video.fileName} to favorites`,
+                        'success'
+                      );
+                    }}
+                    className={`p-1.5 rounded-lg hover:bg-[#1f212d] transition-colors cursor-pointer ${
                       video.isFavourite ? 'text-red-500' : 'hover:text-white'
                     }`}
-                    title="Favorite"
+                    title="Toggle Favorite"
                   >
                     <Heart className={`w-3.5 h-3.5 ${video.isFavourite ? 'fill-current' : ''}`} />
                   </button>
                   <a
                     href={video.videoUrl}
                     download={video.fileName}
-                    className="p-1 hover:text-white hover:bg-[#20222b] rounded cursor-pointer"
-                    title="Download"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Mobile View Compact Rows (< 768px): Clear hierarchy, zero overlapping, ellipsis truncation */}
-        <div className="md:hidden divide-y divide-[#181922]">
-          {displayVideos.map((video) => {
-            const isSelected = selectedVideoIds.includes(video.id);
-            return (
-              <div
-                key={video.id}
-                onClick={() => navigate(`/video-library/${video.id}`)}
-                className={`flex items-center gap-2.5 p-2.5 hover:bg-[#16171d] transition-colors cursor-pointer ${
-                  isSelected ? 'bg-[#181922]' : ''
-                }`}
-              >
-                {/* Select Checkbox */}
-                <div onClick={(e) => e.stopPropagation()} className="shrink-0">
-                  <input
-                    type="checkbox"
-                    checked={isSelected}
-                    onChange={() => toggleSelectVideo(video.id)}
-                    className="w-4 h-4 rounded border border-[#333644] bg-transparent checked:bg-white checked:border-white focus:ring-0 text-black cursor-pointer"
-                  />
-                </div>
-
-                {/* Video Thumbnail */}
-                <div className="relative w-14 h-9.5 rounded-lg bg-black overflow-hidden shrink-0">
-                  <img
-                    src={video.thumbnailUrl}
-                    alt={video.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-                    <Play className="w-3 h-3 fill-white text-white" />
-                  </div>
-                </div>
-
-                {/* Metadata: Truncate with ellipsis if it exceeds */}
-                <div className="min-w-0 flex-1 pr-1.5">
-                  <div className="flex items-center gap-1.5 min-w-0">
-                    <p className="font-semibold text-white text-[12px] truncate hover:text-[#FF8A24] transition-colors">
-                      {video.fileName}
-                    </p>
-                    {video.relevanceScore !== undefined && (
-                      <span className="shrink-0 px-1 py-0.2 rounded bg-[#FF8A24]/15 border border-[#FF8A24]/30 text-[#FF8A24] text-[9.5px] font-bold">
-                        {video.relevanceScore}%
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-[10.5px] text-[#717584] truncate mt-0.5">
-                    {video.durationFormatted} · {video.resolution} · {video.category}
-                  </p>
-                </div>
-
-                {/* Actions */}
-                <div
-                  className="flex items-center gap-1 text-[#737785] shrink-0"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <button
-                    onClick={() => toggleFavoriteVideo(video.id)}
-                    className={`p-1.5 rounded-lg hover:bg-[#20222b] cursor-pointer ${
-                      video.isFavourite ? 'text-red-500' : 'hover:text-white'
-                    }`}
-                    title="Favorite"
-                  >
-                    <Heart className={`w-3.5 h-3.5 ${video.isFavourite ? 'fill-current' : ''}`} />
-                  </button>
-                  <a
-                    href={video.videoUrl}
-                    download={video.fileName}
-                    className="p-1.5 hover:text-white hover:bg-[#20222b] rounded-lg cursor-pointer"
-                    title="Download"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      showToast(`Downloading ${video.fileName}`, 'info');
+                    }}
+                    className="p-1.5 rounded-lg hover:bg-[#1f212d] hover:text-white transition-colors cursor-pointer"
+                    title="Download video"
                   >
                     <Download className="w-3.5 h-3.5" />
                   </a>
@@ -208,29 +187,10 @@ export const VideoGrid: React.FC = () => {
   }
 
   // Grid View Mode
-  const isSearchActive = displayVideos.some((v) => v.relevanceScore !== undefined);
-  const bestMatchIndex = isSearchActive ? displayVideos.findIndex((v) => v.isBestMatch) : -1;
-  const heroVideo = bestMatchIndex !== -1 ? displayVideos[bestMatchIndex] : null;
-  const supportingVideos = heroVideo ? displayVideos.filter((v) => v.id !== heroVideo.id) : displayVideos;
-
-  if (heroVideo) {
-    return (
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-        {/* Asymmetric Hero Card for Top Search Result */}
-        <VideoCard video={heroVideo} isBestMatchHero={true} />
-
-        {/* Supporting Cards */}
-        {supportingVideos.map((video) => (
-          <VideoCard key={video.id} video={video} isBestMatchHero={false} />
-        ))}
-      </div>
-    );
-  }
-
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 pb-24">
       {displayVideos.map((video) => (
-        <VideoCard key={video.id} video={video} isBestMatchHero={false} />
+        <VideoCard key={video.id} video={video} />
       ))}
     </div>
   );

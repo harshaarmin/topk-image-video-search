@@ -5,13 +5,13 @@ import {
   User,
   ArrowRight,
   ArrowUpRight,
-  Sliders,
   Clock,
   Film,
-  Layers,
+  Play,
   RotateCcw
 } from 'lucide-react';
 import { useVideoLibrary } from '../../context/VideoLibraryContext';
+import { useToast } from '../../context/ToastContext';
 
 interface MobileVideoAskAISheetProps {
   isOpen: boolean;
@@ -26,27 +26,41 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
 }) => {
   const {
     aiMessages,
-    executeVideoSearch,
+    aiSearchState,
+    executeAISceneSearch,
     applyRefinement,
     currentInterpretedAttributes,
     currentRefinements,
-    clearAiConversation
+    clearAiConversation,
+    requestSeek
   } = useVideoLibrary();
 
+  const { showToast } = useToast();
   const [inputPrompt, setInputPrompt] = useState('');
 
   if (!isOpen) return null;
 
-  const handleSend = (e: React.FormEvent) => {
+  const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!inputPrompt.trim()) return;
-    executeVideoSearch(inputPrompt, true);
+    const prompt = inputPrompt.trim();
+    if (!prompt) return;
     setInputPrompt('');
+    await executeAISceneSearch(prompt, currentVideoId);
   };
 
-  const handleScenarioClick = (scenarioText: string) => {
-    executeVideoSearch(scenarioText, true);
+  const handleScenarioClick = async (scenarioText: string) => {
+    await executeAISceneSearch(scenarioText, currentVideoId);
   };
+
+  const handleSeekScene = (seconds: number, sceneNumber: number, title: string) => {
+    requestSeek(seconds);
+    showToast(`Jumped playback to Scene ${sceneNumber} (${title})`, 'info');
+    onClose();
+  };
+
+  const matchedScenesForContext = currentVideoId
+    ? aiSearchState.matchedScenes.filter((s) => s.videoId === currentVideoId)
+    : aiSearchState.matchedScenes;
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col justify-end bg-black/75 backdrop-blur-xs transition-opacity duration-300">
@@ -78,12 +92,12 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
             <div>
               <div className="flex items-center gap-1.5">
                 <h2 className="font-semibold text-white text-[14px]">Ask AI</h2>
-                <span className="text-[9.5px] font-semibold px-1.5 py-0.2 rounded bg-[#FF5500]/15 text-[#FF5500] border border-[#FF5500]/30">
+                <span className="text-[9.5px] font-semibold px-1.5 py-0.2 rounded bg-[#FF5500]/15 text-[#FF5500] border border-[#FF5500]/30 font-mono">
                   TopK Cloud
                 </span>
               </div>
               <p className="text-[10px] text-[#6d717e]">
-                {currentVideoId ? `Scene retrieval for ${currentVideoId}` : 'Search and refine with natural language'}
+                {currentVideoId ? `Scope: Current Video (${currentVideoId})` : 'Scope: All Videos (9 titles / 64 scenes)'}
               </p>
             </div>
           </div>
@@ -117,7 +131,7 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
                   <Sparkles className="w-5 h-5 text-[#FF5500] fill-[#FF5500]" />
                 </div>
                 <h3 className="font-semibold text-white text-[13px]">
-                  {currentVideoId ? 'Temporal Scene Assistant' : 'Visual Discovery Assistant'}
+                  {currentVideoId ? `Scene Assistant (${currentVideoId})` : 'Visual Discovery Assistant'}
                 </h3>
                 <p className="text-[11px] text-[#8e92a0] leading-relaxed">
                   {currentVideoId
@@ -134,20 +148,20 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
                 {(currentVideoId
                   ? [
                       {
-                        title: 'Show scenes with the car exterior',
-                        desc: 'Filter moments featuring car body and exterior profile'
+                        title: 'Coastal car driving wide scenic shots',
+                        desc: 'Filter moments featuring car driving along coastal highway'
                       },
                       {
-                        title: 'Only wide shots',
-                        desc: 'Filter cinematic landscape and wide-angle establishing shots'
+                        title: 'Vehicle exterior and motion',
+                        desc: 'Filter car body profile and driving movements'
                       },
                       {
-                        title: 'Shorter clips (< 1 min)',
-                        desc: 'Highlight quick scenes under 60 seconds duration'
+                        title: 'Wide aerial or ocean landscape',
+                        desc: 'Cinematic wide and scenic overview angles'
                       },
                       {
-                        title: 'Show aerial or drone views',
-                        desc: 'Identify overhead drone captures along the coastline'
+                        title: 'Shorter clips (< 30 sec)',
+                        desc: 'Highlight quick scenes under 30 seconds duration'
                       }
                     ]
                   : [
@@ -156,20 +170,16 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
                         desc: '"Find the red sports car driving along the scenic coast"'
                       },
                       {
-                        title: 'Red sneakers in motion on street',
-                        desc: '"Find sneakers in motion on city asphalt streets"'
-                      },
-                      {
-                        title: 'Fashion model in black dress',
-                        desc: '"Find contemporary fashion model showcase in studio"'
+                        title: 'Keynote presenter speaking on stage',
+                        desc: '"Find conference keynote speaker presenting to audience"'
                       },
                       {
                         title: 'Aerial ocean waves crashing on rocks',
                         desc: '"Find wide aerial footage of ocean waves crashing onto reefs"'
                       },
                       {
-                        title: 'Keynote presenter speaking on stage',
-                        desc: '"Find conference keynote speaker presenting to audience"'
+                        title: 'Sneakers in motion on street',
+                        desc: '"Find sneakers in motion on city asphalt streets"'
                       }
                     ]
                 ).map((scenario, i) => (
@@ -229,54 +239,52 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
                 </div>
               ))}
 
-              {/* Interpreted Attributes */}
-              {currentInterpretedAttributes && (
+              {/* Matched Scenes Quick Jump */}
+              {matchedScenesForContext.length > 0 && (
                 <div className="p-3 rounded-xl bg-[#131419] border border-[#222430] space-y-2">
-                  <div className="text-[10px] font-semibold text-[#6e7280] uppercase tracking-wider">
-                    Interpreted Attributes
+                  <div className="flex items-center justify-between text-[10px] font-semibold text-[#8e93a6] uppercase tracking-wider">
+                    <span>Matched Scenes ({matchedScenesForContext.length})</span>
+                    <span className="text-[#ff8a24] font-mono">Tap to jump</span>
                   </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {currentInterpretedAttributes.subjects.map((s) => (
-                      <span key={s} className="px-2 py-0.5 rounded-md bg-[#1a1b24] border border-[#262838] text-[10.5px] text-[#cfd2de]">
-                        Subject: {s}
-                      </span>
-                    ))}
-                    {currentInterpretedAttributes.actions.map((a) => (
-                      <span key={a} className="px-2 py-0.5 rounded-md bg-[#1a1b24] border border-[#262838] text-[10.5px] text-[#cfd2de]">
-                        Action: {a}
-                      </span>
-                    ))}
-                    {currentInterpretedAttributes.locations.map((l) => (
-                      <span key={l} className="px-2 py-0.5 rounded-md bg-[#1a1b24] border border-[#262838] text-[10.5px] text-[#cfd2de]">
-                        Location: {l}
-                      </span>
-                    ))}
-                    {currentInterpretedAttributes.shotTypes.map((st) => (
-                      <span key={st} className="px-2 py-0.5 rounded-md bg-[#1a1b24] border border-[#262838] text-[10.5px] text-[#cfd2de]">
-                        Shot: {st}
-                      </span>
+                  <div className="space-y-1.5 max-h-48 overflow-y-auto">
+                    {matchedScenesForContext.map((scene) => (
+                      <button
+                        key={scene.id}
+                        onClick={() => handleSeekScene(scene.startSeconds, scene.sceneNumber, scene.title)}
+                        className="w-full text-left p-2 rounded-xl bg-[#171922] hover:bg-[#202330] border border-[#262838] transition-all cursor-pointer flex items-center justify-between"
+                      >
+                        <div className="min-w-0 pr-2">
+                          <span className="text-[10px] font-bold text-[#ff8a24] font-mono uppercase block">
+                            Scene {scene.sceneNumber}: {scene.title}
+                          </span>
+                          <span className="text-[10px] text-[#717688] font-mono mt-0.5 block">
+                            {scene.startTimeFormatted} – {scene.endTimeFormatted}
+                          </span>
+                        </div>
+                        <span className="px-1.5 py-0.5 rounded bg-[#ff5500]/15 text-[#ff8a24] font-mono font-bold text-[10px]">
+                          {scene.relevanceScore}%
+                        </span>
+                      </button>
                     ))}
                   </div>
                 </div>
               )}
 
-              {/* Refinement Options */}
-              {currentRefinements.length > 0 && (
-                <div className="space-y-1.5 pt-1">
-                  <div className="text-[10px] font-semibold text-[#6e7280] uppercase tracking-wider px-1">
+              {/* Refine results options */}
+              {currentRefinements && currentRefinements.length > 0 && (
+                <div className="space-y-1.5 pt-2">
+                  <div className="text-[10px] font-semibold text-[#6e7280] uppercase tracking-wider">
                     Refine results
                   </div>
-                  <div className="space-y-1.5">
+                  <div className="flex flex-wrap gap-1.5">
                     {currentRefinements.map((ref, idx) => (
                       <button
                         key={idx}
                         onClick={() => applyRefinement(ref)}
-                        className="w-full flex items-center justify-between p-2 rounded-xl bg-[#13141a] hover:bg-[#1a1b22] border border-[#21232d] hover:border-[#FF5500]/50 text-left transition-colors cursor-pointer group"
+                        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#14151a] hover:bg-[#1d1f27] border border-[#22242f] text-[11px] text-[#cfd2de] active:scale-95 transition-all cursor-pointer"
                       >
-                        <span className="text-[11px] text-[#d0d3de] group-hover:text-white truncate pr-2">
-                          {ref}
-                        </span>
-                        <ArrowRight className="w-3.5 h-3.5 text-[#5e6272] group-hover:text-[#FF5500] shrink-0" />
+                        <Sparkles className="w-3 h-3 text-[#FF5500]" />
+                        <span>{ref}</span>
                       </button>
                     ))}
                   </div>
@@ -286,23 +294,29 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
           )}
         </div>
 
-        {/* Bottom Input Area */}
-        <div className="p-3 border-t border-[#181920] bg-[#0c0d11] relative z-10">
-          <form onSubmit={handleSend} className="relative flex items-center">
-            <input
-              type="text"
-              value={inputPrompt}
-              onChange={(e) => setInputPrompt(e.target.value)}
-              placeholder="Describe what you're looking for or refine search..."
-              className="w-full bg-[#14151a] border border-[#232530] focus:border-[#FF5500]/60 rounded-xl pl-3 pr-10 py-2.5 text-xs text-white placeholder-[#585c6c] outline-none transition-colors"
-            />
-            <button
-              type="submit"
-              disabled={!inputPrompt.trim()}
-              className="absolute right-1.5 w-7 h-7 rounded-lg bg-[#FF5500] hover:bg-[#ff6a1a] disabled:bg-[#202129] disabled:text-[#4a4d5b] text-white flex items-center justify-center transition-all cursor-pointer disabled:cursor-not-allowed"
-            >
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+        {/* Input Bar */}
+        <div className="p-3 border-t border-[#181920] bg-[#0c0d10] relative z-10">
+          <form onSubmit={handleSend} className="relative">
+            <div className="flex items-center w-full bg-[#14151a] border border-[#242733] focus-within:border-[#FF5500]/60 rounded-xl pr-2 transition-all">
+              <input
+                type="text"
+                value={inputPrompt}
+                onChange={(e) => setInputPrompt(e.target.value)}
+                placeholder={
+                  currentVideoId
+                    ? `Ask about scenes in ${currentVideoId}...`
+                    : "Ask AI to find a moment..."
+                }
+                className="w-full bg-transparent px-3 py-2.5 text-[12px] text-white placeholder-[#5a5e6d] focus:outline-none"
+              />
+              <button
+                type="submit"
+                disabled={!inputPrompt.trim() || aiSearchState.isSearching}
+                className="w-7 h-7 rounded-lg bg-[#FF5500] text-white disabled:opacity-25 flex items-center justify-center shrink-0 cursor-pointer"
+              >
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </form>
         </div>
       </div>

@@ -6,7 +6,9 @@ import {
   VolumeX,
   Maximize,
   Minimize,
-  Settings
+  RotateCcw,
+  RotateCw,
+  Sparkles
 } from 'lucide-react';
 
 interface VideoPlayerProps {
@@ -37,7 +39,6 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [playbackRate, setPlaybackRate] = useState(1);
   const [showControls, setShowControls] = useState(true);
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const controlsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const isSeekingRef = useRef(false);
@@ -45,7 +46,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   const currentTimeRef = useRef(currentTime);
   currentTimeRef.current = currentTime;
 
-  // Sync external seek requests (e.g. clicking a scene card or timeline segment)
+  // Sync external seek requests (e.g. scrubbing timeline or clicking a scene card)
   useEffect(() => {
     if (seekTime !== null && seekTime !== undefined && videoRef.current) {
       isSeekingRef.current = true;
@@ -54,14 +55,16 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
       videoRef.current.currentTime = targetPhysical;
       lastPhysicalTimeRef.current = targetPhysical;
+      currentTimeRef.current = seekTime;
+      onTimeUpdate(seekTime);
 
-      if (!isPlaying) {
-        videoRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
+      if (isPlaying) {
+        videoRef.current.play().catch(() => {});
       }
 
       setTimeout(() => {
         isSeekingRef.current = false;
-      }, 300);
+      }, 150);
     }
   }, [seekTime]);
 
@@ -72,21 +75,23 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     lastPhysicalTimeRef.current = physical;
 
     // Normal forward playback delta (e.g. 0.05s to 0.4s)
-    if (dt > 0 && dt < 0.6) {
+    if (dt > 0 && dt < 1.0) {
       const nextVirtual = Math.min(duration, currentTimeRef.current + dt);
+      currentTimeRef.current = nextVirtual;
       onTimeUpdate(nextVirtual);
     }
   };
 
   const handleEnded = () => {
     if (!videoRef.current) return;
-    if (currentTimeRef.current < duration - 1) {
-      // Loop physical clip to continue virtual playback
+    if (currentTimeRef.current < duration - 0.5) {
+      // Loop physical clip seamlessly to continue full timeline duration playback
       videoRef.current.currentTime = 0;
       lastPhysicalTimeRef.current = 0;
       videoRef.current.play().catch(() => {});
     } else {
       setIsPlaying(false);
+      onTimeUpdate(duration);
     }
   };
 
@@ -98,6 +103,18 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     } else {
       videoRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
     }
+  };
+
+  const skipSeconds = (sec: number) => {
+    const newTime = Math.max(0, Math.min(duration, currentTimeRef.current + sec));
+    currentTimeRef.current = newTime;
+    if (videoRef.current) {
+      const fileDuration = videoRef.current.duration || 7.2;
+      const targetPhysical = fileDuration > 0 ? (newTime % fileDuration) : 0;
+      videoRef.current.currentTime = targetPhysical;
+      lastPhysicalTimeRef.current = targetPhysical;
+    }
+    onTimeUpdate(newTime);
   };
 
   const handleVolumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -140,36 +157,42 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
   };
 
-  // Keyboard navigation
+  // Keyboard controls
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (document.activeElement?.tagName === 'INPUT' || document.activeElement?.tagName === 'TEXTAREA') return;
       if (e.code === 'Space') {
         e.preventDefault();
         togglePlay();
-      } else if (e.code === 'ArrowRight' && videoRef.current) {
-        videoRef.current.currentTime = Math.min(duration, videoRef.current.currentTime + 5);
-      } else if (e.code === 'ArrowLeft' && videoRef.current) {
-        videoRef.current.currentTime = Math.max(0, videoRef.current.currentTime - 5);
+      } else if (e.code === 'ArrowRight') {
+        e.preventDefault();
+        skipSeconds(5);
+      } else if (e.code === 'ArrowLeft') {
+        e.preventDefault();
+        skipSeconds(-5);
+      } else if (e.key === 'm' || e.key === 'M') {
+        toggleMute();
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isPlaying, duration]);
+  }, [isPlaying, duration, currentTime]);
 
   const handleMouseMove = () => {
     setShowControls(true);
     if (controlsTimeoutRef.current) clearTimeout(controlsTimeoutRef.current);
     controlsTimeoutRef.current = setTimeout(() => {
       if (isPlaying) setShowControls(false);
-    }, 2500);
+    }, 2800);
   };
 
   return (
     <div
       ref={containerRef}
       onMouseMove={handleMouseMove}
-      className="relative w-full aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl group border border-[#20222b]"
+      className="relative w-full aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl group border border-[#1e202d] select-none"
     >
       <video
         ref={videoRef}
@@ -187,14 +210,14 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
         onEnded={handleEnded}
       />
 
-      {/* Big Center Play Button when Paused */}
+      {/* Center Play Button Overlay when Paused */}
       {!isPlaying && (
         <div
           onClick={togglePlay}
-          className="absolute inset-0 flex items-center justify-center bg-black/40 backdrop-blur-[2px] cursor-pointer transition-all"
+          className="absolute inset-0 flex items-center justify-center bg-black/40 backdrop-blur-xs cursor-pointer transition-all"
         >
-          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#FF8A24] hover:bg-[#ff9a3d] text-white flex items-center justify-center shadow-[0_0_35px_rgba(255,138,36,0.6)] hover:scale-105 active:scale-95 transition-all">
-            <Play className="w-7 h-7 sm:w-9 sm:h-9 fill-white ml-1" />
+          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#ff5500] hover:bg-[#ff6b1a] text-white flex items-center justify-center shadow-[0_0_40px_rgba(255,85,0,0.6)] hover:scale-105 active:scale-95 transition-all">
+            <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-white ml-1 text-white" />
           </div>
         </div>
       )}
@@ -205,29 +228,44 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
           showControls || !isPlaying ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >
-        {/* Controls Row */}
-        <div className="flex items-center justify-between text-white text-xs gap-2 sm:gap-3">
+        <div className="flex items-center justify-between text-white text-xs gap-3">
+          {/* Left Controls */}
           <div className="flex items-center gap-2 sm:gap-3">
-            {/* Play/Pause Button */}
             <button
               onClick={togglePlay}
-              className="p-1 sm:p-1.5 rounded-lg hover:bg-white/10 text-white cursor-pointer transition-colors outline-none focus:outline-none ring-0 focus:ring-0"
+              className="p-1.5 rounded-xl hover:bg-white/10 text-white cursor-pointer transition-colors"
               title={isPlaying ? 'Pause (Space)' : 'Play (Space)'}
             >
-              {isPlaying ? <Pause className="w-4 h-4 sm:w-5 sm:h-5 fill-white" /> : <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-white ml-0.5" />}
+              {isPlaying ? <Pause className="w-5 h-5 fill-white" /> : <Play className="w-5 h-5 fill-white ml-0.5" />}
+            </button>
+
+            {/* Skip 5s Back & Forward */}
+            <button
+              onClick={() => skipSeconds(-5)}
+              className="p-1.5 rounded-xl hover:bg-white/10 text-[#c2c5d3] hover:text-white cursor-pointer transition-colors"
+              title="Skip -5 seconds (Left Arrow)"
+            >
+              <RotateCcw className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => skipSeconds(5)}
+              className="p-1.5 rounded-xl hover:bg-white/10 text-[#c2c5d3] hover:text-white cursor-pointer transition-colors"
+              title="Skip +5 seconds (Right Arrow)"
+            >
+              <RotateCw className="w-4 h-4" />
             </button>
 
             {/* Time Stamp */}
-            <span className="font-mono text-[11px] sm:text-[11.5px] text-[#cfd2de] shrink-0 font-medium whitespace-nowrap">
+            <span className="font-mono text-[11.5px] text-[#cfd2de] shrink-0 font-medium">
               {formatTime(currentTime)} / {formatTime(duration)}
             </span>
 
-            {/* Volume Control - Desktop & Tablet */}
-            <div className="hidden sm:flex items-center gap-1.5 group/vol">
+            {/* Volume Control */}
+            <div className="hidden sm:flex items-center gap-1.5">
               <button
                 onClick={toggleMute}
-                className="p-1.5 rounded-lg hover:bg-white/10 text-white cursor-pointer transition-colors"
-                title={isMuted ? 'Unmute' : 'Mute'}
+                className="p-1.5 rounded-xl hover:bg-white/10 text-white cursor-pointer transition-colors"
+                title={isMuted ? 'Unmute (M)' : 'Mute (M)'}
               >
                 {isMuted || volume === 0 ? <VolumeX className="w-4 h-4 text-red-400" /> : <Volume2 className="w-4 h-4" />}
               </button>
@@ -238,20 +276,21 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                 step="0.05"
                 value={isMuted ? 0 : volume}
                 onChange={handleVolumeChange}
-                className="w-14 sm:w-18 h-1 bg-white/20 rounded-full accent-[#FF8A24] cursor-pointer"
+                className="w-16 h-1 bg-white/20 rounded-full accent-[#ff5500] cursor-pointer"
               />
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            {/* Playback Rate Selector - Desktop/Tablet */}
-            <div className="hidden sm:flex items-center bg-black/60 border border-white/10 rounded-lg p-0.5 text-[11px]">
-              {[1, 1.25, 1.5].map((rate) => (
+          {/* Right Controls */}
+          <div className="flex items-center gap-2">
+            {/* Playback Speed */}
+            <div className="hidden sm:flex items-center bg-black/60 border border-white/15 rounded-xl p-0.5 text-[11px]">
+              {[1, 1.25, 1.5, 2].map((rate) => (
                 <button
                   key={rate}
                   onClick={() => handleRateChange(rate)}
-                  className={`px-1.5 py-0.5 rounded cursor-pointer transition-colors ${
-                    playbackRate === rate ? 'bg-[#FF8A24] text-white font-bold' : 'text-[#8e929e] hover:text-white'
+                  className={`px-2 py-0.5 rounded-lg transition-colors cursor-pointer ${
+                    playbackRate === rate ? 'bg-white text-black font-bold' : 'text-[#8e93a6] hover:text-white'
                   }`}
                 >
                   {rate}x
@@ -259,62 +298,11 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
               ))}
             </div>
 
-            {/* Mobile YouTube-style Settings Menu Popover (< sm) */}
-            <div className="relative sm:hidden">
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setIsSettingsOpen(!isSettingsOpen);
-                }}
-                className="p-1 rounded-lg hover:bg-white/10 text-[#cfd2de] hover:text-white cursor-pointer transition-colors"
-                title="Playback settings"
-              >
-                <Settings className="w-4 h-4" />
-              </button>
-
-              {isSettingsOpen && (
-                <div
-                  onClick={(e) => e.stopPropagation()}
-                  className="absolute bottom-full right-0 mb-2 w-44 bg-[#14151b] border border-[#2b2e3e] rounded-xl shadow-2xl py-1.5 z-50 text-[11.5px]"
-                >
-                  <div className="px-3 py-1 text-[10px] font-semibold text-[#6f7382] uppercase tracking-wider">
-                    Playback Speed
-                  </div>
-                  {[0.75, 1, 1.25, 1.5, 2].map((rate) => (
-                    <button
-                      key={rate}
-                      onClick={() => {
-                        handleRateChange(rate);
-                        setIsSettingsOpen(false);
-                      }}
-                      className={`w-full flex items-center justify-between px-3 py-1.5 text-left hover:bg-[#1f212c] cursor-pointer ${
-                        playbackRate === rate ? 'text-[#FF8A24] font-bold' : 'text-[#d0d3de]'
-                      }`}
-                    >
-                      <span>{rate}x {rate === 1 ? '(Normal)' : ''}</span>
-                      {playbackRate === rate && <span className="text-[#FF8A24]">✓</span>}
-                    </button>
-                  ))}
-                  <div className="my-1 border-t border-[#20222e]" />
-                  <button
-                    onClick={() => {
-                      toggleMute();
-                      setIsSettingsOpen(false);
-                    }}
-                    className="w-full flex items-center justify-between px-3 py-1.5 text-left text-[#d0d3de] hover:bg-[#1f212c] cursor-pointer"
-                  >
-                    <span>{isMuted ? 'Unmute Audio' : 'Mute Audio'}</span>
-                    {isMuted ? <VolumeX className="w-3.5 h-3.5 text-red-400" /> : <Volume2 className="w-3.5 h-3.5" />}
-                  </button>
-                </div>
-              )}
-            </div>
-
-            {/* Fullscreen Toggle */}
+            {/* Fullscreen Button */}
             <button
               onClick={toggleFullscreen}
-              className="p-1 sm:p-1.5 rounded-lg hover:bg-white/10 text-white cursor-pointer transition-colors"
-              title="Fullscreen"
+              className="p-1.5 rounded-xl hover:bg-white/10 text-white cursor-pointer transition-colors"
+              title={isFullscreen ? 'Exit Fullscreen (F)' : 'Fullscreen (F)'}
             >
               {isFullscreen ? <Minimize className="w-4 h-4" /> : <Maximize className="w-4 h-4" />}
             </button>

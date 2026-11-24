@@ -81,12 +81,12 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({ onOpenFilters }) => 
   };
 
   return (
-    <header className="md:hidden flex flex-col bg-[#0b0c0e] border-b border-[#181920] shrink-0 sticky top-0 z-40 shadow-md">
+    <header className="md:hidden flex flex-col bg-[#0b0c0e] border-b border-[#181920] shrink-0 sticky top-0 z-50 shadow-md">
       {/* Top Bar: TopK Logo + Video/Image Dropdown Switcher + Upload Button */}
       <div className="flex items-center justify-between px-3.5 py-2.5">
         {/* TopK Brand + Top Dropdown Media Switcher */}
         <div className="flex items-center gap-2.5">
-          <Link to="/video-library" className="flex items-center gap-1.5">
+          <Link to="/library" className="flex items-center gap-1.5" title="TopK Home">
             <img
               src="/branding/topk-logo.png"
               alt="TopK"
@@ -118,7 +118,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({ onOpenFilters }) => 
             </button>
 
             {isMediaDropdownOpen && (
-              <div className="absolute left-0 mt-1.5 w-44 bg-[#121319] border border-[#262836] rounded-xl shadow-2xl py-1.5 z-50 animate-fade-in text-[11.5px]">
+              <div className="absolute left-0 mt-1.5 w-44 bg-[#121319] border border-[#262836] rounded-xl shadow-2xl py-1.5 z-[100] animate-fade-in text-[11.5px]">
                 <div className="px-3 py-1 text-[9.5px] uppercase font-semibold text-[#666a7a] tracking-wider">
                   Select Library
                 </div>

@@ -1,7 +1,8 @@
 import React from 'react';
 import { useLibrary } from '../../context/LibraryContext';
+import { useToast } from '../../context/ToastContext';
 import { AssetCard } from './AssetCard';
-import { Eye, Download, Heart, CheckCircle2 } from 'lucide-react';
+import { Eye, Download, Heart, Check, Sparkles, RotateCcw, Image as ImageIcon } from 'lucide-react';
 
 export const ImageGrid: React.FC = () => {
   const {
@@ -12,25 +13,59 @@ export const ImageGrid: React.FC = () => {
     toggleSelectAsset,
     setPreviewAsset,
     downloadSingleAsset,
-    toggleFavourite
+    toggleFavourite,
+    resetAllFilters,
+    setSearchQuery
   } = useLibrary();
 
+  const { showToast } = useToast();
+
+  // Loading Skeletons
   if (isLoading && displayAssets.length === 0) {
     return (
-      <div className="py-20 flex flex-col items-center justify-center text-[#707482]">
-        <div className="w-8 h-8 border-2 border-white/20 border-t-white rounded-full animate-spin mb-3" />
-        <p className="text-sm">Retrieving indexed visual assets...</p>
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3.5 pb-20">
+        {Array.from({ length: 12 }).map((_, i) => (
+          <div key={i} className="flex flex-col bg-[#111218] border border-[#1d1f2b] rounded-2xl overflow-hidden animate-pulse">
+            <div className="aspect-square skeleton-shimmer" />
+            <div className="p-3 space-y-2">
+              <div className="h-3.5 bg-[#1e202c] rounded w-3/4" />
+              <div className="h-2.5 bg-[#171924] rounded w-1/2" />
+            </div>
+          </div>
+        ))}
       </div>
     );
   }
 
+  // Empty State with Actionable Guidance
   if (displayAssets.length === 0) {
     return (
-      <div className="py-20 text-center text-[#707482]">
-        <p className="text-base font-medium text-white mb-1">No matching images found</p>
-        <p className="text-xs max-w-sm mx-auto">
-          Try removing some active filters or modifying your natural language search terms.
+      <div className="py-24 px-4 text-center flex flex-col items-center justify-center max-w-md mx-auto">
+        <div className="w-14 h-14 rounded-2xl bg-[#14151e] border border-[#262838] flex items-center justify-center text-[#ff8a24] mb-4 shadow-xl">
+          <ImageIcon className="w-7 h-7" />
+        </div>
+        <h3 className="text-base font-bold text-white mb-1.5">No matching visual assets found</h3>
+        <p className="text-[12.5px] text-[#7d8294] leading-relaxed mb-6">
+          We couldn't find any images matching your current search terms and filter criteria. Try adjusting your query or resetting filters.
         </p>
+        <div className="flex flex-wrap items-center justify-center gap-2.5">
+          <button
+            onClick={() => {
+              resetAllFilters();
+              setSearchQuery('');
+            }}
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-black hover:bg-neutral-200 font-semibold text-[12px] transition-colors cursor-pointer shadow-xs"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Reset All Filters</span>
+          </button>
+          <button
+            onClick={() => setSearchQuery('minimalist architecture')}
+            className="px-3.5 py-2 rounded-xl bg-[#14151e] border border-[#252837] hover:border-[#383c50] text-[#c2c5d3] text-[12px] transition-colors cursor-pointer"
+          >
+            Try "minimalist architecture"
+          </button>
+        </div>
       </div>
     );
   }
@@ -38,151 +73,112 @@ export const ImageGrid: React.FC = () => {
   // List View Mode
   if (viewMode === 'list') {
     return (
-      <div className="bg-[#121317] border border-[#20222a] rounded-xl overflow-hidden text-[12px] mb-24">
-        {/* Desktop & Tablet Table Header (>= 768px) */}
-        <div className="hidden md:grid grid-cols-12 px-4 py-2.5 bg-[#0f1013] border-b border-[#1c1d24] text-[11px] font-medium text-[#737785]">
+      <div className="bg-[#101116] border border-[#1d1f2a] rounded-2xl overflow-hidden text-[12.5px] mb-24 shadow-sm">
+        {/* Table Header */}
+        <div className="grid grid-cols-12 px-4 py-3 bg-[#0d0e13] border-b border-[#1b1c25] text-[11px] font-semibold text-[#6f7485] tracking-wider uppercase">
           <div className="col-span-1">Select</div>
-          <div className="col-span-4">Asset</div>
+          <div className="col-span-4">Asset Details</div>
           <div className="col-span-2">Category</div>
           <div className="col-span-2">Resolution</div>
-          <div className="col-span-1">Match</div>
+          <div className="col-span-1">Relevance</div>
           <div className="col-span-2 text-right">Actions</div>
         </div>
 
-        {/* Desktop & Tablet Table Rows (>= 768px) */}
-        <div className="hidden md:block divide-y divide-[#1a1b22]">
+        {/* Table Rows */}
+        <div className="divide-y divide-[#171822]">
           {displayAssets.map(asset => {
             const isSelected = selectedAssetIds.includes(asset.id);
             return (
               <div
                 key={asset.id}
-                className={`grid grid-cols-12 px-4 py-2 items-center hover:bg-[#16171d] transition-colors ${
-                  isSelected ? 'bg-[#181922]' : ''
+                onClick={() => setPreviewAsset(asset)}
+                className={`grid grid-cols-12 px-4 py-2.5 items-center hover:bg-[#141620] transition-colors cursor-pointer ${
+                  isSelected ? 'bg-[#161824]' : ''
                 }`}
               >
-                <div className="col-span-1">
-                  <input
-                    type="checkbox"
-                    checked={isSelected}
-                    onChange={() => toggleSelectAsset(asset.id)}
-                    className="w-3.5 h-3.5 rounded border border-[#333644] bg-transparent checked:bg-white checked:border-white focus:ring-0 text-black cursor-pointer"
-                  />
+                <div
+                  className="col-span-1"
+                  onClick={e => {
+                    e.stopPropagation();
+                    toggleSelectAsset(asset.id);
+                  }}
+                >
+                  <div
+                    className={`w-4 h-4 rounded flex items-center justify-center transition-all cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#ff5500] text-white shadow-xs'
+                        : 'border border-[#34384b] bg-transparent text-transparent hover:border-white'
+                    }`}
+                  >
+                    <Check className="w-3 h-3 stroke-[3]" />
+                  </div>
                 </div>
-                <div className="col-span-4 flex items-center gap-3 min-w-0 pr-2">
+
+                <div className="col-span-4 flex items-center gap-3 min-w-0 pr-3">
                   <img
                     src={asset.imageUrl}
                     alt={asset.title}
-                    className="w-10 h-8 object-cover rounded bg-black/40 shrink-0"
+                    className="w-10 h-10 object-cover rounded-lg bg-black/40 shrink-0 border border-[#222432]"
                   />
                   <div className="truncate">
-                    <p className="font-medium text-white truncate">{asset.fileName}</p>
-                    <p className="text-[10px] text-[#6a6e7c] truncate">{asset.title}</p>
+                    <p className="font-semibold text-white truncate text-[12.5px]">{asset.fileName}</p>
+                    <p className="text-[10.5px] text-[#696d7d] truncate">{asset.title}</p>
                   </div>
                 </div>
-                <div className="col-span-2 text-[#9a9ea9]">{asset.category}</div>
-                <div className="col-span-2 text-[#737785]">{asset.resolution} · {asset.fileFormat}</div>
+
+                <div className="col-span-2 text-[#9ea3b4] font-medium">{asset.category}</div>
+
+                <div className="col-span-2 text-[#717686] font-mono text-[11.5px]">
+                  {asset.resolution} · {asset.fileFormat.toUpperCase()}
+                </div>
+
                 <div className="col-span-1">
                   {asset.relevanceScore !== undefined ? (
-                    <span className="font-semibold text-white">{asset.relevanceScore}%</span>
+                    <span className="font-mono font-bold text-[#ff8a24] text-[12px]">
+                      {asset.relevanceScore}%
+                    </span>
                   ) : (
-                    <span className="text-[#555866] text-xs">—</span>
+                    <span className="text-[#494c5a] text-xs">—</span>
                   )}
                 </div>
-                <div className="col-span-2 flex items-center justify-end gap-2 text-[#737785]">
+
+                <div className="col-span-2 flex items-center justify-end gap-2 text-[#727686]">
                   <button
-                    onClick={() => toggleFavourite(asset.id)}
-                    className={`p-1 rounded hover:bg-[#20222b] cursor-pointer ${
+                    onClick={e => {
+                      e.stopPropagation();
+                      toggleFavourite(asset.id);
+                      showToast(
+                        asset.isFavourite ? `Removed ${asset.fileName} from favorites` : `Added ${asset.fileName} to favorites`,
+                        'success'
+                      );
+                    }}
+                    className={`p-1.5 rounded-lg hover:bg-[#1f212d] transition-colors cursor-pointer ${
                       asset.isFavourite ? 'text-red-500' : 'hover:text-white'
                     }`}
+                    title="Toggle Favorite"
                   >
                     <Heart className={`w-3.5 h-3.5 ${asset.isFavourite ? 'fill-current' : ''}`} />
                   </button>
                   <button
-                    onClick={() => setPreviewAsset(asset)}
-                    className="p-1 hover:text-white hover:bg-[#20222b] rounded cursor-pointer"
-                  >
-                    <Eye className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    onClick={() => downloadSingleAsset(asset)}
-                    className="p-1 hover:text-white hover:bg-[#20222b] rounded cursor-pointer"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Mobile View Compact Rows (< 768px): Clear hierarchy, zero overlapping, ellipsis truncation */}
-        <div className="md:hidden divide-y divide-[#181922]">
-          {displayAssets.map(asset => {
-            const isSelected = selectedAssetIds.includes(asset.id);
-            return (
-              <div
-                key={asset.id}
-                className={`flex items-center gap-2.5 p-2.5 hover:bg-[#16171d] transition-colors ${
-                  isSelected ? 'bg-[#181922]' : ''
-                }`}
-              >
-                {/* Select Checkbox */}
-                <div className="shrink-0">
-                  <input
-                    type="checkbox"
-                    checked={isSelected}
-                    onChange={() => toggleSelectAsset(asset.id)}
-                    className="w-4 h-4 rounded border border-[#333644] bg-transparent checked:bg-white checked:border-white focus:ring-0 text-black cursor-pointer"
-                  />
-                </div>
-
-                {/* Thumbnail */}
-                <div className="relative w-11 h-9 rounded-lg bg-black/40 overflow-hidden shrink-0">
-                  <img
-                    src={asset.imageUrl}
-                    alt={asset.title}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-
-                {/* Metadata: Truncate with ellipsis if it exceeds */}
-                <div className="min-w-0 flex-1 pr-1.5">
-                  <div className="flex items-center gap-1.5 min-w-0">
-                    <p className="font-semibold text-white text-[12px] truncate hover:text-[#FF5500] transition-colors">
-                      {asset.fileName}
-                    </p>
-                    {asset.relevanceScore !== undefined && (
-                      <span className="shrink-0 px-1 py-0.2 rounded bg-[#FF5500]/15 border border-[#FF5500]/30 text-[#FF5500] text-[9.5px] font-bold">
-                        {asset.relevanceScore}%
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-[10.5px] text-[#717584] truncate mt-0.5">
-                    {asset.category} · {asset.resolution}
-                  </p>
-                </div>
-
-                {/* Mobile Actions */}
-                <div className="flex items-center gap-1 shrink-0 text-[#717584]">
-                  <button
-                    onClick={() => toggleFavourite(asset.id)}
-                    className={`p-1.5 rounded-lg hover:bg-[#20222b] cursor-pointer ${
-                      asset.isFavourite ? 'text-red-500' : 'hover:text-white'
-                    }`}
-                  >
-                    <Heart className={`w-3.5 h-3.5 ${asset.isFavourite ? 'fill-current' : ''}`} />
-                  </button>
-                  <button
-                    onClick={() => setPreviewAsset(asset)}
-                    className="p-1.5 hover:text-white hover:bg-[#20222b] rounded-lg cursor-pointer"
-                  >
-                    <Eye className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    onClick={() => downloadSingleAsset(asset)}
-                    className="p-1.5 hover:text-white hover:bg-[#20222b] rounded-lg cursor-pointer"
+                    onClick={e => {
+                      e.stopPropagation();
+                      downloadSingleAsset(asset);
+                      showToast(`Downloading ${asset.fileName}`, 'success');
+                    }}
+                    className="p-1.5 rounded-lg hover:bg-[#1f212d] hover:text-white transition-colors cursor-pointer"
+                    title="Download asset"
                   >
                     <Download className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    onClick={e => {
+                      e.stopPropagation();
+                      setPreviewAsset(asset);
+                    }}
+                    className="p-1.5 rounded-lg hover:bg-[#1f212d] hover:text-white transition-colors cursor-pointer"
+                    title="Preview asset details"
+                  >
+                    <Eye className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
@@ -193,38 +189,12 @@ export const ImageGrid: React.FC = () => {
     );
   }
 
-  // Grid View Mode: Asymmetric composition matching desktop reference
-  const firstAsset = displayAssets[0];
-  const nextFourAssets = displayAssets.slice(1, 5);
-  const remainingAssets = displayAssets.slice(5);
-
+  // Standard Responsive Grid Mode
   return (
-    <div className="space-y-3 pb-8">
-      {/* Top Section: Asymmetric Featured Card (2x2) + 4 Regular Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        {/* Featured Best Match (takes 2 columns and 2 row heights on large screens) */}
-        {firstAsset && (
-          <div className="sm:col-span-2 sm:row-span-2">
-            <AssetCard asset={firstAsset} isFeatured={true} />
-          </div>
-        )}
-
-        {/* 4 Regular Cards beside featured asset */}
-        {nextFourAssets.map(asset => (
-          <div key={asset.id} className="h-full">
-            <AssetCard asset={asset} isFeatured={false} />
-          </div>
-        ))}
-      </div>
-
-      {/* Bottom Section: 4-column regular cards across */}
-      {remainingAssets.length > 0 && (
-        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-          {remainingAssets.map(asset => (
-            <AssetCard key={asset.id} asset={asset} isFeatured={false} />
-          ))}
-        </div>
-      )}
+    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4 pb-24">
+      {displayAssets.map(asset => (
+        <AssetCard key={asset.id} asset={asset} />
+      ))}
     </div>
   );
 };

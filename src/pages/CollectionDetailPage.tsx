@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useLibrary } from '../context/LibraryContext';
+import { useToast } from '../context/ToastContext';
 import { assetRepository } from '../services/repositories/AssetRepository';
-import { Collection, Asset } from '../types';
+import { Collection } from '../types';
 import { AssetCard } from '../components/gallery/AssetCard';
 import { ArrowLeft, Trash2, Edit3, Check, Folder } from 'lucide-react';
 
@@ -10,6 +11,7 @@ export const CollectionDetailPage: React.FC = () => {
   const { collectionId } = useParams<{ collectionId: string }>();
   const navigate = useNavigate();
   const { allAssets, refreshLibrary } = useLibrary();
+  const { showToast } = useToast();
 
   const [collection, setCollection] = useState<Collection | null>(null);
   const [isEditing, setIsEditing] = useState(false);
@@ -45,19 +47,19 @@ export const CollectionDetailPage: React.FC = () => {
     });
     setCollection(prev => prev ? { ...prev, name: editName, description: editDesc } : null);
     setIsEditing(false);
+    showToast(`Updated collection details`, 'success');
     await refreshLibrary();
   };
 
   const handleDelete = async () => {
-    if (confirm(`Delete collection "${collection.name}"?`)) {
-      await assetRepository.deleteCollection(collection.id);
-      await refreshLibrary();
-      navigate('/collections');
-    }
+    await assetRepository.deleteCollection(collection.id);
+    showToast(`Deleted collection "${collection.name}"`, 'info');
+    await refreshLibrary();
+    navigate('/collections');
   };
 
   return (
-    <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6 space-y-6 text-[13px]">
+    <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6 space-y-6 text-[13px] bg-[#090a0f] pb-24">
       {/* Back button and title */}
       <div>
         <Link
@@ -69,31 +71,31 @@ export const CollectionDetailPage: React.FC = () => {
         </Link>
 
         {isEditing ? (
-          <div className="p-4 rounded-xl bg-[#14151b] border border-[#242633] space-y-3">
+          <div className="p-5 rounded-2xl bg-[#111218] border border-[#262838] space-y-3.5 shadow-xl max-w-xl">
             <input
               type="text"
               value={editName}
               onChange={e => setEditName(e.target.value)}
-              className="text-xl font-semibold bg-[#1a1b22] px-3 py-1.5 rounded-lg text-white border border-[#303342] w-full"
+              className="text-lg font-bold bg-[#161822] px-3.5 py-2 rounded-xl text-white border border-[#2c3042] w-full focus:outline-none focus:border-[#ff5500]"
             />
             <input
               type="text"
               value={editDesc}
               onChange={e => setEditDesc(e.target.value)}
-              className="text-xs text-[#c4c7d2] bg-[#1a1b22] px-3 py-1.5 rounded-lg border border-[#303342] w-full"
+              className="text-xs text-[#c4c7d2] bg-[#161822] px-3.5 py-2 rounded-xl border border-[#2c3042] w-full focus:outline-none focus:border-[#ff5500]"
             />
-            <div className="flex gap-2 justify-end">
+            <div className="flex gap-2 justify-end pt-1">
               <button
                 onClick={() => setIsEditing(false)}
-                className="px-3 py-1 rounded-lg border border-[#2c2e3c] text-xs text-[#8e929e]"
+                className="px-3.5 py-1.5 rounded-xl border border-[#2c2e3c] text-xs text-[#8e929e] hover:text-white cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 onClick={handleSaveRename}
-                className="px-3 py-1 rounded-lg bg-white text-black font-semibold text-xs"
+                className="px-4 py-1.5 rounded-xl bg-white text-black font-semibold text-xs hover:bg-neutral-200 cursor-pointer shadow-xs active:scale-95"
               >
-                Save
+                Save Changes
               </button>
             </div>
           </div>
@@ -101,24 +103,24 @@ export const CollectionDetailPage: React.FC = () => {
           <div className="flex items-start justify-between">
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-2xl font-semibold text-white tracking-tight">{collection.name}</h1>
+                <h1 className="text-2xl font-bold text-white tracking-tight">{collection.name}</h1>
                 <button
                   onClick={() => setIsEditing(true)}
-                  className="p-1 text-[#646876] hover:text-white cursor-pointer"
+                  className="p-1.5 text-[#646876] hover:text-white rounded-lg hover:bg-[#161822] cursor-pointer transition-colors"
                   title="Rename collection"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
                 </button>
               </div>
               <p className="text-xs text-[#8e929e] mt-1">{collection.description}</p>
-              <p className="text-[11px] text-[#606473] mt-2">
+              <p className="text-[11px] text-[#606473] mt-2 font-mono">
                 {assetsInCollection.length} {assetsInCollection.length === 1 ? 'asset' : 'assets'} in this collection
               </p>
             </div>
 
             <button
               onClick={handleDelete}
-              className="p-2 text-[#727685] hover:text-red-400 rounded-lg hover:bg-[#181920] transition-colors"
+              className="p-2 text-[#727685] hover:text-red-400 rounded-xl hover:bg-red-500/10 border border-transparent hover:border-red-500/20 transition-colors cursor-pointer"
               title="Delete collection"
             >
               <Trash2 className="w-4 h-4" />
@@ -129,13 +131,13 @@ export const CollectionDetailPage: React.FC = () => {
 
       {/* Assets Grid */}
       {assetsInCollection.length === 0 ? (
-        <div className="py-20 text-center text-[#707482]">
-          <Folder className="w-10 h-10 mx-auto mb-2 opacity-40" />
-          <p className="text-sm font-medium text-white">No assets in this collection yet</p>
-          <p className="text-xs mt-1">Select images from the Library and add them using bulk actions.</p>
+        <div className="py-24 text-center text-[#707482] max-w-sm mx-auto">
+          <Folder className="w-12 h-12 mx-auto mb-3 opacity-30 text-[#ff8a24]" />
+          <p className="text-sm font-semibold text-white">No assets in this collection yet</p>
+          <p className="text-xs mt-1 text-[#65697a]">Select images from the Library and add them using the bulk actions toolbar.</p>
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3.5">
           {assetsInCollection.map(asset => (
             <div key={asset.id} className="relative group">
               <AssetCard asset={asset} />
@@ -145,9 +147,10 @@ export const CollectionDetailPage: React.FC = () => {
                   setCollection(prev =>
                     prev ? { ...prev, assetIds: prev.assetIds.filter(id => id !== asset.id) } : null
                   );
+                  showToast(`Removed asset from collection`, 'info');
                   await refreshLibrary();
                 }}
-                className="absolute bottom-11 right-2 z-20 px-2 py-0.5 rounded bg-black/80 text-[10px] text-red-400 hover:text-red-300 opacity-0 group-hover:opacity-100 transition-opacity"
+                className="absolute bottom-12 right-2.5 z-20 px-2 py-0.5 rounded-md bg-black/85 text-[10px] text-red-400 hover:text-red-300 opacity-0 group-hover:opacity-100 transition-opacity border border-red-500/20 shadow-md cursor-pointer"
               >
                 Remove
               </button>

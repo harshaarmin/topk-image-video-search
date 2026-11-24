@@ -73,15 +73,17 @@ export const AppLayout: React.FC = () => {
       {/* Main Center Workspace Column */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden relative h-full">
         {/* Desktop & Tablet Header (>= 768px) */}
-        <div className="hidden md:block relative z-40">
+        <div className="hidden md:block relative z-50">
           <Header />
         </div>
 
         {/* Mobile Header (< 768px) - Fixed Top Bar + Search & Filter Section */}
-        <MobileHeader onOpenFilters={() => setIsMobileFiltersOpen(true)} />
+        <div className="md:hidden relative z-50">
+          <MobileHeader onOpenFilters={() => setIsMobileFiltersOpen(true)} />
+        </div>
 
         {/* Page Content Viewport */}
-        <main className="flex-1 overflow-y-auto pb-16 md:pb-0 flex flex-col min-h-0">
+        <main className="flex-1 overflow-y-auto pb-16 md:pb-0 flex flex-col min-h-0 relative z-10">
           <Outlet />
         </main>
       </div>

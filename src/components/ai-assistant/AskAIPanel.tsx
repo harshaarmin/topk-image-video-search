@@ -248,6 +248,11 @@ export const AskAIPanel: React.FC = () => {
                   label: 'Aerial modern coastal architecture',
                   prompt: 'Show aerial images of modern coastal buildings',
                   tag: 'Architecture'
+                },
+                {
+                  label: 'Candid urban lifestyle photography',
+                  prompt: 'Show authentic candid urban lifestyle in golden hour light',
+                  tag: 'Lifestyle'
                 }
               ].map(item => (
                 <button
