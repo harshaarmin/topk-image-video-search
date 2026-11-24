@@ -93,8 +93,11 @@ def _seed_data() -> dict:
 
 
 def _ensure_collections(seed_data: dict) -> None:
-    """Create v3 collections once, then idempotently upsert the full catalog."""
+    """Create collections once, then idempotently seed if not already populated."""
     existing = {collection.name for collection in client.collections().list()}
+    needs_image_seed = False
+    needs_scene_seed = False
+
     if IMAGE_COLLECTION not in existing:
         client.collections().create(IMAGE_COLLECTION, schema={
             "search_text": text().required().index(semantic_index()),
@@ -105,6 +108,10 @@ def _ensure_collections(seed_data: dict) -> None:
             "orientation": text().index(keyword_index()),
             "has_people": schema_bool(),
         })
+        needs_image_seed = True
+    elif client.collection(IMAGE_COLLECTION).count() == 0:
+        needs_image_seed = True
+
     if SCENE_COLLECTION not in existing:
         client.collections().create(SCENE_COLLECTION, schema={
             "search_text": text().required().index(semantic_index()),
@@ -113,28 +120,36 @@ def _ensure_collections(seed_data: dict) -> None:
             "start_seconds": schema_int(),
             "end_seconds": schema_int(),
         })
+        needs_scene_seed = True
+    elif client.collection(SCENE_COLLECTION).count() == 0:
+        needs_scene_seed = True
 
-    image_records = []
-    for asset in seed_data.get("assets", []):
-        record = {
-            "_id": asset["id"], "search_text": _asset_search_text(asset),
-            "category": asset.get("category", ""), "dominant_color": asset.get("dominantColor", ""),
-            "background": asset.get("background", ""), "orientation": asset.get("orientation", ""),
-            "has_people": bool(asset.get("hasPeople", False)),
-        }
-        visual = _asset_image(asset)
-        if visual is not None:
-            record["image"] = visual
-        image_records.append(record)
-    scene_records = [{
-        "_id": scene["id"], "search_text": _scene_search_text(scene),
-        "video_id": scene["videoId"], "scene_number": int(scene.get("sceneNumber", 0)),
-        "start_seconds": int(scene.get("startSeconds", 0)), "end_seconds": int(scene.get("endSeconds", 0)),
-    } for scene in seed_data.get("scenes", [])]
-    for start in range(0, len(image_records), 25):
-        client.collection(IMAGE_COLLECTION).upsert(image_records[start:start + 25])
-    if scene_records:
-        client.collection(SCENE_COLLECTION).upsert(scene_records)
+    if needs_image_seed:
+        image_records = []
+        for asset in seed_data.get("assets", []):
+            record = {
+                "_id": asset["id"], "search_text": _asset_search_text(asset),
+                "category": asset.get("category", ""), "dominant_color": asset.get("dominantColor", ""),
+                "background": asset.get("background", ""), "orientation": asset.get("orientation", ""),
+                "has_people": bool(asset.get("hasPeople", False)),
+            }
+            visual = _asset_image(asset)
+            if visual is not None:
+                record["image"] = visual
+            image_records.append(record)
+        for start in range(0, len(image_records), 25):
+            client.collection(IMAGE_COLLECTION).upsert(image_records[start:start + 25])
+        print(f"[TopK SDK] Seeded {len(image_records)} images into {IMAGE_COLLECTION}")
+
+    if needs_scene_seed:
+        scene_records = [{
+            "_id": scene["id"], "search_text": _scene_search_text(scene),
+            "video_id": scene["videoId"], "scene_number": int(scene.get("sceneNumber", 0)),
+            "start_seconds": int(scene.get("startSeconds", 0)), "end_seconds": int(scene.get("endSeconds", 0)),
+        } for scene in seed_data.get("scenes", [])]
+        if scene_records:
+            client.collection(SCENE_COLLECTION).upsert(scene_records)
+            print(f"[TopK SDK] Seeded {len(scene_records)} scenes into {SCENE_COLLECTION}")
 
 
 def init_topk_engine() -> bool:
