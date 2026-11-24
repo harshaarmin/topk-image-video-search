@@ -69,7 +69,7 @@ def _has_catalog_term(query_text: str) -> bool:
         return False
     data = _seed_data()
     catalog_text = json.dumps(data).lower()
-    return any(term in catalog_text for term in terms)
+    return any(re.search(r'\b' + re.escape(term) + r'(s|es)?\b', catalog_text) for term in terms)
 
 
 def _asset_image(asset: dict):
