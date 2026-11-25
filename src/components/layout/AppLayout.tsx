@@ -13,9 +13,11 @@ import { AssetDetailModal } from '../gallery/AssetDetailModal';
 import { UploadModal } from '../upload/UploadModal';
 import { useLibrary } from '../../context/LibraryContext';
 import { useVideoLibrary } from '../../context/VideoLibraryContext';
+import { useAiPanelWidth } from '../../hooks/useAiPanelWidth';
 import { X, Sparkles } from '../ui/icons';
 
 export const AppLayout: React.FC = () => {
+  const { panelWidth } = useAiPanelWidth();
   const location = useLocation();
   const isVideoRoute = location.pathname.startsWith('/video-library');
   const videoDetailMatch = location.pathname.match(/\/video-library\/([^\/]+)/);
@@ -130,8 +132,11 @@ export const AppLayout: React.FC = () => {
             className="fixed inset-0 bg-black/70 backdrop-blur-xs transition-opacity"
             onClick={toggleCurrentAi}
           />
-          <div className="relative z-10 h-full w-[380px] max-w-full shadow-2xl animate-slide-left bg-[#101116] flex flex-col">
-            {isVideoRoute ? <VideoAskAIPanel currentVideoId={currentVideoId} /> : <AskAIPanel />}
+          <div
+            style={{ width: `${panelWidth}px` }}
+            className="relative z-10 h-full max-w-full shadow-2xl animate-slide-left bg-[#101116] flex flex-col"
+          >
+            {isVideoRoute ? <VideoAskAIPanel currentVideoId={currentVideoId} inDrawer /> : <AskAIPanel inDrawer />}
           </div>
         </div>
       )}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import {
   Sparkles,
   Plus,
@@ -14,9 +14,14 @@ import {
   GripVertical
 } from '../ui/icons';
 import { useLibrary } from '../../context/LibraryContext';
+import { useAiPanelWidth } from '../../hooks/useAiPanelWidth';
 import { RefinementOption } from '../../types';
 
-export const AskAIPanel: React.FC = () => {
+interface AskAIPanelProps {
+  inDrawer?: boolean;
+}
+
+export const AskAIPanel: React.FC<AskAIPanelProps> = ({ inDrawer = false }) => {
   const {
     aiMessages,
     executeAISearch,
@@ -30,56 +35,7 @@ export const AskAIPanel: React.FC = () => {
   } = useLibrary();
 
   const [inputPrompt, setInputPrompt] = useState('');
-
-  // Resizable panel width state (remembers user preference in localStorage)
-  const [panelWidth, setPanelWidth] = useState<number>(() => {
-    const saved = localStorage.getItem('topk_ai_panel_width');
-    return saved ? Math.min(800, Math.max(280, parseInt(saved, 10))) : 360;
-  });
-  const [isResizing, setIsResizing] = useState(false);
-  const isDraggingRef = useRef(false);
-
-  // Dragging event listeners for resizing width
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!isDraggingRef.current) return;
-      // Panel is fixed to right side; new width is window width minus cursor X
-      const newWidth = window.innerWidth - e.clientX;
-      const minW = 280;
-      const maxW = Math.min(850, Math.round(window.innerWidth * 0.65));
-      if (newWidth >= minW && newWidth <= maxW) {
-        setPanelWidth(newWidth);
-        localStorage.setItem('topk_ai_panel_width', String(newWidth));
-      }
-    };
-
-    const handleMouseUp = () => {
-      if (isDraggingRef.current) {
-        isDraggingRef.current = false;
-        setIsResizing(false);
-        document.body.style.cursor = '';
-        document.body.style.userSelect = '';
-      }
-    };
-
-    if (isResizing) {
-      window.addEventListener('mousemove', handleMouseMove);
-      window.addEventListener('mouseup', handleMouseUp);
-    }
-
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseup', handleMouseUp);
-    };
-  }, [isResizing]);
-
-  const startResizing = (e: React.MouseEvent) => {
-    e.preventDefault();
-    isDraggingRef.current = true;
-    setIsResizing(true);
-    document.body.style.cursor = 'ew-resize';
-    document.body.style.userSelect = 'none';
-  };
+  const { panelWidth, isResizing, startResizing } = useAiPanelWidth();
 
   // When panel is closed, AppLayout renders the unified floating trigger
   if (!isAiPanelOpen) {
@@ -110,11 +66,15 @@ export const AskAIPanel: React.FC = () => {
     }
   };
 
+  const panelStyle = inDrawer
+    ? { width: '100%', minWidth: '100%', maxWidth: '100%' }
+    : { width: `${panelWidth}px`, minWidth: `${panelWidth}px`, maxWidth: `${panelWidth}px` };
+
   return (
     <aside
-      style={{ width: `${panelWidth}px` }}
-      className={`ai-dock shrink-0 bg-[#0e0f13] border-l border-[#252936] h-full flex flex-col text-[12px] relative overflow-hidden transition-[width] ${
-        isResizing ? 'transition-none select-none' : 'duration-75'
+      style={panelStyle}
+      className={`ai-dock shrink-0 bg-[#0e0f13] border-l border-[#252936] h-full flex flex-col text-[12px] relative overflow-hidden ${
+        isResizing ? 'select-none' : ''
       }`}
     >
       {/* Dynamic Drag Handle on Left Edge for Resizing Width */}

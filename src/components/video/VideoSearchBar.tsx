@@ -57,15 +57,12 @@ export const VideoSearchBar: React.FC = () => {
     <div className="workspace-toolbar hidden md:block space-y-4">
       {/* 3.1 Header */}
       <div className="workspace-hero flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#242733]">
-        <div className="flex items-start gap-3">
-          <div className="w-1 h-8 rounded-full bg-[#ff6b1c] shadow-[0_0_14px_rgba(255,107,28,0.45)] mt-1" />
-          <div>
-            <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#ff8a24] mb-0.5">Scene intelligence</div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-white">Video Library</h1>
-            <p className="text-[12px] text-[#858b9d] mt-1">
-              Browse videos by filename, title, and metadata, or use Ask AI to discover specific visual scenes.
-            </p>
-          </div>
+        <div>
+          <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#ff8a24] mb-0.5">Scene intelligence</div>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-white">Video Library</h1>
+          <p className="text-[12px] text-[#858b9d] mt-1">
+            Browse videos by filename, title, and metadata, or use Ask AI to discover specific visual scenes.
+          </p>
         </div>
 
         {/* View Mode & Reset Filter Quick Action */}

@@ -868,11 +868,17 @@
   color: #f3f5f8 !important;
 }
 
-.fresh-design .ai-dock input,
+.fresh-design .ai-dock input:not(.ai-composer-input),
 .fresh-design .ai-dock textarea {
   color: #f3f5f8 !important;
   background: #151d27 !important;
   border-color: #344151 !important;
+}
+
+.fresh-design .ai-dock .ai-composer-input {
+  color: #f3f5f8 !important;
+  background: transparent !important;
+  border-color: transparent !important;
 }
 
 /* Keep the original TopK dark theme authoritative. These selectors neutralize

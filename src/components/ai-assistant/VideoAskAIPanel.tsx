@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import {
   Sparkles,
   Plus,
@@ -16,12 +16,14 @@ import {
 } from '../ui/icons';
 import { useVideoLibrary } from '../../context/VideoLibraryContext';
 import { useToast } from '../../context/ToastContext';
+import { useAiPanelWidth } from '../../hooks/useAiPanelWidth';
 
 interface VideoAskAIPanelProps {
   currentVideoId?: string;
+  inDrawer?: boolean;
 }
 
-export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({ currentVideoId }) => {
+export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({ currentVideoId, inDrawer = false }) => {
   const {
     aiMessages,
     aiSearchState,
@@ -37,64 +39,7 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({ currentVideoId
 
   const { showToast } = useToast();
   const [inputPrompt, setInputPrompt] = useState('');
-
-  // Resizable panel width state
-  const [panelWidth, setPanelWidth] = useState<number>(() => {
-    try {
-      const saved = localStorage.getItem('topk_video_ai_panel_width');
-      if (saved) {
-        const val = parseInt(saved, 10);
-        if (!isNaN(val) && val >= 340 && val <= 650) {
-          return val;
-        }
-      }
-    } catch (e) {}
-    return 360;
-  });
-
-  const [isResizing, setIsResizing] = useState(false);
-  const isDraggingRef = useRef(false);
-
-  // Dragging event listeners for resizing width
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!isDraggingRef.current) return;
-      const newWidth = window.innerWidth - e.clientX;
-      const minW = 340;
-      const maxW = Math.min(650, Math.round(window.innerWidth * 0.5));
-      if (newWidth >= minW && newWidth <= maxW) {
-        setPanelWidth(newWidth);
-        localStorage.setItem('topk_video_ai_panel_width', String(newWidth));
-      }
-    };
-
-    const handleMouseUp = () => {
-      if (isDraggingRef.current) {
-        isDraggingRef.current = false;
-        setIsResizing(false);
-        document.body.style.cursor = '';
-        document.body.style.userSelect = '';
-      }
-    };
-
-    if (isResizing) {
-      window.addEventListener('mousemove', handleMouseMove);
-      window.addEventListener('mouseup', handleMouseUp);
-    }
-
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseup', handleMouseUp);
-    };
-  }, [isResizing]);
-
-  const startResizing = (e: React.MouseEvent) => {
-    e.preventDefault();
-    isDraggingRef.current = true;
-    setIsResizing(true);
-    document.body.style.cursor = 'ew-resize';
-    document.body.style.userSelect = 'none';
-  };
+  const { panelWidth, isResizing, startResizing } = useAiPanelWidth();
 
   if (!isAiPanelOpen) {
     return null;
@@ -118,11 +63,15 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({ currentVideoId
     ? aiSearchState.matchedScenes.filter((s) => s.videoId === currentVideoId)
     : aiSearchState.matchedScenes;
 
+  const panelStyle = inDrawer
+    ? { width: '100%', minWidth: '100%', maxWidth: '100%' }
+    : { width: `${panelWidth}px`, minWidth: `${panelWidth}px`, maxWidth: `${panelWidth}px` };
+
   return (
     <aside
-      style={{ width: `${panelWidth}px`, minWidth: `${panelWidth}px`, maxWidth: `${panelWidth}px` }}
-      className={`ai-dock shrink-0 bg-[#0e0f13] border-l border-[#252936] h-full flex flex-col text-[12px] relative overflow-hidden transition-[width] ${
-        isResizing ? 'transition-none select-none' : 'duration-75'
+      style={panelStyle}
+      className={`ai-dock shrink-0 bg-[#0e0f13] border-l border-[#252936] h-full flex flex-col text-[12px] relative overflow-hidden ${
+        isResizing ? 'select-none' : ''
       }`}
     >
       {/* Dynamic Drag Handle on Left Edge for Resizing Width */}
@@ -174,7 +123,7 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({ currentVideoId
           <div>
             <h2 className="font-semibold text-white text-[14px] tracking-tight flex items-center gap-2">
               <span>Ask AI</span>
-              <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-[#FF5500]/15 text-[#FF5500] border border-[#FF5500]/30 font-mono">
+              <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-[#FF5500]/15 text-[#FF5500] border border-[#FF5500]/30">
                 TopK Cloud
               </span>
             </h2>

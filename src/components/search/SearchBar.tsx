@@ -71,14 +71,11 @@ export const SearchBar: React.FC = () => {
       {/* Title & Live Metric Cards */}
       <div className="workspace-hero flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-3">
-            <div className="w-1 h-8 rounded-full bg-[#ff6b1c] shadow-[0_0_14px_rgba(255,107,28,0.45)]" />
-            <div>
-              <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#ff8a24] mb-0.5">Asset intelligence</div>
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-white">Image Library</h1>
-            </div>
+          <div>
+            <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#ff8a24] mb-0.5">Asset intelligence</div>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-white">Image Library</h1>
           </div>
-          <p className="text-[12px] text-[#858b9d] mt-1 ml-4">
+          <p className="text-[12px] text-[#858b9d] mt-1">
             {isSearchActive
               ? `Showing ${matchCount} matching visual assets across 6 categories`
               : 'Direct multimodal vector retrieval powered by TopK Cloud'}
