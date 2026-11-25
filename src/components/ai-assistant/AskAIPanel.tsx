@@ -408,19 +408,19 @@ export const AskAIPanel: React.FC = () => {
       {/* AI Composer Bottom Input */}
       <div className="p-3 border-t border-[#181920] bg-[#0c0d10] relative z-10">
         <form onSubmit={handleSend} className="relative">
-          <div className="h-[40px] flex items-center w-full bg-[#171b24] border border-[#303746] hover:border-[#4a5366] focus-within:border-[#68748b] focus-within:bg-[#1b202b] focus-within:shadow-[0_0_0_1px_rgba(104,116,139,0.42),0_12px_28px_rgba(0,0,0,0.3)] rounded-xl px-2.5 transition-all shadow-[0_8px_20px_rgba(0,0,0,0.16)]">
+          <div className="ai-composer-box h-[44px] min-h-[44px] max-h-[44px] flex items-center w-full bg-[#171b24] ring-1 ring-[#303746] ring-inset hover:ring-[#4a5366] focus-within:ring-[#68748b] focus-within:bg-[#1b202b] focus-within:shadow-[0_0_0_1px_rgba(104,116,139,0.42),0_12px_28px_rgba(0,0,0,0.3)] rounded-xl px-2.5 transition-all shadow-[0_8px_20px_rgba(0,0,0,0.16)]">
             <input
               type="text"
               value={inputPrompt}
               onChange={e => setInputPrompt(e.target.value)}
               placeholder="Describe what you're looking for or refine results..."
-              className="h-full flex-1 bg-transparent px-1 text-[12px] text-white placeholder-[#5a5e6d] focus:outline-none leading-none"
+              className="ai-composer-input h-[44px] min-h-[44px] max-h-[44px] flex-1 bg-transparent px-1 text-[12px] text-white placeholder-[#5a5e6d] focus:outline-none leading-[44px]"
             />
 
             <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
-                className="p-1 text-[#666a78] hover:text-white transition-colors cursor-pointer"
+                className="compact-btn p-1 text-[#666a78] hover:text-white transition-colors cursor-pointer"
                 title="Add reference image"
               >
                 <ImageIcon className="w-3.5 h-3.5" />
@@ -429,10 +429,10 @@ export const AskAIPanel: React.FC = () => {
               <button
                 type="submit"
                 disabled={!inputPrompt.trim()}
-                className="w-7 h-7 rounded-lg bg-[#FF5500] text-white hover:bg-[#ff6a1a] disabled:opacity-25 disabled:hover:bg-[#FF5500] flex items-center justify-center transition-all cursor-pointer shadow-xs shrink-0"
+                className="ai-submit-btn w-[36px] h-[36px] min-w-[36px] min-h-[36px] max-w-[36px] max-h-[36px] p-0 rounded-xl bg-[#FF5500] text-white hover:bg-[#ff6a1a] disabled:opacity-25 disabled:hover:bg-[#FF5500] flex items-center justify-center transition-all cursor-pointer shadow-xs shrink-0"
                 title="Send query"
               >
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </div>

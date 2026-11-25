@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { Image as ImageIcon, Film, Folder, Heart, Settings, Download, FolderPlus, Link as LinkIcon } from '../ui/icons';
+import { Folder, Heart, Settings, Zap, Download, FolderPlus, Link as LinkIcon } from '../ui/icons';
 import { useLibrary } from '../../context/LibraryContext';
 import { useToast } from '../../context/ToastContext';
 
@@ -75,31 +75,7 @@ export const MobileBottomNav: React.FC = () => {
       )}
 
       {/* Fixed Bottom Navigation Tabs */}
-      <nav className="mobile-bottom-nav h-16 bg-[#090a0f]/95 backdrop-blur-md border-t border-[#181923] px-4 flex items-center justify-between pb-safe">
-        <NavLink
-          to="/library"
-          className={({ isActive }) =>
-            `flex flex-col items-center gap-1 text-[12px] font-medium transition-colors ${
-              isActive ? 'text-[#ff5500]' : 'text-[#6c707f]'
-            }`
-          }
-        >
-          <ImageIcon className="w-5 h-5" />
-          <span>Images</span>
-        </NavLink>
-
-        <NavLink
-          to="/video-library"
-          className={({ isActive }) =>
-            `flex flex-col items-center gap-1 text-[12px] font-medium transition-colors ${
-              isActive ? 'text-[#ff5500]' : 'text-[#6c707f]'
-            }`
-          }
-        >
-          <Film className="w-5 h-5" />
-          <span>Videos</span>
-        </NavLink>
-
+      <nav className="mobile-bottom-nav h-16 bg-[#090a0f]/95 backdrop-blur-md border-t border-[#181923] px-6 flex items-center justify-around pb-safe">
         <NavLink
           to="/collections"
           className={({ isActive }) =>
@@ -125,6 +101,18 @@ export const MobileBottomNav: React.FC = () => {
           {favouriteAssets.length > 0 && (
             <span className="absolute -top-1 right-2 w-2 h-2 rounded-full bg-red-500" />
           )}
+        </NavLink>
+
+        <NavLink
+          to="/activity"
+          className={({ isActive }) =>
+            `flex flex-col items-center gap-1 text-[12px] font-medium transition-colors ${
+              isActive ? 'text-[#ff5500]' : 'text-[#6c707f]'
+            }`
+          }
+        >
+          <Zap className="w-5 h-5" />
+          <span>Activity</span>
         </NavLink>
 
         <NavLink

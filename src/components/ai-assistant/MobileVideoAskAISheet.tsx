@@ -96,9 +96,7 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
                   TopK Cloud
                 </span>
               </div>
-              <p className="text-[10px] text-[#6d717e]">
-                {currentVideoId ? `Scope: Current Video (${currentVideoId})` : 'Scope: All Videos (9 titles / 64 scenes)'}
-              </p>
+              <p className="text-[10px] text-[#6d717e]">Search and refine with natural language</p>
             </div>
           </div>
 
@@ -297,7 +295,7 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
         {/* Input Bar */}
         <div className="p-3 border-t border-[#181920] bg-[#0c0d10] relative z-10">
           <form onSubmit={handleSend} className="relative">
-            <div className="h-[40px] flex items-center w-full bg-[#14151a] border border-[#242733] focus-within:border-[#3e4256] focus-within:bg-[#12141c] focus-within:shadow-[0_0_0_1px_rgba(62,66,86,0.55),0_4px_18px_rgba(0,0,0,0.22)] rounded-xl px-2.5 transition-all">
+            <div className="ai-composer-box h-[44px] min-h-[44px] max-h-[44px] flex items-center w-full bg-[#14151a] ring-1 ring-[#242733] ring-inset focus-within:ring-[#3e4256] focus-within:bg-[#12141c] focus-within:shadow-[0_0_0_1px_rgba(62,66,86,0.55),0_4px_18px_rgba(0,0,0,0.22)] rounded-xl px-2.5 transition-all">
               <input
                 type="text"
                 value={inputPrompt}
@@ -307,15 +305,15 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
                     ? `Ask about scenes in ${currentVideoId}...`
                     : "Ask AI to find a moment..."
                 }
-                className="h-full flex-1 bg-transparent px-1 text-[12px] text-white placeholder-[#5a5e6d] focus:outline-none leading-none"
+                className="ai-composer-input h-[44px] min-h-[44px] max-h-[44px] flex-1 bg-transparent px-1 text-[12px] text-white placeholder-[#5a5e6d] focus:outline-none leading-[44px]"
               />
               <button
                 type="submit"
                 disabled={!inputPrompt.trim() || aiSearchState.isSearching}
-                className="w-7 h-7 rounded-lg bg-[#FF5500] text-white disabled:opacity-25 flex items-center justify-center shrink-0 cursor-pointer"
+                className="ai-submit-btn w-[36px] h-[36px] min-w-[36px] min-h-[36px] max-w-[36px] max-h-[36px] p-0 rounded-xl bg-[#FF5500] text-white disabled:opacity-25 flex items-center justify-center shrink-0 cursor-pointer"
                 aria-label="Send message"
               >
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </form>

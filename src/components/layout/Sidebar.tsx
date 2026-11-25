@@ -157,48 +157,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
       {/* Primary Navigation */}
       <nav className="p-3 space-y-1">
         <NavLink
-          to="/library"
-          onClick={onCloseMobile}
-          className={({ isActive }) =>
-            `flex items-center justify-between px-3 py-2 rounded-xl font-medium transition-all ${
-              isActive && !isVideoRoute
-              ? 'relative bg-[#181b26] text-white border border-[#303548] shadow-[inset_3px_0_0_#ff6b1c,0_8px_22px_rgba(0,0,0,0.18)]'
-                : 'text-[#8e93a4] hover:text-white hover:bg-[#111219]'
-            }`
-          }
-          title="TopK Image Discovery"
-        >
-          <div className="flex items-center gap-2.5">
-            <ImageIcon className={`w-4 h-4 ${!isVideoRoute ? 'text-[#ff5500]' : 'text-[#7e8396]'}`} />
-            <span>Image Library</span>
-          </div>
-          <span className="text-[11px] font-mono text-[#626779]">{allAssets.length || 402}</span>
-        </NavLink>
-
-        <NavLink
-          to="/video-library"
-          onClick={onCloseMobile}
-          className={({ isActive }) =>
-            `flex items-center justify-between px-3 py-2 rounded-xl font-medium transition-all ${
-              isActive || isVideoRoute
-                ? 'relative bg-[#181b26] text-white border border-[#303548] shadow-[inset_3px_0_0_#ff6b1c,0_8px_22px_rgba(0,0,0,0.18)]'
-                : 'text-[#8e93a4] hover:text-white hover:bg-[#111219]'
-            }`
-          }
-          title="TopK Video Scene Retrieval"
-        >
-          <div className="flex items-center gap-2.5">
-            <Film className={`w-4 h-4 ${isVideoRoute ? 'text-[#ff5500]' : 'text-[#7e8396]'}`} />
-            <span>Video Library</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-[#ff5500]/15 border border-[#ff5500]/30 text-[#ff8a24] font-bold">
-              64 SCENES
-            </span>
-          </div>
-        </NavLink>
-
-        <NavLink
           to="/collections"
           onClick={onCloseMobile}
           className={({ isActive }) =>

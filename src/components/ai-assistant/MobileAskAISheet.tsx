@@ -242,21 +242,21 @@ export const MobileAskAISheet: React.FC<MobileAskAISheetProps> = ({ isOpen, onCl
         {/* Composer Input at Bottom */}
         <div className="p-3 border-t border-[#181920] bg-[#0c0d10] relative z-10">
           <form onSubmit={handleSend} className="relative">
-            <div className="h-[40px] flex items-center w-full bg-[#14151a] border border-[#242733] rounded-xl px-2.5">
+            <div className="ai-composer-box h-[44px] min-h-[44px] max-h-[44px] flex items-center w-full bg-[#14151a] ring-1 ring-[#242733] ring-inset rounded-xl px-2.5">
               <input
                 type="text"
                 value={inputPrompt}
                 onChange={e => setInputPrompt(e.target.value)}
                 placeholder="Describe what you're looking for or refine..."
-                className="h-full flex-1 bg-transparent px-1 text-[12px] text-white placeholder-[#5a5e6d] focus:outline-none leading-none"
+                className="ai-composer-input h-[44px] min-h-[44px] max-h-[44px] flex-1 bg-transparent px-1 text-[12px] text-white placeholder-[#5a5e6d] focus:outline-none leading-[44px]"
               />
               <button
                 type="submit"
                 disabled={!inputPrompt.trim()}
-                className="w-7 h-7 rounded-lg bg-[#FF5500] text-white hover:bg-[#ff6a1a] disabled:opacity-30 flex items-center justify-center shrink-0 cursor-pointer shadow-xs"
+                className="ai-submit-btn w-[36px] h-[36px] min-w-[36px] min-h-[36px] max-w-[36px] max-h-[36px] p-0 rounded-xl bg-[#FF5500] text-white hover:bg-[#ff6a1a] disabled:opacity-30 flex items-center justify-center shrink-0 cursor-pointer shadow-xs"
                 aria-label="Send message"
               >
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </form>

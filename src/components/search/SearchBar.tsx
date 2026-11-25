@@ -121,7 +121,7 @@ export const SearchBar: React.FC = () => {
       {/* Main Search Input Form */}
       <div className="workspace-search relative">
         <form onSubmit={handleSearchSubmit} className="relative w-full">
-          <div className="relative h-[40px] flex items-center w-full bg-[#101117] border border-[#252837] hover:border-[#383c50] focus-within:border-[#3e4256] focus-within:bg-[#12141c] focus-within:shadow-[0_0_0_1px_rgba(62,66,86,0.55),0_4px_18px_rgba(0,0,0,0.22)] rounded-xl px-3 shadow-lg transition-all">
+          <div className="workspace-search-box relative h-[44px] min-h-[44px] max-h-[44px] flex items-center w-full bg-[#101117] ring-1 ring-[#252837] ring-inset hover:ring-[#383c50] focus-within:ring-[#3e4256] focus-within:bg-[#12141c] focus-within:shadow-[0_0_0_1px_rgba(62,66,86,0.55),0_4px_18px_rgba(0,0,0,0.22)] rounded-xl px-3 shadow-lg transition-all">
             <Search className="w-4 h-4 text-[#8e93a6] shrink-0 mr-2.5" />
 
             <input
@@ -129,11 +129,11 @@ export const SearchBar: React.FC = () => {
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Search by filename..."
-              className="h-full flex-1 bg-transparent text-[13px] text-white placeholder-[#585d70] focus:outline-none leading-none pr-32"
+              className="workspace-search-input h-[44px] min-h-[44px] max-h-[44px] flex-1 bg-transparent text-[13px] text-white placeholder-[#585d70] focus:outline-none leading-[44px] pr-36"
             />
 
             {/* Right Action Icons in Search Bar */}
-            <div className="absolute right-1.5 flex items-center gap-1.5">
+            <div className="absolute right-1 flex items-center gap-1.5">
               {searchQuery && (
                 <button
                   type="button"
@@ -141,7 +141,7 @@ export const SearchBar: React.FC = () => {
                     setSearchQuery('');
                     executeTraditionalSearch('');
                   }}
-                  className="p-1 text-[#727685] hover:text-white rounded-lg hover:bg-[#1f212d] transition-colors cursor-pointer"
+                  className="compact-btn p-1 text-[#727685] hover:text-white rounded-lg hover:bg-[#1f212d] transition-colors cursor-pointer"
                   title="Clear search"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -152,7 +152,7 @@ export const SearchBar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsVisualSearchModalOpen(true)}
-                className="flex items-center gap-1 px-2.5 h-7 rounded-lg bg-[#171924] hover:bg-[#202230] border border-[#2b2e3e] text-[#9ea3b5] hover:text-white transition-colors cursor-pointer text-[11px] font-medium"
+                className="compact-btn flex items-center gap-1.5 px-2.5 h-[34px] min-h-[34px] max-h-[34px] rounded-lg bg-[#171924] hover:bg-[#202230] border border-[#2b2e3e] text-[#9ea3b5] hover:text-white transition-colors cursor-pointer text-[11px] font-medium"
                 title="Search by image similarity"
               >
                 <Camera className="w-3.5 h-3.5 text-[#ff8a24]" />
@@ -162,10 +162,10 @@ export const SearchBar: React.FC = () => {
               {/* Submit Search Button */}
               <button
                 type="submit"
-                className="w-7 h-7 rounded-lg bg-white text-black hover:bg-neutral-200 shadow-xs flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer shrink-0"
+                className="search-submit-btn w-[36px] h-[36px] min-w-[36px] min-h-[36px] max-w-[36px] max-h-[36px] p-0 rounded-xl bg-white text-black hover:bg-neutral-200 shadow-xs flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer shrink-0"
                 title="Execute search"
               >
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </div>

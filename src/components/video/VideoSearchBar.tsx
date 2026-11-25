@@ -109,7 +109,7 @@ export const VideoSearchBar: React.FC = () => {
         {/* Mode A: Primary Metadata Search ("Find a video") */}
         <div className="workspace-search lg:col-span-12">
           <form onSubmit={handleMetadataSubmit} className="relative w-full">
-            <div className="relative h-[40px] flex items-center w-full bg-[#12141a] border border-[#2a2e3c] hover:border-[#454b60] focus-within:border-[#596177] focus-within:bg-[#151823] focus-within:shadow-[0_0_0_1px_rgba(89,97,119,0.5),0_12px_32px_rgba(0,0,0,0.3)] rounded-xl px-3 shadow-lg transition-all">
+            <div className="workspace-search-box relative h-[44px] min-h-[44px] max-h-[44px] flex items-center w-full bg-[#12141a] ring-1 ring-[#2a2e3c] ring-inset hover:ring-[#454b60] focus-within:ring-[#596177] focus-within:bg-[#151823] focus-within:shadow-[0_0_0_1px_rgba(89,97,119,0.5),0_12px_32px_rgba(0,0,0,0.3)] rounded-xl px-3 shadow-lg transition-all">
               <Search className="w-4 h-4 text-[#8e93a6] shrink-0 mr-2.5" />
 
               <input
@@ -120,15 +120,15 @@ export const VideoSearchBar: React.FC = () => {
                   executeMetadataSearch(e.target.value);
                 }}
                 placeholder="Search by filename..."
-                className="h-full flex-1 bg-transparent text-[13px] text-white placeholder-[#585d70] focus:outline-none leading-none pr-16"
+                className="workspace-search-input h-[44px] min-h-[44px] max-h-[44px] flex-1 bg-transparent text-[13px] text-white placeholder-[#585d70] focus:outline-none leading-[44px] pr-16"
               />
 
-              <div className="absolute right-1.5 flex items-center gap-1.5">
+              <div className="absolute right-1 flex items-center gap-1.5">
                 {metadataQuery && (
                   <button
                     type="button"
                     onClick={clearMetadataSearch}
-                    className="p-1 text-[#727685] hover:text-white rounded-lg hover:bg-[#1f212d] transition-colors cursor-pointer"
+                    className="compact-btn p-1 text-[#727685] hover:text-white rounded-lg hover:bg-[#1f212d] transition-colors cursor-pointer"
                     title="Clear search input"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -137,10 +137,10 @@ export const VideoSearchBar: React.FC = () => {
 
                 <button
                   type="submit"
-                  className="w-7 h-7 rounded-lg bg-white text-black hover:bg-neutral-200 shadow-xs flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer shrink-0"
+                  className="search-submit-btn w-[36px] h-[36px] min-w-[36px] min-h-[36px] max-w-[36px] max-h-[36px] p-0 rounded-xl bg-white text-black hover:bg-neutral-200 shadow-xs flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer shrink-0"
                   title="Execute search"
                 >
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </div>
