@@ -66,7 +66,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = () => {
                 </span>
               </span>
               <ChevronDown
-                className={`w-3 h-3 text-[#7e8292] shrink-0 transition-transform duration-200 ${
+                className={`w-3 h-3 text-[#717688] shrink-0 transition-transform duration-200 ${
                   isMediaDropdownOpen ? 'rotate-180 text-white' : ''
                 }`}
               />
@@ -74,7 +74,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = () => {
 
             {isMediaDropdownOpen && (
               <div className="absolute left-0 mt-1.5 w-44 bg-[#121319] border border-[#262836] rounded-xl shadow-2xl py-1.5 z-[100] animate-fade-in text-[12px]">
-                <div className="px-3 py-1 text-[10px] uppercase font-semibold text-[#666a7a] tracking-wider">
+                <div className="px-3 py-1 text-[10px] uppercase font-semibold text-[#717688] tracking-wider">
                   Select Library
                 </div>
                 <Link
@@ -83,7 +83,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = () => {
                   className={`w-full flex items-center justify-between px-3 py-2 text-left transition-colors ${
                     !isVideoRoute
                       ? 'bg-[#1c1d26] text-white font-medium'
-                      : 'text-[#9da1b0] hover:bg-[#1a1b24] hover:text-white'
+                      : 'text-[#9ea3b8] hover:bg-[#1a1b24] hover:text-white'
                   }`}
                   title="Switch to TopK Image Library"
                 >
@@ -99,7 +99,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = () => {
                   className={`w-full flex items-center justify-between px-3 py-2 text-left transition-colors ${
                     isVideoRoute
                       ? 'bg-[#1c1d26] text-white font-medium'
-                      : 'text-[#9da1b0] hover:bg-[#1a1b24] hover:text-white'
+                      : 'text-[#9ea3b8] hover:bg-[#1a1b24] hover:text-white'
                   }`}
                 >
                   <div className="flex items-center gap-2">

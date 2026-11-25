@@ -35,7 +35,7 @@ export const FloatingSelectionToolbar: React.FC<FloatingSelectionToolbarProps> =
         <button
           type="button"
           onClick={onClearSelection}
-          className="text-[#8e93a4] hover:text-white text-[11px] sm:text-[12px] hover:underline cursor-pointer hidden sm:inline"
+          className="text-[#717688] hover:text-white text-[11px] sm:text-[12px] hover:underline cursor-pointer hidden sm:inline"
         >
           Clear
         </button>
@@ -45,7 +45,7 @@ export const FloatingSelectionToolbar: React.FC<FloatingSelectionToolbarProps> =
         <button
           type="button"
           onClick={onDownload}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-black font-semibold text-[11px] sm:text-[12px] hover:bg-neutral-200 cursor-pointer shadow-xs active:scale-95 transition-all shrink-0"
+          className="h-[36px] min-h-[36px] max-h-[36px] flex items-center gap-1.5 px-3.5 rounded-xl bg-white text-black font-semibold text-[12px] hover:bg-neutral-200 cursor-pointer shadow-xs active:scale-95 transition-all shrink-0"
           title={downloadTitle}
         >
           <Download className="w-3.5 h-3.5" />
@@ -57,7 +57,7 @@ export const FloatingSelectionToolbar: React.FC<FloatingSelectionToolbarProps> =
         <button
           type="button"
           onClick={onClearSelection}
-          className="p-1.5 text-[#727685] hover:text-white rounded-lg hover:bg-[#20222e] transition-colors cursor-pointer ml-0.5 sm:ml-1"
+          className="p-1.5 text-[#717688] hover:text-white rounded-lg hover:bg-[#20222e] transition-colors cursor-pointer ml-0.5 sm:ml-1"
           title="Clear selection"
           aria-label="Clear selection"
         >

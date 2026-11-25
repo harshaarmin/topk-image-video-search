@@ -242,21 +242,21 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             {/* Skip 5s Back & Forward */}
             <button type="button"
               onClick={() => skipSeconds(-5)}
-              className="p-1.5 rounded-xl hover:bg-white/10 text-[#c2c5d3] hover:text-white cursor-pointer transition-colors"
+              className="p-1.5 rounded-xl hover:bg-white/10 text-[#9ea3b8] hover:text-white cursor-pointer transition-colors"
               title="Skip -5 seconds (Left Arrow)"
             >
               <RotateCcw className="w-4 h-4" />
             </button>
             <button type="button"
               onClick={() => skipSeconds(5)}
-              className="p-1.5 rounded-xl hover:bg-white/10 text-[#c2c5d3] hover:text-white cursor-pointer transition-colors"
+              className="p-1.5 rounded-xl hover:bg-white/10 text-[#9ea3b8] hover:text-white cursor-pointer transition-colors"
               title="Skip +5 seconds (Right Arrow)"
             >
               <RotateCw className="w-4 h-4" />
             </button>
 
             {/* Time Stamp */}
-            <span className="font-mono text-[12px] text-[#cfd2de] shrink-0 font-medium">
+            <span className="font-mono text-[12px] text-[#9ea3b8] shrink-0 font-medium">
               {formatTime(currentTime)} / {formatTime(duration)}
             </span>
 
@@ -290,7 +290,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
                   key={rate}
                   onClick={() => handleRateChange(rate)}
                   className={`px-2 py-0.5 rounded-lg transition-colors cursor-pointer ${
-                    playbackRate === rate ? 'bg-white text-black font-bold' : 'text-[#8e93a6] hover:text-white'
+                    playbackRate === rate ? 'bg-white text-black font-bold' : 'text-[#717688] hover:text-white'
                   }`}
                 >
                   {rate}x

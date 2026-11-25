@@ -56,7 +56,7 @@ export const SceneCarousel: React.FC<SceneCarouselProps> = ({
         <div className="flex items-center gap-2">
           <h3 className="text-sm sm:text-base font-bold text-white flex items-center gap-1.5">
             <span>Scenes</span>
-            <span className="text-xs font-normal text-[#8a8e9e]">
+            <span className="text-xs font-normal text-[#717688]">
               ({visibleCount} of {scenes.length})
             </span>
           </h3>
@@ -66,7 +66,7 @@ export const SceneCarousel: React.FC<SceneCarouselProps> = ({
           {/* View All Scenes Button */}
           <button type="button"
             onClick={onOpenSceneBrowser}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#14151b] border border-[#242633] text-[#cfd2de] hover:text-white hover:border-[#383c50] text-xs font-medium transition-all cursor-pointer shadow-xs active:scale-95"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#14151b] border border-[#242633] text-[#9ea3b8] hover:text-white hover:border-[#383c50] text-xs font-medium transition-all cursor-pointer shadow-xs active:scale-95"
           >
             <Layers className="w-3.5 h-3.5 text-[#FF8A24]" />
             <span>View all scenes ({scenes.length})</span>
@@ -78,7 +78,7 @@ export const SceneCarousel: React.FC<SceneCarouselProps> = ({
               onClick={() => scrollByDirection('left')}
               disabled={!canScrollLeft}
               className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                canScrollLeft ? 'text-white hover:bg-[#1f212c]' : 'text-[#484b58] cursor-not-allowed'
+                canScrollLeft ? 'text-white hover:bg-[#1f212c]' : 'text-[#717688] cursor-not-allowed'
               }`}
               title="Previous scenes"
             >
@@ -88,7 +88,7 @@ export const SceneCarousel: React.FC<SceneCarouselProps> = ({
               onClick={() => scrollByDirection('right')}
               disabled={!canScrollRight}
               className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                canScrollRight ? 'text-white hover:bg-[#1f212c]' : 'text-[#484b58] cursor-not-allowed'
+                canScrollRight ? 'text-white hover:bg-[#1f212c]' : 'text-[#717688] cursor-not-allowed'
               }`}
               title="Next scenes"
             >

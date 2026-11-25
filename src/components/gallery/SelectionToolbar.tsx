@@ -58,16 +58,16 @@ export const SelectionToolbar: React.FC = () => {
             setIsCollectionMenuOpen(prev => !prev);
             setIsMoreMenuOpen(false);
           }}
-          className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#1d1f2a] border border-[#2d3040] text-[#d0d3de] hover:text-white text-[11px] sm:text-[12px] cursor-pointer hover:border-[#ff5500]/50 transition-colors shrink-0"
+          className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#1d1f2a] border border-[#2d3040] text-[#9ea3b8] hover:text-white text-[11px] sm:text-[12px] cursor-pointer hover:border-[#ff5500]/50 transition-colors shrink-0"
         >
           <FolderPlus className="w-3.5 h-3.5 text-[#ff8a24]" />
           <span className="hidden sm:inline">Add to Collection</span>
-          <ChevronDown className="w-3 h-3 text-[#727686]" />
+          <ChevronDown className="w-3 h-3 text-[#717688]" />
         </button>
 
         {isCollectionMenuOpen && (
           <div className="absolute right-0 bottom-full mb-2 w-52 bg-[#12131b] border border-[#292c3d] rounded-xl shadow-2xl py-1 z-50 animate-fade-in">
-            <div className="px-3 py-1 text-[10px] uppercase font-semibold text-[#666a7b] tracking-wider">
+            <div className="px-3 py-1 text-[10px] uppercase font-semibold text-[#717688] tracking-wider">
               Select Collection
             </div>
             {collections.map(col => (
@@ -79,10 +79,10 @@ export const SelectionToolbar: React.FC = () => {
                   showToast(`Added ${selectedAssetIds.length} asset(s) to "${col.name}"`, 'success');
                   setIsCollectionMenuOpen(false);
                 }}
-                className="w-full text-left px-3 py-1.5 text-xs text-[#cfd3e2] hover:text-white hover:bg-[#1a1c27] flex items-center justify-between cursor-pointer"
+                className="w-full text-left px-3 py-1.5 text-xs text-[#9ea3b8] hover:text-white hover:bg-[#1a1c27] flex items-center justify-between cursor-pointer"
               >
                 <span>{col.name}</span>
-                <span className="text-[10px] text-[#6b7082] font-mono">{col.assetIds?.length || 0}</span>
+                <span className="text-[10px] text-[#717688] font-mono">{col.assetIds?.length || 0}</span>
               </button>
             ))}
           </div>
@@ -96,7 +96,7 @@ export const SelectionToolbar: React.FC = () => {
             setIsMoreMenuOpen(prev => !prev);
             setIsCollectionMenuOpen(false);
           }}
-          className="p-1.5 sm:p-2 rounded-xl bg-[#1d1f2a] border border-[#2d3040] text-[#d0d3de] hover:text-white cursor-pointer hover:border-[#ff5500]/50 transition-colors shrink-0"
+          className="p-1.5 sm:p-2 rounded-xl bg-[#1d1f2a] border border-[#2d3040] text-[#9ea3b8] hover:text-white cursor-pointer hover:border-[#ff5500]/50 transition-colors shrink-0"
           title="More actions"
         >
           <MoreHorizontal className="w-4 h-4" />
@@ -107,7 +107,7 @@ export const SelectionToolbar: React.FC = () => {
             <button
               type="button"
               onClick={handleExportCSV}
-              className="w-full flex items-center gap-2 px-3 py-2 text-xs text-[#cfd3e2] hover:text-white hover:bg-[#1a1c27] cursor-pointer"
+              className="w-full flex items-center gap-2 px-3 py-2 text-xs text-[#9ea3b8] hover:text-white hover:bg-[#1a1c27] cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export Metadata (CSV)</span>
@@ -115,7 +115,7 @@ export const SelectionToolbar: React.FC = () => {
             <button
               type="button"
               onClick={handleCopyIds}
-              className="w-full flex items-center gap-2 px-3 py-2 text-xs text-[#cfd3e2] hover:text-white hover:bg-[#1a1c27] cursor-pointer"
+              className="w-full flex items-center gap-2 px-3 py-2 text-xs text-[#9ea3b8] hover:text-white hover:bg-[#1a1c27] cursor-pointer"
             >
               <LinkIcon className="w-3.5 h-3.5" />
               <span>Copy Asset Identifiers</span>

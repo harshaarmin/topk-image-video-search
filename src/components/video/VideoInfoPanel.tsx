@@ -20,29 +20,29 @@ export const VideoInfoPanel: React.FC<VideoInfoPanelProps> = ({ video, onAddToCo
       {/* Grid of metadata properties */}
       <div className="grid grid-cols-2 gap-3 text-[12px]">
         <div>
-          <span className="text-[#6d7180] flex items-center gap-1.5 mb-0.5">
-            <Film className="w-3.5 h-3.5 text-[#8e92a2]" /> Resolution
+          <span className="text-[#717688] flex items-center gap-1.5 mb-0.5">
+            <Film className="w-3.5 h-3.5 text-[#717688]" /> Resolution
           </span>
           <p className="font-medium text-white">{video.resolution}</p>
         </div>
 
         <div>
-          <span className="text-[#6d7180] flex items-center gap-1.5 mb-0.5">
-            <Clock className="w-3.5 h-3.5 text-[#8e92a2]" /> Duration
+          <span className="text-[#717688] flex items-center gap-1.5 mb-0.5">
+            <Clock className="w-3.5 h-3.5 text-[#717688]" /> Duration
           </span>
           <p className="font-medium text-white">{video.durationFormatted}</p>
         </div>
 
         <div>
-          <span className="text-[#6d7180] flex items-center gap-1.5 mb-0.5">
-            <HardDrive className="w-3.5 h-3.5 text-[#8e92a2]" /> File Size
+          <span className="text-[#717688] flex items-center gap-1.5 mb-0.5">
+            <HardDrive className="w-3.5 h-3.5 text-[#717688]" /> File Size
           </span>
           <p className="font-medium text-white">{video.fileSize}</p>
         </div>
 
         <div>
-          <span className="text-[#6d7180] flex items-center gap-1.5 mb-0.5">
-            <Calendar className="w-3.5 h-3.5 text-[#8e92a2]" /> Format
+          <span className="text-[#717688] flex items-center gap-1.5 mb-0.5">
+            <Calendar className="w-3.5 h-3.5 text-[#717688]" /> Format
           </span>
           <p className="font-medium text-white">{video.fileFormat} (H.264)</p>
         </div>
@@ -50,14 +50,14 @@ export const VideoInfoPanel: React.FC<VideoInfoPanelProps> = ({ video, onAddToCo
 
       {/* Tags */}
       <div>
-        <span className="text-[#6d7180] flex items-center gap-1.5 mb-1.5 text-[11px]">
-          <Tag className="w-3.5 h-3.5 text-[#8e92a2]" /> Semantic Tags
+        <span className="text-[#717688] flex items-center gap-1.5 mb-1.5 text-[11px]">
+          <Tag className="w-3.5 h-3.5 text-[#717688]" /> Semantic Tags
         </span>
         <div className="flex flex-wrap gap-1.5">
           {video.tags.map((tag) => (
             <span
               key={tag}
-              className="px-2 py-0.5 rounded-md bg-[#191a22] border border-[#262835] text-[#cfd2de] text-[10px]"
+              className="px-2 py-0.5 rounded-md bg-[#191a22] border border-[#262835] text-[#9ea3b8] text-[10px]"
             >
               {tag}
             </span>

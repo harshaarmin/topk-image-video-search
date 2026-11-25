@@ -47,29 +47,30 @@ export const SearchBar: React.FC = () => {
     <button
       type="button"
       onClick={() => setIsVisualSearchModalOpen(true)}
-      className="compact-btn flex items-center gap-1.5 px-2.5 h-[34px] min-h-[34px] max-h-[34px] rounded-lg bg-[#171924] hover:bg-[#202230] border border-[#2b2e3e] text-[#9ea3b5] hover:text-white transition-colors cursor-pointer text-[11px] font-medium"
+      className="compact-btn h-[44px] w-[44px] min-h-[44px] min-w-[44px] max-h-[44px] max-w-[44px] p-0 rounded-xl bg-[#111218] hover:bg-[#181a24] border border-[#222533] hover:border-[#383c50] text-[#717688] hover:text-white flex items-center justify-center transition-all active:scale-95 cursor-pointer shrink-0"
       title="Search by image similarity"
+      aria-label="Search by image similarity"
     >
-      <Camera className="w-3.5 h-3.5 text-[#ff8a24]" />
-      <span className="hidden sm:inline">Visual Search</span>
+      <Camera className="w-4 h-4 text-[#ff8a24]" />
     </button>
   );
 
   const filterChipsSlot = (
-    <>
+    <div className="hidden md:flex flex-wrap items-center gap-1.5">
       {activeFilterChips.map(chip => (
         <div
           key={chip.id}
-          className="h-[36px] min-h-[36px] max-h-[36px] flex items-center gap-1.5 px-3 rounded-xl bg-[#141620] border border-[#26293a] text-[#d6d8df] hover:border-[#383d54] transition-colors text-[12px] whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1e212d] border border-[#383d52] text-xs font-medium text-white shadow-xs whitespace-nowrap shrink-0"
         >
-          <span>{chip.label}</span>
+          <span className="text-[#717688]">Filter:</span>
+          <span className="text-white font-medium">{chip.label}</span>
           <button
             type="button"
             onClick={() => removeFilterChip(chip.label)}
-            className="compact-btn w-6 h-6 flex items-center justify-center rounded-md text-[#6c707d] hover:text-white hover:bg-[#1f2230] transition-colors cursor-pointer shrink-0"
+            className="text-[#717688] hover:text-white transition-colors cursor-pointer ml-0.5 inline-flex items-center justify-center"
             title={`Remove ${chip.label}`}
           >
-            <X className="w-3 h-3" />
+            <X className="w-3 h-3 stroke-[1.75]" />
           </button>
         </div>
       ))}
@@ -78,14 +79,14 @@ export const SearchBar: React.FC = () => {
         <button
           type="button"
           onClick={resetAllFilters}
-          className="compact-btn h-[36px] min-h-[36px] max-h-[36px] flex items-center gap-1.5 px-3 rounded-xl bg-[#1a1215] border border-red-500/30 text-red-400 hover:text-red-300 text-[12px] font-medium transition-colors cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 hover:text-red-300 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0"
           title="Reset all active filters"
         >
-          <RotateCcw className="w-3 h-3" />
+          <RotateCcw className="w-3 h-3 stroke-[1.75]" />
           <span>Clear all filters</span>
         </button>
       )}
-    </>
+    </div>
   );
 
   const visualSearchModal = isVisualSearchModalOpen ? (
@@ -99,18 +100,18 @@ export const SearchBar: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsVisualSearchModalOpen(false)}
-            className="text-[#727685] hover:text-white p-1 rounded-lg"
+            className="text-[#717688] hover:text-white p-1 rounded-lg"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <p className="text-[12px] text-[#8e93a4] leading-relaxed">
+        <p className="text-[12px] text-[#717688] leading-relaxed">
           Find visually similar images across the {currentCatalogSize} catalog assets using TopK Cloud 512-dimensional multimodal latent embeddings.
         </p>
 
         <div>
-          <span className="text-[11px] font-semibold text-[#6c7182] uppercase tracking-wider block mb-2">
+          <span className="text-[11px] font-semibold text-[#717688] uppercase tracking-wider block mb-2">
             Pick a reference asset to search similar:
           </span>
           <div className="grid grid-cols-4 gap-2">
@@ -143,7 +144,7 @@ export const SearchBar: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsVisualSearchModalOpen(false)}
-            className="px-4 py-1.5 rounded-xl bg-[#1b1d28] hover:bg-[#232635] text-[#cfd3e2] text-[12px] font-medium transition-colors"
+            className="px-4 py-1.5 rounded-xl bg-[#1b1d28] hover:bg-[#232635] text-[#9ea3b8] text-[12px] font-medium transition-colors"
           >
             Cancel
           </button>

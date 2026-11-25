@@ -54,7 +54,7 @@ export const AppLayout: React.FC = () => {
   const isMobileAiOpen = isVideoRoute ? isMobileVideoAskAIOpen : isMobileAskAIOpen;
 
   return (
-    <div className="app-shell fresh-design flex h-screen w-screen overflow-hidden bg-[#0b0c0e] text-[#ededed]">
+    <div className="app-shell fresh-design flex h-screen w-screen overflow-hidden bg-[#0b0c0e] text-white">
       {/* Permanent Desktop Left Sidebar (>= 1180px) */}
       <div className="hidden xl:block shrink-0 h-full">
         <Sidebar />

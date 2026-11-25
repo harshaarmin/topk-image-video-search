@@ -67,6 +67,20 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({
   const { showToast } = useToast();
   const [inputPrompt, setInputPrompt] = useState('');
 
+  const handleReferenceImageClick = () => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.onchange = (e: Event) => {
+      const target = e.target as HTMLInputElement;
+      const file = target.files?.[0];
+      if (file) {
+        setInputPrompt(prev => prev ? `${prev} [frame: ${file.name}]` : `Find video scenes matching frame ${file.name}`);
+      }
+    };
+    input.click();
+  };
+
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
     const prompt = inputPrompt.trim();
@@ -87,7 +101,7 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({
   const matchedScenesSlot =
     matchedScenesForContext.length > 0 ? (
       <div className="pt-2 border-t border-[#181920] space-y-2">
-        <div className="flex items-center justify-between text-[11px] text-[#8e93a6] px-1 font-semibold uppercase tracking-wider">
+        <div className="flex items-center justify-between text-[11px] text-[#717688] px-1 font-semibold uppercase tracking-wider">
           <span>Matched Scenes ({matchedScenesForContext.length})</span>
           <span className="text-[#ff8a24] font-mono text-[10px]">Click to seek</span>
         </div>
@@ -126,12 +140,12 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({
 
   const interpretedAttributesSlot = currentInterpretedAttributes ? (
     <div className="pt-2 border-t border-[#181920] space-y-2">
-      <div className="text-[11px] font-medium text-[#7d8190]">Interpreted as</div>
+      <div className="text-[11px] font-medium text-[#717688]">Interpreted as</div>
       <div className="flex flex-wrap gap-1.5">
         {currentInterpretedAttributes.subjects?.map(sub => (
           <span
             key={sub}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#16171d] border border-[#252836] text-[#d4d7e1] text-[11px]"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#16171d] border border-[#252836] text-[#9ea3b8] text-[11px]"
           >
             <span className="capitalize">{sub}</span>
           </span>
@@ -139,7 +153,7 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({
         {currentInterpretedAttributes.shotTypes?.map(shot => (
           <span
             key={shot}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#16171d] border border-[#252836] text-[#d4d7e1] text-[11px]"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#16171d] border border-[#252836] text-[#9ea3b8] text-[11px]"
           >
             <span className="capitalize">{shot}</span>
           </span>
@@ -151,7 +165,7 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({
   const refinementsSlot =
     currentRefinements && currentRefinements.length > 0 ? (
       <div className="pt-2 border-t border-[#181920] space-y-2">
-        <div className="text-[11px] font-medium text-[#7d8190]">Refine scene results</div>
+        <div className="text-[11px] font-medium text-[#717688]">Refine scene results</div>
         <div className="space-y-1.5">
           {currentRefinements.map((ref, idx) => (
             <button
@@ -160,11 +174,11 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({
               onClick={() => applyRefinement(ref)}
               className="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#14151a] hover:bg-[#1c1511] border border-[#22242f] hover:border-[#FF5500]/40 text-left transition-all cursor-pointer group"
             >
-              <div className="flex items-center gap-2 text-[#d0d3de] group-hover:text-white">
+              <div className="flex items-center gap-2 text-[#9ea3b8] group-hover:text-white">
                 <Sparkles className="w-3.5 h-3.5 text-[#FF5500] shrink-0" />
                 <span className="text-[11px] line-clamp-1">{ref}</span>
               </div>
-              <ArrowRight className="w-3.5 h-3.5 text-[#646875] group-hover:text-[#FF5500] group-hover:translate-x-0.5 transition-all shrink-0 ml-1.5" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#717688] group-hover:text-[#FF5500] group-hover:translate-x-0.5 transition-all shrink-0 ml-1.5" />
             </button>
           ))}
         </div>
@@ -199,6 +213,7 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({
       }
       isSendDisabled={!inputPrompt.trim() || aiSearchState.isSearching}
       referenceImageTitle="Add reference image or frame"
+      onReferenceImageClick={handleReferenceImageClick}
     />
   );
 };

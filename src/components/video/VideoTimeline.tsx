@@ -116,8 +116,8 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
                 <span className="text-[#ff8a24]">
                   Scene {activeScene.sceneNumber}
                 </span>
-                <span className="text-[#555a6d]">·</span>
-                <span className="text-[#cfd3e2] truncate max-w-[200px] sm:max-w-xs">{activeScene.title}</span>
+                <span className="text-[#717688]">·</span>
+                <span className="text-[#9ea3b8] truncate max-w-[200px] sm:max-w-xs">{activeScene.title}</span>
                 <span className="text-[#ff8a24] font-mono text-[10px]">
                   ({activeScene.startTimeFormatted} – {activeScene.endTimeFormatted})
                 </span>
@@ -136,7 +136,7 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
       {/* Main Interactive Timeline Scrubber */}
       <div className="flex items-center gap-3">
         {/* Left Current Timecode */}
-        <span className="text-[12px] font-mono text-[#a4a9bb] shrink-0 font-medium">
+        <span className="text-[12px] font-mono text-[#9ea3b8] shrink-0 font-medium">
           {formatTime(currentTime)}
         </span>
 
@@ -231,7 +231,7 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
               <div className="flex items-center gap-1.5 text-[10px] font-mono text-white px-1">
                 <span className="text-[#ff8a24] font-semibold">{formatTime(hoverTime)}</span>
                 {hoverScene && (
-                  <span className="text-[#8e93a6] truncate max-w-[120px]">· Scene {hoverScene.sceneNumber}</span>
+                  <span className="text-[#717688] truncate max-w-[120px]">· Scene {hoverScene.sceneNumber}</span>
                 )}
               </div>
             </div>
@@ -239,7 +239,7 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
         </div>
 
         {/* Right Total Duration Timecode */}
-        <span className="text-[12px] font-mono text-[#a4a9bb] shrink-0 font-medium">
+        <span className="text-[12px] font-mono text-[#9ea3b8] shrink-0 font-medium">
           {formatTime(durationSec)}
         </span>
       </div>

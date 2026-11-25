@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, Plus, X, User, ArrowRight, Image as ImageIcon, ArrowUpRight } from '../ui/icons';
+import { Sparkles, Plus, X, User, ArrowRight, Image as ImageIcon, Camera, ArrowUpRight } from '../ui/icons';
 import { useAiPanelWidth } from '../../hooks/useAiPanelWidth';
 import { AIMessage } from '../../types';
 
@@ -129,12 +129,12 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
                 TopK Cloud
               </span>
             </h2>
-            <p className="text-[11px] text-[#717686] mt-0.5">Search and refine with natural language</p>
+            <p className="text-[11px] text-[#717688] mt-0.5">Search and refine with natural language</p>
           </div>
         </div>
 
         {/* Header Action Buttons (+ and x) */}
-        <div className="flex items-center gap-1.5 text-[#717584]">
+        <div className="flex items-center gap-1.5 text-[#717688]">
           <button
             type="button"
             onClick={onClearConversation}
@@ -164,12 +164,12 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
                 <Sparkles className="w-5 h-5 text-[#FF5500] fill-[#FF5500] animate-pulse" />
               </div>
               <h3 className="font-semibold text-white text-[13px] tracking-tight">{welcomeTitle}</h3>
-              <p className="text-[11px] text-[#8e92a0] leading-relaxed">{welcomeDescription}</p>
+              <p className="text-[11px] text-[#717688] leading-relaxed">{welcomeDescription}</p>
             </div>
 
             {/* Clickable Example Scenarios */}
             <div className="space-y-2">
-              <div className="text-[11px] font-semibold text-[#6e7280] uppercase tracking-wider px-1">
+              <div className="text-[11px] font-semibold text-[#717688] uppercase tracking-wider px-1">
                 {scenariosHeading}
               </div>
               {scenarios.map(item => (
@@ -180,14 +180,14 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
                   className="w-full text-left p-2.5 rounded-xl bg-[#131418] hover:bg-[#1c1613] border border-[#20222a] hover:border-[#FF5500]/40 text-[11px] transition-all cursor-pointer group flex items-center justify-between"
                 >
                   <div className="min-w-0 pr-2">
-                    <span className="font-medium text-[#d4d7e2] group-hover:text-white block">
+                    <span className="font-medium text-[#9ea3b8] group-hover:text-white block">
                       {item.label}
                     </span>
-                    <span className="text-[10px] text-[#696d7c] block mt-0.5 truncate">
+                    <span className="text-[10px] text-[#717688] block mt-0.5 truncate">
                       {item.preview ?? `"${item.prompt}"`}
                     </span>
                   </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#5e6372] group-hover:text-[#FF5500] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 ml-2" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#717688] group-hover:text-[#FF5500] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 ml-2" />
                 </button>
               ))}
             </div>
@@ -196,13 +196,13 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
           <>
             {messages.map((msg, i) => (
               <div key={msg.id || i} className="space-y-1.5 animate-fade-in">
-                <div className="flex items-center gap-1.5 text-[11px] text-[#6e727f]">
+                <div className="flex items-center gap-1.5 text-[11px] text-[#717688]">
                   {msg.sender === 'user' ? (
                     <>
                       <div className="w-4 h-4 rounded-full bg-[#20222a] flex items-center justify-center text-white">
                         <User className="w-2.5 h-2.5" />
                       </div>
-                      <span className="font-medium text-[#c4c7d2]">You</span>
+                      <span className="font-medium text-[#9ea3b8]">You</span>
                     </>
                   ) : (
                     <>
@@ -223,8 +223,8 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
                 <div
                   className={`p-3 rounded-xl border text-[12px] leading-relaxed ${
                     msg.sender === 'user'
-                      ? 'bg-[#181921] border-[#252836] text-[#e1e4ec]'
-                      : 'bg-[#161413] border-[#311f18] text-[#e8e9ee] shadow-xs'
+                      ? 'bg-[#181921] border-[#252836] text-white'
+                      : 'bg-[#161413] border-[#311f18] text-white shadow-xs'
                   }`}
                 >
                   {msg.text}
@@ -239,38 +239,40 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
         )}
       </div>
 
-      {/* AI Composer Bottom Input (exact 44px height, 36x36px submit button) */}
+      {/* AI Composer Bottom Input (matching 44px height across bar and outside buttons) */}
       <div className="p-3 border-t border-[#181920] bg-[#0c0d10] relative z-10">
-        <form onSubmit={onSend} className="relative">
-          <div className="ai-composer-box h-[44px] min-h-[44px] max-h-[44px] flex items-center w-full bg-[#171b24] ring-1 ring-[#303746] ring-inset hover:ring-[#4a5366] focus-within:ring-[#68748b] focus-within:bg-[#1b202b] focus-within:shadow-[0_0_0_1px_rgba(104,116,139,0.42),0_12px_28px_rgba(0,0,0,0.3)] rounded-xl px-2.5 transition-all shadow-[0_8px_20px_rgba(0,0,0,0.16)]">
+        <form onSubmit={onSend} className="flex items-center gap-2 w-full">
+          <div className="ai-composer-box flex-1 h-[44px] min-h-[44px] max-h-[44px] flex items-center bg-[#171b24] ring-1 ring-[#303746] ring-inset hover:ring-[#4a5366] focus-within:ring-[#68748b] focus-within:bg-[#1b202b] focus-within:shadow-[0_0_0_1px_rgba(104,116,139,0.42),0_12px_28px_rgba(0,0,0,0.3)] rounded-xl px-3 transition-all shadow-[0_8px_20px_rgba(0,0,0,0.16)]">
             <input
               type="text"
               value={inputPrompt}
               onChange={e => onInputChange(e.target.value)}
               placeholder={inputPlaceholder}
-              className="ai-composer-input h-[44px] min-h-[44px] max-h-[44px] flex-1 bg-transparent px-1 text-[12px] text-white placeholder-[#5a5e6d] focus:outline-none leading-[44px]"
+              className="ai-composer-input h-[44px] min-h-[44px] max-h-[44px] flex-1 bg-transparent text-[12px] text-white placeholder-[#717688] focus:outline-none leading-[44px]"
             />
-
-            <div className="flex items-center gap-1.5 shrink-0">
-              <button
-                type="button"
-                onClick={onReferenceImageClick}
-                className="compact-btn p-1 text-[#666a78] hover:text-white transition-colors cursor-pointer"
-                title={referenceImageTitle}
-              >
-                <ImageIcon className="w-3.5 h-3.5" />
-              </button>
-
-              <button
-                type="submit"
-                disabled={isSendDisabled}
-                className="ai-submit-btn w-[36px] h-[36px] min-w-[36px] min-h-[36px] max-w-[36px] max-h-[36px] p-0 rounded-xl bg-[#FF5500] text-white hover:bg-[#ff6a1a] disabled:opacity-25 disabled:hover:bg-[#FF5500] flex items-center justify-center transition-all cursor-pointer shadow-xs shrink-0"
-                title="Send query"
-              >
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
           </div>
+
+          {onReferenceImageClick && (
+            <button
+              type="button"
+              onClick={onReferenceImageClick}
+              className="compact-btn h-[44px] w-[44px] min-h-[44px] min-w-[44px] max-h-[44px] max-w-[44px] p-0 rounded-xl bg-[#171b24] border border-[#303746] hover:border-[#4a5366] text-[#717688] hover:text-white flex items-center justify-center transition-all active:scale-95 cursor-pointer shrink-0"
+              title={referenceImageTitle}
+              aria-label={referenceImageTitle}
+            >
+              <Camera className="w-4 h-4 text-[#ff8a24]" />
+            </button>
+          )}
+
+          <button
+            type="submit"
+            disabled={isSendDisabled}
+            className="ai-submit-btn h-[44px] w-[44px] min-h-[44px] min-w-[44px] max-h-[44px] max-w-[44px] p-0 rounded-xl bg-[#FF5500] text-white hover:bg-[#ff6a1a] disabled:opacity-25 disabled:hover:bg-[#FF5500] flex items-center justify-center transition-all cursor-pointer shadow-xs active:scale-95 shrink-0"
+            title="Send query"
+            aria-label="Send query"
+          >
+            <ArrowRight className="w-4 h-4" />
+          </button>
         </form>
       </div>
     </aside>

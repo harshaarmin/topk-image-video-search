@@ -84,13 +84,13 @@ export const MobileBottomNav: React.FC = () => {
             <button
               type="button"
               onClick={handleClearSelection}
-              className="text-[#8e929e] hover:text-white underline text-[11px] cursor-pointer"
+              className="text-[#717688] hover:text-white underline text-[11px] cursor-pointer"
             >
               Clear
             </button>
           </div>
 
-          <div className="flex items-center gap-3 text-[#d0d3de]">
+          <div className="flex items-center gap-3 text-[#9ea3b8]">
             <button
               type="button"
               onClick={handleDownload}
@@ -139,7 +139,7 @@ export const MobileBottomNav: React.FC = () => {
           to="/collections"
           className={({ isActive }) =>
             `flex flex-col items-center gap-1 text-[12px] font-medium transition-colors ${
-              isActive ? 'text-[#ff5500]' : 'text-[#6c707f]'
+              isActive ? 'text-[#ff5500]' : 'text-[#717688]'
             }`
           }
         >
@@ -151,7 +151,7 @@ export const MobileBottomNav: React.FC = () => {
           to="/favorites"
           className={({ isActive }) =>
             `flex flex-col items-center gap-1 text-[12px] font-medium transition-colors relative ${
-              isActive ? 'text-[#ff5500]' : 'text-[#6c707f]'
+              isActive ? 'text-[#ff5500]' : 'text-[#717688]'
             }`
           }
         >
@@ -166,7 +166,7 @@ export const MobileBottomNav: React.FC = () => {
           to="/activity"
           className={({ isActive }) =>
             `flex flex-col items-center gap-1 text-[12px] font-medium transition-colors ${
-              isActive ? 'text-[#ff5500]' : 'text-[#6c707f]'
+              isActive ? 'text-[#ff5500]' : 'text-[#717688]'
             }`
           }
         >
@@ -178,7 +178,7 @@ export const MobileBottomNav: React.FC = () => {
           to="/settings"
           className={({ isActive }) =>
             `flex flex-col items-center gap-1 text-[12px] font-medium transition-colors ${
-              isActive ? 'text-[#ff5500]' : 'text-[#6c707f]'
+              isActive ? 'text-[#ff5500]' : 'text-[#717688]'
             }`
           }
         >

@@ -31,7 +31,7 @@ export const CollectionDetailPage: React.FC = () => {
 
   if (!collection) {
     return (
-      <div className="flex-1 p-8 text-center text-[#8e929e]">
+      <div className="flex-1 p-8 text-center text-[#717688]">
         <p>Loading collection details...</p>
       </div>
     );
@@ -64,7 +64,7 @@ export const CollectionDetailPage: React.FC = () => {
       <div>
         <Link
           to="/collections"
-          className="inline-flex items-center gap-1.5 text-xs text-[#8e929e] hover:text-white mb-3"
+          className="inline-flex items-center gap-1.5 text-xs text-[#717688] hover:text-white mb-3"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Collections</span>
@@ -82,12 +82,12 @@ export const CollectionDetailPage: React.FC = () => {
               type="text"
               value={editDesc}
               onChange={e => setEditDesc(e.target.value)}
-              className="text-xs text-[#c4c7d2] bg-[#161822] px-3.5 py-2 rounded-xl border border-[#2c3042] w-full focus:outline-none focus:border-[#ff5500]"
+              className="text-xs text-[#9ea3b8] bg-[#161822] px-3.5 py-2 rounded-xl border border-[#2c3042] w-full focus:outline-none focus:border-[#ff5500]"
             />
             <div className="flex gap-2 justify-end pt-1">
               <button type="button"
                 onClick={() => setIsEditing(false)}
-                className="px-3.5 py-1.5 rounded-xl border border-[#2c2e3c] text-xs text-[#8e929e] hover:text-white cursor-pointer"
+                className="px-3.5 py-1.5 rounded-xl border border-[#2c2e3c] text-xs text-[#717688] hover:text-white cursor-pointer"
               >
                 Cancel
               </button>
@@ -106,21 +106,21 @@ export const CollectionDetailPage: React.FC = () => {
                 <h1 className="text-2xl font-bold text-white tracking-tight">{collection.name}</h1>
                 <button type="button"
                   onClick={() => setIsEditing(true)}
-                  className="p-1.5 text-[#646876] hover:text-white rounded-lg hover:bg-[#161822] cursor-pointer transition-colors"
+                  className="p-1.5 text-[#717688] hover:text-white rounded-lg hover:bg-[#161822] cursor-pointer transition-colors"
                   title="Rename collection"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
                 </button>
               </div>
-              <p className="text-xs text-[#8e929e] mt-1">{collection.description}</p>
-              <p className="text-[11px] text-[#606473] mt-2 font-mono">
+              <p className="text-xs text-[#717688] mt-1">{collection.description}</p>
+              <p className="text-[11px] text-[#717688] mt-2 font-mono">
                 {assetsInCollection.length} {assetsInCollection.length === 1 ? 'asset' : 'assets'} in this collection
               </p>
             </div>
 
             <button type="button"
               onClick={handleDelete}
-              className="p-2 text-[#727685] hover:text-red-400 rounded-xl hover:bg-red-500/10 border border-transparent hover:border-red-500/20 transition-colors cursor-pointer"
+              className="p-2 text-[#717688] hover:text-red-400 rounded-xl hover:bg-red-500/10 border border-transparent hover:border-red-500/20 transition-colors cursor-pointer"
               title="Delete collection"
             >
               <Trash2 className="w-4 h-4" />
@@ -131,10 +131,10 @@ export const CollectionDetailPage: React.FC = () => {
 
       {/* Assets Grid */}
       {assetsInCollection.length === 0 ? (
-        <div className="py-24 text-center text-[#707482] max-w-sm mx-auto">
+        <div className="py-24 text-center text-[#717688] max-w-sm mx-auto">
           <Folder className="w-12 h-12 mx-auto mb-3 opacity-30 text-[#ff8a24]" />
           <p className="text-sm font-semibold text-white">No assets in this collection yet</p>
-          <p className="text-xs mt-1 text-[#65697a]">Select images from the Library and add them using the bulk actions toolbar.</p>
+          <p className="text-xs mt-1 text-[#717688]">Select images from the Library and add them using the bulk actions toolbar.</p>
         </div>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3.5">

@@ -155,10 +155,10 @@ export const VideoDetailPage: React.FC = () => {
 
   if (!video) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center p-8 text-center bg-[#090a0f] text-[#ededed]">
-        <Film className="w-12 h-12 text-[#464a59] mb-3 animate-pulse" />
+      <div className="flex-1 flex flex-col items-center justify-center p-8 text-center bg-[#090a0f] text-white">
+        <Film className="w-12 h-12 text-[#717688] mb-3 animate-pulse" />
         <h2 className="text-lg font-bold text-white mb-1">Video not found</h2>
-        <p className="text-xs text-[#7e8292] mb-4">
+        <p className="text-xs text-[#717688] mb-4">
           The requested video ID "{videoId}" could not be located in your library.
         </p>
         <button type="button"
@@ -317,13 +317,13 @@ export const VideoDetailPage: React.FC = () => {
   const maxCarouselPages = Math.max(1, Math.ceil(matchedScenesList.length / 3));
 
   return (
-    <div className="flex-1 flex flex-col min-h-0 bg-[#090a0f] text-[#ededed] overflow-y-auto overflow-x-hidden">
+    <div className="flex-1 flex flex-col min-h-0 bg-[#090a0f] text-white overflow-y-auto overflow-x-hidden">
       {/* Top Header & Breadcrumbs Bar */}
       <div className="px-4 sm:px-6 py-3 border-b border-[#181923] bg-[#0c0d13]/85 backdrop-blur-md flex items-center justify-between shrink-0 sticky top-0 z-20">
         <div className="flex items-center gap-3 min-w-0">
           <button type="button"
             onClick={() => navigate('/video-library')}
-            className="w-8 h-8 flex items-center justify-center rounded-xl bg-[#13141c] hover:bg-[#1a1c27] border border-[#232635] text-[#9ea3b5] hover:text-white transition-all cursor-pointer shadow-xs group shrink-0"
+            className="w-8 h-8 flex items-center justify-center rounded-xl bg-[#13141c] hover:bg-[#1a1c27] border border-[#232635] text-[#9ea3b8] hover:text-white transition-all cursor-pointer shadow-xs group shrink-0"
             title="Return to Video Library"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
@@ -352,7 +352,7 @@ export const VideoDetailPage: React.FC = () => {
           <button type="button"
             onClick={handleDownload}
             disabled={isDownloading}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#141620] hover:bg-[#1c1e2a] border border-[#252838] hover:border-[#ff5500]/60 text-[#cfd3e2] hover:text-white text-xs font-semibold transition-all cursor-pointer shadow-xs active:scale-95 disabled:opacity-50"
+            className="h-[36px] min-h-[36px] max-h-[36px] flex items-center gap-1.5 px-3.5 rounded-xl bg-[#141620] hover:bg-[#1c1e2a] border border-[#252838] hover:border-[#ff5500]/60 text-[#9ea3b8] hover:text-white text-xs font-semibold transition-all cursor-pointer shadow-xs active:scale-95 disabled:opacity-50 shrink-0"
             title="Download full video or export scene manifests"
           >
             <Download className="w-3.5 h-3.5 text-[#ff8a24]" />
@@ -376,10 +376,10 @@ export const VideoDetailPage: React.FC = () => {
                 'success'
               );
             }}
-            className={`p-2 rounded-xl border transition-all cursor-pointer ${
+            className={`h-[36px] w-[36px] min-h-[36px] max-h-[36px] min-w-[36px] max-w-[36px] p-0 flex items-center justify-center rounded-xl border transition-all cursor-pointer shrink-0 ${
               video.isFavourite
                 ? 'bg-red-500/15 border-red-500/30 text-red-400'
-                : 'bg-[#141620] border-[#252838] text-[#787d90] hover:text-white hover:border-[#383d54]'
+                : 'bg-[#141620] border-[#252838] text-[#717688] hover:text-white hover:border-[#383d54]'
             }`}
             title="Favorite video"
           >
@@ -388,7 +388,7 @@ export const VideoDetailPage: React.FC = () => {
 
           <button type="button"
             onClick={handleShareLink}
-            className="p-2 rounded-xl bg-[#141620] hover:bg-[#1c1e2a] border border-[#252838] text-[#787d90] hover:text-white transition-all cursor-pointer"
+            className="h-[36px] w-[36px] min-h-[36px] max-h-[36px] min-w-[36px] max-w-[36px] p-0 flex items-center justify-center rounded-xl bg-[#141620] hover:bg-[#1c1e2a] border border-[#252838] text-[#717688] hover:text-white transition-all cursor-pointer shrink-0"
             title="Copy scene workspace link"
           >
             {isShareCopied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Share2 className="w-3.5 h-3.5" />}
@@ -401,7 +401,7 @@ export const VideoDetailPage: React.FC = () => {
         <div className="bg-[#151219] border-b border-[#ff5500]/30 px-4 sm:px-6 py-2 flex items-center justify-between text-xs">
           <div className="flex items-center gap-2 min-w-0">
             <Sparkles className="w-3.5 h-3.5 text-[#ff8a24] shrink-0" />
-            <span className="text-[#a8adc0] shrink-0">AI Moment Query:</span>
+            <span className="text-[#9ea3b8] shrink-0">AI Moment Query:</span>
             <strong className="text-white truncate">"{aiSearchState.query}"</strong>
             <span className="text-[#ff8a24] font-mono shrink-0">
               ({matchedSceneIds.length} scene{matchedSceneIds.length > 1 ? 's' : ''} matched on timeline)
@@ -469,7 +469,7 @@ export const VideoDetailPage: React.FC = () => {
                     className={`pb-2 text-xs font-semibold transition-all cursor-pointer relative ${
                       activeTab === 'matched_scenes'
                         ? 'text-[#ff5500]'
-                        : 'text-[#828799] hover:text-white'
+                        : 'text-[#717688] hover:text-white'
                     }`}
                   >
                     <span className="flex items-center gap-1.5">
@@ -487,7 +487,7 @@ export const VideoDetailPage: React.FC = () => {
                   className={`pb-2 text-xs font-semibold transition-all cursor-pointer relative ${
                     activeTab === 'details'
                       ? 'text-[#ff5500]'
-                      : 'text-[#828799] hover:text-white'
+                      : 'text-[#717688] hover:text-white'
                   }`}
                 >
                   <span>Specifications</span>
@@ -501,7 +501,7 @@ export const VideoDetailPage: React.FC = () => {
                   className={`pb-2 text-xs font-semibold transition-all cursor-pointer relative ${
                     activeTab === 'transcript'
                       ? 'text-[#ff5500]'
-                      : 'text-[#828799] hover:text-white'
+                      : 'text-[#717688] hover:text-white'
                   }`}
                 >
                   <span>Transcript</span>
@@ -522,7 +522,7 @@ export const VideoDetailPage: React.FC = () => {
                       onClick={() => setCarouselIndex((prev) => Math.max(0, prev - 3))}
                       disabled={carouselIndex === 0}
                       className={`p-1 rounded-lg transition-colors cursor-pointer ${
-                        carouselIndex > 0 ? 'text-white hover:bg-[#1e202c]' : 'text-[#414454] cursor-not-allowed'
+                        carouselIndex > 0 ? 'text-white hover:bg-[#1e202c]' : 'text-[#717688] cursor-not-allowed'
                       }`}
                       title="Previous scenes"
                     >
@@ -532,7 +532,7 @@ export const VideoDetailPage: React.FC = () => {
                       onClick={() => setCarouselIndex((prev) => Math.min(matchedScenesList.length - 3, prev + 3))}
                       disabled={carouselIndex + 3 >= matchedScenesList.length}
                       className={`p-1 rounded-lg transition-colors cursor-pointer ${
-                        carouselIndex + 3 < matchedScenesList.length ? 'text-white hover:bg-[#1e202c]' : 'text-[#414454] cursor-not-allowed'
+                        carouselIndex + 3 < matchedScenesList.length ? 'text-white hover:bg-[#1e202c]' : 'text-[#717688] cursor-not-allowed'
                       }`}
                       title="Next scenes"
                     >
@@ -604,7 +604,7 @@ export const VideoDetailPage: React.FC = () => {
                                   e.stopPropagation();
                                   downloadSingleSceneClip(scene);
                                 }}
-                                className="p-1 rounded-lg bg-[#101117]/85 hover:bg-[#ff5500] text-[#8e93a6] hover:text-white transition-all cursor-pointer backdrop-blur-xs border border-[#2b2e3e]"
+                                className="p-1 rounded-lg bg-[#101117]/85 hover:bg-[#ff5500] text-[#717688] hover:text-white transition-all cursor-pointer backdrop-blur-xs border border-[#2b2e3e]"
                                 title={`Export Scene ${scene.sceneNumber} Manifest`}
                               >
                                 <Download className="w-3 h-3" />
@@ -644,7 +644,7 @@ export const VideoDetailPage: React.FC = () => {
                             {scene.title}
                           </h4>
 
-                          <p className="text-[11px] text-[#828799] line-clamp-2 leading-relaxed">
+                          <p className="text-[11px] text-[#717688] line-clamp-2 leading-relaxed">
                             {scene.description}
                           </p>
 
@@ -652,7 +652,7 @@ export const VideoDetailPage: React.FC = () => {
                           {scene.tags && scene.tags.length > 0 && (
                             <div className="flex flex-wrap gap-1 pt-1">
                               {scene.tags.slice(0, 2).map((t) => (
-                                <span key={t} className="px-1.5 py-0.5 rounded bg-[#171924] text-[10px] text-[#9ea3b5]">
+                                <span key={t} className="px-1.5 py-0.5 rounded bg-[#171924] text-[10px] text-[#9ea3b8]">
                                   #{t}
                                 </span>
                               ))}
@@ -687,44 +687,44 @@ export const VideoDetailPage: React.FC = () => {
               <div className="bg-[#101117] border border-[#1f212d] rounded-3xl p-5 space-y-5 text-xs shadow-md">
                 <div>
                   <h4 className="font-bold text-white text-sm mb-1">Asset Technical Specifications</h4>
-                  <p className="text-[#7c8192] text-[12px]">Detailed video stream parameters and vector embedding health.</p>
+                  <p className="text-[#717688] text-[12px]">Detailed video stream parameters and vector embedding health.</p>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-[12px] pt-1">
                   <div className="p-3.5 rounded-2xl bg-[#141620] border border-[#222432]">
-                    <span className="text-[#696e7f] block text-[11px] mb-0.5">Resolution</span>
+                    <span className="text-[#717688] block text-[11px] mb-0.5">Resolution</span>
                     <span className="font-semibold text-white font-mono">{video.resolution}</span>
-                    <span className="text-[10px] text-[#555868] block mt-0.5">{video.width}×{video.height} · 16:9</span>
+                    <span className="text-[10px] text-[#717688] block mt-0.5">{video.width}×{video.height} · 16:9</span>
                   </div>
 
                   <div className="p-3.5 rounded-2xl bg-[#141620] border border-[#222432]">
-                    <span className="text-[#696e7f] block text-[11px] mb-0.5">Frame Rate</span>
+                    <span className="text-[#717688] block text-[11px] mb-0.5">Frame Rate</span>
                     <span className="font-semibold text-white font-mono">{video.frameRate || 30} fps</span>
-                    <span className="text-[10px] text-[#555868] block mt-0.5">Constant Frame Rate (CFR)</span>
+                    <span className="text-[10px] text-[#717688] block mt-0.5">Constant Frame Rate (CFR)</span>
                   </div>
 
                   <div className="p-3.5 rounded-2xl bg-[#141620] border border-[#222432]">
-                    <span className="text-[#696e7f] block text-[11px] mb-0.5">Duration</span>
+                    <span className="text-[#717688] block text-[11px] mb-0.5">Duration</span>
                     <span className="font-semibold text-white font-mono">{video.durationFormatted}</span>
-                    <span className="text-[10px] text-[#555868] block mt-0.5">{video.durationSeconds} total seconds</span>
+                    <span className="text-[10px] text-[#717688] block mt-0.5">{video.durationSeconds} total seconds</span>
                   </div>
 
                   <div className="p-3.5 rounded-2xl bg-[#141620] border border-[#222432]">
-                    <span className="text-[#696e7f] block text-[11px] mb-0.5">Video Codec</span>
+                    <span className="text-[#717688] block text-[11px] mb-0.5">Video Codec</span>
                     <span className="font-semibold text-white font-mono">{video.fileFormat.toUpperCase()} (H.264)</span>
-                    <span className="text-[10px] text-[#555868] block mt-0.5">High Profile @ Level 4.0</span>
+                    <span className="text-[10px] text-[#717688] block mt-0.5">High Profile @ Level 4.0</span>
                   </div>
 
                   <div className="p-3.5 rounded-2xl bg-[#141620] border border-[#222432]">
-                    <span className="text-[#696e7f] block text-[11px] mb-0.5">File Size</span>
+                    <span className="text-[#717688] block text-[11px] mb-0.5">File Size</span>
                     <span className="font-semibold text-white font-mono">{video.fileSize}</span>
-                    <span className="text-[10px] text-[#555868] block mt-0.5">Optimized MP4 Container</span>
+                    <span className="text-[10px] text-[#717688] block mt-0.5">Optimized MP4 Container</span>
                   </div>
 
                   <div className="p-3.5 rounded-2xl bg-[#141620] border border-[#222432]">
-                    <span className="text-[#696e7f] block text-[11px] mb-0.5">Color Space</span>
+                    <span className="text-[#717688] block text-[11px] mb-0.5">Color Space</span>
                     <span className="font-semibold text-white font-mono">BT.709 / sRGB</span>
-                    <span className="text-[10px] text-[#555868] block mt-0.5">8-bit 4:2:0 Chroma Subsampling</span>
+                    <span className="text-[10px] text-[#717688] block mt-0.5">8-bit 4:2:0 Chroma Subsampling</span>
                   </div>
                 </div>
 
@@ -749,7 +749,7 @@ export const VideoDetailPage: React.FC = () => {
                 <div className="flex items-center justify-between border-b border-[#1c1d28] pb-3">
                   <div>
                     <h4 className="font-bold text-white text-sm">Synchronized Dialogue & Audio Cues</h4>
-                    <p className="text-[12px] text-[#727688] mt-0.5">Click any entry to jump video playback to that exact timestamp.</p>
+                    <p className="text-[12px] text-[#717688] mt-0.5">Click any entry to jump video playback to that exact timestamp.</p>
                   </div>
                   <span className="text-[#ff8a24] text-[11px] font-mono font-medium">
                     {hasDialogue ? `${dialogueScenes.length} speech segments` : `${allScenes.length} scene cues`}
@@ -778,7 +778,7 @@ export const VideoDetailPage: React.FC = () => {
                         </span>
                         <div className="min-w-0">
                           <p className="font-semibold text-white text-xs">{scene.title}</p>
-                          <p className="text-[#cfd3e2] text-[12px] mt-0.5 leading-relaxed">
+                          <p className="text-[#9ea3b8] text-[12px] mt-0.5 leading-relaxed">
                             {scene.transcript ? `"${scene.transcript}"` : scene.description}
                           </p>
                         </div>
@@ -802,29 +802,29 @@ export const VideoDetailPage: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-3 text-[12px]">
                 <div>
-                  <span className="text-[#6b7082] flex items-center gap-1.5 mb-0.5">
-                    <Film className="w-3.5 h-3.5 text-[#8e93a6]" /> Resolution
+                  <span className="text-[#717688] flex items-center gap-1.5 mb-0.5">
+                    <Film className="w-3.5 h-3.5 text-[#717688]" /> Resolution
                   </span>
                   <p className="font-medium text-white font-mono">{video.resolution}</p>
                 </div>
 
                 <div>
-                  <span className="text-[#6b7082] flex items-center gap-1.5 mb-0.5">
-                    <Clock className="w-3.5 h-3.5 text-[#8e93a6]" /> Duration
+                  <span className="text-[#717688] flex items-center gap-1.5 mb-0.5">
+                    <Clock className="w-3.5 h-3.5 text-[#717688]" /> Duration
                   </span>
                   <p className="font-medium text-white font-mono">{video.durationFormatted}</p>
                 </div>
 
                 <div>
-                  <span className="text-[#6b7082] flex items-center gap-1.5 mb-0.5">
-                    <HardDrive className="w-3.5 h-3.5 text-[#8e93a6]" /> File Size
+                  <span className="text-[#717688] flex items-center gap-1.5 mb-0.5">
+                    <HardDrive className="w-3.5 h-3.5 text-[#717688]" /> File Size
                   </span>
                   <p className="font-medium text-white font-mono">{video.fileSize}</p>
                 </div>
 
                 <div>
-                  <span className="text-[#6b7082] flex items-center gap-1.5 mb-0.5">
-                    <Calendar className="w-3.5 h-3.5 text-[#8e93a6]" /> Format
+                  <span className="text-[#717688] flex items-center gap-1.5 mb-0.5">
+                    <Calendar className="w-3.5 h-3.5 text-[#717688]" /> Format
                   </span>
                   <p className="font-medium text-white uppercase font-mono">{video.fileFormat}</p>
                 </div>
@@ -832,14 +832,14 @@ export const VideoDetailPage: React.FC = () => {
 
               {/* Tags */}
               <div>
-                <span className="text-[#6b7082] flex items-center gap-1.5 mb-2 text-[11px] font-semibold uppercase tracking-wider">
+                <span className="text-[#717688] flex items-center gap-1.5 mb-2 text-[11px] font-semibold uppercase tracking-wider">
                   <Tag className="w-3 h-3 text-[#ff8a24]" /> Semantic Attributes
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {video.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2.5 py-1 rounded-xl bg-[#141622] border border-[#242738] text-[#c2c6d6] text-[11px]"
+                      className="px-2.5 py-1 rounded-xl bg-[#141622] border border-[#242738] text-[#9ea3b8] text-[11px]"
                     >
                       #{tag}
                     </span>

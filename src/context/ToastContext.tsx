@@ -52,7 +52,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                 ? 'bg-[#12141a]/95 border-emerald-500/30 text-emerald-300 shadow-[0_4px_24px_rgba(16,185,129,0.15)]'
                 : toast.type === 'error'
                 ? 'bg-[#181113]/95 border-red-500/30 text-red-300 shadow-[0_4px_24px_rgba(239,68,68,0.15)]'
-                : 'bg-[#14151e]/95 border-[#2c3042] text-[#d6d9e5] shadow-[0_4px_24px_rgba(0,0,0,0.5)]'
+                : 'bg-[#14151e]/95 border-[#2c3042] text-[#9ea3b8] shadow-[0_4px_24px_rgba(0,0,0,0.5)]'
             }`}
           >
             <div className="flex items-center gap-2.5 min-w-0">
@@ -63,7 +63,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             </div>
             <button type="button"
               onClick={() => removeToast(toast.id)}
-              className="text-[#727686] hover:text-white p-1 rounded-md transition-colors cursor-pointer shrink-0"
+              className="text-[#717688] hover:text-white p-1 rounded-md transition-colors cursor-pointer shrink-0"
               title="Dismiss"
             >
               <X className="w-3.5 h-3.5" />

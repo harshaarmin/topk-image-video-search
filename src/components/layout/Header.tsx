@@ -51,7 +51,7 @@ export const Header: React.FC = () => {
       <div className="flex items-center gap-3 sm:gap-4">
         <button type="button"
           onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-          className="p-1.5 rounded-lg border border-[#232635] bg-[#12131a] text-[#8e93a4] hover:text-white hover:border-[#33374b] xl:hidden cursor-pointer transition-colors"
+          className="p-1.5 rounded-lg border border-[#232635] bg-[#12131a] text-[#717688] hover:text-white hover:border-[#33374b] xl:hidden cursor-pointer transition-colors"
           title="Toggle Navigation Menu"
           aria-label="Toggle Navigation Menu"
         >
@@ -77,7 +77,7 @@ export const Header: React.FC = () => {
               </span>
             </span>
             <ChevronDown
-              className={`w-3.5 h-3.5 text-[#7e8396] shrink-0 transition-transform duration-200 ${
+              className={`w-3.5 h-3.5 text-[#717688] shrink-0 transition-transform duration-200 ${
                 isMediaDropdownOpen ? 'rotate-180 text-white' : ''
               }`}
             />
@@ -85,7 +85,7 @@ export const Header: React.FC = () => {
 
           {isMediaDropdownOpen && (
             <div className="absolute left-0 mt-1.5 w-48 bg-[#111219] border border-[#262939] rounded-xl shadow-2xl py-1.5 z-[100] animate-fade-in text-[12px] divide-y divide-[#1e202d]">
-              <div className="px-3 py-1 text-[10px] uppercase font-semibold text-[#666c80] tracking-wider">
+              <div className="px-3 py-1 text-[10px] uppercase font-semibold text-[#717688] tracking-wider">
                 Select Media Library
               </div>
               <div className="py-1">
@@ -95,12 +95,12 @@ export const Header: React.FC = () => {
                   className={`w-full flex items-center justify-between px-3 py-2 text-left transition-colors cursor-pointer ${
                     !isVideoRoute
                       ? 'bg-[#1a1c27] text-white font-medium'
-                      : 'text-[#9ea3b5] hover:bg-[#161722] hover:text-white'
+                      : 'text-[#9ea3b8] hover:bg-[#161722] hover:text-white'
                   }`}
                   title="Switch to TopK Image Library"
                 >
                   <div className="flex items-center gap-2">
-                    <ImageIcon className={`w-3.5 h-3.5 ${!isVideoRoute ? 'text-[#ff8a24]' : 'text-[#7e8396]'}`} />
+                    <ImageIcon className={`w-3.5 h-3.5 ${!isVideoRoute ? 'text-[#ff8a24]' : 'text-[#717688]'}`} />
                     <span>Images (402 assets)</span>
                   </div>
                   {!isVideoRoute && <Check className="w-3.5 h-3.5 text-[#ff8a24]" />}
@@ -111,12 +111,12 @@ export const Header: React.FC = () => {
                   className={`w-full flex items-center justify-between px-3 py-2 text-left transition-colors cursor-pointer ${
                     isVideoRoute
                       ? 'bg-[#1a1c27] text-white font-medium'
-                      : 'text-[#9ea3b5] hover:bg-[#161722] hover:text-white'
+                      : 'text-[#9ea3b8] hover:bg-[#161722] hover:text-white'
                   }`}
                   title="Switch to TopK Video Library"
                 >
                   <div className="flex items-center gap-2">
-                    <Film className={`w-3.5 h-3.5 ${isVideoRoute ? 'text-[#ff8a24]' : 'text-[#7e8396]'}`} />
+                    <Film className={`w-3.5 h-3.5 ${isVideoRoute ? 'text-[#ff8a24]' : 'text-[#717688]'}`} />
                     <span>Videos (9 titles / 64 scenes)</span>
                   </div>
                   {isVideoRoute && <Check className="w-3.5 h-3.5 text-[#ff8a24]" />}
@@ -127,9 +127,9 @@ export const Header: React.FC = () => {
         </div>
 
         {/* Clean Breadcrumb Hierarchy */}
-        <div className="hidden sm:flex items-center gap-2 text-[#686e80] text-xs">
+        <div className="hidden sm:flex items-center gap-2 text-[#717688] text-xs">
           <span className="text-[#ff8a24]">/</span>
-          <span className="text-[#e2e5ed] font-medium truncate max-w-[200px] md:max-w-none">
+          <span className="text-white font-medium truncate max-w-[200px] md:max-w-none">
             {getBreadcrumb()}
           </span>
         </div>
@@ -140,7 +140,7 @@ export const Header: React.FC = () => {
         {/* Upload Action */}
         <button type="button"
           onClick={() => setIsUploadModalOpen(true)}
-          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white text-black hover:bg-neutral-200 transition-colors font-semibold text-[12px] cursor-pointer shadow-xs active:scale-95 focus-visible:ring-2 focus-visible:ring-white"
+          className="h-[36px] min-h-[36px] max-h-[36px] flex items-center gap-1.5 px-3.5 rounded-xl bg-white text-black hover:bg-neutral-200 transition-colors font-semibold text-[12px] cursor-pointer shadow-xs active:scale-95 focus-visible:ring-2 focus-visible:ring-white shrink-0"
           title="Upload Visual Assets"
         >
           <Upload className="w-3.5 h-3.5" />
@@ -149,7 +149,7 @@ export const Header: React.FC = () => {
 
         {/* User Identity Avatar */}
         <div
-          className="w-7 h-7 rounded-full bg-[#1f212d] border border-[#303446] flex items-center justify-center text-[11px] font-semibold text-[#e1e4ef] select-none shrink-0"
+          className="w-7 h-7 rounded-full bg-[#1f212d] border border-[#303446] flex items-center justify-center text-[11px] font-semibold text-white select-none shrink-0"
           title="Signed in as Team Lead"
         >
           HS

@@ -85,14 +85,14 @@ export const UploadModal: React.FC = () => {
       >
         <button type="button"
           onClick={() => setIsUploadModalOpen(false)}
-          className="absolute top-5 right-5 text-[#757989] hover:text-white p-1 rounded-lg cursor-pointer"
+          className="absolute top-5 right-5 text-[#717688] hover:text-white p-1 rounded-lg cursor-pointer"
           aria-label="Close modal"
         >
           <X className="w-5 h-5" />
         </button>
 
         <h2 className="text-base font-bold text-white tracking-tight mb-1">Upload Visual Assets</h2>
-        <p className="text-xs text-[#8e929e] mb-5">
+        <p className="text-xs text-[#717688] mb-5">
           Upload JPG, PNG or WEBP photos to index them directly into your library.
         </p>
 
@@ -100,7 +100,7 @@ export const UploadModal: React.FC = () => {
           <div className="py-12 flex flex-col items-center justify-center text-center">
             <CheckCircle2 className="w-12 h-12 text-emerald-400 mb-2 animate-bounce" />
             <p className="text-sm font-bold text-white">Assets Indexed Successfully!</p>
-            <p className="text-xs text-[#8e929e] mt-1">Images added to the library and logged in activity.</p>
+            <p className="text-xs text-[#717688] mt-1">Images added to the library and logged in activity.</p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -118,7 +118,7 @@ export const UploadModal: React.FC = () => {
               <p className="font-semibold text-white text-xs">
                 Click to browse or drag and drop image files here
               </p>
-              <p className="text-[11px] text-[#5e6271] mt-1 font-mono">Supports JPG, PNG, WEBP (up to 10MB each)</p>
+              <p className="text-[11px] text-[#717688] mt-1 font-mono">Supports JPG, PNG, WEBP (up to 10MB each)</p>
               <input
                 ref={fileInputRef}
                 type="file"
@@ -132,7 +132,7 @@ export const UploadModal: React.FC = () => {
             {/* Selected Previews */}
             {previews.length > 0 && (
               <div>
-                <div className="text-xs text-[#8e929e] mb-2 font-medium">
+                <div className="text-xs text-[#717688] mb-2 font-medium">
                   Selected Files ({selectedFiles.length}):
                 </div>
                 <div className="flex gap-2 overflow-x-auto pb-2">
@@ -157,7 +157,7 @@ export const UploadModal: React.FC = () => {
             {/* Metadata Fields */}
             <div className="grid grid-cols-2 gap-3.5">
               <div>
-                <label className="text-[11px] text-[#757989] block font-semibold mb-1">Default Category</label>
+                <label className="text-[11px] text-[#717688] block font-semibold mb-1">Default Category</label>
                 <select
                   value={category}
                   onChange={e => setCategory(e.target.value as Category)}
@@ -170,13 +170,13 @@ export const UploadModal: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-[11px] text-[#757989] block font-semibold mb-1">Tags (comma separated)</label>
+                <label className="text-[11px] text-[#717688] block font-semibold mb-1">Tags (comma separated)</label>
                 <input
                   type="text"
                   value={tagsInput}
                   onChange={e => setTagsInput(e.target.value)}
                   placeholder="studio, product, white"
-                  className="w-full bg-[#161822] border border-[#292c3c] rounded-xl px-3 py-2 text-xs text-white placeholder-[#505462] focus:outline-none focus:border-[#ff5500]"
+                  className="w-full bg-[#161822] border border-[#292c3c] rounded-xl px-3 py-2 text-xs text-white placeholder-[#717688] focus:outline-none focus:border-[#ff5500]"
                 />
               </div>
             </div>
@@ -185,14 +185,14 @@ export const UploadModal: React.FC = () => {
             <div className="pt-2 flex justify-end gap-2.5">
               <button type="button"
                 onClick={() => setIsUploadModalOpen(false)}
-                className="px-4 py-2 rounded-xl border border-[#262833] text-[#8e929e] hover:text-white cursor-pointer text-xs"
+                className="h-[36px] min-h-[36px] max-h-[36px] px-4 rounded-xl border border-[#262833] text-[#717688] hover:text-white cursor-pointer text-xs flex items-center justify-center shrink-0"
               >
                 Cancel
               </button>
               <button type="button"
                 onClick={handleUpload}
                 disabled={selectedFiles.length === 0 || isUploading}
-                className="px-4 py-2 rounded-xl bg-white text-black font-semibold text-xs hover:bg-neutral-200 disabled:opacity-40 cursor-pointer shadow-xs active:scale-95"
+                className="h-[36px] min-h-[36px] max-h-[36px] px-4 rounded-xl bg-white text-black font-semibold text-xs hover:bg-neutral-200 disabled:opacity-40 cursor-pointer shadow-xs active:scale-95 flex items-center justify-center shrink-0"
               >
                 {isUploading ? 'Ingesting...' : `Upload & Index (${selectedFiles.length})`}
               </button>

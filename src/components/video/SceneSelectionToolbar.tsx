@@ -37,7 +37,7 @@ export const SceneSelectionToolbar: React.FC<SceneSelectionToolbarProps> = ({ sc
         {/* Copy Timestamps */}
         <button type="button"
           onClick={handleCopyTimestamps}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1d1f2a] border border-[#2d3040] text-[#d0d3de] hover:text-white hover:border-[#42465c] transition-all cursor-pointer shadow-xs active:scale-95"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1d1f2a] border border-[#2d3040] text-[#9ea3b8] hover:text-white hover:border-[#42465c] transition-all cursor-pointer shadow-xs active:scale-95"
           title="Copy Timestamps"
         >
           <Copy className="w-3.5 h-3.5 text-[#FF8A24]" />
@@ -47,7 +47,7 @@ export const SceneSelectionToolbar: React.FC<SceneSelectionToolbarProps> = ({ sc
         {/* Export CSV */}
         <button type="button"
           onClick={() => exportSelectedScenesCSV(scenes, video)}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1d1f2a] border border-[#2d3040] text-[#d0d3de] hover:text-white hover:border-[#42465c] transition-all cursor-pointer shadow-xs active:scale-95"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1d1f2a] border border-[#2d3040] text-[#9ea3b8] hover:text-white hover:border-[#42465c] transition-all cursor-pointer shadow-xs active:scale-95"
           title="Export as CSV"
         >
           <FileSpreadsheet className="w-3.5 h-3.5" />
@@ -57,7 +57,7 @@ export const SceneSelectionToolbar: React.FC<SceneSelectionToolbarProps> = ({ sc
         {/* Export JSON */}
         <button type="button"
           onClick={() => exportSelectedScenesJSON(scenes, video)}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1d1f2a] border border-[#2d3040] text-[#d0d3de] hover:text-white hover:border-[#42465c] transition-all cursor-pointer shadow-xs active:scale-95"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1d1f2a] border border-[#2d3040] text-[#9ea3b8] hover:text-white hover:border-[#42465c] transition-all cursor-pointer shadow-xs active:scale-95"
           title="Export as JSON"
         >
           <FileCode className="w-3.5 h-3.5" />
@@ -67,7 +67,7 @@ export const SceneSelectionToolbar: React.FC<SceneSelectionToolbarProps> = ({ sc
         {/* Add Scenes to Collection */}
         <button type="button"
           onClick={() => alert(`Added ${selectedSceneIds.length} scene(s) to collection`)}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1d1f2a] border border-[#2d3040] text-[#d0d3de] hover:text-white hover:border-[#42465c] transition-all cursor-pointer shadow-xs active:scale-95"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1d1f2a] border border-[#2d3040] text-[#9ea3b8] hover:text-white hover:border-[#42465c] transition-all cursor-pointer shadow-xs active:scale-95"
           title="Add to Collection"
         >
           <FolderPlus className="w-3.5 h-3.5 text-[#FF8A24]" />
@@ -77,7 +77,7 @@ export const SceneSelectionToolbar: React.FC<SceneSelectionToolbarProps> = ({ sc
         {/* Clear */}
         <button type="button"
           onClick={clearSceneSelection}
-          className="p-1.5 text-[#727685] hover:text-white rounded-lg hover:bg-[#20222e] transition-colors cursor-pointer ml-1"
+          className="p-1.5 text-[#717688] hover:text-white rounded-lg hover:bg-[#20222e] transition-colors cursor-pointer ml-1"
           title="Clear scene selection"
         >
           <X className="w-4 h-4" />

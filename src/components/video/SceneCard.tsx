@@ -91,7 +91,7 @@ export const SceneCard: React.FC<SceneCardProps> = ({
             Scene {scene.sceneNumber}
           </span>
           {scene.relevanceScore !== undefined && (
-            <span className="text-[10px] text-[#6d7180] font-mono">
+            <span className="text-[10px] text-[#717688] font-mono">
               {scene.durationSeconds}s
             </span>
           )}
@@ -101,7 +101,7 @@ export const SceneCard: React.FC<SceneCardProps> = ({
           {scene.title}
         </h4>
 
-        <p className="text-[11px] text-[#818698] line-clamp-2 leading-relaxed">
+        <p className="text-[11px] text-[#717688] line-clamp-2 leading-relaxed">
           {scene.description}
         </p>
       </div>

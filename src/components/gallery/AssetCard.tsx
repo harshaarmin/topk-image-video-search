@@ -88,7 +88,7 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
 
         {/* Relevance Score Badge - Only rendered on genuine AI search match */}
         {isAiSearchActive && asset.relevanceScore !== undefined && (
-          <div className="pointer-events-auto px-2 py-0.5 rounded-lg bg-[#0d0e14]/90 backdrop-blur-md border border-[#343849] text-[11px] font-mono font-semibold text-[#f1f3f8]">
+          <div className="pointer-events-auto px-2 py-0.5 rounded-lg bg-[#0d0e14]/90 backdrop-blur-md border border-[#343849] text-[11px] font-mono font-semibold text-white">
             <span className="text-[#ff8a24]">{asset.relevanceScore}%</span>
           </div>
         )}
@@ -125,7 +125,7 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
                 e.stopPropagation();
                 setPreviewAsset(asset);
               }}
-              className="compact-btn p-2 rounded-xl text-[#9ea3b5] hover:text-white hover:bg-[#1e212d] active:scale-95 transition-all cursor-pointer"
+              className="compact-btn p-2 rounded-xl text-[#9ea3b8] hover:text-white hover:bg-[#1e212d] active:scale-95 transition-all cursor-pointer"
               title="Preview asset details"
               aria-label="Preview asset details"
             >
@@ -143,7 +143,7 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
             <button
               type="button"
               onClick={handleCopyId}
-              className="compact-btn p-2 rounded-xl text-[#9ea3b5] hover:text-white hover:bg-[#1e212d] active:scale-95 transition-all cursor-pointer"
+              className="compact-btn p-2 rounded-xl text-[#9ea3b8] hover:text-white hover:bg-[#1e212d] active:scale-95 transition-all cursor-pointer"
               title="Copy Asset ID"
               aria-label="Copy Asset ID"
             >
@@ -160,7 +160,7 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
           <p className="asset-card-file-name font-semibold text-white truncate text-[12.5px] sm:text-[13px] tracking-tight group-hover:text-[#ff8a24] transition-colors">
             {asset.fileName}
           </p>
-          <p className="asset-card-title text-[11px] sm:text-[11.5px] text-[#717688] truncate mt-0.5">
+          <p className="asset-card-title text-[11px] sm:text-[11.5px] text-[#9ea3b8] truncate mt-0.5">
             {asset.title}
           </p>
         </div>
@@ -169,9 +169,9 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
         <div className="flex items-center justify-between gap-1 pt-1.5 border-t border-[#181a24] mt-auto">
           <div className="asset-card-details flex items-center gap-1 text-[10px] sm:text-[10.5px] text-[#717688] min-w-0 flex-1 truncate">
             <span className="font-medium shrink-0">{asset.category}</span>
-            <span className="shrink-0 text-[#505464]">·</span>
+            <span className="shrink-0 text-[#717688]">·</span>
             <span className="font-mono shrink-0">{asset.resolution.replace(/\s*x\s*/i, '×')}</span>
-            <span className="hidden sm:inline shrink-0 text-[#505464]">·</span>
+            <span className="hidden sm:inline shrink-0 text-[#717688]">·</span>
             <span className="hidden sm:inline font-mono uppercase shrink-0">{asset.fileFormat}</span>
           </div>
 

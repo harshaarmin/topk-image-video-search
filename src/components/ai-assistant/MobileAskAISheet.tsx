@@ -50,6 +50,20 @@ export const MobileAskAISheet: React.FC<MobileAskAISheetProps> = ({ isOpen, onCl
 
   const [inputPrompt, setInputPrompt] = useState('');
 
+  const handleReferenceImageClick = () => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.onchange = (e: Event) => {
+      const target = e.target as HTMLInputElement;
+      const file = target.files?.[0];
+      if (file) {
+        setInputPrompt(prev => prev ? `${prev} [similar to ${file.name}]` : `Find assets visually similar to ${file.name}`);
+      }
+    };
+    input.click();
+  };
+
   const handleSend = (e: React.FormEvent) => {
     e.preventDefault();
     if (!inputPrompt.trim()) return;
@@ -60,31 +74,31 @@ export const MobileAskAISheet: React.FC<MobileAskAISheetProps> = ({ isOpen, onCl
   const getRefinementIcon = (name: RefinementOption['iconName']) => {
     switch (name) {
       case 'image':
-        return <ImageIcon className="w-3.5 h-3.5 text-[#8e929e]" />;
+        return <ImageIcon className="w-3.5 h-3.5 text-[#717688]" />;
       case 'user-x':
-        return <UserX className="w-3.5 h-3.5 text-[#8e929e]" />;
+        return <UserX className="w-3.5 h-3.5 text-[#717688]" />;
       case 'calendar':
-        return <Calendar className="w-3.5 h-3.5 text-[#8e929e]" />;
+        return <Calendar className="w-3.5 h-3.5 text-[#717688]" />;
       case 'maximize':
-        return <Maximize className="w-3.5 h-3.5 text-[#8e929e]" />;
+        return <Maximize className="w-3.5 h-3.5 text-[#717688]" />;
       case 'sliders':
-        return <Sliders className="w-3.5 h-3.5 text-[#8e929e]" />;
+        return <Sliders className="w-3.5 h-3.5 text-[#717688]" />;
       default:
-        return <Sparkles className="w-3.5 h-3.5 text-[#8e929e]" />;
+        return <Sparkles className="w-3.5 h-3.5 text-[#717688]" />;
     }
   };
 
   const interpretedAttributesSlot = currentInterpretedAttributes ? (
     <div className="pt-2 border-t border-[#181920] space-y-2">
-      <div className="text-[11px] font-medium text-[#7d8190]">Interpreted as</div>
+      <div className="text-[11px] font-medium text-[#717688]">Interpreted as</div>
       <div className="flex flex-wrap gap-1.5">
         {currentInterpretedAttributes.subject?.map(s => (
           <span
             key={s}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#16171d] border border-[#252836] text-[#d4d7e1] text-[11px]"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#16171d] border border-[#252836] text-[#9ea3b8] text-[11px]"
           >
             <span className="capitalize">{s}</span>
-            <button type="button" onClick={() => removeFilterChip(s)} className="text-[#686c78]">
+            <button type="button" onClick={() => removeFilterChip(s)} className="text-[#717688]">
               ×
             </button>
           </span>
@@ -103,10 +117,10 @@ export const MobileAskAISheet: React.FC<MobileAskAISheetProps> = ({ isOpen, onCl
         {currentInterpretedAttributes.background?.map(b => (
           <span
             key={b}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#16171d] border border-[#252836] text-[#d4d7e1] text-[11px]"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#16171d] border border-[#252836] text-[#9ea3b8] text-[11px]"
           >
             <span className="capitalize">{b}</span>
-            <button type="button" onClick={() => removeFilterChip(b)} className="text-[#686c78]">
+            <button type="button" onClick={() => removeFilterChip(b)} className="text-[#717688]">
               ×
             </button>
           </span>
@@ -118,7 +132,7 @@ export const MobileAskAISheet: React.FC<MobileAskAISheetProps> = ({ isOpen, onCl
   const refinementsSlot =
     currentRefinements && currentRefinements.length > 0 ? (
       <div className="pt-2 border-t border-[#181920] space-y-2">
-        <div className="text-[11px] font-medium text-[#7d8190]">Refine results</div>
+        <div className="text-[11px] font-medium text-[#717688]">Refine results</div>
         <div className="space-y-1.5">
           {currentRefinements.map(ref => (
             <button
@@ -127,11 +141,11 @@ export const MobileAskAISheet: React.FC<MobileAskAISheetProps> = ({ isOpen, onCl
               onClick={() => applyRefinement(ref)}
               className="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#14151a] border border-[#22242f] text-left cursor-pointer"
             >
-              <div className="flex items-center gap-2 text-[#d0d3de]">
+              <div className="flex items-center gap-2 text-[#9ea3b8]">
                 {getRefinementIcon(ref.iconName)}
                 <span className="text-[11px]">{ref.label}</span>
               </div>
-              <ArrowRight className="w-3.5 h-3.5 text-[#646875]" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#717688]" />
             </button>
           ))}
         </div>
@@ -156,6 +170,7 @@ export const MobileAskAISheet: React.FC<MobileAskAISheetProps> = ({ isOpen, onCl
       onSend={handleSend}
       inputPlaceholder="Describe what you're looking for or refine..."
       isSendDisabled={!inputPrompt.trim()}
+      onReferenceImageClick={handleReferenceImageClick}
     />
   );
 };

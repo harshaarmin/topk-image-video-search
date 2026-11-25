@@ -18,6 +18,24 @@ export interface SortOptionItem {
   value: string;
 }
 
+export function formatMetricNumber(num: number): string {
+  if (num == null || isNaN(num)) return '0';
+  if (num < 1000) return num.toString();
+  if (num < 10000) {
+    const formatted = (num / 1000).toFixed(2).replace(/\.?0+$/, '');
+    return `${formatted}k`;
+  }
+  if (num < 100000) {
+    const formatted = (num / 1000).toFixed(1).replace(/\.0$/, '');
+    return `${formatted}k`;
+  }
+  if (num < 1000000) {
+    return `${Math.round(num / 1000)}k`;
+  }
+  const formatted = (num / 1000000).toFixed(1).replace(/\.0$/, '');
+  return `${formatted}M`;
+}
+
 interface MediaWorkspaceToolbarProps {
   eyebrow: string;
   title: string;
@@ -102,39 +120,39 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
             {eyebrow}
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-white">{title}</h1>
-          <p className="text-[12px] leading-[17px] text-[#858b9d] mt-1 md:min-h-[34px] line-clamp-2">
+          <p className="text-[12px] leading-[17px] text-[#717688] mt-1 md:min-h-[34px] line-clamp-2">
             {subtitle}
           </p>
         </div>
 
-        {/* Metric Badges (consistent readable text, never truncating) */}
-        <div className="w-full md:w-auto grid grid-cols-3 gap-1.5 md:flex md:flex-wrap md:items-center md:gap-2 text-[11px] md:text-[12px] font-medium text-[#9a9ea9] shrink-0">
-          <div className="justify-center flex items-center gap-1.5 md:gap-2 px-2.5 md:px-3.5 py-1.5 rounded-xl bg-[#111218] border border-[#202230] shadow-xs whitespace-nowrap shrink-0">
+        {/* Metric Badges (fixed stable width so changing numbers never jump layout) */}
+        <div className="w-full md:w-auto grid grid-cols-3 gap-1.5 md:flex md:items-center md:gap-2 text-[11px] md:text-[12px] font-medium text-[#717688] shrink-0">
+          <div className="justify-center flex items-center gap-1.5 md:gap-2 px-2.5 md:px-3.5 py-1.5 rounded-xl bg-[#111218] border border-[#202230] shadow-xs whitespace-nowrap shrink-0 md:w-[136px] md:min-w-[136px]">
             <Layers className="w-3.5 h-3.5 text-[#ff8a24] shrink-0" />
             <span className="text-white text-[11px] md:text-[12px] font-bold font-mono tabular-nums">
-              {totalCount}
+              {formatMetricNumber(totalCount)}
             </span>
-            <span className="text-[#686d7e] text-[10px] md:text-[11px] whitespace-nowrap">{totalLabel}</span>
+            <span className="text-[#717688] text-[10px] md:text-[11px] whitespace-nowrap">{totalLabel}</span>
           </div>
 
-          <div className="justify-center flex items-center gap-1.5 md:gap-2 px-2.5 md:px-3.5 py-1.5 rounded-xl bg-[#111218] border border-[#202230] shadow-xs whitespace-nowrap shrink-0">
+          <div className="justify-center flex items-center gap-1.5 md:gap-2 px-2.5 md:px-3.5 py-1.5 rounded-xl bg-[#111218] border border-[#202230] shadow-xs whitespace-nowrap shrink-0 md:w-[136px] md:min-w-[136px]">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
             <span className="text-white text-[11px] md:text-[12px] font-bold font-mono tabular-nums">
-              {matchOrIndexedCount}
+              {formatMetricNumber(matchOrIndexedCount)}
             </span>
-            <span className="text-[#686d7e] text-[10px] md:text-[11px] whitespace-nowrap">
+            <span className="text-[#717688] text-[10px] md:text-[11px] whitespace-nowrap">
               {isFilteredOrSearchActive ? 'Matches' : 'Indexed'}
             </span>
           </div>
 
-          <div className="justify-center flex items-center gap-1.5 md:gap-2 px-2 md:px-3.5 py-1.5 rounded-xl bg-[#111218] border border-[#202230] shadow-xs whitespace-nowrap shrink-0">
+          <div className="justify-center flex items-center gap-1.5 md:gap-2 px-2 md:px-3.5 py-1.5 rounded-xl bg-[#111218] border border-[#202230] shadow-xs whitespace-nowrap shrink-0 md:w-[136px] md:min-w-[136px]">
             <Zap
               className={`w-3.5 h-3.5 shrink-0 ${isFilteredOrSearchActive ? 'text-[#ff5500]' : 'text-emerald-400'}`}
             />
             <span className="text-white text-[11px] md:text-[12px] font-bold font-mono tabular-nums">
               {queryTimeMs} ms
             </span>
-            <span className="text-[#686d7e] text-[10px] md:text-[11px] whitespace-nowrap">
+            <span className="text-[#717688] text-[10px] md:text-[11px] whitespace-nowrap">
               <span className="hidden sm:inline">TopK </span>Cloud
             </span>
           </div>
@@ -144,41 +162,42 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
       {/* Main Search Input Form & Toolbar — sticks to top on mobile scroll with consistent padding, static on desktop */}
       <div className="sticky top-0 z-30 -mx-4 px-4 sm:-mx-6 sm:px-6 py-2.5 mb-3 bg-[#0b0c0e]/95 backdrop-blur-xl border-b border-[#181a24] md:static md:top-auto md:m-0 md:mb-5 md:p-0 md:bg-transparent md:border-b-0 md:backdrop-blur-none">
         <div className="workspace-search relative">
-          <form onSubmit={onSearchSubmit} className="relative w-full">
-            <div className="workspace-search-box relative h-[44px] min-h-[44px] max-h-[44px] flex items-center w-full bg-[#101117] ring-1 ring-[#252837] ring-inset hover:ring-[#383c50] focus-within:ring-[#3e4256] focus-within:bg-[#12141c] focus-within:shadow-[0_0_0_1px_rgba(62,66,86,0.55),0_4px_18px_rgba(0,0,0,0.22)] rounded-xl px-3 shadow-lg transition-all">
-              <Search className="w-4 h-4 text-[#8e93a6] shrink-0 mr-2.5" />
+          <form onSubmit={onSearchSubmit} className="flex items-center gap-2 w-full">
+            <div className="workspace-search-box relative flex-1 h-[44px] min-h-[44px] max-h-[44px] flex items-center bg-[#101117] ring-1 ring-[#252837] ring-inset hover:ring-[#383c50] focus-within:ring-[#3e4256] focus-within:bg-[#12141c] focus-within:shadow-[0_0_0_1px_rgba(62,66,86,0.55),0_4px_18px_rgba(0,0,0,0.22)] rounded-xl px-3 shadow-lg transition-all">
+              <Search className="w-4 h-4 text-[#717688] shrink-0 mr-2.5" />
 
               <input
                 type="text"
                 value={searchQuery}
                 onChange={e => onSearchQueryChange(e.target.value)}
                 placeholder={searchPlaceholder}
-                className={`workspace-search-input h-[44px] min-h-[44px] max-h-[44px] flex-1 bg-transparent text-[13px] text-white placeholder-[#585d70] focus:outline-none leading-[44px] ${searchInputPaddingClass}`}
+                className="workspace-search-input h-[44px] min-h-[44px] max-h-[44px] flex-1 bg-transparent text-[13px] text-white placeholder-[#717688] focus:outline-none leading-[44px]"
               />
 
-              <div className="absolute right-1 flex items-center gap-1.5">
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={onClearSearch}
-                    className="compact-btn p-1 text-[#727685] hover:text-white rounded-lg hover:bg-[#1f212d] transition-colors cursor-pointer"
-                    title="Clear search"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                )}
-
-                {searchRightAction}
-
+              {searchQuery && (
                 <button
-                  type="submit"
-                  className="search-submit-btn w-[36px] h-[36px] min-w-[36px] min-h-[36px] max-w-[36px] max-h-[36px] p-0 rounded-xl bg-white text-black hover:bg-neutral-200 shadow-xs flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer shrink-0"
-                  title="Execute search"
+                  type="button"
+                  onClick={onClearSearch}
+                  className="compact-btn p-1 text-[#717688] hover:text-white rounded-lg hover:bg-[#1f212d] transition-colors cursor-pointer shrink-0 ml-1"
+                  title="Clear search"
                 >
-                  <ArrowRight className="w-4 h-4" />
+                  <X className="w-3.5 h-3.5" />
                 </button>
-              </div>
+              )}
             </div>
+
+            {/* Outside Search Action (e.g. Visual Search camera button) */}
+            {searchRightAction}
+
+            {/* Outside Search Submit Button with matching 44px height */}
+            <button
+              type="submit"
+              className="search-submit-btn h-[44px] w-[44px] min-h-[44px] min-w-[44px] max-h-[44px] max-w-[44px] p-0 rounded-xl bg-white text-black hover:bg-neutral-200 shadow-md flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer shrink-0"
+              title="Execute search"
+              aria-label="Execute search"
+            >
+              <ArrowRight className="w-4 h-4" />
+            </button>
           </form>
         </div>
 
@@ -200,15 +219,15 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
                 className={`md:hidden compact-btn h-[36px] min-h-[36px] max-h-[36px] relative flex items-center gap-1.5 px-3 rounded-xl border text-[12px] font-medium transition-all shrink-0 cursor-pointer ${
                   (mobileFilterCount ?? 0) > 0
                     ? 'bg-[#FF5500]/15 border-[#FF5500] text-white shadow-[0_0_12px_rgba(255,85,0,0.3)]'
-                    : 'bg-[#111218] border-[#222533] text-[#c4c7d2] hover:text-white hover:border-[#333748]'
+                    : 'bg-[#111218] border-[#222533] text-[#717688] hover:text-white hover:border-[#333748]'
                 }`}
                 title="Open filters"
                 aria-label="Open filters"
               >
                 <SlidersHorizontal
-                  className={`w-3.5 h-3.5 ${(mobileFilterCount ?? 0) > 0 ? 'text-[#FF5500]' : 'text-[#8e929e]'}`}
+                  className={`w-3.5 h-3.5 ${(mobileFilterCount ?? 0) > 0 ? 'text-[#FF5500]' : 'text-[#717688]'}`}
                 />
-                <span>Filters</span>
+                <span className={(mobileFilterCount ?? 0) > 0 ? 'text-white' : 'text-[#717688]'}>Filters</span>
                 {(mobileFilterCount ?? 0) > 0 && (
                   <span className="flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#FF5500] text-white text-[10px] font-extrabold shadow-sm">
                     {mobileFilterCount}
@@ -222,13 +241,13 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
               <button
                 type="button"
                 onClick={() => setIsSortOpen(prev => !prev)}
-                className="compact-btn h-[36px] min-h-[36px] max-h-[36px] w-[150px] sm:w-[172px] justify-between flex items-center gap-1.5 px-3 rounded-xl bg-[#111218] border border-[#222533] text-[#c4c7d2] hover:text-white transition-colors cursor-pointer text-[12px] whitespace-nowrap"
+                className="compact-btn h-[36px] min-h-[36px] max-h-[36px] w-[150px] sm:w-[172px] justify-between flex items-center gap-1.5 px-3 rounded-xl bg-[#111218] border border-[#222533] text-[#717688] hover:text-white transition-colors cursor-pointer text-[12px] whitespace-nowrap"
               >
                 <span className="flex items-center gap-1.5">
-                  <span className="text-[#6c7182]">Sort:</span>
+                  <span className="text-[#717688]">Sort:</span>
                   <span className="capitalize font-medium text-white">{currentSortLabel}</span>
                 </span>
-                <ChevronDown className="w-3 h-3 text-[#6c7182] shrink-0" />
+                <ChevronDown className="w-3 h-3 text-[#717688] shrink-0" />
               </button>
 
               {isSortOpen && (
@@ -244,7 +263,7 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
                       className={`w-full flex items-center justify-between text-left px-3 py-1.5 capitalize hover:bg-[#1a1c27] cursor-pointer text-[12px] ${
                         sortBy === option.value
                           ? 'text-[#ff8a24] font-semibold bg-[#171924]'
-                          : 'text-[#8e93a4]'
+                          : 'text-[#717688]'
                       }`}
                     >
                       <span>{option.label}</span>
@@ -263,7 +282,7 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
                 className={`compact-btn h-[30px] w-[32px] min-h-[30px] min-w-[32px] flex items-center justify-center rounded-lg transition-colors cursor-pointer ${
                   viewMode === 'grid'
                     ? 'bg-[#1e212d] text-white shadow-xs'
-                    : 'text-[#6f7485] hover:text-white'
+                    : 'text-[#717688] hover:text-white'
                 }`}
                 title="Grid layout"
                 aria-label="Grid layout"
@@ -276,7 +295,7 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
                 className={`compact-btn h-[30px] w-[32px] min-h-[30px] min-w-[32px] flex items-center justify-center rounded-lg transition-colors cursor-pointer ${
                   viewMode === 'list'
                     ? 'bg-[#1e212d] text-white shadow-xs'
-                    : 'text-[#6f7485] hover:text-white'
+                    : 'text-[#717688] hover:text-white'
                 }`}
                 title="List layout"
                 aria-label="List layout"

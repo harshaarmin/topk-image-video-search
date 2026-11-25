@@ -60,14 +60,14 @@ export const SceneBrowser: React.FC<SceneBrowserProps> = ({
                 {scenes.length} Scenes
               </span>
             </h2>
-            <p className="text-xs text-[#717584] mt-0.5">
+            <p className="text-xs text-[#717688] mt-0.5">
               Explore, preview, and select segmented temporal intervals.
             </p>
           </div>
 
           <button type="button"
             onClick={onClose}
-            className="p-2 rounded-xl bg-[#161720] hover:bg-[#20222f] text-[#8e92a2] hover:text-white transition-colors cursor-pointer"
+            className="p-2 rounded-xl bg-[#161720] hover:bg-[#20222f] text-[#717688] hover:text-white transition-colors cursor-pointer"
             title="Close"
           >
             <X className="w-5 h-5" />
@@ -77,13 +77,13 @@ export const SceneBrowser: React.FC<SceneBrowserProps> = ({
         {/* Search & Sort Controls */}
         <div className="p-3 border-b border-[#191a24] flex items-center gap-2 text-xs">
           <div className="relative flex-1 flex items-center bg-[#13141a] border border-[#242633] rounded-xl px-3 py-1.5">
-            <Search className="w-3.5 h-3.5 text-[#727685] mr-2" />
+            <Search className="w-3.5 h-3.5 text-[#717688] mr-2" />
             <input
               type="text"
               value={filterQuery}
               onChange={(e) => setFilterQuery(e.target.value)}
               placeholder="Search scenes by description or tag..."
-              className="w-full bg-transparent text-white placeholder-[#585c6d] focus:outline-none"
+              className="w-full bg-transparent text-white placeholder-[#717688] focus:outline-none"
             />
           </div>
 
@@ -91,7 +91,7 @@ export const SceneBrowser: React.FC<SceneBrowserProps> = ({
             <button type="button"
               onClick={() => setSortOrder('time')}
               className={`px-2.5 py-1 rounded-lg cursor-pointer transition-colors ${
-                sortOrder === 'time' ? 'bg-[#FF8A24] text-white font-bold' : 'text-[#8e92a2] hover:text-white'
+                sortOrder === 'time' ? 'bg-[#FF8A24] text-white font-bold' : 'text-[#717688] hover:text-white'
               }`}
             >
               Time
@@ -99,7 +99,7 @@ export const SceneBrowser: React.FC<SceneBrowserProps> = ({
             <button type="button"
               onClick={() => setSortOrder('relevance')}
               className={`px-2.5 py-1 rounded-lg cursor-pointer transition-colors ${
-                sortOrder === 'relevance' ? 'bg-[#FF8A24] text-white font-bold' : 'text-[#8e92a2] hover:text-white'
+                sortOrder === 'relevance' ? 'bg-[#FF8A24] text-white font-bold' : 'text-[#717688] hover:text-white'
               }`}
             >
               Match %
@@ -162,7 +162,7 @@ export const SceneBrowser: React.FC<SceneBrowserProps> = ({
                       Scene {scene.sceneNumber}
                     </span>
                     {scene.relevanceScore !== undefined && (
-                      <span className="text-[10px] font-mono text-[#8a8e9e]">
+                      <span className="text-[10px] font-mono text-[#717688]">
                         {scene.startTimeFormatted} – {scene.endTimeFormatted}
                       </span>
                     )}
@@ -170,7 +170,7 @@ export const SceneBrowser: React.FC<SceneBrowserProps> = ({
                   <h4 className="text-xs font-semibold text-white truncate mt-0.5">
                     {scene.title}
                   </h4>
-                  <p className="text-[11px] text-[#717586] line-clamp-1 mt-0.5">
+                  <p className="text-[11px] text-[#717688] line-clamp-1 mt-0.5">
                     {scene.description}
                   </p>
                 </div>
@@ -182,7 +182,7 @@ export const SceneBrowser: React.FC<SceneBrowserProps> = ({
                         e.stopPropagation();
                         onDownloadScene(scene);
                       }}
-                      className="p-1.5 rounded-lg bg-[#181922] hover:bg-[#FF8A24] text-[#8e92a2] hover:text-white transition-all cursor-pointer"
+                      className="p-1.5 rounded-lg bg-[#181922] hover:bg-[#FF8A24] text-[#717688] hover:text-white transition-all cursor-pointer"
                       title={`Download Scene ${scene.sceneNumber} clip`}
                     >
                       <Download className="w-3.5 h-3.5" />
@@ -204,7 +204,7 @@ export const SceneBrowser: React.FC<SceneBrowserProps> = ({
         {/* Bottom Selected Actions Bar */}
         {selectedSceneIds.length > 0 && onDownloadSelected && (
           <div className="p-3 border-t border-[#1c1d28] bg-[#101117] flex items-center justify-between">
-            <span className="text-xs text-[#a0a4b4]">
+            <span className="text-xs text-[#9ea3b8]">
               <strong className="text-white">{selectedSceneIds.length}</strong> scenes selected
             </span>
             <button type="button"

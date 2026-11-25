@@ -44,7 +44,7 @@ export const VideoGrid: React.FC = () => {
           <Film className="w-7 h-7" />
         </div>
         <h3 className="text-base font-bold text-white mb-1.5">No matching video scenes found</h3>
-        <p className="text-[12px] text-[#7d8294] leading-relaxed mb-6">
+        <p className="text-[12px] text-[#717688] leading-relaxed mb-6">
           We couldn't find any video scenes matching your search terms or filter criteria. Try adjusting your query or resetting filters.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-2.5">
@@ -60,7 +60,7 @@ export const VideoGrid: React.FC = () => {
           </button>
           <button type="button"
             onClick={() => setSearchQuery('sports car')}
-            className="px-3.5 py-2 rounded-xl bg-[#14151e] border border-[#252837] hover:border-[#383c50] text-[#c2c5d3] text-[12px] transition-colors cursor-pointer"
+            className="px-3.5 py-2 rounded-xl bg-[#14151e] border border-[#252837] hover:border-[#383c50] text-[#9ea3b8] text-[12px] transition-colors cursor-pointer"
           >
             Try "sports car"
           </button>
@@ -152,7 +152,7 @@ export const VideoGrid: React.FC = () => {
         <div className="hidden md:block bg-[#101116] border border-[#1d1f2a] rounded-2xl overflow-hidden text-[12px] shadow-sm">
           <div className="min-w-[760px]">
             {/* Table Header */}
-            <div className="grid grid-cols-12 px-4 py-3 bg-[#0d0e13] border-b border-[#1b1c25] text-[11px] font-semibold text-[#6f7485] tracking-wider uppercase">
+            <div className="grid grid-cols-12 px-4 py-3 bg-[#0d0e13] border-b border-[#1b1c25] text-[11px] font-semibold text-[#717688] tracking-wider uppercase">
               <div className="col-span-1">Select</div>
               <div className="col-span-4">Video Asset</div>
               <div className="col-span-2">Category</div>
@@ -222,7 +222,7 @@ export const VideoGrid: React.FC = () => {
                           {video.relevanceScore}%
                         </span>
                       ) : (
-                        <span className="text-[#494c5a] text-xs">—</span>
+                        <span className="text-[#717688] text-xs">—</span>
                       )}
                     </div>
 

@@ -74,7 +74,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
                 e.stopPropagation();
                 navigate(`/video-library/${video.id}`);
               }}
-              className="compact-btn p-2 rounded-xl text-[#9ea3b5] hover:text-white hover:bg-[#1e212d] active:scale-95 transition-all cursor-pointer"
+              className="compact-btn p-2 rounded-xl text-[#9ea3b8] hover:text-white hover:bg-[#1e212d] active:scale-95 transition-all cursor-pointer"
               title="Play video scene details"
               aria-label="Play video scene details"
             >
@@ -97,7 +97,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
                 navigator.clipboard.writeText(video.id);
                 showToast(`Copied ${video.id} to clipboard`, 'info');
               }}
-              className="compact-btn p-2 rounded-xl text-[#9ea3b5] hover:text-white hover:bg-[#1e212d] active:scale-95 transition-all cursor-pointer"
+              className="compact-btn p-2 rounded-xl text-[#9ea3b8] hover:text-white hover:bg-[#1e212d] active:scale-95 transition-all cursor-pointer"
               title="Copy Video ID"
               aria-label="Copy Video ID"
             >
@@ -147,9 +147,9 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
           <div className={`flex items-center gap-1 px-2 py-0.5 rounded-md backdrop-blur-md font-medium border ${
             showAiMatch
               ? 'bg-[#ff5500]/15 text-[#ff8a24] border-[#ff5500]/30'
-              : 'bg-black/75 text-[#9ea3b5] border-white/10'
+              : 'bg-black/75 text-[#9ea3b8] border-white/10'
           }`}>
-            <Film className={`w-3 h-3 ${showAiMatch ? 'text-[#ff8a24]' : 'text-[#727688]'}`} />
+            <Film className={`w-3 h-3 ${showAiMatch ? 'text-[#ff8a24]' : 'text-[#717688]'}`} />
             <span>
               {showAiMatch
                 ? `${matchedScenesCount} matched moment${matchedScenesCount !== 1 ? 's' : ''}`
@@ -158,7 +158,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
           </div>
 
           <div className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md text-white font-mono font-medium border border-white/10 shadow-xs">
-            <Clock className="w-3 h-3 text-[#8e93a8]" />
+            <Clock className="w-3 h-3 text-[#717688]" />
             <span>{video.durationFormatted}</span>
           </div>
         </div>
@@ -171,7 +171,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
           <p className="video-card-file-name font-semibold text-white text-[13px] truncate group-hover:text-[#ff8a24] transition-colors tracking-tight">
             {video.fileName}
           </p>
-          <p className="video-card-title text-[11.5px] text-[#717688] truncate mt-0.5">
+          <p className="video-card-title text-[11.5px] text-[#9ea3b8] truncate mt-0.5">
             {video.title}
           </p>
         </div>
@@ -180,9 +180,9 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
         <div className="flex items-center justify-between gap-1 pt-1.5 border-t border-[#181a24] mt-auto">
           <div className="video-card-details flex items-center gap-1.5 text-[10.5px] text-[#717688] font-medium min-w-0 flex-1 truncate">
             <span className="truncate">{video.category}</span>
-            <span className="text-[#505464]">·</span>
+            <span className="text-[#717688]">·</span>
             <span className="font-mono shrink-0">{video.durationFormatted}</span>
-            <span className="hidden sm:inline text-[#505464]">·</span>
+            <span className="hidden sm:inline text-[#717688]">·</span>
             <span className="hidden sm:inline shrink-0">{video.resolution}</span>
           </div>
 

@@ -37,14 +37,14 @@ export const CollectionsPage: React.FC = () => {
       <div className="flex items-center justify-between border-b border-[#181923] pb-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-white">Collections</h1>
-          <p className="text-xs text-[#7e8292] mt-1">
+          <p className="text-xs text-[#717688] mt-1">
             Organize visual assets into campaign sets, client deliverables, and thematic groups.
           </p>
         </div>
 
         <button type="button"
           onClick={() => setIsCreating(true)}
-          className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-black font-semibold text-xs hover:bg-neutral-200 transition-colors shadow-xs cursor-pointer active:scale-95"
+          className="h-[36px] min-h-[36px] max-h-[36px] flex items-center gap-1.5 px-3.5 rounded-xl bg-white text-black font-semibold text-xs hover:bg-neutral-200 transition-colors shadow-xs cursor-pointer active:scale-95 shrink-0"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>New Collection</span>
@@ -57,7 +57,7 @@ export const CollectionsPage: React.FC = () => {
           <h2 className="text-xs font-bold text-white uppercase tracking-wider">Create New Collection</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="text-[11px] text-[#717584] block font-medium mb-1">Collection Name</label>
+              <label className="text-[11px] text-[#717688] block font-medium mb-1">Collection Name</label>
               <input
                 type="text"
                 required
@@ -68,7 +68,7 @@ export const CollectionsPage: React.FC = () => {
               />
             </div>
             <div>
-              <label className="text-[11px] text-[#717584] block font-medium mb-1">Description</label>
+              <label className="text-[11px] text-[#717688] block font-medium mb-1">Description</label>
               <input
                 type="text"
                 value={description}
@@ -82,13 +82,13 @@ export const CollectionsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsCreating(false)}
-              className="px-3.5 py-1.5 rounded-xl border border-[#262835] text-xs text-[#8e929e] hover:text-white cursor-pointer"
+              className="h-[36px] min-h-[36px] max-h-[36px] px-3.5 rounded-xl border border-[#262835] text-xs text-[#717688] hover:text-white cursor-pointer flex items-center justify-center shrink-0"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-1.5 rounded-xl bg-white text-black font-semibold text-xs hover:bg-neutral-200 shadow-xs cursor-pointer active:scale-95"
+              className="h-[36px] min-h-[36px] max-h-[36px] px-4 rounded-xl bg-white text-black font-semibold text-xs hover:bg-neutral-200 shadow-xs cursor-pointer active:scale-95 flex items-center justify-center shrink-0"
             >
               Create Collection
             </button>
@@ -116,7 +116,7 @@ export const CollectionsPage: React.FC = () => {
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 ) : (
-                  <div className="flex flex-col items-center text-[#555966]">
+                  <div className="flex flex-col items-center text-[#717688]">
                     <Folder className="w-8 h-8 mb-1.5 text-[#ff8a24]" />
                     <span className="text-[11px]">Empty collection</span>
                   </div>
@@ -133,18 +133,18 @@ export const CollectionsPage: React.FC = () => {
                     <h3 className="font-semibold text-white text-[14px] group-hover:text-[#ff8a24] transition-colors truncate">
                       {col.name}
                     </h3>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#5e6372] group-hover:text-white group-hover:translate-x-0.5 transition-all" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#717688] group-hover:text-white group-hover:translate-x-0.5 transition-all" />
                   </div>
-                  <p className="text-xs text-[#7e8290] mt-1 line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-[#717688] mt-1 line-clamp-2 leading-relaxed">
                     {col.description || 'Curated visual assets'}
                   </p>
                 </div>
 
-                <div className="pt-3 mt-3 border-t border-[#181a24] flex items-center justify-between text-[11px] text-[#606473]">
+                <div className="pt-3 mt-3 border-t border-[#181a24] flex items-center justify-between text-[11px] text-[#717688]">
                   <span>Updated {new Date(col.updatedAt).toLocaleDateString()}</span>
                   <button type="button"
                     onClick={e => handleDelete(col.id, col.name, e)}
-                    className="p-1.5 text-[#606473] hover:text-red-400 rounded-lg hover:bg-red-500/10 transition-colors"
+                    className="p-1.5 text-[#717688] hover:text-red-400 rounded-lg hover:bg-red-500/10 transition-colors"
                     title="Delete collection"
                   >
                     <Trash2 className="w-3.5 h-3.5" />

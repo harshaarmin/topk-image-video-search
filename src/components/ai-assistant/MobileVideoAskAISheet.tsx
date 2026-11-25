@@ -72,6 +72,20 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
   const { showToast } = useToast();
   const [inputPrompt, setInputPrompt] = useState('');
 
+  const handleReferenceImageClick = () => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.onchange = (e: Event) => {
+      const target = e.target as HTMLInputElement;
+      const file = target.files?.[0];
+      if (file) {
+        setInputPrompt(prev => prev ? `${prev} [frame: ${file.name}]` : `Find video scenes matching frame ${file.name}`);
+      }
+    };
+    input.click();
+  };
+
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
     const prompt = inputPrompt.trim();
@@ -93,7 +107,7 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
   const matchedScenesSlot =
     matchedScenesForContext.length > 0 ? (
       <div className="p-3 rounded-xl bg-[#131419] border border-[#222430] space-y-2">
-        <div className="flex items-center justify-between text-[10px] font-semibold text-[#8e93a6] uppercase tracking-wider">
+        <div className="flex items-center justify-between text-[10px] font-semibold text-[#717688] uppercase tracking-wider">
           <span>Matched Scenes ({matchedScenesForContext.length})</span>
           <span className="text-[#ff8a24] font-mono">Tap to jump</span>
         </div>
@@ -124,12 +138,12 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
 
   const interpretedAttributesSlot = currentInterpretedAttributes ? (
     <div className="pt-2 border-t border-[#181920] space-y-2">
-      <div className="text-[11px] font-medium text-[#7d8190]">Interpreted as</div>
+      <div className="text-[11px] font-medium text-[#717688]">Interpreted as</div>
       <div className="flex flex-wrap gap-1.5">
         {currentInterpretedAttributes.subjects?.map(sub => (
           <span
             key={sub}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#16171d] border border-[#252836] text-[#d4d7e1] text-[11px]"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#16171d] border border-[#252836] text-[#9ea3b8] text-[11px]"
           >
             <span className="capitalize">{sub}</span>
           </span>
@@ -137,7 +151,7 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
         {currentInterpretedAttributes.shotTypes?.map(shot => (
           <span
             key={shot}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#16171d] border border-[#252836] text-[#d4d7e1] text-[11px]"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#16171d] border border-[#252836] text-[#9ea3b8] text-[11px]"
           >
             <span className="capitalize">{shot}</span>
           </span>
@@ -149,7 +163,7 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
   const refinementsSlot =
     currentRefinements && currentRefinements.length > 0 ? (
       <div className="pt-2 border-t border-[#181920] space-y-2">
-        <div className="text-[11px] font-medium text-[#7d8190]">Refine results</div>
+        <div className="text-[11px] font-medium text-[#717688]">Refine results</div>
         <div className="space-y-1.5">
           {currentRefinements.map((ref, idx) => (
             <button
@@ -158,11 +172,11 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
               onClick={() => applyRefinement(ref)}
               className="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#14151a] border border-[#22242f] text-left cursor-pointer"
             >
-              <div className="flex items-center gap-2 text-[#d0d3de]">
+              <div className="flex items-center gap-2 text-[#9ea3b8]">
                 <Sparkles className="w-3.5 h-3.5 text-[#FF5500] shrink-0" />
                 <span className="text-[11px]">{ref}</span>
               </div>
-              <ArrowRight className="w-3.5 h-3.5 text-[#646875]" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#717688]" />
             </button>
           ))}
         </div>
@@ -194,6 +208,7 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
         currentVideoId ? `Ask about scenes in ${currentVideoId}...` : 'Ask AI to find a moment...'
       }
       isSendDisabled={!inputPrompt.trim() || aiSearchState.isSearching}
+      onReferenceImageClick={handleReferenceImageClick}
     />
   );
 };
