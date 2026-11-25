@@ -189,13 +189,13 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
             <button
               type="button"
               onClick={() => setIsSortOpen(prev => !prev)}
-              className="w-[172px] justify-between flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#111218] border border-[#222533] text-[#c4c7d2] hover:text-white transition-colors cursor-pointer text-[12px] whitespace-nowrap"
+              className="compact-btn h-[36px] min-h-[36px] max-h-[36px] w-[172px] justify-between flex items-center gap-1.5 px-3 rounded-xl bg-[#111218] border border-[#222533] text-[#c4c7d2] hover:text-white transition-colors cursor-pointer text-[12px] whitespace-nowrap"
             >
               <span className="flex items-center gap-1.5">
                 <span className="text-[#6c7182]">Sort:</span>
                 <span className="capitalize font-medium text-white">{currentSortLabel}</span>
               </span>
-              <ChevronDown className="w-3 h-3 text-[#6c7182] shrink-0" />
+              <ChevronDown size={13} className="text-[#6c7182] shrink-0" />
             </button>
 
             {isSortOpen && (
@@ -223,11 +223,11 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
           </div>
 
           {/* Layout Toggle (Grid / List) */}
-          <div className="flex items-center border border-[#222533] rounded-xl p-0.5 bg-[#101117]">
+          <div className="h-[36px] min-h-[36px] max-h-[36px] flex items-center border border-[#222533] rounded-xl p-[2px] bg-[#101117] shrink-0 box-border">
             <button
               type="button"
               onClick={() => onViewModeChange('grid')}
-              className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+              className={`compact-btn h-[30px] w-[32px] min-h-[30px] min-w-[32px] flex items-center justify-center rounded-lg transition-colors cursor-pointer ${
                 viewMode === 'grid'
                   ? 'bg-[#1e212d] text-white shadow-xs'
                   : 'text-[#6f7485] hover:text-white'
@@ -235,12 +235,12 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
               title="Grid layout"
               aria-label="Grid layout"
             >
-              <LayoutGrid className="w-3.5 h-3.5" />
+              <LayoutGrid size={15} />
             </button>
             <button
               type="button"
               onClick={() => onViewModeChange('list')}
-              className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+              className={`compact-btn h-[30px] w-[32px] min-h-[30px] min-w-[32px] flex items-center justify-center rounded-lg transition-colors cursor-pointer ${
                 viewMode === 'list'
                   ? 'bg-[#1e212d] text-white shadow-xs'
                   : 'text-[#6f7485] hover:text-white'
@@ -248,7 +248,7 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
               title="List layout"
               aria-label="List layout"
             >
-              <List className="w-3.5 h-3.5" />
+              <List size={15} />
             </button>
           </div>
         </div>

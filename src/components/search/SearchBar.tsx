@@ -81,16 +81,16 @@ export const SearchBar: React.FC = () => {
       {activeFilterChips.map(chip => (
         <div
           key={chip.id}
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#141620] border border-[#26293a] text-[#d6d8df] hover:border-[#383d54] transition-colors text-[12px]"
+          className="h-[36px] min-h-[36px] max-h-[36px] flex items-center gap-1.5 px-3 rounded-xl bg-[#141620] border border-[#26293a] text-[#d6d8df] hover:border-[#383d54] transition-colors text-[12px] whitespace-nowrap"
         >
           <span>{chip.label}</span>
           <button
             type="button"
             onClick={() => removeFilterChip(chip.label)}
-            className="text-[#6c707d] hover:text-white transition-colors cursor-pointer p-0.5"
+            className="compact-btn w-5 h-5 flex items-center justify-center rounded-md text-[#6c707d] hover:text-white hover:bg-[#1f2230] transition-colors cursor-pointer shrink-0"
             title={`Remove ${chip.label}`}
           >
-            <X className="w-3 h-3" />
+            <X size={13} />
           </button>
         </div>
       ))}
@@ -99,10 +99,10 @@ export const SearchBar: React.FC = () => {
         <button
           type="button"
           onClick={resetAllFilters}
-          className="compact-btn h-[28px] flex items-center gap-1 px-2.5 rounded-xl bg-[#1a1215] border border-red-500/30 text-red-400 hover:text-red-300 text-[11px] font-medium transition-colors cursor-pointer"
+          className="compact-btn h-[36px] min-h-[36px] max-h-[36px] flex items-center gap-1.5 px-3 rounded-xl bg-[#1a1215] border border-red-500/30 text-red-400 hover:text-red-300 text-[12px] font-medium transition-colors cursor-pointer whitespace-nowrap"
           title="Reset all active filters"
         >
-          <RotateCcw size={12} />
+          <RotateCcw size={13} />
           <span>Clear all filters</span>
         </button>
       )}
@@ -111,13 +111,13 @@ export const SearchBar: React.FC = () => {
         <button
           type="button"
           onClick={() => setIsAddFilterOpen(prev => !prev)}
-          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-xl border transition-colors cursor-pointer text-[12px] ${
+          className={`compact-btn h-[36px] min-h-[36px] max-h-[36px] flex items-center gap-1.5 px-3 rounded-xl border transition-colors cursor-pointer text-[12px] whitespace-nowrap ${
             activeFilterChips.length > 0
               ? 'border-[#ff5500]/50 text-white bg-[#ff5500]/10'
               : 'border-[#222533] text-[#8e93a4] hover:text-white hover:bg-[#13141c]'
           }`}
         >
-          <Plus className="w-3 h-3" />
+          <Plus size={14} />
           <span>Filter</span>
         </button>
 

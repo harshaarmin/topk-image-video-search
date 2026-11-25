@@ -501,25 +501,39 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
   // Compute active chips for the top bar
   const activeFilterChips = useMemo(() => {
     const chips: { id: string; label: string; key: keyof SearchFilters; value?: unknown }[] = [];
+    const seen = new Set<string>();
+    const addChip = (chip: { id: string; label: string; key: keyof SearchFilters; value?: unknown }) => {
+      const norm = chip.label.trim().toLowerCase();
+      if (!norm || seen.has(norm)) return;
+      seen.add(norm);
+      chips.push(chip);
+    };
+
     if (activeFilters.category) {
-      chips.push({ id: 'f-cat', label: activeFilters.category, key: 'category' });
+      addChip({ id: 'f-cat', label: activeFilters.category, key: 'category' });
     }
     if (activeFilters.dominantColor) {
-      const c = activeFilters.dominantColor;
-      chips.push({ id: 'f-color', label: c.charAt(0).toUpperCase() + c.slice(1), key: 'dominantColor' });
+      const c = activeFilters.dominantColor.trim();
+      addChip({ id: 'f-color', label: c.charAt(0).toUpperCase() + c.slice(1), key: 'dominantColor' });
     }
     if (activeFilters.background) {
-      chips.push({ id: 'f-bg', label: `${activeFilters.background.charAt(0).toUpperCase() + activeFilters.background.slice(1)} background`, key: 'background' });
+      const bg = activeFilters.background.trim();
+      const formattedBg = bg.toLowerCase().endsWith('background') ? bg : `${bg} background`;
+      addChip({
+        id: 'f-bg',
+        label: formattedBg.charAt(0).toUpperCase() + formattedBg.slice(1),
+        key: 'background'
+      });
     }
     if (activeFilters.tags && activeFilters.tags.length > 0) {
       for (const t of activeFilters.tags) {
         if (t !== 'white background') {
-          chips.push({ id: `f-tag-${t}`, label: t, key: 'tags' });
+          addChip({ id: `f-tag-${t}`, label: t, key: 'tags' });
         }
       }
     }
     if (activeFilters.excludePeople) {
-      chips.push({ id: 'f-people', label: 'No people', key: 'excludePeople' });
+      addChip({ id: 'f-people', label: 'No people', key: 'excludePeople' });
     }
     return chips;
   }, [activeFilters]);

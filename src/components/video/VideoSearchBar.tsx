@@ -110,7 +110,7 @@ export const VideoSearchBar: React.FC = () => {
   ) : null;
 
   const categoryPillsSlot = (
-    <div className="flex flex-wrap items-center gap-1.5 py-0.5">
+    <div className="flex flex-wrap items-center gap-1.5">
       {VIDEO_CATEGORIES.map(cat => {
         const isSelected =
           cat === 'All'
@@ -122,7 +122,7 @@ export const VideoSearchBar: React.FC = () => {
             type="button"
             key={cat}
             onClick={() => setFilter('category', cat === 'All' ? null : cat)}
-            className={`px-3 py-1.5 rounded-xl text-[12px] font-medium transition-all cursor-pointer whitespace-nowrap ${
+            className={`compact-btn h-[36px] min-h-[36px] max-h-[36px] flex items-center justify-center px-3 rounded-xl text-[12px] font-medium transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               isSelected
                 ? 'bg-white text-black font-semibold shadow-xs'
                 : 'bg-[#121319] hover:bg-[#181a24] text-[#8e93a6] hover:text-white border border-[#212330]'
@@ -137,7 +137,7 @@ export const VideoSearchBar: React.FC = () => {
         <button
           type="button"
           onClick={resetAllFilters}
-          className="compact-btn h-[32px] flex items-center gap-1.5 px-3 rounded-xl bg-[#17141a] border border-[#3b2226] text-rose-400 hover:text-rose-300 text-[12px] font-medium transition-colors cursor-pointer"
+          className="compact-btn h-[36px] min-h-[36px] max-h-[36px] flex items-center gap-1.5 px-3 rounded-xl bg-[#17141a] border border-[#3b2226] text-rose-400 hover:text-rose-300 text-[12px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0"
           title="Reset all filters"
         >
           <RotateCcw size={13} />
@@ -157,14 +157,14 @@ export const VideoSearchBar: React.FC = () => {
             setIsDurationOpen(prev => !prev);
             setIsResolutionOpen(false);
           }}
-          className={`w-[142px] justify-between flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#111218] border text-[12px] transition-colors cursor-pointer whitespace-nowrap ${
+          className={`compact-btn h-[36px] min-h-[36px] max-h-[36px] w-[142px] justify-between flex items-center gap-1.5 px-3 rounded-xl bg-[#111218] border text-[12px] transition-colors cursor-pointer whitespace-nowrap ${
             activeFilters.duration && activeFilters.duration !== 'any'
               ? 'border-[#ff5500]/60 text-white font-medium'
               : 'border-[#222533] text-[#c4c7d2] hover:text-white hover:border-[#35394d]'
           }`}
         >
           <span>{currentDurationLabel}</span>
-          <ChevronDown className="w-3 h-3 text-[#6c7182] shrink-0" />
+          <ChevronDown size={13} className="text-[#6c7182] shrink-0" />
         </button>
 
         {isDurationOpen && (
@@ -206,7 +206,7 @@ export const VideoSearchBar: React.FC = () => {
             setIsResolutionOpen(prev => !prev);
             setIsDurationOpen(false);
           }}
-          className={`w-[156px] justify-between flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#111218] border text-[12px] transition-colors cursor-pointer whitespace-nowrap ${
+          className={`compact-btn h-[36px] min-h-[36px] max-h-[36px] w-[156px] justify-between flex items-center gap-1.5 px-3 rounded-xl bg-[#111218] border text-[12px] transition-colors cursor-pointer whitespace-nowrap ${
             activeFilters.resolution && activeFilters.resolution !== 'any'
               ? 'border-[#ff5500]/60 text-white font-medium'
               : 'border-[#222533] text-[#c4c7d2] hover:text-white hover:border-[#35394d]'
@@ -215,7 +215,7 @@ export const VideoSearchBar: React.FC = () => {
           <span>
             {activeFilters.resolution ? activeFilters.resolution.toUpperCase() : 'All Resolutions'}
           </span>
-          <ChevronDown className="w-3 h-3 text-[#6c7182] shrink-0" />
+          <ChevronDown size={13} className="text-[#6c7182] shrink-0" />
         </button>
 
         {isResolutionOpen && (

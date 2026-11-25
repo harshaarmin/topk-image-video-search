@@ -40,7 +40,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
 
   return (
     <div
-      className={`video-card group relative flex flex-col rounded-[18px] bg-[#13151c] border transition-all duration-200 overflow-hidden cursor-pointer select-none ${
+      className={`video-card h-full group relative flex flex-col rounded-[18px] bg-[#13151c] border transition-all duration-200 overflow-hidden cursor-pointer select-none ${
         isSelected
           ? 'border-[#ff5500] ring-1 ring-[#ff5500]/50 bg-[#151722] shadow-[0_0_24px_rgba(255,85,0,0.18)]'
         : 'border-[#292d3a] hover:border-[#4a5062] hover:bg-[#191c25] hover:shadow-[0_16px_34px_rgba(0,0,0,0.28)]'
@@ -48,7 +48,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
       onClick={handleCardClick}
     >
       {/* Media Section: Clean 16:9 Aspect Ratio */}
-      <div className="video-card-media relative w-full aspect-video bg-black overflow-hidden flex items-center justify-center">
+      <div className="video-card-media relative w-full shrink-0 aspect-video bg-black overflow-hidden flex items-center justify-center">
         <img
           src={video.thumbnailUrl}
           alt={video.title}
@@ -164,7 +164,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
         </div>
 
         {/* Structured Media Metadata Badges */}
-        <div className="flex items-center gap-1.5 text-[10px] text-[#6e7284] font-medium pt-1 border-t border-[#191b24] mt-auto">
+        <div className="flex items-center gap-1.5 text-[10px] text-[#6e7284] font-medium pt-1 border-t border-[#191b24] mt-auto whitespace-nowrap overflow-hidden">
           <span className="px-1.5 py-0.5 rounded bg-[#161722] text-[#9ea3b5] border border-[#232635]">
             {video.category}
           </span>

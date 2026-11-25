@@ -96,7 +96,7 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
 
       {/* Image Viewport */}
         <div
-          className={`asset-card-media relative w-full overflow-hidden bg-[#0b0c11] flex items-center justify-center ${
+          className={`asset-card-media relative w-full shrink-0 overflow-hidden bg-[#0b0c11] flex items-center justify-center ${
           isFeatured ? 'aspect-4/3' : 'aspect-square'
         }`}
       >
