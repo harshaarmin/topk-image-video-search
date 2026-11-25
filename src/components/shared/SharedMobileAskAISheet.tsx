@@ -7,8 +7,8 @@ interface SharedMobileAskAISheetProps {
   isOpen: boolean;
   onClose: () => void;
   onClearConversation: () => void;
-  welcomeTitle: string;
-  welcomeDescription: string;
+  welcomeTitle?: string;
+  welcomeDescription?: string;
   scenariosHeading: string;
   scenarios: AIScenarioItem[];
   onScenarioClick: (prompt: string) => void;
@@ -110,38 +110,28 @@ export const SharedMobileAskAISheet: React.FC<SharedMobileAskAISheetProps> = ({
         {/* Scrollable Conversation / Scenarios Body */}
         <div className="flex-1 overflow-y-auto p-4 space-y-4 text-[12px] relative z-10">
           {messages.length === 0 ? (
-            <div className="py-2 space-y-4">
-              <div className="p-4 rounded-xl bg-[#14151a] border border-[#22242f] text-center space-y-2">
-                <div className="w-10 h-10 mx-auto rounded-xl bg-gradient-to-tr from-[#FF5500]/25 to-[#ff7700]/20 border border-[#FF5500]/40 flex items-center justify-center text-white shadow-lg shadow-orange-500/15">
-                  <Sparkles className="w-5 h-5 text-[#FF5500] fill-[#FF5500] animate-pulse" />
-                </div>
-                <h3 className="font-semibold text-white text-[13px]">{welcomeTitle}</h3>
-                <p className="text-[11px] text-[#717688] leading-relaxed">{welcomeDescription}</p>
+            <div className="space-y-2">
+              <div className="text-[10px] font-semibold text-[#717688] uppercase tracking-wider px-1">
+                {scenariosHeading}
               </div>
-
-              <div className="space-y-2">
-                <div className="text-[10px] font-semibold text-[#717688] uppercase tracking-wider px-1">
-                  {scenariosHeading}
-                </div>
-                {scenarios.map(item => (
-                  <button
-                    type="button"
-                    key={item.label}
-                    onClick={() => onScenarioClick(item.prompt)}
-                    className="w-full text-left p-2.5 rounded-xl bg-[#13141a] hover:bg-[#1a1b22] border border-[#21232d] hover:border-[#FF5500]/50 transition-all flex items-center justify-between group cursor-pointer"
-                  >
-                    <div className="pr-2 min-w-0">
-                      <p className="font-medium text-white text-[12px] group-hover:text-[#FF5500] transition-colors truncate">
-                        {item.label}
-                      </p>
-                      <p className="text-[10px] text-[#717688] mt-0.5 line-clamp-1">
-                        {item.preview ?? `"${item.prompt}"`}
-                      </p>
-                    </div>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#717688] group-hover:text-white shrink-0" />
-                  </button>
-                ))}
-              </div>
+              {scenarios.map(item => (
+                <button
+                  type="button"
+                  key={item.label}
+                  onClick={() => onScenarioClick(item.prompt)}
+                  className="w-full text-left p-2.5 rounded-xl bg-[#13141a] hover:bg-[#1a1b22] border border-[#21232d] hover:border-[#FF5500]/50 transition-all flex items-center justify-between group cursor-pointer"
+                >
+                  <div className="pr-2 min-w-0">
+                    <p className="font-medium text-white text-[12px] group-hover:text-[#FF5500] transition-colors truncate">
+                      {item.label}
+                    </p>
+                    <p className="text-[10px] text-[#717688] mt-0.5 line-clamp-1">
+                      {item.preview ?? `"${item.prompt}"`}
+                    </p>
+                  </div>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#717688] group-hover:text-white shrink-0" />
+                </button>
+              ))}
             </div>
           ) : (
             <div className="space-y-3 pb-2">
