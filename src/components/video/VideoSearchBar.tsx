@@ -140,7 +140,7 @@ export const VideoSearchBar: React.FC = () => {
           className="compact-btn h-[36px] min-h-[36px] max-h-[36px] flex items-center gap-1.5 px-3 rounded-xl bg-[#17141a] border border-[#3b2226] text-rose-400 hover:text-rose-300 text-[12px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0"
           title="Reset all filters"
         >
-          <RotateCcw size={13} />
+          <RotateCcw className="w-3 h-3" />
           <span>Reset</span>
         </button>
       )}
@@ -164,7 +164,7 @@ export const VideoSearchBar: React.FC = () => {
           }`}
         >
           <span>{currentDurationLabel}</span>
-          <ChevronDown size={13} className="text-[#6c7182] shrink-0" />
+          <ChevronDown className="w-3 h-3 text-[#6c7182] shrink-0" />
         </button>
 
         {isDurationOpen && (
@@ -215,7 +215,7 @@ export const VideoSearchBar: React.FC = () => {
           <span>
             {activeFilters.resolution ? activeFilters.resolution.toUpperCase() : 'All Resolutions'}
           </span>
-          <ChevronDown size={13} className="text-[#6c7182] shrink-0" />
+          <ChevronDown className="w-3 h-3 text-[#6c7182] shrink-0" />
         </button>
 
         {isResolutionOpen && (

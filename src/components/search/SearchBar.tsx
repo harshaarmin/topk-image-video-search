@@ -87,10 +87,10 @@ export const SearchBar: React.FC = () => {
           <button
             type="button"
             onClick={() => removeFilterChip(chip.label)}
-            className="compact-btn w-5 h-5 flex items-center justify-center rounded-md text-[#6c707d] hover:text-white hover:bg-[#1f2230] transition-colors cursor-pointer shrink-0"
+            className="compact-btn w-6 h-6 flex items-center justify-center rounded-md text-[#6c707d] hover:text-white hover:bg-[#1f2230] transition-colors cursor-pointer shrink-0"
             title={`Remove ${chip.label}`}
           >
-            <X size={13} />
+            <X className="w-3 h-3" />
           </button>
         </div>
       ))}
@@ -102,7 +102,7 @@ export const SearchBar: React.FC = () => {
           className="compact-btn h-[36px] min-h-[36px] max-h-[36px] flex items-center gap-1.5 px-3 rounded-xl bg-[#1a1215] border border-red-500/30 text-red-400 hover:text-red-300 text-[12px] font-medium transition-colors cursor-pointer whitespace-nowrap"
           title="Reset all active filters"
         >
-          <RotateCcw size={13} />
+          <RotateCcw className="w-3 h-3" />
           <span>Clear all filters</span>
         </button>
       )}
@@ -117,7 +117,7 @@ export const SearchBar: React.FC = () => {
               : 'border-[#222533] text-[#8e93a4] hover:text-white hover:bg-[#13141c]'
           }`}
         >
-          <Plus size={14} />
+          <Plus className="w-3 h-3" />
           <span>Filter</span>
         </button>
 

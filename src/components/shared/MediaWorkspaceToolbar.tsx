@@ -195,7 +195,7 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
                 <span className="text-[#6c7182]">Sort:</span>
                 <span className="capitalize font-medium text-white">{currentSortLabel}</span>
               </span>
-              <ChevronDown size={13} className="text-[#6c7182] shrink-0" />
+              <ChevronDown className="w-3 h-3 text-[#6c7182] shrink-0" />
             </button>
 
             {isSortOpen && (
@@ -235,7 +235,7 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
               title="Grid layout"
               aria-label="Grid layout"
             >
-              <LayoutGrid size={15} />
+              <LayoutGrid className="w-3.5 h-3.5" />
             </button>
             <button
               type="button"
@@ -248,7 +248,7 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
               title="List layout"
               aria-label="List layout"
             >
-              <List size={15} />
+              <List className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
