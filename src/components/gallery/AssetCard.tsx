@@ -113,30 +113,45 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
           }}
         />
 
-        {/* Hover Quick Action Overlay */}
-        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center gap-2 pointer-events-none">
-          <div className="pointer-events-auto flex items-center gap-2 bg-[#0d0e14]/90 backdrop-blur-md border border-[#2a2d3d] p-1.5 rounded-xl shadow-xl">
-            <button type="button"
+        {/* Quick Action Overlay (shows on desktop hover OR when card is selected) */}
+        <div
+          className={`absolute inset-0 bg-black/55 transition-all duration-200 flex items-center justify-center z-10 ${
+            isSelected
+              ? 'opacity-100 pointer-events-auto'
+              : 'opacity-0 group-hover:opacity-100 pointer-events-none'
+          }`}
+        >
+          <div
+            onClick={e => e.stopPropagation()}
+            className="pointer-events-auto flex items-center gap-1.5 bg-[#0e1017]/95 backdrop-blur-xl border border-[#2e3244] p-1.5 rounded-2xl shadow-2xl"
+          >
+            <button
+              type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 setPreviewAsset(asset);
               }}
-              className="p-1.5 rounded-lg text-[#9ea3b5] hover:text-white hover:bg-[#1e212d] transition-colors"
+              className="compact-btn p-2 rounded-xl text-[#9ea3b5] hover:text-white hover:bg-[#1e212d] active:scale-95 transition-all cursor-pointer"
               title="Preview asset details"
+              aria-label="Preview asset details"
             >
               <Eye className="w-4 h-4" />
             </button>
-            <button type="button"
+            <button
+              type="button"
               onClick={handleDownload}
-              className="p-1.5 rounded-lg text-[#9ea3b5] hover:text-white hover:bg-[#1e212d] transition-colors"
+              className="compact-btn p-2 rounded-xl text-white bg-[#ff5500] hover:bg-[#ff661a] active:scale-95 transition-all cursor-pointer shadow-md"
               title="Download image"
+              aria-label="Download image"
             >
               <Download className="w-4 h-4" />
             </button>
-            <button type="button"
+            <button
+              type="button"
               onClick={handleCopyId}
-              className="p-1.5 rounded-lg text-[#9ea3b5] hover:text-white hover:bg-[#1e212d] transition-colors"
+              className="compact-btn p-2 rounded-xl text-[#9ea3b5] hover:text-white hover:bg-[#1e212d] active:scale-95 transition-all cursor-pointer"
               title="Copy Asset ID"
+              aria-label="Copy Asset ID"
             >
               {isCopied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
             </button>
@@ -145,41 +160,40 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
       </div>
 
       {/* Bottom Metadata Hierarchy */}
-      <div className="asset-card-meta px-3.5 py-3 bg-[#101117] border-t border-[#1d202b] flex items-center justify-between text-[12px] shrink-0">
-        <div className="min-w-0 pr-2">
-          <p className="asset-card-file-name font-medium text-[#e2e5ee] truncate tracking-tight group-hover:text-white">
+      <div className="asset-card-meta p-2 sm:p-3 bg-[#101117] border-t border-[#1d202b] flex flex-col justify-between flex-1 gap-1.5 sm:gap-2 text-[12px] shrink-0">
+        {/* Top: Dedicated full-width row solely for the name and title */}
+        <div className="w-full min-w-0">
+          <p className="asset-card-file-name font-semibold text-white truncate text-[12.5px] sm:text-[13px] tracking-tight group-hover:text-[#ff8a24] transition-colors">
             {asset.fileName}
           </p>
-          <p className="asset-card-title md:hidden text-[14px] leading-5 text-[#858b9d] truncate">
+          <p className="asset-card-title text-[11px] sm:text-[11.5px] text-[#717688] truncate mt-0.5">
             {asset.title}
           </p>
-          <div className="asset-card-details flex items-center gap-1.5 text-[10px] text-[#6b7082] mt-0.5 truncate">
-            <span className="font-medium text-[#9ea3b4]">{asset.category}</span>
-            <span>·</span>
-            <span>{asset.resolution}</span>
-            <span>·</span>
-            <span className="uppercase">{asset.fileFormat}</span>
-          </div>
         </div>
 
-        {/* Heart Favorite Action */}
-        <div className="asset-card-actions flex items-center gap-1 shrink-0">
-          <button type="button"
-            onClick={handleToggleFavorite}
-            className={`p-1.5 rounded-lg hover:bg-[#1a1c26] transition-colors cursor-pointer ${
-              asset.isFavourite ? 'text-red-500' : 'text-[#6c7182] hover:text-white'
-            }`}
-            title={asset.isFavourite ? 'Remove from favorites' : 'Add to favorites'}
-          >
-            <Heart className={`w-3.5 h-3.5 ${asset.isFavourite ? 'fill-current' : ''}`} />
-          </button>
-          <button type="button"
-            onClick={handleDownload}
-            className="asset-card-mobile-download md:hidden p-1.5 rounded-lg text-[#6c7182] hover:text-white hover:bg-[#1a1c26] transition-colors cursor-pointer"
-            title="Download image"
-          >
-            <Download className="w-3.5 h-3.5" />
-          </button>
+        {/* Bottom: Metadata on the left, Heart icon on the right */}
+        <div className="flex items-center justify-between gap-1 pt-1.5 border-t border-[#181a24] mt-auto">
+          <div className="asset-card-details flex items-center gap-1 text-[10px] sm:text-[10.5px] text-[#717688] min-w-0 flex-1 truncate">
+            <span className="font-medium shrink-0">{asset.category}</span>
+            <span className="shrink-0 text-[#505464]">·</span>
+            <span className="font-mono shrink-0">{asset.resolution.replace(/\s*x\s*/i, '×')}</span>
+            <span className="hidden sm:inline shrink-0 text-[#505464]">·</span>
+            <span className="hidden sm:inline font-mono uppercase shrink-0">{asset.fileFormat}</span>
+          </div>
+
+          {/* Action: Heart Icon Only */}
+          <div className="asset-card-actions flex items-center shrink-0">
+            <button
+              type="button"
+              onClick={handleToggleFavorite}
+              className={`compact-btn w-6 h-6 p-0 rounded-md flex items-center justify-center hover:bg-[#1a1c26] transition-colors cursor-pointer ${
+                asset.isFavourite ? 'is-favorite text-red-500' : 'text-[#717688] hover:text-white'
+              }`}
+              title={asset.isFavourite ? 'Remove from favorites' : 'Add to favorites'}
+            >
+              <Heart className={`w-3.5 h-3.5 ${asset.isFavourite ? 'fill-current' : ''}`} />
+            </button>
+          </div>
         </div>
       </div>
     </div>

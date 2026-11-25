@@ -1,5 +1,5 @@
 import React from 'react';
-import { Play, Heart, Download, Check, Sparkles, Clock, Film } from '../ui/icons';
+import { Play, Heart, Download, Check, Sparkles, Clock, Film, Copy } from '../ui/icons';
 import { useNavigate } from 'react-router-dom';
 import { VideoAsset } from '../../types/video';
 import { useVideoLibrary } from '../../context/VideoLibraryContext';
@@ -62,10 +62,53 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
         {/* Subtle Dark Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40 pointer-events-none" />
 
-        {/* Center Hover Play Button Affordance */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-          <div className="w-11 h-11 rounded-full bg-black/75 backdrop-blur-md border border-white/25 flex items-center justify-center text-white shadow-2xl group-hover:scale-110 active:scale-95 transition-transform">
-            <Play className="w-4 h-4 fill-white ml-0.5 text-white" />
+        {/* Quick Action Overlay (shows on desktop hover OR when video is selected) */}
+        <div
+          className={`absolute inset-0 bg-black/55 transition-all duration-200 flex items-center justify-center z-20 ${
+            isSelected
+              ? 'opacity-100 pointer-events-auto'
+              : 'opacity-0 group-hover:opacity-100 pointer-events-none'
+          }`}
+        >
+          <div
+            onClick={e => e.stopPropagation()}
+            className="pointer-events-auto flex items-center gap-1.5 bg-[#0e1017]/95 backdrop-blur-xl border border-[#2e3244] p-1.5 rounded-2xl shadow-2xl"
+          >
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                navigate(`/video-library/${video.id}`);
+              }}
+              className="compact-btn p-2 rounded-xl text-[#9ea3b5] hover:text-white hover:bg-[#1e212d] active:scale-95 transition-all cursor-pointer"
+              title="Play video scene details"
+              aria-label="Play video scene details"
+            >
+              <Play className="w-4 h-4 fill-current" />
+            </button>
+            <a
+              href={video.videoUrl}
+              download={video.fileName}
+              onClick={handleDownload}
+              className="compact-btn p-2 rounded-xl text-white bg-[#ff5500] hover:bg-[#ff661a] active:scale-95 transition-all cursor-pointer shadow-md flex items-center justify-center"
+              title="Download video"
+              aria-label="Download video"
+            >
+              <Download className="w-4 h-4" />
+            </a>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                navigator.clipboard.writeText(video.id);
+                showToast(`Copied ${video.id} to clipboard`, 'info');
+              }}
+              className="compact-btn p-2 rounded-xl text-[#9ea3b5] hover:text-white hover:bg-[#1e212d] active:scale-95 transition-all cursor-pointer"
+              title="Copy Video ID"
+              aria-label="Copy Video ID"
+            >
+              <Copy className="w-4 h-4" />
+            </button>
           </div>
         </div>
 
@@ -128,52 +171,40 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
       </div>
 
       {/* Information Section */}
-      <div className="video-card-info p-3.5 bg-[#101117] flex flex-col gap-1.5 flex-1">
-        <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0 flex-1">
-            <p className="font-semibold text-white text-[13px] truncate group-hover:text-[#ff8a24] transition-colors tracking-tight">
-              {video.fileName}
-            </p>
-            <p className="text-[12px] text-[#868b9d] truncate mt-0.5">
-              {video.title}
-            </p>
+      <div className="video-card-info p-3 bg-[#101117] flex flex-col justify-between flex-1 gap-2 text-[12px] border-t border-[#1d202b]">
+        {/* Top: Dedicated full-width row solely for the video file name and title */}
+        <div className="w-full min-w-0">
+          <p className="video-card-file-name font-semibold text-white text-[13px] truncate group-hover:text-[#ff8a24] transition-colors tracking-tight">
+            {video.fileName}
+          </p>
+          <p className="video-card-title text-[11.5px] text-[#717688] truncate mt-0.5">
+            {video.title}
+          </p>
+        </div>
+
+        {/* Bottom: Metadata on left, Heart Icon on right */}
+        <div className="flex items-center justify-between gap-1 pt-1.5 border-t border-[#181a24] mt-auto">
+          <div className="video-card-details flex items-center gap-1.5 text-[10.5px] text-[#717688] font-medium min-w-0 flex-1 truncate">
+            <span className="truncate">{video.category}</span>
+            <span className="text-[#505464]">·</span>
+            <span className="font-mono shrink-0">{video.durationFormatted}</span>
+            <span className="hidden sm:inline text-[#505464]">·</span>
+            <span className="hidden sm:inline shrink-0">{video.resolution}</span>
           </div>
 
-          {/* Quick Action Icons */}
-          <div className="flex items-center gap-1 text-[#6e7284] shrink-0">
-            <button type="button"
+          {/* Action: Heart Icon Only */}
+          <div className="video-card-actions flex items-center shrink-0">
+            <button
+              type="button"
               onClick={handleToggleFavorite}
-              className={`p-1.5 rounded-lg hover:bg-[#1c1e29] transition-colors cursor-pointer ${
-                video.isFavourite ? 'text-red-500' : 'hover:text-white'
+              className={`compact-btn w-6 h-6 p-0 rounded-md flex items-center justify-center hover:bg-[#1c1e29] transition-colors cursor-pointer ${
+                video.isFavourite ? 'is-favorite text-red-500' : 'text-[#717688] hover:text-white'
               }`}
               title={video.isFavourite ? 'Remove from favorites' : 'Add to favorites'}
             >
               <Heart className={`w-3.5 h-3.5 ${video.isFavourite ? 'fill-current' : ''}`} />
             </button>
-
-            <a
-              href={video.videoUrl}
-              download={video.fileName}
-              onClick={handleDownload}
-              className="p-1.5 rounded-lg hover:bg-[#1c1e29] hover:text-white transition-colors cursor-pointer"
-              title="Download original video file"
-            >
-              <Download className="w-3.5 h-3.5" />
-            </a>
           </div>
-        </div>
-
-        {/* Structured Media Metadata Badges */}
-        <div className="flex items-center gap-1.5 text-[10px] text-[#6e7284] font-medium pt-1 border-t border-[#191b24] mt-auto whitespace-nowrap overflow-hidden">
-          <span className="px-1.5 py-0.5 rounded bg-[#161722] text-[#9ea3b5] border border-[#232635]">
-            {video.category}
-          </span>
-          <span>·</span>
-          <span>{video.resolution}</span>
-          <span>·</span>
-          <span className="uppercase">{video.fileFormat}</span>
-          <span>·</span>
-          <span>{video.fileSize}</span>
         </div>
       </div>
     </div>

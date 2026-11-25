@@ -561,12 +561,31 @@
   transform: translateY(-2px);
 }
 
+.fresh-design .asset-card .asset-card-file-name,
+.fresh-design .video-card .video-card-file-name,
 .fresh-design .asset-card h3,
-.fresh-design .asset-card p,
-.fresh-design .video-card h3,
-.fresh-design .video-card p,
-.fresh-design .asset-card [class*='text-white'],
-.fresh-design .video-card [class*='text-white'] {
+.fresh-design .video-card h3 {
+  color: #1b2029 !important;
+}
+
+.fresh-design .asset-card .asset-card-title,
+.fresh-design .video-card .video-card-title,
+.fresh-design .asset-card-details,
+.fresh-design .asset-card-details span,
+.fresh-design .video-card-details,
+.fresh-design .video-card-details span {
+  color: #717688 !important;
+}
+
+.fresh-design .asset-card-actions button:not(.is-favorite),
+.fresh-design .video-card-actions button:not(.is-favorite),
+.fresh-design .video-card-actions a {
+  color: #717688 !important;
+}
+
+.fresh-design .asset-card-actions button:not(.is-favorite):hover,
+.fresh-design .video-card-actions button:not(.is-favorite):hover,
+.fresh-design .video-card-actions a:hover {
   color: #1b2029 !important;
 }
 
@@ -708,13 +727,37 @@
   box-shadow: 0 18px 38px rgba(0,0,0,0.34), 0 0 0 1px rgba(255,107,28,0.18) !important;
 }
 
+.fresh-design .asset-card .asset-card-file-name,
+.fresh-design .video-card .video-card-file-name,
 .fresh-design .asset-card h3,
-.fresh-design .asset-card p,
-.fresh-design .asset-card [class*='text-white'],
-.fresh-design .video-card h3,
-.fresh-design .video-card p,
-.fresh-design .video-card [class*='text-white'] {
+.fresh-design .video-card h3 {
   color: #f3f5f8 !important;
+}
+
+.fresh-design .asset-card .asset-card-title,
+.fresh-design .video-card .video-card-title,
+.fresh-design .asset-card-details,
+.fresh-design .asset-card-details span,
+.fresh-design .video-card-details,
+.fresh-design .video-card-details span {
+  color: #717688 !important;
+}
+
+.fresh-design .asset-card-actions button:not(.is-favorite),
+.fresh-design .video-card-actions button:not(.is-favorite),
+.fresh-design .video-card-actions a {
+  color: #717688 !important;
+}
+
+.fresh-design .asset-card-actions button:not(.is-favorite):hover,
+.fresh-design .video-card-actions button:not(.is-favorite):hover,
+.fresh-design .video-card-actions a:hover {
+  color: #ffffff !important;
+}
+
+.fresh-design .asset-card-actions button.is-favorite,
+.fresh-design .video-card-actions button.is-favorite {
+  color: #ef4444 !important;
 }
 
 .fresh-design .asset-card > div:last-child,

@@ -113,7 +113,7 @@ export const VideoGrid: React.FC = () => {
               </div>
 
               {/* Actions */}
-              <div className="flex items-center gap-1 text-[#727686] shrink-0">
+              <div className="flex items-center gap-1 text-[#717688] shrink-0">
                 <button
                   type="button"
                   onClick={(e) => {
@@ -125,7 +125,7 @@ export const VideoGrid: React.FC = () => {
                     );
                   }}
                   className={`p-2 rounded-lg hover:bg-[#1f212d] transition-colors cursor-pointer ${
-                    video.isFavourite ? 'text-red-500' : 'hover:text-white'
+                    video.isFavourite ? 'text-red-500' : 'text-[#717688] hover:text-white'
                   }`}
                   title="Toggle Favorite"
                 >
@@ -138,7 +138,7 @@ export const VideoGrid: React.FC = () => {
                     e.stopPropagation();
                     showToast(`Downloading ${video.fileName}`, 'info');
                   }}
-                  className="p-2 rounded-lg hover:bg-[#1f212d] hover:text-white transition-colors cursor-pointer"
+                  className="p-2 rounded-lg text-[#717688] hover:bg-[#1f212d] hover:text-white transition-colors cursor-pointer"
                   title="Download video"
                 >
                   <Download className="w-4 h-4" />
@@ -206,13 +206,13 @@ export const VideoGrid: React.FC = () => {
                         <p className="font-semibold text-white truncate text-[12px] hover:text-[#ff8a24] transition-colors">
                           {video.fileName}
                         </p>
-                        <p className="text-[10px] text-[#696d7d] truncate">{video.title}</p>
+                        <p className="text-[10px] text-[#717688] truncate">{video.title}</p>
                       </div>
                     </div>
 
-                    <div className="col-span-2 text-[#9ea3b4] font-medium truncate">{video.category}</div>
+                    <div className="col-span-2 text-[#717688] font-medium truncate">{video.category}</div>
 
-                    <div className="col-span-2 text-[#717686] font-mono text-[12px] truncate">
+                    <div className="col-span-2 text-[#717688] font-mono text-[12px] truncate">
                       {video.durationFormatted} · {video.resolution}
                     </div>
 
@@ -226,7 +226,7 @@ export const VideoGrid: React.FC = () => {
                       )}
                     </div>
 
-                    <div className="col-span-2 flex items-center justify-end gap-2 text-[#727686]">
+                    <div className="col-span-2 flex items-center justify-end gap-2 text-[#717688]">
                       <button type="button"
                         onClick={(e) => {
                           e.stopPropagation();
