@@ -113,14 +113,8 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
           }}
         />
 
-        {/* Quick Action Overlay (shows on desktop hover OR when card is selected) */}
-        <div
-          className={`absolute inset-0 bg-black/55 transition-all duration-200 flex items-center justify-center z-10 ${
-            isSelected
-              ? 'opacity-100 pointer-events-auto'
-              : 'opacity-0 group-hover:opacity-100 pointer-events-none'
-          }`}
-        >
+        {/* Quick Action Overlay (desktop hover only) */}
+        <div className="hidden md:flex absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition-opacity duration-200 items-center justify-center z-10 pointer-events-none">
           <div
             onClick={e => e.stopPropagation()}
             className="pointer-events-auto flex items-center gap-1.5 bg-[#0e1017]/95 backdrop-blur-xl border border-[#2e3244] p-1.5 rounded-2xl shadow-2xl"

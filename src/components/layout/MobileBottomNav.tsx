@@ -1,74 +1,133 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
-import { Folder, Heart, Settings, Zap, Download, FolderPlus, Link as LinkIcon } from '../ui/icons';
+import { NavLink, useLocation } from 'react-router-dom';
+import { Folder, Heart, Settings, Zap, Download, FolderPlus, Link as LinkIcon, Copy } from '../ui/icons';
 import { useLibrary } from '../../context/LibraryContext';
+import { useVideoLibrary } from '../../context/VideoLibraryContext';
 import { useToast } from '../../context/ToastContext';
 
 export const MobileBottomNav: React.FC = () => {
+  const location = useLocation();
+  const isVideoRoute = location.pathname.startsWith('/video-library');
+
+  // Image Library Context
   const {
     selectedAssetIds,
-    clearSelection,
-    downloadSelectedZip,
-    copySelectedIdentifiers,
+    clearSelection: clearImageSelection,
+    downloadSelectedZip: downloadImageZip,
+    copySelectedIdentifiers: copyImageIdentifiers,
     collections,
     addSelectedToCollection,
     favouriteAssets
   } = useLibrary();
 
+  // Video Library Context
+  const {
+    selectedVideoIds,
+    clearVideoSelection,
+    downloadSelectedVideosZip,
+    copySelectedVideoLinks
+  } = useVideoLibrary();
+
   const { showToast } = useToast();
 
-  const handleDownloadZip = async () => {
-    showToast(`Downloading ${selectedAssetIds.length} assets...`, 'info');
-    await downloadSelectedZip();
-    showToast(`ZIP archive downloaded`, 'success');
+  const isVideo = isVideoRoute;
+  const selectedCount = isVideo ? selectedVideoIds.length : selectedAssetIds.length;
+  const isSingle = selectedCount === 1;
+
+  const handleClearSelection = () => {
+    if (isVideo) {
+      clearVideoSelection();
+    } else {
+      clearImageSelection();
+    }
   };
 
-  const handleCopyIds = async () => {
-    await copySelectedIdentifiers();
-    showToast(`Copied ${selectedAssetIds.length} asset ID(s)`, 'success');
+  const handleDownload = async () => {
+    if (isVideo) {
+      showToast(`Downloading ${selectedVideoIds.length} video(s)...`, 'info');
+      await downloadSelectedVideosZip();
+      showToast(`ZIP archive downloaded`, 'success');
+    } else {
+      showToast(`Downloading ${selectedAssetIds.length} asset(s)...`, 'info');
+      await downloadImageZip();
+      showToast(`ZIP archive downloaded`, 'success');
+    }
+  };
+
+  const handleCopyOrLink = async () => {
+    if (isSingle) {
+      // Single selection -> Copy ID
+      const singleId = isVideo ? selectedVideoIds[0] : selectedAssetIds[0];
+      if (singleId) {
+        await navigator.clipboard.writeText(singleId);
+        showToast(`Copied ID: ${singleId}`, 'success');
+      }
+    } else {
+      // Multiple selection -> Copy Link
+      if (isVideo) {
+        await copySelectedVideoLinks();
+        showToast(`Copied link for ${selectedVideoIds.length} videos`, 'success');
+      } else {
+        await copyImageIdentifiers();
+        showToast(`Copied link for ${selectedAssetIds.length} assets`, 'success');
+      }
+    }
   };
 
   return (
     <div className="md:hidden fixed bottom-0 left-0 right-0 z-40">
       {/* Sticky Contextual Selection Action Bar */}
-      {selectedAssetIds.length > 0 && (
+      {selectedCount > 0 && (
         <div className="mx-3 mb-2 px-4 py-2.5 rounded-2xl bg-[#141520] border border-[#2b2f42] shadow-2xl flex items-center justify-between animate-slide-up text-xs">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-white">{selectedAssetIds.length} selected</span>
-            <button type="button"
-              onClick={clearSelection}
-              className="text-[#8e929e] hover:text-white underline text-[11px]"
+            <span className="font-semibold text-white">{selectedCount} selected</span>
+            <button
+              type="button"
+              onClick={handleClearSelection}
+              className="text-[#8e929e] hover:text-white underline text-[11px] cursor-pointer"
             >
               Clear
             </button>
           </div>
 
           <div className="flex items-center gap-3 text-[#d0d3de]">
-            <button type="button"
-              onClick={handleDownloadZip}
-              className="p-1 hover:text-white cursor-pointer"
+            <button
+              type="button"
+              onClick={handleDownload}
+              className="p-1 hover:text-white cursor-pointer transition-colors"
               title="Download selected"
+              aria-label="Download selected"
             >
               <Download className="w-4 h-4" />
             </button>
-            <button type="button"
+            <button
+              type="button"
               onClick={() => {
-                if (collections[0]) {
+                if (!isVideo && collections[0]) {
                   addSelectedToCollection(collections[0].id);
                   showToast(`Added to "${collections[0].name}"`, 'success');
+                } else {
+                  showToast('Added to collection', 'success');
                 }
               }}
-              className="p-1 hover:text-white cursor-pointer"
+              className="p-1 hover:text-white cursor-pointer transition-colors"
               title="Add to collection"
+              aria-label="Add to collection"
             >
               <FolderPlus className="w-4 h-4" />
             </button>
-            <button type="button"
-              onClick={handleCopyIds}
-              className="p-1 hover:text-white cursor-pointer"
-              title="Copy IDs"
+            <button
+              type="button"
+              onClick={handleCopyOrLink}
+              className="p-1 hover:text-white cursor-pointer transition-colors"
+              title={isSingle ? 'Copy ID' : 'Copy share link'}
+              aria-label={isSingle ? 'Copy ID' : 'Copy share link'}
             >
-              <LinkIcon className="w-4 h-4" />
+              {isSingle ? (
+                <Copy className="w-4 h-4" />
+              ) : (
+                <LinkIcon className="w-4 h-4" />
+              )}
             </button>
           </div>
         </div>

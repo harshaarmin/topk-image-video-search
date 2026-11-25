@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { useLibrary } from '../../context/LibraryContext';
 import { useToast } from '../../context/ToastContext';
-import { X, Download, Heart, FolderPlus, Tag, Calendar, Layers, Check, Copy, Sparkles } from '../ui/icons';
+import { X, Download, Heart, Sparkles } from '../ui/icons';
 
 export const AssetDetailModal: React.FC = () => {
   const {
@@ -9,15 +9,10 @@ export const AssetDetailModal: React.FC = () => {
     setPreviewAsset,
     downloadSingleAsset,
     toggleFavourite,
-    collections,
-    addSelectedToCollection,
-    toggleSelectAsset,
-    selectedAssetIds,
     isAiSearchActive
   } = useLibrary();
 
   const { showToast } = useToast();
-  const [isCopied, setIsCopied] = useState(false);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -30,15 +25,6 @@ export const AssetDetailModal: React.FC = () => {
   }, [setPreviewAsset]);
 
   if (!previewAsset) return null;
-
-  const isSelected = selectedAssetIds.includes(previewAsset.id);
-
-  const handleCopyId = () => {
-    navigator.clipboard.writeText(previewAsset.id);
-    setIsCopied(true);
-    showToast(`Copied ${previewAsset.id} to clipboard`, 'info');
-    setTimeout(() => setIsCopied(false), 2000);
-  };
 
   const handleDownload = () => {
     downloadSingleAsset(previewAsset);
@@ -62,14 +48,15 @@ export const AssetDetailModal: React.FC = () => {
         className="relative w-full max-w-4xl max-h-[92vh] bg-[#111218] border border-[#262838] rounded-3xl shadow-2xl flex flex-col md:flex-row overflow-hidden"
         onClick={e => e.stopPropagation()}
       >
-        {/* Close Button */}
-        <button type="button"
+        {/* Close Button: 24px container and inside it the icon */}
+        <button
+          type="button"
           onClick={() => setPreviewAsset(null)}
-          className="absolute top-4 right-4 z-20 p-2 rounded-xl bg-[#181923]/90 hover:bg-[#252837] text-[#8e93a4] hover:text-white transition-colors cursor-pointer border border-[#2b2e3e]"
+          className="compact-btn w-6 h-6 min-w-[24px] max-w-[24px] min-h-[24px] max-h-[24px] p-0 rounded-md bg-[#181923]/90 hover:bg-[#252837] text-[#717688] hover:text-white transition-colors cursor-pointer border border-[#2b2e3e] flex items-center justify-center absolute top-3 right-3 sm:top-4 sm:right-4 z-20"
           title="Close modal (Esc)"
           aria-label="Close modal"
         >
-          <X className="w-4 h-4" />
+          <X className="w-3.5 h-3.5" />
         </button>
 
         {/* Left: High-Resolution Viewport */}
@@ -87,29 +74,35 @@ export const AssetDetailModal: React.FC = () => {
         {/* Right: Technical Metadata Panel */}
         <div className="w-full md:w-88 bg-[#111218] p-6 border-t md:border-t-0 md:border-l border-[#20222f] flex flex-col justify-between overflow-y-auto text-[13px]">
           <div className="space-y-5">
-            {/* Asset Identifier & Match Score */}
+            {/* Title & Heart Action */}
             <div>
-              <div className="flex items-center gap-2 mb-2">
-                <button type="button"
-                  onClick={handleCopyId}
-                  className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#181a24] border border-[#2a2d3d] text-[10px] font-mono text-[#9ea3b5] hover:text-white transition-colors cursor-pointer"
-                  title="Click to copy Asset ID"
-                >
-                  {isCopied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-                  <span>{previewAsset.id}</span>
-                </button>
-
-                {isAiSearchActive && previewAsset.relevanceScore !== undefined && (
-                  <span className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#ff5500]/15 border border-[#ff5500]/30 text-[#ff8a24] text-[11px] font-mono font-bold">
+              {isAiSearchActive && previewAsset.relevanceScore !== undefined && (
+                <div className="mb-2">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#ff5500]/15 border border-[#ff5500]/30 text-[#ff8a24] text-[11px] font-mono font-bold">
                     <Sparkles className="w-3 h-3" />
                     <span>{previewAsset.relevanceScore}% MATCH</span>
                   </span>
-                )}
-              </div>
+                </div>
+              )}
 
-              <h2 className="text-lg font-bold text-white tracking-tight break-all">
-                {previewAsset.fileName}
-              </h2>
+              <div className="flex items-start justify-between gap-3 md:pr-8">
+                <h2 className="text-base sm:text-lg font-bold text-white tracking-tight break-all">
+                  {previewAsset.fileName}
+                </h2>
+                <button
+                  type="button"
+                  onClick={handleToggleFavorite}
+                  className={`compact-btn w-6 h-6 min-w-[24px] max-w-[24px] min-h-[24px] max-h-[24px] p-0 rounded-md flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
+                    previewAsset.isFavourite
+                      ? 'is-favorite text-red-500'
+                      : 'text-[#717688] hover:text-white hover:bg-[#1a1c26]'
+                  }`}
+                  title={previewAsset.isFavourite ? 'Remove from favorites' : 'Add to favorites'}
+                  aria-label={previewAsset.isFavourite ? 'Remove from favorites' : 'Add to favorites'}
+                >
+                  <Heart className={`w-4 h-4 ${previewAsset.isFavourite ? 'fill-current text-red-500' : ''}`} />
+                </button>
+              </div>
               <p className="text-xs text-[#8e93a4] mt-1 leading-relaxed">{previewAsset.title}</p>
             </div>
 
@@ -161,44 +154,31 @@ export const AssetDetailModal: React.FC = () => {
             )}
           </div>
 
-          {/* Modal Actions */}
-          <div className="pt-6 border-t border-[#1e202d] space-y-2 mt-6">
-            <button type="button"
+          {/* Modal Actions: Download & Favorite beside each other */}
+          <div className="pt-4 border-t border-[#1e202d] mt-4 flex items-center gap-2">
+            <button
+              type="button"
               onClick={handleDownload}
-              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-black font-semibold text-[12px] hover:bg-neutral-200 transition-all cursor-pointer shadow-xs active:scale-98"
+              className="flex-1 h-[36px] min-h-[36px] max-h-[36px] flex items-center justify-center gap-2 px-4 rounded-xl bg-white text-black font-semibold text-[12px] hover:bg-neutral-200 transition-all cursor-pointer shadow-xs active:scale-98"
+              title="Download image"
             >
               <Download className="w-4 h-4" />
-              <span>Download Image</span>
+              <span>Download</span>
             </button>
 
-            <div className="grid grid-cols-2 gap-2">
-              <button type="button"
-                onClick={handleToggleFavorite}
-                className={`flex items-center justify-center gap-2 px-3 py-2 rounded-xl border text-[12px] font-medium transition-colors cursor-pointer ${
-                  previewAsset.isFavourite
-                    ? 'bg-red-500/10 border-red-500/30 text-red-400'
-                    : 'bg-[#161823] border-[#292c3d] text-[#c4c8d8] hover:text-white hover:bg-[#1d202e]'
-                }`}
-              >
-                <Heart className={`w-3.5 h-3.5 ${previewAsset.isFavourite ? 'fill-current text-red-500' : ''}`} />
-                <span>{previewAsset.isFavourite ? 'Favorited' : 'Favorite'}</span>
-              </button>
-
-              <button type="button"
-                onClick={() => {
-                  toggleSelectAsset(previewAsset.id);
-                  showToast(isSelected ? 'Deselected asset' : 'Selected asset', 'info');
-                }}
-                className={`flex items-center justify-center gap-2 px-3 py-2 rounded-xl border text-[12px] font-medium transition-colors cursor-pointer ${
-                  isSelected
-                    ? 'bg-[#ff5500]/15 border-[#ff5500]/40 text-[#ff8a24]'
-                    : 'bg-[#161823] border-[#292c3d] text-[#c4c8d8] hover:text-white hover:bg-[#1d202e]'
-                }`}
-              >
-                <Check className={`w-3.5 h-3.5 ${isSelected ? 'stroke-[3]' : 'opacity-50'}`} />
-                <span>{isSelected ? 'Selected' : 'Select'}</span>
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={handleToggleFavorite}
+              className={`compact-btn h-[36px] min-h-[36px] max-h-[36px] px-3.5 rounded-xl border flex items-center justify-center gap-1.5 text-[12px] font-medium transition-colors cursor-pointer shrink-0 ${
+                previewAsset.isFavourite
+                  ? 'bg-red-500/15 border-red-500/40 text-red-400'
+                  : 'bg-[#161823] border-[#292c3d] text-[#c4c8d8] hover:text-white hover:bg-[#1d202e]'
+              }`}
+              title={previewAsset.isFavourite ? 'Remove from favorites' : 'Add to favorites'}
+            >
+              <Heart className={`w-3.5 h-3.5 ${previewAsset.isFavourite ? 'fill-current text-red-500' : ''}`} />
+              <span>{previewAsset.isFavourite ? 'Favorited' : 'Favorite'}</span>
+            </button>
           </div>
         </div>
       </div>

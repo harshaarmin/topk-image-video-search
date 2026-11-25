@@ -26,7 +26,7 @@ export const FloatingSelectionToolbar: React.FC<FloatingSelectionToolbarProps> =
   return (
     <div
       ref={containerRef}
-      className="sticky bottom-20 md:bottom-6 mx-auto w-fit z-40 flex items-center gap-2 sm:gap-2.5 px-3 sm:px-3.5 py-2 rounded-2xl bg-[#14151e]/95 backdrop-blur-md border border-[#2b2e3e] shadow-[0_10px_35px_rgba(0,0,0,0.6)] text-xs animate-slide-up max-w-full"
+      className="hidden md:flex sticky bottom-6 mx-auto w-fit z-40 items-center gap-2 sm:gap-2.5 px-3 sm:px-3.5 py-2 rounded-2xl bg-[#14151e]/95 backdrop-blur-md border border-[#2b2e3e] shadow-[0_10px_35px_rgba(0,0,0,0.6)] text-xs animate-slide-up max-w-full"
     >
       <div className="flex items-center gap-2 pr-2.5 sm:pr-3 border-r border-[#262836]">
         <span className="font-mono font-bold text-white px-2 py-0.5 bg-[#ff5500] rounded-md text-[11px] whitespace-nowrap">
