@@ -99,8 +99,7 @@
   }
 
   .ai-dock-header {
-    background: linear-gradient(135deg, rgba(31, 26, 26, 0.92), rgba(18, 21, 28, 0.76));
-    box-shadow: inset 0 -1px 0 rgba(255, 107, 28, 0.12);
+    background: transparent !important;
   }
 
   .ai-dock {
@@ -786,7 +785,7 @@
 }
 
 .fresh-design .ai-dock-header {
-  background: linear-gradient(135deg, #171b22, #10161e) !important;
+  background: transparent !important;
   border-color: #26313f !important;
 }
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, Plus, X, User, ArrowRight, Image as ImageIcon, Camera, ArrowUpRight } from '../ui/icons';
+import { Sparkles, Plus, X, User, ArrowRight, Image as ImageIcon, Camera, ArrowUpRight, RotateCcw } from '../ui/icons';
 import { useAiPanelWidth } from '../../hooks/useAiPanelWidth';
 import { AIMessage } from '../../types';
 
@@ -85,71 +85,48 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
         <div className="w-1 h-8 rounded-full bg-white/20 group-hover:bg-[#FF5500] transition-colors" />
       </div>
 
-      {/* Signature TopK Geometric Pattern & Brand Orange Ambient Glow */}
-      <div className="absolute top-0 right-0 pointer-events-none select-none z-0 overflow-hidden w-52 h-40">
-        <div
-          className="absolute -top-10 -right-10 w-48 h-48 rounded-full blur-2xl opacity-25"
-          style={{ background: 'radial-gradient(circle, #FF5500 0%, #ff7700 40%, transparent 70%)' }}
-        />
-        <svg
-          className="absolute top-2 right-2 w-36 h-28 opacity-40"
-          viewBox="0 0 140 100"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <rect x="90" y="2" width="10" height="10" rx="1.5" fill="#4d2417" opacity="0.4" />
-          <rect x="104" y="2" width="10" height="10" rx="1.5" fill="#7d3419" opacity="0.5" />
-          <rect x="118" y="2" width="10" height="10" rx="1.5" fill="#b3471c" opacity="0.6" />
-          <rect x="76" y="16" width="10" height="10" rx="1.5" fill="#3b1b11" opacity="0.3" />
-          <rect x="90" y="16" width="10" height="10" rx="1.5" fill="#662914" opacity="0.45" />
-          <rect x="104" y="16" width="10" height="10" rx="1.5" fill="#a83f19" opacity="0.6" />
-          <rect x="118" y="16" width="10" height="10" rx="1.5" fill="#FF5500" opacity="0.8" />
-          <rect x="62" y="30" width="10" height="10" rx="1.5" fill="#3b1b11" opacity="0.25" />
-          <rect x="76" y="30" width="10" height="10" rx="1.5" fill="#52200f" opacity="0.4" />
-          <rect x="90" y="30" width="10" height="10" rx="1.5" fill="#8c3414" opacity="0.55" />
-          <rect x="104" y="30" width="10" height="10" rx="1.5" fill="#cc4616" opacity="0.7" />
-          <rect x="76" y="44" width="10" height="10" rx="1.5" fill="#4a1c0d" opacity="0.3" />
-          <rect x="90" y="44" width="10" height="10" rx="1.5" fill="#752b11" opacity="0.45" />
-          <rect x="104" y="44" width="10" height="10" rx="1.5" fill="#b03e14" opacity="0.55" />
-          <rect x="90" y="58" width="10" height="10" rx="1.5" fill="#4a1c0d" opacity="0.25" />
-          <rect x="104" y="58" width="10" height="10" rx="1.5" fill="#752b11" opacity="0.35" />
-        </svg>
-      </div>
+      {/* Soft Ambient Glow in Top-Right in Brand Orange (matching mobile) */}
+      <div
+        className="absolute -top-10 -right-10 w-48 h-48 rounded-full blur-2xl opacity-25 pointer-events-none z-0"
+        style={{ background: 'radial-gradient(circle, #FF5500 0%, #ff7700 35%, transparent 70%)' }}
+      />
 
-      {/* AI Panel Header */}
-      <div className="ai-dock-header p-4 border-b border-[#181920] flex items-center justify-between relative z-10">
-        <div className="flex items-start gap-2.5">
-          <div className="mt-0.5 p-1.5 rounded-lg bg-[#1f1612] border border-[#FF5500]/40 text-[#FF5500] shadow-xs">
+      {/* AI Panel Header (clean transparent background over ambient glow) */}
+      <div className="px-4 py-3 border-b border-[#181920] flex items-center justify-between relative z-10">
+        <div className="flex items-center gap-2.5">
+          <div className="p-1.5 rounded-lg bg-[#1f1612] border border-[#FF5500]/40 text-[#FF5500] shadow-xs shrink-0">
             <Sparkles className="w-3.5 h-3.5 fill-[#FF5500]" />
           </div>
           <div>
-            <h2 className="font-semibold text-white text-[14px] tracking-tight flex items-center gap-2">
-              <span>Ask AI</span>
+            <div className="flex items-center gap-2">
+              <h2 className="font-semibold text-white text-[14px] tracking-tight">Ask AI</h2>
               <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-[#FF5500]/15 text-[#FF5500] border border-[#FF5500]/30">
                 TopK Cloud
               </span>
-            </h2>
+            </div>
             <p className="text-[11px] text-[#717688] mt-0.5">Search and refine with natural language</p>
           </div>
         </div>
 
-        {/* Header Action Buttons (+ and x) */}
-        <div className="flex items-center gap-1.5 text-[#717688]">
+        {/* Header Action Buttons (Reset and Close) */}
+        <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={onClearConversation}
-            className="w-6 h-6 flex items-center justify-center rounded-md bg-[#16171d]/90 hover:bg-[#20222b] border border-[#262836] hover:text-white transition-colors cursor-pointer"
-            title={resetTitle}
+            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#181922] hover:bg-[#20222e] text-[#717688] hover:text-white text-[11px] font-medium transition-colors cursor-pointer border border-[#252837]"
+            title={resetTitle || "Reset conversation"}
           >
-            <Plus className="w-3 h-3" />
+            <RotateCcw className="w-3 h-3" />
+            <span>Reset</span>
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="w-6 h-6 flex items-center justify-center rounded-md bg-[#16171d]/90 hover:bg-[#20222b] border border-[#262836] hover:text-white transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-[#717688] hover:text-white hover:bg-[#181922] transition-colors cursor-pointer"
             title="Close panel"
+            aria-label="Close panel"
           >
-            <X className="w-3 h-3" />
+            <X className="w-4 h-4" />
           </button>
         </div>
       </div>
