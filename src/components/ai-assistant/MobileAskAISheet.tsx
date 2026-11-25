@@ -242,13 +242,13 @@ export const MobileAskAISheet: React.FC<MobileAskAISheetProps> = ({ isOpen, onCl
         {/* Composer Input at Bottom */}
         <div className="p-3 border-t border-[#181920] bg-[#0c0d10] relative z-10">
           <form onSubmit={handleSend} className="relative">
-            <div className="flex items-center w-full bg-[#14151a] border border-[#242733] rounded-xl pr-2">
+            <div className="h-[40px] flex items-center w-full bg-[#14151a] border border-[#242733] rounded-xl px-2.5">
               <input
                 type="text"
                 value={inputPrompt}
                 onChange={e => setInputPrompt(e.target.value)}
                 placeholder="Describe what you're looking for or refine..."
-                className="w-full bg-transparent px-3 py-3 text-[12px] text-white placeholder-[#5a5e6d] focus:outline-none"
+                className="h-full flex-1 bg-transparent px-1 text-[12px] text-white placeholder-[#5a5e6d] focus:outline-none leading-none"
               />
               <button
                 type="submit"

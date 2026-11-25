@@ -408,13 +408,13 @@ export const AskAIPanel: React.FC = () => {
       {/* AI Composer Bottom Input */}
       <div className="p-3 border-t border-[#181920] bg-[#0c0d10] relative z-10">
         <form onSubmit={handleSend} className="relative">
-          <div className="flex items-center w-full bg-[#171b24] border border-[#303746] hover:border-[#4a5366] focus-within:border-[#68748b] focus-within:bg-[#1b202b] focus-within:shadow-[0_0_0_1px_rgba(104,116,139,0.42),0_12px_28px_rgba(0,0,0,0.3)] rounded-2xl pr-2 transition-all shadow-[0_8px_20px_rgba(0,0,0,0.16)]">
+          <div className="h-[40px] flex items-center w-full bg-[#171b24] border border-[#303746] hover:border-[#4a5366] focus-within:border-[#68748b] focus-within:bg-[#1b202b] focus-within:shadow-[0_0_0_1px_rgba(104,116,139,0.42),0_12px_28px_rgba(0,0,0,0.3)] rounded-xl px-2.5 transition-all shadow-[0_8px_20px_rgba(0,0,0,0.16)]">
             <input
               type="text"
               value={inputPrompt}
               onChange={e => setInputPrompt(e.target.value)}
               placeholder="Describe what you're looking for or refine results..."
-              className="w-full bg-transparent px-3 py-3 text-[12px] text-white placeholder-[#5a5e6d] focus:outline-none"
+              className="h-full flex-1 bg-transparent px-1 text-[12px] text-white placeholder-[#5a5e6d] focus:outline-none leading-none"
             />
 
             <div className="flex items-center gap-1.5 shrink-0">
@@ -429,7 +429,7 @@ export const AskAIPanel: React.FC = () => {
               <button
                 type="submit"
                 disabled={!inputPrompt.trim()}
-                className="w-7 h-7 rounded-lg bg-[#FF5500] text-white hover:bg-[#ff6a1a] disabled:opacity-25 disabled:hover:bg-[#FF5500] flex items-center justify-center transition-all cursor-pointer shadow-xs"
+                className="w-7 h-7 rounded-lg bg-[#FF5500] text-white hover:bg-[#ff6a1a] disabled:opacity-25 disabled:hover:bg-[#FF5500] flex items-center justify-center transition-all cursor-pointer shadow-xs shrink-0"
                 title="Send query"
               >
                 <ArrowRight className="w-3.5 h-3.5" />

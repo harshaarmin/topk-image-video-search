@@ -7,7 +7,8 @@ import {
   LayoutGrid,
   List,
   RotateCcw,
-  Check
+  Check,
+  ArrowRight
 } from '../ui/icons';
 import { useVideoLibrary } from '../../context/VideoLibraryContext';
 import { VideoDurationFilter, VideoResolutionFilter } from '../../types/video';
@@ -59,16 +60,11 @@ export const VideoSearchBar: React.FC = () => {
         <div className="flex items-start gap-3">
           <div className="w-1 h-8 rounded-full bg-[#ff6b1c] shadow-[0_0_14px_rgba(255,107,28,0.45)] mt-1" />
           <div>
-          <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#ff8a24] mb-0.5">Scene intelligence</div>
-          <div className="flex items-center gap-2.5">
+            <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#ff8a24] mb-0.5">Scene intelligence</div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-white">Video Library</h1>
-            <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#13141c] text-[#8e93a8] border border-[#232635]">
-              {allVideos.length > 0 ? allVideos.length : totalIndexed} Videos
-            </span>
-          </div>
-          <p className="text-[12px] text-[#858b9d] mt-1">
-            Browse videos by filename, title, and metadata, or use Ask AI to discover specific visual scenes.
-          </p>
+            <p className="text-[12px] text-[#858b9d] mt-1">
+              Browse videos by filename, title, and metadata, or use Ask AI to discover specific visual scenes.
+            </p>
           </div>
         </div>
 
@@ -108,15 +104,13 @@ export const VideoSearchBar: React.FC = () => {
         </div>
       </div>
 
-      {/* 3.2 Main Search and Action Area: Distinct Metadata Search vs Ask AI */}
+      {/* 3.2 Main Search and Action Area */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
         {/* Mode A: Primary Metadata Search ("Find a video") */}
         <div className="workspace-search lg:col-span-12">
           <form onSubmit={handleMetadataSubmit} className="relative w-full">
-            <div className="relative flex items-center w-full bg-[#12141a] border border-[#2a2e3c] hover:border-[#454b60] focus-within:border-[#596177] focus-within:bg-[#151823] focus-within:shadow-[0_0_0_1px_rgba(89,97,119,0.5),0_12px_32px_rgba(0,0,0,0.3)] rounded-2xl p-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.18)] transition-all">
-              <div className="pl-3.5 pr-2.5 text-[#6f7486]">
-                <Search className="w-4 h-4 text-[#8e93a6]" />
-              </div>
+            <div className="relative h-[40px] flex items-center w-full bg-[#12141a] border border-[#2a2e3c] hover:border-[#454b60] focus-within:border-[#596177] focus-within:bg-[#151823] focus-within:shadow-[0_0_0_1px_rgba(89,97,119,0.5),0_12px_32px_rgba(0,0,0,0.3)] rounded-xl px-3 shadow-lg transition-all">
+              <Search className="w-4 h-4 text-[#8e93a6] shrink-0 mr-2.5" />
 
               <input
                 type="text"
@@ -125,24 +119,33 @@ export const VideoSearchBar: React.FC = () => {
                   setMetadataQuery(e.target.value);
                   executeMetadataSearch(e.target.value);
                 }}
-                placeholder="Search by filename, title, or video ID (e.g. VID-0087)..."
-                className="w-full bg-transparent py-2.5 pr-10 text-[13px] text-white placeholder-[#585d70] focus:outline-none"
+                placeholder="Search by filename..."
+                className="h-full flex-1 bg-transparent text-[13px] text-white placeholder-[#585d70] focus:outline-none leading-none pr-16"
               />
 
-              {metadataQuery && (
+              <div className="absolute right-1.5 flex items-center gap-1.5">
+                {metadataQuery && (
+                  <button
+                    type="button"
+                    onClick={clearMetadataSearch}
+                    className="p-1 text-[#727685] hover:text-white rounded-lg hover:bg-[#1f212d] transition-colors cursor-pointer"
+                    title="Clear search input"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+
                 <button
-                  type="button"
-                  onClick={clearMetadataSearch}
-                  className="p-1.5 text-[#727685] hover:text-white rounded-lg hover:bg-[#1f212d] transition-colors cursor-pointer mr-1"
-                  title="Clear search input"
+                  type="submit"
+                  className="w-7 h-7 rounded-lg bg-white text-black hover:bg-neutral-200 shadow-xs flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer shrink-0"
+                  title="Execute search"
                 >
-                  <X className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </button>
-              )}
+              </div>
             </div>
           </form>
         </div>
-
       </div>
 
       {/* 3.4 Dedicated AI Search Results Banner (Shows when AI search actually occurred) */}

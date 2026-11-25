@@ -66,24 +66,6 @@ export const SearchBar: React.FC = () => {
     executeTraditionalSearch(searchQuery);
   };
 
-  const handleCopyIds = async () => {
-    await copySelectedIdentifiers();
-    showToast(`Copied ${selectedAssetIds.length} asset ID(s) to clipboard`, 'success');
-    setIsMoreMenuOpen(false);
-  };
-
-  const handleExportCSV = () => {
-    exportSelectedCSV();
-    showToast(`Exported CSV for ${selectedAssetIds.length > 0 ? selectedAssetIds.length : matchCount} assets`, 'success');
-    setIsMoreMenuOpen(false);
-  };
-
-  const handleDownloadZip = async () => {
-    showToast(`Preparing ZIP archive for ${selectedAssetIds.length} assets...`, 'info');
-    await downloadSelectedZip();
-    showToast(`ZIP archive downloaded successfully`, 'success');
-  };
-
   return (
     <div className="workspace-toolbar hidden md:block space-y-4" ref={searchContainerRef}>
       {/* Title & Live Metric Cards */}
@@ -92,12 +74,9 @@ export const SearchBar: React.FC = () => {
           <div className="flex items-center gap-3">
             <div className="w-1 h-8 rounded-full bg-[#ff6b1c] shadow-[0_0_14px_rgba(255,107,28,0.45)]" />
             <div>
-            <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#ff8a24] mb-0.5">Asset intelligence</div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-white">Image Library</h1>
+              <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#ff8a24] mb-0.5">Asset intelligence</div>
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-white">Image Library</h1>
             </div>
-            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#161824] text-[#8e93a8] border border-[#262939]">
-              402 Assets
-            </span>
           </div>
           <p className="text-[12px] text-[#858b9d] mt-1 ml-4">
             {isSearchActive
@@ -142,21 +121,19 @@ export const SearchBar: React.FC = () => {
       {/* Main Search Input Form */}
       <div className="workspace-search relative">
         <form onSubmit={handleSearchSubmit} className="relative w-full">
-          <div className="relative flex items-center w-full bg-[#101117] border border-[#252837] hover:border-[#383c50] focus-within:border-[#3e4256] focus-within:bg-[#12141c] focus-within:shadow-[0_0_0_1px_rgba(62,66,86,0.55),0_4px_18px_rgba(0,0,0,0.22)] rounded-2xl p-1 shadow-lg transition-all">
-            <div className="pl-3.5 pr-2.5 text-[#6f7486]">
-              <Search className="w-4 h-4 text-[#8e93a6]" />
-            </div>
+          <div className="relative h-[40px] flex items-center w-full bg-[#101117] border border-[#252837] hover:border-[#383c50] focus-within:border-[#3e4256] focus-within:bg-[#12141c] focus-within:shadow-[0_0_0_1px_rgba(62,66,86,0.55),0_4px_18px_rgba(0,0,0,0.22)] rounded-xl px-3 shadow-lg transition-all">
+            <Search className="w-4 h-4 text-[#8e93a6] shrink-0 mr-2.5" />
 
             <input
               type="text"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              placeholder="Search by filename, asset ID, or title (e.g. ACC-2024.jpg, SNK-2066)..."
-              className="w-full bg-transparent py-2.5 pr-28 text-[13px] text-white placeholder-[#585d70] focus:outline-none"
+              placeholder="Search by filename..."
+              className="h-full flex-1 bg-transparent text-[13px] text-white placeholder-[#585d70] focus:outline-none leading-none pr-32"
             />
 
             {/* Right Action Icons in Search Bar */}
-            <div className="absolute right-2 flex items-center gap-1.5">
+            <div className="absolute right-1.5 flex items-center gap-1.5">
               {searchQuery && (
                 <button
                   type="button"
@@ -164,7 +141,7 @@ export const SearchBar: React.FC = () => {
                     setSearchQuery('');
                     executeTraditionalSearch('');
                   }}
-                  className="p-1.5 text-[#727685] hover:text-white rounded-lg hover:bg-[#1f212d] transition-colors cursor-pointer"
+                  className="p-1 text-[#727685] hover:text-white rounded-lg hover:bg-[#1f212d] transition-colors cursor-pointer"
                   title="Clear search"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -175,7 +152,7 @@ export const SearchBar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsVisualSearchModalOpen(true)}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#171924] hover:bg-[#202230] border border-[#2b2e3e] text-[#9ea3b5] hover:text-white transition-colors cursor-pointer text-[11px] font-medium"
+                className="flex items-center gap-1 px-2.5 h-7 rounded-lg bg-[#171924] hover:bg-[#202230] border border-[#2b2e3e] text-[#9ea3b5] hover:text-white transition-colors cursor-pointer text-[11px] font-medium"
                 title="Search by image similarity"
               >
                 <Camera className="w-3.5 h-3.5 text-[#ff8a24]" />
@@ -185,10 +162,10 @@ export const SearchBar: React.FC = () => {
               {/* Submit Search Button */}
               <button
                 type="submit"
-                className="w-8 h-8 rounded-xl bg-white text-black hover:bg-neutral-200 shadow-xs flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer shrink-0"
+                className="w-7 h-7 rounded-lg bg-white text-black hover:bg-neutral-200 shadow-xs flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer shrink-0"
                 title="Execute search"
               >
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>
@@ -323,98 +300,6 @@ export const SearchBar: React.FC = () => {
             </div>
           </div>
         </div>
-
-        {/* Selected Batch Actions Bar (when assets are selected) */}
-        {selectedAssetIds.length > 0 && (
-          <div className="flex flex-wrap items-center justify-between gap-3 p-2.5 sm:p-3 rounded-2xl bg-[#141520] border border-[#292d3f] shadow-2xl animate-fade-in text-xs">
-            <div className="flex items-center gap-2.5">
-              <span className="font-mono font-bold text-white px-2 py-0.5 bg-[#25293a] rounded-lg text-[11px] border border-[#353a50]">
-                {selectedAssetIds.length} SELECTED
-              </span>
-              <button type="button"
-                onClick={clearSelection}
-                className="text-[#8e93a4] hover:text-white text-[12px] hover:underline cursor-pointer"
-              >
-                Clear selection
-              </button>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button type="button"
-                onClick={handleDownloadZip}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-black font-semibold text-[12px] hover:bg-neutral-200 cursor-pointer shadow-xs active:scale-95 transition-all"
-                title="Download selected assets as ZIP archive"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>Download ZIP</span>
-              </button>
-
-              {/* Add to Collection Popover */}
-              <div className="relative">
-                <button type="button"
-                  onClick={() => setIsCollectionMenuOpen(!isCollectionMenuOpen)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1c1e29] border border-[#2f3346] text-[#cfd3e2] hover:text-white text-[12px] cursor-pointer hover:border-[#42475e] transition-colors"
-                >
-                  <FolderPlus className="w-3.5 h-3.5 text-[#ff8a24]" />
-                  <span>Add to Collection</span>
-                  <ChevronDown className="w-3 h-3 text-[#727686]" />
-                </button>
-
-                {isCollectionMenuOpen && (
-                  <div className="absolute right-0 mt-1.5 w-52 bg-[#12131b] border border-[#292c3d] rounded-xl shadow-2xl py-1 z-30 animate-fade-in">
-                    <div className="px-3 py-1 text-[10px] uppercase font-semibold text-[#666a7b] tracking-wider">
-                      Select Collection
-                    </div>
-                    {collections.map(col => (
-                      <button type="button"
-                        key={col.id}
-                        onClick={async () => {
-                          await addSelectedToCollection(col.id);
-                          showToast(`Added ${selectedAssetIds.length} asset(s) to "${col.name}"`, 'success');
-                          setIsCollectionMenuOpen(false);
-                        }}
-                        className="w-full text-left px-3 py-1.5 text-xs text-[#cfd3e2] hover:text-white hover:bg-[#1a1c27] flex items-center justify-between"
-                      >
-                        <span>{col.name}</span>
-                        <span className="text-[10px] text-[#6b7082] font-mono">{col.assetIds?.length || 0}</span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* More Actions Dropdown (CSV Export & Copy IDs) */}
-              <div className="relative">
-                <button type="button"
-                  onClick={() => setIsMoreMenuOpen(!isMoreMenuOpen)}
-                  className="p-2 rounded-xl bg-[#1c1e29] border border-[#2f3346] text-[#cfd3e2] hover:text-white cursor-pointer hover:border-[#42475e] transition-colors"
-                  title="More selection actions"
-                >
-                  <MoreHorizontal className="w-4 h-4" />
-                </button>
-
-                {isMoreMenuOpen && (
-                  <div className="absolute right-0 mt-1.5 w-44 bg-[#12131b] border border-[#292c3d] rounded-xl shadow-2xl py-1 z-30 animate-fade-in">
-                    <button type="button"
-                      onClick={handleExportCSV}
-                      className="w-full flex items-center gap-2 px-3 py-2 text-xs text-[#cfd3e2] hover:text-white hover:bg-[#1a1c27] cursor-pointer"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      <span>Export Metadata (CSV)</span>
-                    </button>
-                    <button type="button"
-                      onClick={handleCopyIds}
-                      className="w-full flex items-center gap-2 px-3 py-2 text-xs text-[#cfd3e2] hover:text-white hover:bg-[#1a1c27] cursor-pointer"
-                    >
-                      <LinkIcon className="w-3.5 h-3.5" />
-                      <span>Copy Asset Identifiers</span>
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
       </div>
 
       {/* Visual Search Modal */}

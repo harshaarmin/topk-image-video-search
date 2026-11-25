@@ -72,108 +72,84 @@ export const VideoGrid: React.FC = () => {
   // List View Mode
   if (viewMode === 'list') {
     return (
-      <div className="bg-[#101116] border border-[#1d1f2a] rounded-2xl overflow-hidden text-[12px] mb-24 shadow-sm">
-        {/* Mobile List View (< md) */}
-        <div className="md:hidden divide-y divide-[#171822]">
-          {displayVideos.map((video) => {
-            const isSelected = selectedVideoIds.includes(video.id);
-            return (
-              <div
-                key={video.id}
-                onClick={() => navigate(`/video-library/${video.id}`)}
-                className={`p-3 flex items-center gap-3 hover:bg-[#141620] transition-colors cursor-pointer select-none ${
-                  isSelected ? 'bg-[#161824]' : ''
-                }`}
-              >
-                {/* Select Checkbox */}
-                <div
-                  className="shrink-0"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    toggleSelectVideo(video.id);
-                  }}
-                >
-                  <div
-                    className={`w-5 h-5 rounded-md flex items-center justify-center transition-all cursor-pointer ${
-                      isSelected
-                        ? 'bg-[#ff5500] text-white shadow-xs'
-                        : 'border border-[#34384b] bg-transparent text-transparent hover:border-white'
-                    }`}
-                  >
-                    <Check className="w-3.5 h-3.5 stroke-[3]" />
-                  </div>
-                </div>
-
-                {/* Video Thumbnail */}
-                <div className="relative w-14 h-10 rounded-xl bg-black/40 overflow-hidden shrink-0 border border-[#222432]">
-                  <img
-                    src={video.thumbnailUrl}
-                    alt={video.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-                    <Play className="w-3.5 h-3.5 fill-white text-white" />
-                  </div>
-                </div>
-
-                {/* Info Column */}
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <p className="font-semibold text-white truncate text-[12px]">{video.fileName}</p>
-                    {video.relevanceScore !== undefined && (
-                      <span className="font-mono font-bold text-[#ff8a24] text-[10px] px-1.5 py-0.5 rounded bg-[#ff5500]/15 shrink-0 border border-[#ff5500]/30">
-                        {video.relevanceScore}%
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-[11px] text-[#717688] truncate mt-0.5">{video.title}</p>
-                  <div className="flex items-center gap-1.5 mt-1 text-[10px] text-[#696e80]">
-                    <span className="px-1.5 py-0.2 rounded bg-[#161822] text-[#9ea3b4] font-medium border border-[#232635]">
-                      {video.category}
-                    </span>
-                    <span>·</span>
-                    <span className="font-mono">{video.durationFormatted}</span>
-                  </div>
-                </div>
-
-                {/* Actions */}
-                <div className="flex items-center gap-1 text-[#727686] shrink-0">
-                  <button type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      toggleFavoriteVideo(video.id);
-                      showToast(
-                        video.isFavourite ? `Removed ${video.fileName} from favorites` : `Added ${video.fileName} to favorites`,
-                        'success'
-                      );
-                    }}
-                    className={`p-2 rounded-lg hover:bg-[#1f212d] transition-colors cursor-pointer ${
-                      video.isFavourite ? 'text-red-500' : 'hover:text-white'
-                    }`}
-                    title="Toggle Favorite"
-                  >
-                    <Heart className={`w-4 h-4 ${video.isFavourite ? 'fill-current' : ''}`} />
-                  </button>
-                  <a
-                    href={video.videoUrl}
-                    download={video.fileName}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      showToast(`Downloading ${video.fileName}`, 'info');
-                    }}
-                    className="p-2 rounded-lg hover:bg-[#1f212d] hover:text-white transition-colors cursor-pointer"
-                    title="Download video"
-                  >
-                    <Download className="w-4 h-4" />
-                  </a>
+      <div className="mb-24">
+        {/* Mobile Sleek List View (< md) */}
+        <div className="md:hidden divide-y divide-[#181a26]">
+          {displayVideos.map((video) => (
+            <div
+              key={video.id}
+              onClick={() => navigate(`/video-library/${video.id}`)}
+              className="py-3 px-1 flex items-center gap-3.5 hover:bg-[#141620]/60 transition-colors cursor-pointer select-none"
+            >
+              {/* Video Thumbnail */}
+              <div className="relative w-14 h-10 rounded-xl bg-black/40 overflow-hidden shrink-0 border border-[#222432]">
+                <img
+                  src={video.thumbnailUrl}
+                  alt={video.title}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
+                  <Play className="w-3.5 h-3.5 fill-white text-white" />
                 </div>
               </div>
-            );
-          })}
+
+              {/* Info Column */}
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <p className="font-semibold text-white truncate text-[13px]">{video.fileName}</p>
+                  {video.relevanceScore !== undefined && (
+                    <span className="font-mono font-bold text-[#ff8a24] text-[10px] px-1.5 py-0.5 rounded bg-[#ff5500]/15 shrink-0 border border-[#ff5500]/30">
+                      {video.relevanceScore}%
+                    </span>
+                  )}
+                </div>
+                <p className="text-[11.5px] text-[#717688] truncate mt-0.5">{video.title}</p>
+                <div className="flex items-center gap-2 mt-1 text-[11px] text-[#696e80]">
+                  <span className="px-2 py-0.5 rounded-md bg-[#161824] text-[#8e93a8] font-medium border border-[#262939] text-[10.5px]">
+                    {video.category}
+                  </span>
+                  <span className="font-mono text-[#626778]">{video.durationFormatted}</span>
+                </div>
+              </div>
+
+              {/* Actions */}
+              <div className="flex items-center gap-1 text-[#727686] shrink-0">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleFavoriteVideo(video.id);
+                    showToast(
+                      video.isFavourite ? `Removed ${video.fileName} from favorites` : `Added ${video.fileName} to favorites`,
+                      'success'
+                    );
+                  }}
+                  className={`p-2 rounded-lg hover:bg-[#1f212d] transition-colors cursor-pointer ${
+                    video.isFavourite ? 'text-red-500' : 'hover:text-white'
+                  }`}
+                  title="Toggle Favorite"
+                >
+                  <Heart className={`w-4 h-4 ${video.isFavourite ? 'fill-current' : ''}`} />
+                </button>
+                <a
+                  href={video.videoUrl}
+                  download={video.fileName}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    showToast(`Downloading ${video.fileName}`, 'info');
+                  }}
+                  className="p-2 rounded-lg hover:bg-[#1f212d] hover:text-white transition-colors cursor-pointer"
+                  title="Download video"
+                >
+                  <Download className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+          ))}
         </div>
 
         {/* Desktop Table View (>= md) with horizontal scroll safety */}
-        <div className="hidden md:block overflow-x-auto">
+        <div className="hidden md:block bg-[#101116] border border-[#1d1f2a] rounded-2xl overflow-hidden text-[12px] shadow-sm">
           <div className="min-w-[760px]">
             {/* Table Header */}
             <div className="grid grid-cols-12 px-4 py-3 bg-[#0d0e13] border-b border-[#1b1c25] text-[11px] font-semibold text-[#6f7485] tracking-wider uppercase">

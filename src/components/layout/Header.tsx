@@ -18,7 +18,6 @@ export const Header: React.FC = () => {
   const isSettingsRoute = location.pathname.startsWith('/settings');
 
   const [isMediaDropdownOpen, setIsMediaDropdownOpen] = useState(false);
-  const [cloudStatus, setCloudStatus] = useState<{ status: string; engine: string; region: string } | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   // Close dropdown on outside click
@@ -30,24 +29,6 @@ export const Header: React.FC = () => {
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
-
-  // Fetch health status
-  useEffect(() => {
-    fetch('/api/health')
-      .then(res => res.json())
-      .then(data => {
-        if (data && data.status === 'ready') {
-          setCloudStatus({
-            status: 'ready',
-            engine: data.engine || 'TopK Cloud',
-            region: data.region || 'aws-us-east-1'
-          });
-        }
-      })
-      .catch(() => {
-        setCloudStatus(null);
-      });
   }, []);
 
   // Determine breadcrumb label
@@ -154,17 +135,6 @@ export const Header: React.FC = () => {
 
       {/* Right Header Actions */}
       <div className="flex items-center gap-3">
-        {/* Live TopK Cloud Engine Status Pill */}
-        <div
-          className="hidden md:flex items-center gap-2 px-3 py-1 rounded-full bg-[#12131b] border border-[#232635] text-[11px] text-[#9196a8]"
-          title="Direct connection to TopK Cloud Vector Engine (topk-sdk Python)"
-        >
-          <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.65)] animate-pulse" />
-          <span className="font-medium text-emerald-400">TopK Cloud</span>
-          <span className="text-[#555a6d]">·</span>
-          <span className="text-[#7e8396]">{cloudStatus?.region || 'aws-us-east-1'}</span>
-        </div>
-
         {/* Upload Action */}
         <button type="button"
           onClick={() => setIsUploadModalOpen(true)}
