@@ -62,17 +62,17 @@ export const Header: React.FC = () => {
         <div className="relative" ref={dropdownRef}>
           <button type="button"
             onClick={() => setIsMediaDropdownOpen(!isMediaDropdownOpen)}
-            className="w-[128px] justify-between flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#13141c] hover:bg-[#181a24] border border-[#252838] hover:border-[#ff5500]/50 text-white font-medium text-[12px] transition-all cursor-pointer shadow-xs focus-visible:ring-2 focus-visible:ring-[#ff5500] shrink-0 whitespace-nowrap"
+            className="h-[36px] min-h-[36px] max-h-[36px] w-[130px] justify-between flex items-center gap-2 px-3 rounded-xl bg-[#13141c] hover:bg-[#181a24] border border-[#252838] hover:border-[#ff5500]/50 text-white font-medium text-[12px] transition-all cursor-pointer shadow-xs focus-visible:ring-2 focus-visible:ring-[#ff5500] shrink-0 whitespace-nowrap select-none"
             title="Switch Media Mode"
             aria-expanded={isMediaDropdownOpen}
           >
-            <span className="flex items-center gap-2">
+            <span className="flex items-center gap-2 shrink-0">
               {isVideoRoute ? (
                 <Film className="w-3.5 h-3.5 text-[#ff8a24] shrink-0" />
               ) : (
                 <ImageIcon className="w-3.5 h-3.5 text-[#ff8a24] shrink-0" />
               )}
-              <span className="font-semibold tracking-tight">
+              <span className="font-semibold tracking-tight whitespace-nowrap">
                 {isVideoRoute ? 'Videos' : 'Images'}
               </span>
             </span>

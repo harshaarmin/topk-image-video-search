@@ -51,11 +51,11 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
   return (
     <div
       onClick={() => setPreviewAsset(asset)}
-      className={`asset-card group relative flex flex-col bg-[#13151c] border rounded-[18px] overflow-hidden transition-all duration-200 cursor-pointer select-none ${
+      className={`asset-card h-full group relative flex flex-col bg-[#13151c] border rounded-[18px] overflow-hidden transition-all duration-200 cursor-pointer select-none ${
         isSelected
           ? 'border-[#ff5500] ring-1 ring-[#ff5500]/60 bg-[#161822] shadow-[0_0_20px_rgba(255,85,0,0.15)]'
           : 'border-[#292d3a] hover:border-[#4a5062] hover:bg-[#191c25] hover:shadow-[0_16px_34px_rgba(0,0,0,0.28)]'
-      } ${isFeatured ? 'h-full min-h-[360px] md:min-h-[400px]' : 'h-full'}`}
+      }`}
     >
       {/* Top Floating Badge Bar */}
       <div className="asset-card-badgebar absolute top-2.5 left-2.5 right-2.5 z-20 flex items-center justify-between pointer-events-none">
@@ -95,11 +95,7 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
       </div>
 
       {/* Image Viewport */}
-        <div
-          className={`asset-card-media relative w-full shrink-0 overflow-hidden bg-[#0b0c11] flex items-center justify-center ${
-          isFeatured ? 'aspect-4/3' : 'aspect-square'
-        }`}
-      >
+      <div className="asset-card-media relative w-full aspect-square shrink-0 overflow-hidden bg-[#0b0c11] flex items-center justify-center">
         {!imageLoaded && (
           <div className="absolute inset-0 skeleton-shimmer" />
         )}

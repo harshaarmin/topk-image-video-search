@@ -101,11 +101,11 @@ export const ImageGrid: React.FC = () => {
                   )}
                 </div>
                 <p className="text-[11.5px] text-[#717688] truncate mt-0.5">{asset.title}</p>
-                <div className="flex items-center gap-2 mt-1 text-[11px] text-[#696e80]">
-                  <span className="px-2 py-0.5 rounded-md bg-[#161824] text-[#8e93a8] font-medium border border-[#262939] text-[10.5px]">
+                <div className="flex items-center gap-2 mt-1 text-[11px] text-[#717688]">
+                  <span className="px-2 py-0.5 rounded-md bg-[#161824] text-[#717688] font-medium border border-[#262939] text-[10.5px]">
                     {asset.category}
                   </span>
-                  <span className="font-mono text-[#626778]">{asset.resolution}</span>
+                  <span className="font-mono text-[#717688]">{asset.resolution}</span>
                 </div>
               </div>
 
@@ -265,9 +265,9 @@ export const ImageGrid: React.FC = () => {
     );
   }
 
-  // Standard Responsive Grid Mode (Auto-reflows when Ask AI panel opens)
+  // Standard Responsive Grid Mode (2-column on mobile, auto-fill on tablet/desktop)
   return (
-    <div className="grid grid-cols-[repeat(auto-fill,minmax(210px,1fr))] gap-3 sm:gap-4 pb-24">
+    <div className="grid grid-cols-2 sm:grid-cols-[repeat(auto-fill,minmax(210px,1fr))] gap-2.5 sm:gap-4 pb-24">
       {displayAssets.map(asset => (
         <AssetCard key={asset.id} asset={asset} />
       ))}

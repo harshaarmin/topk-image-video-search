@@ -1,5 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { X, Plus, Camera, RotateCcw } from '../ui/icons';
+import React, { useState, useRef } from 'react';
+import { X, Camera, RotateCcw } from '../ui/icons';
 import { useLibrary } from '../../context/LibraryContext';
 import { useToast } from '../../context/ToastContext';
 import { MediaWorkspaceToolbar } from '../shared/MediaWorkspaceToolbar';
@@ -11,15 +11,6 @@ const IMAGE_SORT_OPTIONS = [
   { label: 'Resolution', value: 'resolution' }
 ];
 
-const QUICK_CATEGORIES = [
-  'Footwear',
-  'Apparel',
-  'Accessories',
-  'Lifestyle',
-  'Portraits',
-  'Architecture'
-];
-
 export const SearchBar: React.FC = () => {
   const {
     searchQuery,
@@ -28,7 +19,6 @@ export const SearchBar: React.FC = () => {
     activeFilterChips,
     removeFilterChip,
     resetAllFilters,
-    setFilter,
     matchCount,
     totalIndexed,
     queryTimeMs,
@@ -36,25 +26,14 @@ export const SearchBar: React.FC = () => {
     setViewMode,
     sortBy,
     setSortBy,
-    allAssets
+    allAssets,
+    setIsMobileFilterOpen
   } = useLibrary();
 
   const { showToast } = useToast();
-  const [isAddFilterOpen, setIsAddFilterOpen] = useState(false);
   const [isVisualSearchModalOpen, setIsVisualSearchModalOpen] = useState(false);
 
   const searchContainerRef = useRef<HTMLDivElement>(null);
-  const filterMenuRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleOutside = (e: MouseEvent) => {
-      if (filterMenuRef.current && !filterMenuRef.current.contains(e.target as Node)) {
-        setIsAddFilterOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleOutside);
-    return () => document.removeEventListener('mousedown', handleOutside);
-  }, []);
 
   const isSearchActive = Boolean(searchQuery.trim() || activeFilterChips.length > 0);
   const currentCatalogSize = allAssets.length > 0 ? allAssets.length : totalIndexed;
@@ -106,44 +85,6 @@ export const SearchBar: React.FC = () => {
           <span>Clear all filters</span>
         </button>
       )}
-
-      <div className="relative" ref={filterMenuRef}>
-        <button
-          type="button"
-          onClick={() => setIsAddFilterOpen(prev => !prev)}
-          className={`compact-btn h-[36px] min-h-[36px] max-h-[36px] flex items-center gap-1.5 px-3 rounded-xl border transition-colors cursor-pointer text-[12px] whitespace-nowrap ${
-            activeFilterChips.length > 0
-              ? 'border-[#ff5500]/50 text-white bg-[#ff5500]/10'
-              : 'border-[#222533] text-[#8e93a4] hover:text-white hover:bg-[#13141c]'
-          }`}
-        >
-          <Plus className="w-3 h-3" />
-          <span>Filter</span>
-        </button>
-
-        {isAddFilterOpen && (
-          <div className="absolute left-0 mt-1.5 w-48 bg-[#111219] border border-[#272a3b] rounded-xl shadow-2xl py-1.5 z-40 text-xs animate-fade-in divide-y divide-[#1b1c28]">
-            <div className="px-3 py-1 text-[10px] uppercase font-semibold text-[#646a7d] tracking-wider">
-              Quick Category Filters
-            </div>
-            <div className="py-1">
-              {QUICK_CATEGORIES.map(cat => (
-                <button
-                  type="button"
-                  key={cat}
-                  onClick={() => {
-                    setFilter('category', cat);
-                    setIsAddFilterOpen(false);
-                  }}
-                  className="w-full text-left px-3 py-1.5 text-[#cfd3e2] hover:bg-[#1a1c27] hover:text-white cursor-pointer"
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
     </>
   );
 
@@ -234,7 +175,7 @@ export const SearchBar: React.FC = () => {
       }}
       searchPlaceholder="Search by filename..."
       searchRightAction={visualSearchButton}
-      searchInputPaddingClass="pr-36"
+      searchInputPaddingClass="pr-20 sm:pr-36"
       containerRef={searchContainerRef}
       leftToolbarSlot={filterChipsSlot}
       sortOptions={IMAGE_SORT_OPTIONS}
@@ -242,6 +183,8 @@ export const SearchBar: React.FC = () => {
       onSortChange={val => setSortBy(val as typeof sortBy)}
       viewMode={viewMode}
       onViewModeChange={setViewMode}
+      onOpenMobileFilters={() => setIsMobileFilterOpen(true)}
+      mobileFilterCount={activeFilterChips.length}
       modalSlot={visualSearchModal}
     />
   );

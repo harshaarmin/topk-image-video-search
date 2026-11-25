@@ -104,11 +104,11 @@ export const VideoGrid: React.FC = () => {
                   )}
                 </div>
                 <p className="text-[11.5px] text-[#717688] truncate mt-0.5">{video.title}</p>
-                <div className="flex items-center gap-2 mt-1 text-[11px] text-[#696e80]">
-                  <span className="px-2 py-0.5 rounded-md bg-[#161824] text-[#8e93a8] font-medium border border-[#262939] text-[10.5px]">
+                <div className="flex items-center gap-2 mt-1 text-[11px] text-[#717688]">
+                  <span className="px-2 py-0.5 rounded-md bg-[#161824] text-[#717688] font-medium border border-[#262939] text-[10.5px]">
                     {video.category}
                   </span>
-                  <span className="font-mono text-[#626778]">{video.durationFormatted}</span>
+                  <span className="font-mono text-[#717688]">{video.durationFormatted}</span>
                 </div>
               </div>
 
@@ -266,9 +266,9 @@ export const VideoGrid: React.FC = () => {
     );
   }
 
-  // Grid View Mode (Auto-reflows when Ask AI panel opens)
+  // Grid View Mode (1-column on mobile, auto-fill on tablet/desktop)
   return (
-    <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-4 pb-24">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-3.5 sm:gap-4 pb-24">
       {displayVideos.map((video) => (
         <VideoCard key={video.id} video={video} />
       ))}

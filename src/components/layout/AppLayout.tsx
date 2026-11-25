@@ -28,7 +28,9 @@ export const AppLayout: React.FC = () => {
     isAiPanelOpen: isImageAiOpen,
     setIsAiPanelOpen: setIsImageAiOpen,
     isSidebarOpen,
-    setIsSidebarOpen
+    setIsSidebarOpen,
+    isMobileFilterOpen,
+    setIsMobileFilterOpen
   } = useLibrary();
 
   // Video library context
@@ -48,7 +50,6 @@ export const AppLayout: React.FC = () => {
 
   const [isMobileAskAIOpen, setIsMobileAskAIOpen] = useState(false);
   const [isMobileVideoAskAIOpen, setIsMobileVideoAskAIOpen] = useState(false);
-  const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
 
   const isMobileAiOpen = isVideoRoute ? isMobileVideoAskAIOpen : isMobileAskAIOpen;
 
@@ -81,7 +82,7 @@ export const AppLayout: React.FC = () => {
 
         {/* Mobile Header (< 768px) - Fixed Top Bar + Search & Filter Section */}
         <div className="md:hidden relative z-50">
-          <MobileHeader onOpenFilters={() => setIsMobileFiltersOpen(true)} />
+          <MobileHeader />
         </div>
 
         {/* Page Content Viewport */}
@@ -159,8 +160,8 @@ export const AppLayout: React.FC = () => {
 
       {/* Mobile Advanced Filters Bottom Sheet (< 768px) */}
       <MobileFilterSheet
-        isOpen={isMobileFiltersOpen}
-        onClose={() => setIsMobileFiltersOpen(false)}
+        isOpen={isMobileFilterOpen}
+        onClose={() => setIsMobileFilterOpen(false)}
       />
 
       {/* Mobile Fixed Bottom Navigation (< 768px) */}

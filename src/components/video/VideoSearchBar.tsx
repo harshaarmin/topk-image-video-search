@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { X, Sparkles, ChevronDown, RotateCcw, Check } from '../ui/icons';
 import { useVideoLibrary } from '../../context/VideoLibraryContext';
+import { useLibrary } from '../../context/LibraryContext';
 import { VideoDurationFilter, VideoResolutionFilter } from '../../types/video';
 import { MediaWorkspaceToolbar } from '../shared/MediaWorkspaceToolbar';
 
@@ -33,6 +34,7 @@ export const VideoSearchBar: React.FC = () => {
     setViewMode,
     allVideos
   } = useVideoLibrary();
+  const { setIsMobileFilterOpen } = useLibrary();
 
   const [isDurationOpen, setIsDurationOpen] = useState(false);
   const [isResolutionOpen, setIsResolutionOpen] = useState(false);
@@ -147,8 +149,13 @@ export const VideoSearchBar: React.FC = () => {
     </div>
   );
 
+  const videoFilterCount =
+    (activeFilters.category && activeFilters.category !== 'all' ? 1 : 0) +
+    (activeFilters.duration && activeFilters.duration !== 'any' ? 1 : 0) +
+    (activeFilters.resolution && activeFilters.resolution !== 'any' ? 1 : 0);
+
   const videoFilterDropdownsSlot = (
-    <div className="flex items-center gap-2 text-xs shrink-0" ref={dropdownContainerRef}>
+    <div className="hidden md:flex items-center gap-2 text-xs shrink-0" ref={dropdownContainerRef}>
       {/* Duration Filter Dropdown (fixed width so label changes never shift layout) */}
       <div className="relative shrink-0">
         <button
@@ -282,6 +289,8 @@ export const VideoSearchBar: React.FC = () => {
       onSortChange={val => setSortBy(val as typeof sortBy)}
       viewMode={viewMode}
       onViewModeChange={setViewMode}
+      onOpenMobileFilters={() => setIsMobileFilterOpen(true)}
+      mobileFilterCount={videoFilterCount}
     />
   );
 };
