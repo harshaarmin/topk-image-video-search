@@ -99,19 +99,21 @@ export const MobileHeader: React.FC<MobileHeaderProps> = ({ onOpenFilters }) => 
           <div className="relative" ref={dropdownRef}>
             <button type="button"
               onClick={() => setIsMediaDropdownOpen(!isMediaDropdownOpen)}
-              className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#14151b] border border-[#242634] hover:border-[#FF8A24]/60 text-white font-medium text-[12px] transition-all cursor-pointer shadow-xs active:scale-95"
+              className="w-[114px] justify-between flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#14151b] border border-[#242634] hover:border-[#FF8A24]/60 text-white font-medium text-[12px] transition-all cursor-pointer shadow-xs active:scale-95 shrink-0 whitespace-nowrap"
               title="Switch Media Library"
             >
-              {isVideoRoute ? (
-                <Film className="w-3 h-3 text-[#FF8A24]" />
-              ) : (
-                <ImageIcon className="w-3 h-3 text-[#FF8A24]" />
-              )}
-              <span className="font-semibold tracking-tight">
-                {isVideoRoute ? 'Videos' : 'Images'}
+              <span className="flex items-center gap-1.5">
+                {isVideoRoute ? (
+                  <Film className="w-3 h-3 text-[#FF8A24] shrink-0" />
+                ) : (
+                  <ImageIcon className="w-3 h-3 text-[#FF8A24] shrink-0" />
+                )}
+                <span className="font-semibold tracking-tight">
+                  {isVideoRoute ? 'Videos' : 'Images'}
+                </span>
               </span>
               <ChevronDown
-                className={`w-3 h-3 text-[#7e8292] transition-transform duration-200 ${
+                className={`w-3 h-3 text-[#7e8292] shrink-0 transition-transform duration-200 ${
                   isMediaDropdownOpen ? 'rotate-180 text-white' : ''
                 }`}
               />

@@ -85,7 +85,10 @@ export const AppLayout: React.FC = () => {
         </div>
 
         {/* Page Content Viewport */}
-        <main className="flex-1 overflow-y-auto pb-16 md:pb-0 flex flex-col min-h-0 relative z-10">
+        <main
+          style={{ scrollbarGutter: 'stable' }}
+          className="flex-1 overflow-y-auto pb-16 md:pb-0 flex flex-col min-h-0 relative z-10"
+        >
           <Outlet />
         </main>
       </div>

@@ -62,20 +62,22 @@ export const Header: React.FC = () => {
         <div className="relative" ref={dropdownRef}>
           <button type="button"
             onClick={() => setIsMediaDropdownOpen(!isMediaDropdownOpen)}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#13141c] hover:bg-[#181a24] border border-[#252838] hover:border-[#ff5500]/50 text-white font-medium text-[12px] transition-all cursor-pointer shadow-xs focus-visible:ring-2 focus-visible:ring-[#ff5500]"
+            className="w-[128px] justify-between flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#13141c] hover:bg-[#181a24] border border-[#252838] hover:border-[#ff5500]/50 text-white font-medium text-[12px] transition-all cursor-pointer shadow-xs focus-visible:ring-2 focus-visible:ring-[#ff5500] shrink-0 whitespace-nowrap"
             title="Switch Media Mode"
             aria-expanded={isMediaDropdownOpen}
           >
-            {isVideoRoute ? (
-              <Film className="w-3.5 h-3.5 text-[#ff8a24]" />
-            ) : (
-              <ImageIcon className="w-3.5 h-3.5 text-[#ff8a24]" />
-            )}
-            <span className="font-semibold tracking-tight">
-              {isVideoRoute ? 'Videos' : 'Images'}
+            <span className="flex items-center gap-2">
+              {isVideoRoute ? (
+                <Film className="w-3.5 h-3.5 text-[#ff8a24] shrink-0" />
+              ) : (
+                <ImageIcon className="w-3.5 h-3.5 text-[#ff8a24] shrink-0" />
+              )}
+              <span className="font-semibold tracking-tight">
+                {isVideoRoute ? 'Videos' : 'Images'}
+              </span>
             </span>
             <ChevronDown
-              className={`w-3.5 h-3.5 text-[#7e8396] transition-transform duration-200 ${
+              className={`w-3.5 h-3.5 text-[#7e8396] shrink-0 transition-transform duration-200 ${
                 isMediaDropdownOpen ? 'rotate-180 text-white' : ''
               }`}
             />

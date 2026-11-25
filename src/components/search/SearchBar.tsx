@@ -1,26 +1,24 @@
 import React, { useState, useRef, useEffect } from 'react';
-import {
-  Search,
-  ArrowRight,
-  Layers,
-  Image as ImageIcon,
-  CheckCircle2,
-  Zap,
-  X,
-  Plus,
-  ChevronDown,
-  LayoutGrid,
-  List,
-  Download,
-  FolderPlus,
-  Link as LinkIcon,
-  MoreHorizontal,
-  Sparkles,
-  Camera,
-  RotateCcw
-} from '../ui/icons';
+import { X, Plus, Camera, RotateCcw } from '../ui/icons';
 import { useLibrary } from '../../context/LibraryContext';
 import { useToast } from '../../context/ToastContext';
+import { MediaWorkspaceToolbar } from '../shared/MediaWorkspaceToolbar';
+
+const IMAGE_SORT_OPTIONS = [
+  { label: 'Relevance', value: 'relevance' },
+  { label: 'Newest', value: 'newest' },
+  { label: 'Oldest', value: 'oldest' },
+  { label: 'Resolution', value: 'resolution' }
+];
+
+const QUICK_CATEGORIES = [
+  'Footwear',
+  'Apparel',
+  'Accessories',
+  'Lifestyle',
+  'Portraits',
+  'Architecture'
+];
 
 export const SearchBar: React.FC = () => {
   const {
@@ -34,29 +32,29 @@ export const SearchBar: React.FC = () => {
     matchCount,
     totalIndexed,
     queryTimeMs,
-    selectedAssetIds,
-    clearSelection,
-    downloadSelectedZip,
-    exportSelectedCSV,
-    copySelectedIdentifiers,
     viewMode,
     setViewMode,
     sortBy,
     setSortBy,
-    collections,
-    addSelectedToCollection,
     allAssets
   } = useLibrary();
 
   const { showToast } = useToast();
-
-  const [isSortOpen, setIsSortOpen] = useState(false);
-  const [isCollectionMenuOpen, setIsCollectionMenuOpen] = useState(false);
-  const [isMoreMenuOpen, setIsMoreMenuOpen] = useState(false);
   const [isAddFilterOpen, setIsAddFilterOpen] = useState(false);
   const [isVisualSearchModalOpen, setIsVisualSearchModalOpen] = useState(false);
 
   const searchContainerRef = useRef<HTMLDivElement>(null);
+  const filterMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (filterMenuRef.current && !filterMenuRef.current.contains(e.target as Node)) {
+        setIsAddFilterOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, []);
 
   const isSearchActive = Boolean(searchQuery.trim() || activeFilterChips.length > 0);
   const currentCatalogSize = allAssets.length > 0 ? allAssets.length : totalIndexed;
@@ -66,301 +64,185 @@ export const SearchBar: React.FC = () => {
     executeTraditionalSearch(searchQuery);
   };
 
-  return (
-    <div className="workspace-toolbar hidden md:block space-y-4" ref={searchContainerRef}>
-      {/* Title & Live Metric Cards */}
-      <div className="workspace-hero flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <div>
-            <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#ff8a24] mb-0.5">Asset intelligence</div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-white">Image Library</h1>
-          </div>
-          <p className="text-[12px] text-[#858b9d] mt-1">
-            {isSearchActive
-              ? `Showing ${matchCount} matching visual assets across 6 categories`
-              : 'Direct multimodal vector retrieval powered by TopK Cloud'}
-          </p>
+  const visualSearchButton = (
+    <button
+      type="button"
+      onClick={() => setIsVisualSearchModalOpen(true)}
+      className="compact-btn flex items-center gap-1.5 px-2.5 h-[34px] min-h-[34px] max-h-[34px] rounded-lg bg-[#171924] hover:bg-[#202230] border border-[#2b2e3e] text-[#9ea3b5] hover:text-white transition-colors cursor-pointer text-[11px] font-medium"
+      title="Search by image similarity"
+    >
+      <Camera className="w-3.5 h-3.5 text-[#ff8a24]" />
+      <span className="hidden sm:inline">Visual Search</span>
+    </button>
+  );
+
+  const filterChipsSlot = (
+    <>
+      {activeFilterChips.map(chip => (
+        <div
+          key={chip.id}
+          className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#141620] border border-[#26293a] text-[#d6d8df] hover:border-[#383d54] transition-colors text-[12px]"
+        >
+          <span>{chip.label}</span>
+          <button
+            type="button"
+            onClick={() => removeFilterChip(chip.label)}
+            className="text-[#6c707d] hover:text-white transition-colors cursor-pointer p-0.5"
+            title={`Remove ${chip.label}`}
+          >
+            <X className="w-3 h-3" />
+          </button>
         </div>
+      ))}
 
-        {/* Metric Badges */}
-        <div className="flex flex-wrap items-center gap-2 text-[12px] font-medium text-[#9a9ea9]">
-          {/* Catalog Size */}
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#111218] border border-[#202230] shadow-xs">
-            <Layers className="w-3.5 h-3.5 text-[#ff8a24]" />
-            <span className="text-white text-[12px] font-bold font-mono">
-              {currentCatalogSize}
-            </span>
-            <span className="text-[#686d7e] text-[11px]">Assets</span>
-          </div>
+      {activeFilterChips.length > 0 && (
+        <button
+          type="button"
+          onClick={resetAllFilters}
+          className="compact-btn h-[28px] flex items-center gap-1 px-2.5 rounded-xl bg-[#1a1215] border border-red-500/30 text-red-400 hover:text-red-300 text-[11px] font-medium transition-colors cursor-pointer"
+          title="Reset all active filters"
+        >
+          <RotateCcw size={12} />
+          <span>Clear all filters</span>
+        </button>
+      )}
 
-          {/* Matches / Indexed */}
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#111218] border border-[#202230] shadow-xs">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-            <span className="text-white text-[12px] font-bold font-mono">
-              {isSearchActive ? matchCount : currentCatalogSize}
-            </span>
-            <span className="text-[#686d7e] text-[11px]">
-              {isSearchActive ? 'Matches' : 'Indexed'}
-            </span>
-          </div>
+      <div className="relative" ref={filterMenuRef}>
+        <button
+          type="button"
+          onClick={() => setIsAddFilterOpen(prev => !prev)}
+          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-xl border transition-colors cursor-pointer text-[12px] ${
+            activeFilterChips.length > 0
+              ? 'border-[#ff5500]/50 text-white bg-[#ff5500]/10'
+              : 'border-[#222533] text-[#8e93a4] hover:text-white hover:bg-[#13141c]'
+          }`}
+        >
+          <Plus className="w-3 h-3" />
+          <span>Filter</span>
+        </button>
 
-          {/* TopK Cloud Latency */}
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#111218] border border-[#202230] shadow-xs">
-            <Zap className={`w-3.5 h-3.5 ${isSearchActive ? 'text-[#ff5500]' : 'text-emerald-400'}`} />
-            <span className="text-white text-[12px] font-bold font-mono">
-              {queryTimeMs} ms
-            </span>
-            <span className="text-[#686d7e] text-[11px]">TopK Cloud</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Search Input Form */}
-      <div className="workspace-search relative">
-        <form onSubmit={handleSearchSubmit} className="relative w-full">
-          <div className="workspace-search-box relative h-[44px] min-h-[44px] max-h-[44px] flex items-center w-full bg-[#101117] ring-1 ring-[#252837] ring-inset hover:ring-[#383c50] focus-within:ring-[#3e4256] focus-within:bg-[#12141c] focus-within:shadow-[0_0_0_1px_rgba(62,66,86,0.55),0_4px_18px_rgba(0,0,0,0.22)] rounded-xl px-3 shadow-lg transition-all">
-            <Search className="w-4 h-4 text-[#8e93a6] shrink-0 mr-2.5" />
-
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
-              placeholder="Search by filename..."
-              className="workspace-search-input h-[44px] min-h-[44px] max-h-[44px] flex-1 bg-transparent text-[13px] text-white placeholder-[#585d70] focus:outline-none leading-[44px] pr-36"
-            />
-
-            {/* Right Action Icons in Search Bar */}
-            <div className="absolute right-1 flex items-center gap-1.5">
-              {searchQuery && (
+        {isAddFilterOpen && (
+          <div className="absolute left-0 mt-1.5 w-48 bg-[#111219] border border-[#272a3b] rounded-xl shadow-2xl py-1.5 z-40 text-xs animate-fade-in divide-y divide-[#1b1c28]">
+            <div className="px-3 py-1 text-[10px] uppercase font-semibold text-[#646a7d] tracking-wider">
+              Quick Category Filters
+            </div>
+            <div className="py-1">
+              {QUICK_CATEGORIES.map(cat => (
                 <button
                   type="button"
+                  key={cat}
                   onClick={() => {
-                    setSearchQuery('');
-                    executeTraditionalSearch('');
+                    setFilter('category', cat);
+                    setIsAddFilterOpen(false);
                   }}
-                  className="compact-btn p-1 text-[#727685] hover:text-white rounded-lg hover:bg-[#1f212d] transition-colors cursor-pointer"
-                  title="Clear search"
+                  className="w-full text-left px-3 py-1.5 text-[#cfd3e2] hover:bg-[#1a1c27] hover:text-white cursor-pointer"
                 >
-                  <X className="w-3.5 h-3.5" />
+                  {cat}
                 </button>
-              )}
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </>
+  );
 
-              {/* Visual Similarity Search Button */}
+  const visualSearchModal = isVisualSearchModalOpen ? (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-fade-in">
+      <div className="relative w-full max-w-lg bg-[#111219] border border-[#282b3d] rounded-2xl shadow-2xl p-5 space-y-4">
+        <div className="flex items-center justify-between border-b border-[#1f212f] pb-3">
+          <div className="flex items-center gap-2">
+            <Camera className="w-4 h-4 text-[#ff8a24]" />
+            <h3 className="text-base font-bold text-white">Visual Similarity Search</h3>
+          </div>
+          <button
+            type="button"
+            onClick={() => setIsVisualSearchModalOpen(false)}
+            className="text-[#727685] hover:text-white p-1 rounded-lg"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        <p className="text-[12px] text-[#8e93a4] leading-relaxed">
+          Find visually similar images across the {currentCatalogSize} catalog assets using TopK Cloud 512-dimensional multimodal latent embeddings.
+        </p>
+
+        <div>
+          <span className="text-[11px] font-semibold text-[#6c7182] uppercase tracking-wider block mb-2">
+            Pick a reference asset to search similar:
+          </span>
+          <div className="grid grid-cols-4 gap-2">
+            {allAssets.slice(0, 8).map(sample => (
               <button
                 type="button"
-                onClick={() => setIsVisualSearchModalOpen(true)}
-                className="compact-btn flex items-center gap-1.5 px-2.5 h-[34px] min-h-[34px] max-h-[34px] rounded-lg bg-[#171924] hover:bg-[#202230] border border-[#2b2e3e] text-[#9ea3b5] hover:text-white transition-colors cursor-pointer text-[11px] font-medium"
-                title="Search by image similarity"
+                key={sample.id}
+                onClick={() => {
+                  setSearchQuery(sample.title);
+                  executeTraditionalSearch(sample.title);
+                  setIsVisualSearchModalOpen(false);
+                  showToast(`Searching visual matches for ${sample.title}`, 'info');
+                }}
+                className="group relative aspect-square rounded-xl overflow-hidden border border-[#222533] hover:border-[#ff5500] cursor-pointer"
               >
-                <Camera className="w-3.5 h-3.5 text-[#ff8a24]" />
-                <span className="hidden sm:inline">Visual Search</span>
+                <img
+                  src={sample.imageUrl}
+                  alt={sample.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                />
+                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-[10px] text-white font-semibold">
+                  Match
+                </div>
               </button>
-
-              {/* Submit Search Button */}
-              <button
-                type="submit"
-                className="search-submit-btn w-[36px] h-[36px] min-w-[36px] min-h-[36px] max-w-[36px] max-h-[36px] p-0 rounded-xl bg-white text-black hover:bg-neutral-200 shadow-xs flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer shrink-0"
-                title="Execute search"
-              >
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </form>
-      </div>
-
-      {/* Filter Chips & View Controls Toolbar */}
-      <div className="space-y-3 pt-1">
-        <div className="flex flex-wrap items-center justify-between gap-3 text-[12px]">
-          {/* Active Filter Chips & Clear All */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            {activeFilterChips.map(chip => (
-              <div
-                key={chip.id}
-                className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#141620] border border-[#26293a] text-[#d6d8df] hover:border-[#383d54] transition-colors text-[12px]"
-              >
-                <span>{chip.label}</span>
-                <button type="button"
-                  onClick={() => removeFilterChip(chip.label)}
-                  className="text-[#6c707d] hover:text-white transition-colors cursor-pointer p-0.5"
-                  title={`Remove ${chip.label}`}
-                >
-                  <X className="w-3 h-3" />
-                </button>
-              </div>
             ))}
-
-            {activeFilterChips.length > 0 && (
-              <button type="button"
-                onClick={resetAllFilters}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#1a1215] border border-red-500/30 text-red-400 hover:text-red-300 text-[11px] font-medium transition-colors cursor-pointer"
-                title="Reset all active filters"
-              >
-                <RotateCcw className="w-3 h-3" />
-                <span>Clear all filters</span>
-              </button>
-            )}
-
-            {/* Quick Add Filter Button */}
-            <div className="relative">
-              <button type="button"
-                onClick={() => setIsAddFilterOpen(!isAddFilterOpen)}
-                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-xl border transition-colors cursor-pointer text-[12px] ${
-                  activeFilterChips.length > 0
-                    ? 'border-[#ff5500]/50 text-white bg-[#ff5500]/10'
-                    : 'border-[#222533] text-[#8e93a4] hover:text-white hover:bg-[#13141c]'
-                }`}
-              >
-                <Plus className="w-3 h-3" />
-                <span>Filter</span>
-              </button>
-
-              {isAddFilterOpen && (
-                <div className="absolute left-0 mt-1.5 w-48 bg-[#111219] border border-[#272a3b] rounded-xl shadow-2xl py-1.5 z-40 text-xs animate-fade-in divide-y divide-[#1b1c28]">
-                  <div className="px-3 py-1 text-[10px] uppercase font-semibold text-[#646a7d] tracking-wider">
-                    Quick Category Filters
-                  </div>
-                  <div className="py-1">
-                    {['Footwear', 'Apparel', 'Accessories', 'Lifestyle', 'Portraits', 'Architecture'].map(cat => (
-                      <button type="button"
-                        key={cat}
-                        onClick={() => {
-                          setFilter('category', cat);
-                          setIsAddFilterOpen(false);
-                        }}
-                        className="w-full text-left px-3 py-1.5 text-[#cfd3e2] hover:bg-[#1a1c27] hover:text-white cursor-pointer"
-                      >
-                        {cat}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
           </div>
+        </div>
 
-          {/* Right Toolbar Controls (Sort & Grid/List View Mode) */}
-          <div className="flex items-center gap-2 ml-auto">
-            {/* Sort Dropdown */}
-            <div className="relative">
-              <button type="button"
-                onClick={() => setIsSortOpen(!isSortOpen)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#111218] border border-[#222533] text-[#c4c7d2] hover:text-white transition-colors cursor-pointer text-[12px]"
-              >
-                <span className="text-[#6c7182]">Sort:</span>
-                <span className="capitalize font-medium text-white">{sortBy}</span>
-                <ChevronDown className="w-3 h-3 text-[#6c7182]" />
-              </button>
-
-              {isSortOpen && (
-                <div className="absolute right-0 mt-1.5 w-40 bg-[#111219] border border-[#262939] rounded-xl shadow-xl py-1 z-30 animate-fade-in">
-                  {(['relevance', 'newest', 'oldest', 'resolution'] as const).map(option => (
-                    <button type="button"
-                      key={option}
-                      onClick={() => {
-                        setSortBy(option);
-                        setIsSortOpen(false);
-                      }}
-                      className={`w-full text-left px-3 py-1.5 capitalize hover:bg-[#1a1c27] cursor-pointer text-[12px] ${
-                        sortBy === option ? 'text-[#ff8a24] font-semibold bg-[#171924]' : 'text-[#8e93a4]'
-                      }`}
-                    >
-                      {option}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Layout Toggle (Grid / List) */}
-            <div className="flex items-center border border-[#222533] rounded-xl p-0.5 bg-[#101117]">
-              <button type="button"
-                onClick={() => setViewMode('grid')}
-                className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                  viewMode === 'grid' ? 'bg-[#1e212d] text-white shadow-xs' : 'text-[#6f7485] hover:text-white'
-                }`}
-                title="Grid layout"
-                aria-label="Grid layout"
-              >
-                <LayoutGrid className="w-3.5 h-3.5" />
-              </button>
-              <button type="button"
-                onClick={() => setViewMode('list')}
-                className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                  viewMode === 'list' ? 'bg-[#1e212d] text-white shadow-xs' : 'text-[#6f7485] hover:text-white'
-                }`}
-                title="List layout"
-                aria-label="List layout"
-              >
-                <List className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
+        <div className="border-t border-[#1f212f] pt-3 flex justify-end">
+          <button
+            type="button"
+            onClick={() => setIsVisualSearchModalOpen(false)}
+            className="px-4 py-1.5 rounded-xl bg-[#1b1d28] hover:bg-[#232635] text-[#cfd3e2] text-[12px] font-medium transition-colors"
+          >
+            Cancel
+          </button>
         </div>
       </div>
-
-      {/* Visual Search Modal */}
-      {isVisualSearchModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-fade-in">
-          <div className="relative w-full max-w-lg bg-[#111219] border border-[#282b3d] rounded-2xl shadow-2xl p-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#1f212f] pb-3">
-              <div className="flex items-center gap-2">
-                <Camera className="w-4 h-4 text-[#ff8a24]" />
-                <h3 className="text-base font-bold text-white">Visual Similarity Search</h3>
-              </div>
-              <button type="button"
-                onClick={() => setIsVisualSearchModalOpen(false)}
-                className="text-[#727685] hover:text-white p-1 rounded-lg"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <p className="text-[12px] text-[#8e93a4] leading-relaxed">
-              Find visually similar images across the 402 catalog assets using TopK Cloud 512-dimensional multimodal latent embeddings.
-            </p>
-
-            {/* Quick Sample Selector for Visual Search */}
-            <div>
-              <span className="text-[11px] font-semibold text-[#6c7182] uppercase tracking-wider block mb-2">
-                Pick a reference asset to search similar:
-              </span>
-              <div className="grid grid-cols-4 gap-2">
-                {allAssets.slice(0, 8).map(sample => (
-                  <button type="button"
-                    key={sample.id}
-                    onClick={() => {
-                      setSearchQuery(sample.title);
-                      executeTraditionalSearch(sample.title);
-                      setIsVisualSearchModalOpen(false);
-                      showToast(`Searching visual matches for ${sample.title}`, 'info');
-                    }}
-                    className="group relative aspect-square rounded-xl overflow-hidden border border-[#222533] hover:border-[#ff5500] cursor-pointer"
-                  >
-                    <img
-                      src={sample.imageUrl}
-                      alt={sample.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                    />
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-[10px] text-white font-semibold">
-                      Match
-                    </div>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="border-t border-[#1f212f] pt-3 flex justify-end">
-              <button type="button"
-                onClick={() => setIsVisualSearchModalOpen(false)}
-                className="px-4 py-1.5 rounded-xl bg-[#1b1d28] hover:bg-[#232635] text-[#cfd3e2] text-[12px] font-medium transition-colors"
-              >
-                Cancel
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
+  ) : null;
+
+  return (
+    <MediaWorkspaceToolbar
+      eyebrow="Asset intelligence"
+      title="Image Library"
+      subtitle={
+        isSearchActive
+          ? `Showing ${matchCount} matching visual assets across 6 categories`
+          : 'Direct multimodal vector retrieval powered by TopK Cloud'
+      }
+      totalCount={currentCatalogSize}
+      totalLabel="Assets"
+      matchOrIndexedCount={isSearchActive ? matchCount : currentCatalogSize}
+      isFilteredOrSearchActive={isSearchActive}
+      queryTimeMs={queryTimeMs}
+      searchQuery={searchQuery}
+      onSearchQueryChange={setSearchQuery}
+      onSearchSubmit={handleSearchSubmit}
+      onClearSearch={() => {
+        setSearchQuery('');
+        executeTraditionalSearch('');
+      }}
+      searchPlaceholder="Search by filename..."
+      searchRightAction={visualSearchButton}
+      searchInputPaddingClass="pr-36"
+      containerRef={searchContainerRef}
+      leftToolbarSlot={filterChipsSlot}
+      sortOptions={IMAGE_SORT_OPTIONS}
+      sortBy={sortBy}
+      onSortChange={val => setSortBy(val as typeof sortBy)}
+      viewMode={viewMode}
+      onViewModeChange={setViewMode}
+      modalSlot={visualSearchModal}
+    />
   );
 };
