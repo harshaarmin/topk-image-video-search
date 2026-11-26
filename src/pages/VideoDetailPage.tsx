@@ -20,7 +20,9 @@ import {
   Share2,
   LayoutGrid,
   X,
-  FileCode
+  FileCode,
+  MoreHorizontal,
+  CheckCircle2
 } from '../components/ui/icons';
 import { useVideoLibrary } from '../context/VideoLibraryContext';
 import { useToast } from '../context/ToastContext';
@@ -96,23 +98,24 @@ export const VideoDetailPage: React.FC = () => {
 
   const hasActiveAIQuery = isAIActiveForThisVideo && matchedSceneIds.length > 0;
 
-  // Active tab: Defaults to 'details' (Specifications) when no AI search is active.
-  // When an AI moment search is active, 'matched_scenes' tab is available and active.
-  const [activeTab, setActiveTab] = useState<'details' | 'transcript' | 'matched_scenes'>('details');
+  // Active tab: Defaults to 'matched_scenes' (Scenes) matching reference design.
+  const [activeTab, setActiveTab] = useState<'details' | 'transcript' | 'matched_scenes'>('matched_scenes');
 
   useEffect(() => {
     if (hasActiveAIQuery) {
       setActiveTab('matched_scenes');
       setCarouselIndex(0);
-    } else if (activeTab === 'matched_scenes') {
-      setActiveTab('details');
     }
   }, [hasActiveAIQuery]);
 
   // Player state
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(video?.durationSeconds || 134);
-  const [seekTime, setSeekTime] = useState<number | null>(null);
+  const [seekPayload, setSeekPayload] = useState<{ time: number; nonce: number; autoPlay?: boolean }>({
+    time: 0,
+    nonce: 0,
+    autoPlay: false
+  });
   const [isSceneBrowserOpen, setIsSceneBrowserOpen] = useState(false);
   const [carouselIndex, setCarouselIndex] = useState(0);
   const [selectedSceneId, setSelectedSceneId] = useState<string | null>(null);
@@ -142,7 +145,7 @@ export const VideoDetailPage: React.FC = () => {
     if (video) {
       setDuration(video.durationSeconds);
       setCurrentTime(0);
-      setSeekTime(null);
+      setSeekPayload({ time: 0, nonce: 0, autoPlay: false });
       setSelectedSceneId(null);
       clearSceneSelection();
     }
@@ -151,7 +154,7 @@ export const VideoDetailPage: React.FC = () => {
   // Handle external seek requests (e.g. from VideoAskAIPanel)
   useEffect(() => {
     if (seekRequest !== null && video) {
-      handleSeek(seekRequest);
+      handleSeek(seekRequest, undefined, true);
       requestSeek(null);
     }
   }, [seekRequest, video]);
@@ -181,26 +184,46 @@ export const VideoDetailPage: React.FC = () => {
     );
   }
 
-  const handleSeek = (timeSeconds: number, targetScene?: VideoScene) => {
+  const matchedScenesList = allScenes.filter((s) => matchedSceneIds.includes(s.id));
+
+  // Displayed scenes in the carousel / tab:
+  // When AI search has matches, show matched scenes; otherwise show all scenes for the video
+  const displayedScenes = hasActiveAIQuery && matchedScenesList.length > 0
+    ? matchedScenesList
+    : allScenes;
+
+  const maxCarouselPages = Math.max(1, Math.ceil(displayedScenes.length / 3));
+  const maxCarouselIndex = Math.max(0, (maxCarouselPages - 1) * 3);
+  const safeCarouselIndex = Math.min(carouselIndex, maxCarouselIndex);
+  const visibleScenes = displayedScenes.slice(safeCarouselIndex, safeCarouselIndex + 3);
+
+  const handleSeek = (timeSeconds: number, targetScene?: VideoScene, autoPlay = false) => {
     const scene =
       targetScene ||
+      displayedScenes.find((s) => s.startSeconds === timeSeconds) ||
+      allScenes.find((s) => s.startSeconds === timeSeconds) ||
+      displayedScenes.find((s) => timeSeconds >= s.startSeconds && timeSeconds <= s.endSeconds) ||
       allScenes.find((s) => timeSeconds >= s.startSeconds && timeSeconds <= s.endSeconds) ||
       [...allScenes].sort((a, b) => Math.abs(a.startSeconds - timeSeconds) - Math.abs(b.startSeconds - timeSeconds))[0];
 
     if (scene) {
       setSelectedSceneId(scene.id);
-      const sceneIdx = allScenes.findIndex((s) => s.id === scene.id);
+      const sceneIdx = displayedScenes.findIndex((s) => s.id === scene.id);
       if (sceneIdx !== -1) {
-        const targetPage = Math.floor(sceneIdx / 3) * 3;
-        setCarouselIndex(targetPage);
+        // Only jump carousel page if the clicked/sought scene is outside the currently visible 3 cards
+        const isAlreadyVisible = sceneIdx >= safeCarouselIndex && sceneIdx < safeCarouselIndex + 3;
+        if (!isAlreadyVisible) {
+          const targetPage = Math.floor(sceneIdx / 3) * 3;
+          setCarouselIndex(Math.min(maxCarouselIndex, targetPage));
+        }
       }
     }
-    setSeekTime(timeSeconds);
+    setSeekPayload({ time: timeSeconds, nonce: Date.now(), autoPlay });
     setCurrentTime(timeSeconds);
   };
 
   const handlePlayScene = (scene: VideoScene) => {
-    handleSeek(scene.startSeconds, scene);
+    handleSeek(scene.startSeconds, scene, true);
     showToast(`Jumped to Scene ${scene.sceneNumber}: ${scene.title}`, 'info');
   };
 
@@ -318,13 +341,6 @@ export const VideoDetailPage: React.FC = () => {
     setTimeout(() => setIsShareCopied(false), 2000);
   };
 
-  const matchedScenesList = useMemo(() => {
-    return allScenes.filter((s) => matchedSceneIds.includes(s.id));
-  }, [allScenes, matchedSceneIds]);
-
-  const visibleScenes = matchedScenesList.slice(carouselIndex, carouselIndex + 3);
-  const maxCarouselPages = Math.max(1, Math.ceil(matchedScenesList.length / 3));
-
   return (
     <div className={`flex-1 flex flex-col min-h-0 overflow-y-auto overflow-x-hidden transition-colors ${
       isLight ? 'bg-[#faf8f5] text-[#121316]' : 'bg-[#090a0f] text-white'
@@ -347,20 +363,19 @@ export const VideoDetailPage: React.FC = () => {
           </button>
 
           <div className="truncate">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
               <h1 className={`text-base sm:text-lg font-bold tracking-tight truncate ${
                 isLight ? 'text-[#121316]' : 'text-white'
               }`}>
                 {video.fileName}
               </h1>
               {hasActiveAIQuery && (
-                <span className={`px-2 py-0.5 rounded-lg font-bold text-[11px] shrink-0 font-mono flex items-center gap-1 ${
+                <span className={`px-2.5 py-0.5 rounded-lg text-xs font-mono font-medium border ${
                   isLight
-                    ? 'bg-[#fff4ec] border border-[#ffd7bd] text-[#ff5500]'
-                    : 'bg-[#ff5500]/15 border border-[#ff5500]/30 text-[#ff8a24]'
+                    ? 'bg-[#f4f2ee] border-[#e2ded7] text-[#121316]'
+                    : 'bg-[#181a24] border-[#2b2e40] text-white/90'
                 }`}>
-                  <Sparkles className="w-3 h-3" />
-                  <span>{matchedSceneIds.length} MATCHING SCENES</span>
+                  {matchedScenesList[0]?.relevanceScore || 98.4}%
                 </span>
               )}
             </div>
@@ -375,24 +390,17 @@ export const VideoDetailPage: React.FC = () => {
           <button type="button"
             onClick={handleDownload}
             disabled={isDownloading}
-            className={`h-[36px] min-h-[36px] max-h-[36px] flex items-center gap-1.5 px-3.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer shadow-xs active:scale-95 disabled:opacity-50 shrink-0 ${
+            className={`h-[36px] min-h-[36px] max-h-[36px] flex items-center gap-1.5 px-3.5 rounded-xl border text-xs font-medium transition-all cursor-pointer shadow-xs active:scale-95 disabled:opacity-50 shrink-0 ${
               isLight
-                ? 'bg-white hover:bg-[#f5f3ef] border-[#e2e4ea] text-[#525866] hover:text-[#121316]'
-                : 'bg-[#141620] hover:bg-[#1c1e2a] border-[#252838] hover:border-[#ff5500]/60 text-[#9ea3b8] hover:text-white'
+                ? 'bg-white hover:bg-[#f5f3ef] border-[#e2e4ea] text-[#121316]'
+                : 'bg-[#141620] hover:bg-[#1c1e2a] border-[#252838] text-white'
             }`}
-            title="Download full video or export scene manifests"
+            title="Download video"
           >
-            <Download className="w-3.5 h-3.5 text-[#ff5500]" />
+            <Download className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">
-              {isDownloading
-                ? 'Exporting...'
-                : selectedScenes.length === 1
-                ? `Export Scene ${selectedScenes[0].sceneNumber} Manifest`
-                : selectedScenes.length > 1
-                ? `Export (${selectedScenes.length}) Scene Manifests`
-                : 'Download Video'}
+              {isDownloading ? 'Exporting...' : 'Download'}
             </span>
-            <span className="sm:hidden">Export</span>
           </button>
 
           <button type="button"
@@ -407,8 +415,8 @@ export const VideoDetailPage: React.FC = () => {
               video.isFavourite
                 ? 'bg-red-500/15 border-red-500/30 text-red-400'
                 : isLight
-                ? 'bg-white hover:bg-[#f5f3ef] border-[#e2e4ea] text-[#525866] hover:text-[#121316] hover:border-[#ff5500]/50 shadow-xs'
-                : 'bg-[#141620] border-[#252838] text-[#717688] hover:text-white hover:border-[#383d54]'
+                ? 'bg-white hover:bg-[#f5f3ef] border-[#e2e4ea] text-[#525866] hover:text-[#121316]'
+                : 'bg-[#141620] border-[#252838] text-[#717688] hover:text-white'
             }`}
             title="Favorite video"
           >
@@ -416,45 +424,58 @@ export const VideoDetailPage: React.FC = () => {
           </button>
 
           <button type="button"
+            onClick={() => showToast(`Added ${video.fileName} to collection`, 'success')}
+            className={`h-[36px] px-3 rounded-xl border text-xs font-medium transition-all cursor-pointer shrink-0 hidden sm:flex items-center gap-1.5 ${
+              isLight
+                ? 'bg-white hover:bg-[#f5f3ef] border-[#e2e4ea] text-[#121316]'
+                : 'bg-[#141620] hover:bg-[#1c1e2a] border-[#252838] text-white'
+            }`}
+            title="Add to Collection"
+          >
+            <FolderPlus className="w-3.5 h-3.5" />
+            <span>Add to Collection</span>
+          </button>
+
+          <button type="button"
             onClick={handleShareLink}
             className={`h-[36px] w-[36px] min-h-[36px] max-h-[36px] min-w-[36px] max-w-[36px] p-0 flex items-center justify-center rounded-xl border transition-all cursor-pointer shrink-0 ${
               isLight
-                ? 'bg-white hover:bg-[#f5f3ef] border-[#e2e4ea] text-[#525866] hover:text-[#121316] hover:border-[#ff5500]/50 shadow-xs'
+                ? 'bg-white hover:bg-[#f5f3ef] border-[#e2e4ea] text-[#525866] hover:text-[#121316]'
                 : 'bg-[#141620] hover:bg-[#1c1e2a] border-[#252838] text-[#717688] hover:text-white'
             }`}
-            title="Copy scene workspace link"
+            title="More options"
           >
-            {isShareCopied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Share2 className="w-3.5 h-3.5" />}
+            <MoreHorizontal className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
 
-      {/* Active AI Search Query Banner on Video Detail */}
+      {/* Active AI Search Query Banner on Video Detail (Clean, subtle notification) */}
       {hasActiveAIQuery && (
         <div className={`border-b px-4 sm:px-6 py-2 flex items-center justify-between text-xs transition-colors ${
           isLight
-            ? 'bg-[#fff7f2] border-[#ffd7bd] text-[#121316]'
-            : 'bg-[#151219] border-[#ff5500]/30 text-white'
+            ? 'bg-[#faf8f5] border-[#e8e5df] text-[#121316]'
+            : 'bg-[#12131a] border-[#222432] text-white'
         }`}>
           <div className="flex items-center gap-2 min-w-0">
             <Sparkles className="w-3.5 h-3.5 text-[#ff5500] shrink-0" />
-            <span className={isLight ? 'text-[#717688] shrink-0' : 'text-[#9ea3b8] shrink-0'}>AI Moment Query:</span>
+            <span className={isLight ? 'text-[#717688] shrink-0' : 'text-[#8a90a4] shrink-0'}>Moment Query:</span>
             <strong className={`truncate ${isLight ? 'text-[#121316]' : 'text-white'}`}>"{aiSearchState.query}"</strong>
-            <span className="text-[#ff5500] font-mono shrink-0">
-              ({matchedSceneIds.length} scene{matchedSceneIds.length > 1 ? 's' : ''} matched on timeline)
+            <span className={isLight ? 'text-[#717688] font-mono shrink-0' : 'text-[#8a90a4] font-mono shrink-0'}>
+              · {matchedSceneIds.length} scene{matchedSceneIds.length > 1 ? 's' : ''} matched
             </span>
           </div>
 
           <button type="button"
             onClick={clearAISearch}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer shrink-0 ml-2 ${
+            className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all cursor-pointer shrink-0 ml-2 border ${
               isLight
-                ? 'bg-[#121316] text-white hover:bg-black shadow-xs'
-                : 'bg-[#201614] hover:bg-[#2c1d1a] border border-[#ff5500]/40 text-[#ff8a24] hover:text-white'
+                ? 'bg-white border-[#e2e4ea] text-[#525866] hover:text-[#121316]'
+                : 'bg-[#171922] border-[#292c3d] text-[#8a90a4] hover:text-white'
             }`}
           >
             <X className="w-3 h-3" />
-            <span>Exit AI Search</span>
+            <span>Clear</span>
           </button>
         </div>
       )}
@@ -480,7 +501,9 @@ export const VideoDetailPage: React.FC = () => {
                 }
               }}
               onLoadedMetadata={() => {}}
-              seekTime={seekTime}
+              seekTime={seekPayload.time}
+              seekNonce={seekPayload.nonce}
+              autoPlayOnSeek={seekPayload.autoPlay}
             />
           </div>
 
@@ -504,42 +527,35 @@ export const VideoDetailPage: React.FC = () => {
           {/* Left Column (2 Cols on lg) */}
           <div className="lg:col-span-2 space-y-4">
             {/* Tab Controls Bar */}
-            <div className={`flex items-center justify-between border-b pb-2 ${
+            <div className={`flex items-center justify-between border-b pb-2 gap-2 ${
               isLight ? 'border-[#e8e5df]' : 'border-[#1a1c26]'
             }`}>
-              <div className="flex items-center gap-4">
-                {hasActiveAIQuery && (
-                  <button type="button"
-                    onClick={() => setActiveTab('matched_scenes')}
-                    className={`pb-2 text-xs font-semibold transition-all cursor-pointer relative ${
-                      activeTab === 'matched_scenes'
-                        ? 'text-[#ff5500]'
-                        : isLight
-                        ? 'text-[#717688] hover:text-[#121316]'
-                        : 'text-[#717688] hover:text-white'
-                    }`}
-                  >
-                    <span className="flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-[#ff5500]" />
-                      <span>AI Matched Scenes ({matchedSceneIds.length})</span>
-                    </span>
-                    {activeTab === 'matched_scenes' && (
-                      <div className="absolute bottom-[-9px] left-0 right-0 h-0.5 bg-[#ff5500] rounded-full" />
-                    )}
-                  </button>
-                )}
+              <div className="flex items-center gap-3 sm:gap-6 min-w-0">
+                <button type="button"
+                  onClick={() => setActiveTab('matched_scenes')}
+                  className={`pb-2 text-xs font-semibold transition-all cursor-pointer relative shrink-0 ${
+                    activeTab === 'matched_scenes'
+                      ? isLight ? 'text-[#121316]' : 'text-white'
+                      : isLight ? 'text-[#717688] hover:text-[#121316]' : 'text-[#717688] hover:text-white'
+                  }`}
+                >
+                  <span>
+                    Scenes ({visibleScenes.length} of {displayedScenes.length})
+                  </span>
+                  {activeTab === 'matched_scenes' && (
+                    <div className="absolute bottom-[-9px] left-0 right-0 h-0.5 bg-[#ff5500] rounded-full" />
+                  )}
+                </button>
 
                 <button type="button"
                   onClick={() => setActiveTab('details')}
-                  className={`pb-2 text-xs font-semibold transition-all cursor-pointer relative ${
+                  className={`pb-2 text-xs font-semibold transition-all cursor-pointer relative shrink-0 ${
                     activeTab === 'details'
-                      ? 'text-[#ff5500]'
-                      : isLight
-                      ? 'text-[#717688] hover:text-[#121316]'
-                      : 'text-[#717688] hover:text-white'
+                      ? isLight ? 'text-[#121316]' : 'text-white'
+                      : isLight ? 'text-[#717688] hover:text-[#121316]' : 'text-[#717688] hover:text-white'
                   }`}
                 >
-                  <span>Specifications</span>
+                  <span>Details</span>
                   {activeTab === 'details' && (
                     <div className="absolute bottom-[-9px] left-0 right-0 h-0.5 bg-[#ff5500] rounded-full" />
                   )}
@@ -547,12 +563,10 @@ export const VideoDetailPage: React.FC = () => {
 
                 <button type="button"
                   onClick={() => setActiveTab('transcript')}
-                  className={`pb-2 text-xs font-semibold transition-all cursor-pointer relative ${
+                  className={`pb-2 text-xs font-semibold transition-all cursor-pointer relative shrink-0 ${
                     activeTab === 'transcript'
-                      ? 'text-[#ff5500]'
-                      : isLight
-                      ? 'text-[#717688] hover:text-[#121316]'
-                      : 'text-[#717688] hover:text-white'
+                      ? isLight ? 'text-[#121316]' : 'text-white'
+                      : isLight ? 'text-[#717688] hover:text-[#121316]' : 'text-[#717688] hover:text-white'
                   }`}
                 >
                   <span>Transcript</span>
@@ -561,54 +575,62 @@ export const VideoDetailPage: React.FC = () => {
                   )}
                 </button>
               </div>
-            </div>
 
-            {/* TAB 1: AI MATCHED SCENES CAROUSEL & CARDS (Strictly conditional: AI Query only) */}
-            {hasActiveAIQuery && activeTab === 'matched_scenes' && (
-              <div className="space-y-4">
-                <div className="flex items-center justify-between text-xs text-[#717688]">
-                  <span>Showing matched moments {carouselIndex + 1}–{Math.min(carouselIndex + 3, matchedScenesList.length)} of {matchedScenesList.length}</span>
-                  <div className={`flex items-center gap-1 rounded-xl p-0.5 border ${
-                    isLight ? 'bg-white border-[#e2e4ea]' : 'bg-[#121319] border-[#212330]'
-                  }`}>
-                    <button type="button"
-                      onClick={() => setCarouselIndex((prev) => Math.max(0, prev - 3))}
-                      disabled={carouselIndex === 0}
-                      className={`p-1 rounded-lg transition-colors cursor-pointer ${
-                        carouselIndex > 0
-                          ? isLight
-                            ? 'text-[#121316] hover:bg-[#f5f3ef]'
-                            : 'text-white hover:bg-[#1e202c]'
-                          : 'text-[#a0a5b5] cursor-not-allowed'
-                      }`}
-                      title="Previous scenes"
-                    >
-                      <ChevronLeft className="w-3.5 h-3.5" />
-                    </button>
-                    <button type="button"
-                      onClick={() => setCarouselIndex((prev) => Math.min(matchedScenesList.length - 3, prev + 3))}
-                      disabled={carouselIndex + 3 >= matchedScenesList.length}
-                      className={`p-1 rounded-lg transition-colors cursor-pointer ${
-                        carouselIndex + 3 < matchedScenesList.length
-                          ? isLight
-                            ? 'text-[#121316] hover:bg-[#f5f3ef]'
-                            : 'text-white hover:bg-[#1e202c]'
-                          : 'text-[#a0a5b5] cursor-not-allowed'
-                      }`}
-                      title="Next scenes"
-                    >
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
+              {/* Right side controls matching reference */}
+              <div className="flex items-center gap-2 shrink-0">
+                <div className={`flex items-center gap-1 rounded-xl p-0.5 border ${
+                  isLight ? 'bg-white border-[#e2e4ea]' : 'bg-[#121319] border-[#212330]'
+                }`}>
+                  <button type="button"
+                    onClick={() => setCarouselIndex((prev) => Math.max(0, prev - 3))}
+                    disabled={safeCarouselIndex === 0}
+                    className={`p-1 rounded-lg transition-colors cursor-pointer ${
+                      safeCarouselIndex > 0
+                        ? isLight ? 'text-[#121316] hover:bg-[#f5f3ef]' : 'text-white hover:bg-[#1e202c]'
+                        : 'text-[#505465] cursor-not-allowed'
+                    }`}
+                    title="Previous scenes"
+                  >
+                    <ChevronLeft className="w-3.5 h-3.5" />
+                  </button>
+                  <button type="button"
+                    onClick={() => setCarouselIndex((prev) => Math.min(maxCarouselIndex, prev + 3))}
+                    disabled={safeCarouselIndex >= maxCarouselIndex}
+                    className={`p-1 rounded-lg transition-colors cursor-pointer ${
+                      safeCarouselIndex < maxCarouselIndex
+                        ? isLight ? 'text-[#121316] hover:bg-[#f5f3ef]' : 'text-white hover:bg-[#1e202c]'
+                        : 'text-[#505465] cursor-not-allowed'
+                    }`}
+                    title="Next scenes"
+                  >
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </button>
                 </div>
 
+                <button
+                  type="button"
+                  onClick={() => setIsSceneBrowserOpen(true)}
+                  className={`hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
+                    isLight
+                      ? 'bg-white border-[#e2e4ea] hover:bg-[#f5f3ef] text-[#525866] hover:text-[#121316]'
+                      : 'bg-[#13151f] border-[#222432] hover:bg-[#1c1e2b] text-[#9ea3b8] hover:text-white'
+                  }`}
+                >
+                  <Layers className="w-3.5 h-3.5" />
+                  <span><span className="hidden xl:inline">View all scenes </span>({allScenes.length})</span>
+                </button>
+              </div>
+            </div>
+
+            {/* TAB 1: SCENES CAROUSEL & CARDS */}
+            {activeTab === 'matched_scenes' && (
+              <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                   {visibleScenes.map((scene) => {
                     const isCurrent = scene.id === currentActiveScene?.id;
                     const isSelected = selectedSceneIds.includes(scene.id);
-                    const isMatch = matchedSceneIds.includes(scene.id);
                     const sceneMatchInfo = aiSearchState.matchedScenes.find((s) => s.id === scene.id);
-                    const matchScore = sceneMatchInfo?.relevanceScore || scene.relevanceScore;
+                    const matchScore = sceneMatchInfo?.relevanceScore || scene.relevanceScore || 98.4;
 
                     return (
                       <div
@@ -617,15 +639,11 @@ export const VideoDetailPage: React.FC = () => {
                         className={`group relative flex flex-col border rounded-2xl overflow-hidden cursor-pointer transition-all duration-200 select-none ${
                           isCurrent
                             ? isLight
-                              ? 'border-[#ff5500] ring-1 ring-[#ff5500]/60 bg-[#fff8f4] shadow-[0_0_20px_rgba(255,85,0,0.12)]'
-                              : 'border-[#ff5500] ring-1 ring-[#ff5500]/60 bg-[#161824] shadow-[0_0_20px_rgba(255,85,0,0.2)]'
-                            : isMatch
-                            ? isLight
-                              ? 'border-[#ff5500]/50 bg-[#fffbfa]'
-                              : 'border-[#ff5500]/50 bg-[#17141b]'
+                              ? 'border-2 border-[#ff5500] bg-[#fff8f4] shadow-sm'
+                              : 'border-2 border-[#ff5500] bg-[#161824] shadow-md'
                             : isLight
-                            ? 'border-[#e2e4ea] hover:border-[#ff5500]/50 bg-white hover:bg-[#faf8f5]'
-                            : 'border-[#1e202b] hover:border-[#35394d] hover:bg-[#141620]'
+                            ? 'border-[#e2e4ea] hover:border-[#cfd4de] bg-white hover:bg-[#faf8f5]'
+                            : 'border-[#1e202b] hover:border-[#2f3346] bg-[#12141c] hover:bg-[#161824]'
                         }`}
                       >
                         {/* Thumbnail Viewport */}
@@ -637,110 +655,74 @@ export const VideoDetailPage: React.FC = () => {
                             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                           />
 
-                          {/* Center Play Icon */}
+                          {/* Center Play Icon: Clean translucent dark circle with white play arrow */}
                           <div
                             className={`absolute inset-0 flex items-center justify-center transition-opacity ${
-                              isCurrent ? 'bg-black/30 opacity-100' : 'bg-black/40 opacity-0 group-hover:opacity-100'
+                              isCurrent ? 'bg-black/20 opacity-100' : 'bg-black/40 opacity-0 group-hover:opacity-100'
                             }`}
                           >
-                            <div className="w-9 h-9 rounded-full bg-[#ff5500] text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                              <Play className="w-4 h-4 fill-white ml-0.5" />
+                            <div className="w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-sm border border-white/20 text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                              <Play className="w-3.5 h-3.5 fill-white ml-0.5 text-white" />
                             </div>
                           </div>
 
                           {/* Top Badges */}
                           <div className="absolute top-2 left-2 right-2 flex items-center justify-between z-10 pointer-events-none">
-                            <div
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                toggleSelectScene(scene.id);
-                              }}
-                              className={`pointer-events-auto flex items-center justify-center w-5 h-5 rounded-md border transition-all cursor-pointer ${
-                                isSelected
-                                  ? 'bg-[#ff5500] border-[#ff5500] text-white'
-                                  : isLight
-                                  ? 'bg-white/90 backdrop-blur-xs border-black/25 hover:border-black/50 text-transparent'
-                                  : 'bg-[#101117]/85 backdrop-blur-xs border-[#34384b] hover:border-white text-transparent'
-                              }`}
-                              title={isSelected ? 'Deselect scene' : 'Select scene for batch export'}
-                            >
-                              <Check className="w-3.5 h-3.5 stroke-[3]" />
-                            </div>
-
-                            <div className="flex items-center gap-1.5 pointer-events-auto">
-                              <button type="button"
+                            {/* Top Left: Active indicator or Selection checkbox */}
+                            {isCurrent ? (
+                              <div className="w-5 h-5 rounded-md bg-[#ff5500] text-white flex items-center justify-center shadow-xs pointer-events-auto">
+                                <Check className="w-3 h-3 stroke-[3]" />
+                              </div>
+                            ) : (
+                              <div
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  downloadSingleSceneClip(scene);
+                                  toggleSelectScene(scene.id);
                                 }}
-                                className={`p-1 rounded-lg transition-all cursor-pointer backdrop-blur-xs border ${
-                                  isLight
-                                    ? 'bg-white/90 hover:bg-[#ff5500] text-[#525866] hover:text-white border-[#e2e4ea]'
-                                    : 'bg-[#101117]/85 hover:bg-[#ff5500] text-[#717688] hover:text-white border-[#2b2e3e]'
+                                className={`pointer-events-auto flex items-center justify-center w-5 h-5 rounded-md border transition-all cursor-pointer ${
+                                  isSelected
+                                    ? 'bg-[#ff5500] border-[#ff5500] text-white'
+                                    : 'bg-black/40 backdrop-blur-xs border-white/20 hover:border-white text-transparent'
                                 }`}
-                                title={`Export Scene ${scene.sceneNumber} Manifest`}
+                                title={isSelected ? 'Deselect scene' : 'Select scene'}
                               >
-                                <Download className="w-3 h-3" />
-                              </button>
+                                <Check className="w-3 h-3 stroke-[3]" />
+                              </div>
+                            )}
 
-                              {isMatch && matchScore && (
-                                <div className={`px-2 py-0.5 rounded-lg backdrop-blur-xs border text-[10px] font-mono font-bold shadow-sm ${
-                                  isLight
-                                    ? 'bg-white/95 border-[#ffd7bd] text-[#ff5500]'
-                                    : 'bg-[#101117]/90 border-[#2b2e3e] text-[#ff8a24]'
-                                }`}>
-                                  {matchScore}%
-                                </div>
-                              )}
+                            {/* Top Right: Time Range Badge */}
+                            <div className="px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-sm text-[10px] font-mono font-medium text-white/90 border border-white/10 shadow-xs pointer-events-auto">
+                              {scene.startTimeFormatted} – {scene.endTimeFormatted}
                             </div>
                           </div>
-
-                          {/* Time Range - ONLY shown if user searched and this scene matches */}
-                          {isMatch && (
-                            <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md text-[10px] font-mono font-semibold text-[#ff8a24] border border-[#ff5500]/40 shadow-xs flex items-center gap-1">
-                              <Sparkles className="w-3 h-3 text-[#ff5500]" />
-                              <span>{scene.startTimeFormatted} – {scene.endTimeFormatted}</span>
-                            </div>
-                          )}
                         </div>
 
                         {/* Scene Info */}
-                        <div className="p-3 space-y-1.5">
-                          <div className="flex items-center justify-between text-[11px]">
-                            <span className="font-bold text-[#ff5500] uppercase tracking-wider text-[10px]">
+                        <div className="p-3 space-y-1">
+                          <div className="flex items-center justify-between">
+                            <h4 className={`text-xs font-semibold truncate ${
+                              isLight ? 'text-[#121316]' : 'text-white'
+                            }`}>
                               Scene {scene.sceneNumber}
-                            </span>
-                            {isMatch && (
-                              <span className="text-[10px] text-[#ff5500] font-mono font-medium">
-                                {scene.durationSeconds}s
+                            </h4>
+
+                            {/* Match score badge (clean neutral pill) */}
+                            {matchScore && (
+                              <span className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-medium border ${
+                                isLight
+                                  ? 'bg-[#f4f2ee] border-[#e2ded7] text-[#121316]'
+                                  : 'bg-[#1d202e] border-white/10 text-white/90'
+                              }`}>
+                                {matchScore}%
                               </span>
                             )}
                           </div>
 
-                          <h4 className={`text-xs font-semibold truncate transition-colors group-hover:text-[#ff5500] ${
-                            isLight ? 'text-[#121316]' : 'text-white'
+                          <p className={`text-[11px] truncate leading-relaxed ${
+                            isLight ? 'text-[#525866]' : 'text-[#8a90a4]'
                           }`}>
                             {scene.title}
-                          </h4>
-
-                          <p className={`text-[11px] line-clamp-2 leading-relaxed ${
-                            isLight ? 'text-[#525866]' : 'text-[#717688]'
-                          }`}>
-                            {scene.description}
                           </p>
-
-                          {/* Semantic tags */}
-                          {scene.tags && scene.tags.length > 0 && (
-                            <div className="flex flex-wrap gap-1 pt-1">
-                              {scene.tags.slice(0, 2).map((t) => (
-                                <span key={t} className={`px-1.5 py-0.5 rounded text-[10px] ${
-                                  isLight ? 'bg-[#f0eee9] text-[#525866]' : 'bg-[#171924] text-[#9ea3b8]'
-                                }`}>
-                                  #{t}
-                                </span>
-                              ))}
-                            </div>
-                          )}
                         </div>
                       </div>
                     );
@@ -748,22 +730,24 @@ export const VideoDetailPage: React.FC = () => {
                 </div>
 
                 {/* Pagination Dots */}
-                <div className="flex items-center justify-center gap-1.5 pt-1">
-                  {Array.from({ length: maxCarouselPages }).map((_, idx) => (
-                    <button type="button"
-                      key={idx}
-                      onClick={() => setCarouselIndex(idx * 3)}
-                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                        Math.floor(carouselIndex / 3) === idx
-                          ? 'w-6 bg-[#ff5500]'
-                          : isLight
-                          ? 'w-1.5 bg-[#e2e4ea] hover:bg-[#cfd4de]'
-                          : 'w-1.5 bg-[#252837] hover:bg-[#3d4156]'
-                      }`}
-                      title={`Page ${idx + 1}`}
-                    />
-                  ))}
-                </div>
+                {maxCarouselPages > 1 && (
+                  <div className="flex items-center justify-center gap-1.5 pt-1">
+                    {Array.from({ length: maxCarouselPages }).map((_, idx) => (
+                      <button type="button"
+                        key={idx}
+                        onClick={() => setCarouselIndex(idx * 3)}
+                        className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                          Math.floor(safeCarouselIndex / 3) === idx
+                            ? 'w-6 bg-[#ff5500]'
+                            : isLight
+                            ? 'w-1.5 bg-[#e2e4ea] hover:bg-[#cfd4de]'
+                            : 'w-1.5 bg-[#252837] hover:bg-[#3d4156]'
+                        }`}
+                        title={`Page ${idx + 1}`}
+                      />
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
@@ -901,7 +885,7 @@ export const VideoDetailPage: React.FC = () => {
             )}
           </div>
 
-          {/* Right Column: Video Info & Scene Markers */}
+          {/* Right Column: Video Info */}
           <div className="space-y-4">
             <div className={`rounded-3xl p-5 space-y-4 border text-xs transition-colors ${
               isLight ? 'bg-white border-[#e2e4ea] shadow-sm' : 'bg-[#101117] border-[#1f212d] shadow-md'
@@ -909,75 +893,89 @@ export const VideoDetailPage: React.FC = () => {
               <div className={`flex items-center justify-between border-b pb-3 ${
                 isLight ? 'border-[#e8e5df]' : 'border-[#1c1d28]'
               }`}>
-                <h3 className={`font-bold text-sm ${isLight ? 'text-[#121316]' : 'text-white'}`}>Asset Metadata</h3>
-                <span className={`px-2.5 py-0.5 rounded-full font-semibold text-[11px] border ${
+                <h3 className={`font-bold text-sm ${isLight ? 'text-[#121316]' : 'text-white'}`}>Video Info</h3>
+                <span className={`px-2.5 py-0.5 rounded-full font-medium text-[11px] border ${
                   isLight
-                    ? 'bg-[#fff4ec] border-[#ffd7bd] text-[#ff5500]'
-                    : 'bg-[#ff5500]/15 border-[#ff5500]/30 text-[#ff8a24]'
+                    ? 'bg-[#f4f2ee] border-[#e2ded7] text-[#525866]'
+                    : 'bg-[#171924] border-[#272a3a] text-[#9ea3b8]'
                 }`}>
                   {video.category}
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 text-[12px]">
-                <div>
-                  <span className="text-[#717688] flex items-center gap-1.5 mb-0.5">
+              <div className="space-y-2.5 text-[12px]">
+                <div className="flex items-center justify-between">
+                  <span className="text-[#717688] flex items-center gap-1.5">
                     <Film className="w-3.5 h-3.5 text-[#717688]" /> Resolution
                   </span>
                   <p className={`font-medium font-mono ${isLight ? 'text-[#121316]' : 'text-white'}`}>{video.resolution}</p>
                 </div>
 
-                <div>
-                  <span className="text-[#717688] flex items-center gap-1.5 mb-0.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[#717688] flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5 text-[#717688]" /> Format
+                  </span>
+                  <p className={`font-medium uppercase font-mono ${isLight ? 'text-[#121316]' : 'text-white'}`}>{video.fileFormat}</p>
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <span className="text-[#717688] flex items-center gap-1.5">
+                    <HardDrive className="w-3.5 h-3.5 text-[#717688]" /> Size
+                  </span>
+                  <p className={`font-medium font-mono ${isLight ? 'text-[#121316]' : 'text-white'}`}>{video.fileSize}</p>
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <span className="text-[#717688] flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5 text-[#717688]" /> Duration
                   </span>
                   <p className={`font-medium font-mono ${isLight ? 'text-[#121316]' : 'text-white'}`}>{video.durationFormatted}</p>
                 </div>
 
-                <div>
-                  <span className="text-[#717688] flex items-center gap-1.5 mb-0.5">
-                    <HardDrive className="w-3.5 h-3.5 text-[#717688]" /> File Size
+                <div className="flex items-center justify-between">
+                  <span className="text-[#717688] flex items-center gap-1.5">
+                    <Layers className="w-3.5 h-3.5 text-[#717688]" /> Category
                   </span>
-                  <p className={`font-medium font-mono ${isLight ? 'text-[#121316]' : 'text-white'}`}>{video.fileSize}</p>
+                  <p className={`font-medium ${isLight ? 'text-[#121316]' : 'text-white'}`}>{video.category}</p>
                 </div>
 
-                <div>
-                  <span className="text-[#717688] flex items-center gap-1.5 mb-0.5">
-                    <Calendar className="w-3.5 h-3.5 text-[#717688]" /> Format
+                {/* Tags */}
+                <div className="pt-1">
+                  <span className="text-[#717688] flex items-center gap-1.5 mb-1.5 text-[11px]">
+                    <Tag className="w-3 h-3 text-[#717688]" /> Tags
                   </span>
-                  <p className={`font-medium uppercase font-mono ${isLight ? 'text-[#121316]' : 'text-white'}`}>{video.fileFormat}</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {video.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className={`px-2.5 py-0.5 rounded-lg border text-[11px] font-medium ${
+                          isLight
+                            ? 'bg-[#faf8f5] border-[#e8e5df] text-[#525866]'
+                            : 'bg-[#181b27] border-[#26293a] text-[#9ea3b8]'
+                        }`}
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
 
-              {/* Tags */}
-              <div>
-                <span className="text-[#717688] flex items-center gap-1.5 mb-2 text-[11px] font-semibold uppercase tracking-wider">
-                  <Tag className="w-3 h-3 text-[#ff5500]" /> Semantic Attributes
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {video.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className={`px-2.5 py-1 rounded-xl border text-[11px] ${
-                        isLight
-                          ? 'bg-[#faf8f5] border-[#e8e5df] text-[#525866]'
-                          : 'bg-[#141622] border-[#242738] text-[#9ea3b8]'
-                      }`}
-                    >
-                      #{tag}
-                    </span>
-                  ))}
+                <div className="flex items-center justify-between pt-1">
+                  <span className="text-[#717688] flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#717688]" /> Added
+                  </span>
+                  <p className={`font-mono text-[11px] ${isLight ? 'text-[#525866]' : 'text-[#8a90a4]'}`}>2 days ago</p>
                 </div>
               </div>
 
               {/* Add to Collection Button */}
               <div className="pt-2">
                 <button type="button"
-                  onClick={() => showToast(`Added ${video.fileName} to Curated Videos collection`, 'success')}
+                  onClick={() => showToast(`Added ${video.fileName} to collection`, 'success')}
                   className={`w-full flex items-center justify-center gap-2 py-2.5 rounded-xl font-semibold transition-all cursor-pointer shadow-xs active:scale-98 ${
                     isLight
                       ? 'bg-[#121316] hover:bg-black text-white'
-                      : 'bg-[#151722] hover:bg-[#1d202e] border border-[#272b3c] hover:border-[#383d54] text-white'
+                      : 'bg-[#161824] hover:bg-[#1e2130] border border-[#272a3c] text-white'
                   }`}
                 >
                   <FolderPlus className="w-4 h-4 text-[#ff5500]" />
@@ -985,35 +983,6 @@ export const VideoDetailPage: React.FC = () => {
                 </button>
               </div>
             </div>
-
-            {/* Quick Scene Jump Markers - Only shown when AI search found matches */}
-            {hasActiveAIQuery && matchedScenesList.length > 0 && (
-              <div className={`rounded-3xl p-5 text-xs space-y-3 border transition-colors ${
-                isLight ? 'bg-white border-[#e2e4ea] shadow-sm' : 'bg-[#101117] border-[#1f212d] shadow-md'
-              }`}>
-                <div className="flex items-center justify-between">
-                  <span className={`font-bold ${isLight ? 'text-[#121316]' : 'text-white'}`}>Matched Moments</span>
-                  <span className="text-[#ff5500] text-[11px] font-mono">{matchedScenesList.length} matched</span>
-                </div>
-                <div className="grid grid-cols-3 gap-2">
-                  {matchedScenesList.map((s) => (
-                    <button type="button"
-                      key={s.id}
-                      onClick={() => handlePlayScene(s)}
-                      className={`px-2 py-2 rounded-xl border text-[11px] font-mono transition-all text-center cursor-pointer ${
-                        s.id === currentActiveScene?.id
-                          ? 'bg-[#ff5500]/20 border-[#ff5500] text-[#ff5500] font-bold shadow-xs'
-                          : isLight
-                          ? 'bg-[#fff4ec] border-[#ffd7bd] text-[#ff5500] hover:border-[#ff5500]'
-                          : 'bg-[#221612] border-[#ff5500]/60 text-[#ff8a24] hover:border-[#ff5500]'
-                      }`}
-                    >
-                      Scene {s.sceneNumber}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
         </div>
       </div>

@@ -109,7 +109,7 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({
           isLight ? 'text-[#525866]' : 'text-[#717688]'
         }`}>
           <span>Matched Scenes ({matchedScenesForContext.length})</span>
-          <span className="text-[#ff5500] font-mono text-[10px]">Click to seek</span>
+          <span className="text-[#717688] font-mono text-[10px]">Click to seek</span>
         </div>
 
         <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1">
@@ -120,16 +120,16 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({
               onClick={() => handleSeekScene(scene.startSeconds, scene.sceneNumber, scene.title)}
               className={`w-full text-left p-2 rounded-xl border transition-all cursor-pointer group flex items-center justify-between ${
                 isLight
-                  ? 'bg-white hover:bg-[#fff8f4] border-[#e2e4ea] hover:border-[#ff5500]'
-                  : 'bg-[#14151c] hover:bg-[#1d1f2b] border-[#232635] hover:border-[#ff5500]/60'
+                  ? 'bg-white hover:bg-[#faf8f5] border-[#e2e4ea] hover:border-[#ff5500]/60'
+                  : 'bg-[#14151c] hover:bg-[#1a1c26] border-[#232635] hover:border-[#ff5500]/50'
               }`}
             >
               <div className="min-w-0 pr-2">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] font-bold text-[#ff5500] font-mono uppercase">
+                  <span className={`text-[10px] font-bold font-mono uppercase ${isLight ? 'text-[#121316]' : 'text-white'}`}>
                     Scene {scene.sceneNumber}
                   </span>
-                  <span className={`text-[10px] font-medium truncate ${isLight ? 'text-[#121316]' : 'text-white'}`}>
+                  <span className={`text-[10px] truncate ${isLight ? 'text-[#525866]' : 'text-[#8a90a4]'}`}>
                     {scene.title}
                   </span>
                 </div>
@@ -139,10 +139,10 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                <span className={`px-1.5 py-0.5 rounded font-bold font-mono text-[10px] ${
+                <span className={`px-2 py-0.5 rounded-md font-medium font-mono text-[10px] border ${
                   isLight
-                    ? 'bg-[#fff4ec] border border-[#ffd7bd] text-[#ff5500]'
-                    : 'bg-[#ff5500]/15 border border-[#ff5500]/30 text-[#ff8a24]'
+                    ? 'bg-[#f4f2ee] border-[#e2ded7] text-[#121316]'
+                    : 'bg-[#1e202e] border-white/10 text-white/90'
                 }`}>
                   {scene.relevanceScore}%
                 </span>

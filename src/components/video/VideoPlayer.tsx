@@ -20,6 +20,8 @@ interface VideoPlayerProps {
   onTimeUpdate: (currentTime: number) => void;
   onLoadedMetadata?: (duration: number) => void;
   seekTime?: number | null;
+  seekNonce?: number;
+  autoPlayOnSeek?: boolean;
 }
 
 export const VideoPlayer: React.FC<VideoPlayerProps> = ({
@@ -29,7 +31,9 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   duration,
   onTimeUpdate,
   onLoadedMetadata,
-  seekTime
+  seekTime,
+  seekNonce,
+  autoPlayOnSeek
 }) => {
   const { theme } = useTheme();
   const isLight = theme === 'light';
@@ -62,15 +66,17 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       currentTimeRef.current = seekTime;
       onTimeUpdate(seekTime);
 
-      if (isPlaying) {
-        videoRef.current.play().catch(() => {});
+      if (autoPlayOnSeek || isPlaying) {
+        videoRef.current.play().then(() => {
+          setIsPlaying(true);
+        }).catch(() => {});
       }
 
       setTimeout(() => {
         isSeekingRef.current = false;
       }, 150);
     }
-  }, [seekTime]);
+  }, [seekTime, seekNonce, autoPlayOnSeek]);
 
   const handleTimeUpdate = () => {
     if (!videoRef.current || isSeekingRef.current) return;
@@ -222,7 +228,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
           onClick={togglePlay}
           className="absolute inset-0 flex items-center justify-center bg-black/40 backdrop-blur-xs cursor-pointer transition-all"
         >
-          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#ff5500] hover:bg-[#ff6b1a] text-white flex items-center justify-center shadow-[0_0_40px_rgba(255,85,0,0.6)] hover:scale-105 active:scale-95 transition-all">
+          <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-black/60 hover:bg-black/75 backdrop-blur-md text-white border border-white/20 flex items-center justify-center shadow-2xl hover:scale-105 active:scale-95 transition-all">
             <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-white ml-1 text-white" />
           </div>
         </div>

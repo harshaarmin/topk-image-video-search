@@ -117,7 +117,7 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
           isLight ? 'text-[#525866]' : 'text-[#717688]'
         }`}>
           <span>Matched Scenes ({matchedScenesForContext.length})</span>
-          <span className="text-[#ff5500] font-mono">Tap to jump</span>
+          <span className="text-[#717688] font-mono">Tap to jump</span>
         </div>
         <div className="space-y-1.5 max-h-48 overflow-y-auto">
           {matchedScenesForContext.map(scene => (
@@ -127,20 +127,20 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
               onClick={() => handleSeekScene(scene.startSeconds, scene.sceneNumber, scene.title)}
               className={`w-full text-left p-2 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${
                 isLight
-                  ? 'bg-[#f8f6f2] hover:bg-[#fff4ec] border-[#e2e4ea] hover:border-[#ffd7bd]'
+                  ? 'bg-[#f8f6f2] hover:bg-white border-[#e2e4ea]'
                   : 'bg-[#171922] hover:bg-[#202330] border-[#262838]'
               }`}
             >
               <div className="min-w-0 pr-2">
-                <span className="text-[10px] font-bold text-[#ff5500] font-mono uppercase block">
+                <span className={`text-[10px] font-bold font-mono uppercase block ${isLight ? 'text-[#121316]' : 'text-white'}`}>
                   Scene {scene.sceneNumber}: {scene.title}
                 </span>
                 <span className="text-[10px] text-[#717688] font-mono mt-0.5 block">
                   {scene.startTimeFormatted} – {scene.endTimeFormatted}
                 </span>
               </div>
-              <span className={`px-1.5 py-0.5 rounded font-mono font-bold text-[10px] ${
-                isLight ? 'bg-[#fff4ec] border border-[#ffd7bd] text-[#ff5500]' : 'bg-[#ff5500]/15 text-[#ff8a24]'
+              <span className={`px-2 py-0.5 rounded-md font-mono font-medium text-[10px] border ${
+                isLight ? 'bg-white border-[#e2ded7] text-[#121316]' : 'bg-[#1e202e] border-white/10 text-white/90'
               }`}>
                 {scene.relevanceScore}%
               </span>

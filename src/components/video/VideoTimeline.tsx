@@ -104,53 +104,14 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
     : [];
 
   return (
-    <div className="w-full pt-1 pb-1 select-none space-y-1.5">
-      {/* Top Moment Match Info: Rendered ONLY when an AI Moment Query is active */}
-      {hasActiveQuery && matchedScenes.length > 0 && (
-        <div className="flex items-center justify-between text-xs px-1">
-          <div className="flex items-center gap-2 min-w-0">
-            {activeScene && matchedSceneIds.includes(activeScene.id) && (
-              <button
-                type="button"
-                onClick={() => onSeek(activeScene.startSeconds)}
-                className={`flex items-center gap-2 px-3 py-1 rounded-xl text-[12px] font-semibold shadow-xs cursor-pointer transition-all truncate border ${
-                  isLight
-                    ? 'bg-white border-[#ffd7bd] text-[#121316] hover:border-[#ff5500]'
-                    : 'bg-[#141620] border-[#ff5500]/40 text-white hover:border-[#ff5500]'
-                }`}
-              >
-                <span className="w-2 h-2 rounded-full bg-[#ff5500] shadow-[0_0_8px_#ff5500] animate-pulse" />
-                <span className="text-[#ff5500]">
-                  Scene {activeScene.sceneNumber}
-                </span>
-                <span className="text-[#717688]">·</span>
-                <span className={`truncate max-w-[200px] sm:max-w-xs ${isLight ? 'text-[#525866]' : 'text-[#9ea3b8]'}`}>{activeScene.title}</span>
-                <span className="text-[#ff5500] font-mono text-[10px]">
-                  ({activeScene.startTimeFormatted} – {activeScene.endTimeFormatted})
-                </span>
-              </button>
-            )}
-          </div>
-
-          <div className="flex items-center gap-2 text-[11px] shrink-0 font-medium">
-            <span className={`px-2 py-0.5 rounded-md font-semibold font-mono border ${
-              isLight
-                ? 'bg-[#fff4ec] text-[#ff5500] border-[#ffd7bd]'
-                : 'bg-[#ff5500]/15 text-[#ff8a24] border-[#ff5500]/30'
-            }`}>
-              {matchedScenes.length} matched moment{matchedScenes.length > 1 ? 's' : ''}
-            </span>
-          </div>
-        </div>
-      )}
-
+    <div className="w-full pt-1 pb-1 select-none space-y-1">
       {/* Main Interactive Timeline Scrubber */}
       <div className="flex items-center gap-3">
-        {/* Left Current Timecode */}
+        {/* Left Track Origin Timecode */}
         <span className={`text-[12px] font-mono shrink-0 font-medium ${
-          isLight ? 'text-[#525866]' : 'text-[#9ea3b8]'
+          isLight ? 'text-[#525866]' : 'text-[#8a90a4]'
         }`}>
-          {formatTime(currentTime)}
+          00:00
         </span>
 
         {/* Clean Slender Track Area */}
@@ -164,40 +125,58 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
           }}
           onMouseDown={() => setIsDragging(true)}
           onMouseUp={() => setIsDragging(false)}
-          className="relative flex-1 py-3 cursor-pointer group/timeline flex items-center"
+          className="relative flex-1 py-4 cursor-pointer group/timeline flex items-center"
         >
-          {/* Main Track Bar */}
-          <div className={`relative w-full h-2.5 rounded-full overflow-hidden transition-colors pointer-events-none border ${
+          {/* Main Track Rail */}
+          <div className={`relative w-full h-1.5 sm:h-2 rounded-full overflow-hidden transition-colors pointer-events-none border ${
             isLight
               ? 'bg-[#e8e5df] group-hover/timeline:bg-[#ddd9d0] border-[#d8d5ce]'
-              : 'bg-[#171924] group-hover/timeline:bg-[#1f2130] border-[#272a3b]'
+              : 'bg-[#181a24] group-hover/timeline:bg-[#1e202c] border-[#272a3a]'
           }`}>
-            {/* Neutral playback progress */}
+            {/* Playback progress */}
             <div
               style={{ width: `${playheadPercent}%` }}
               className={`absolute top-0 bottom-0 left-0 rounded-full ${
-                isLight ? 'bg-[#121316]/40' : 'bg-[#d8dbe5]/40'
+                isLight ? 'bg-[#121316]/30' : 'bg-white/30'
               }`}
             />
 
-            {/* AI Result State: Actual Matched Interval Regions on Track */}
+            {/* Matched Interval Regions on Track (Subtle & clean orange segments without harsh glow) */}
             {hasActiveQuery &&
               matchedScenes.map((scene) => {
                 const left = Math.max(0, Math.min(100, (scene.startSeconds / durationSec) * 100));
-                const width = Math.max(1, Math.min(100 - left, (scene.durationSeconds / durationSec) * 100));
+                const width = Math.max(1.2, Math.min(100 - left, (scene.durationSeconds / durationSec) * 100));
 
                 return (
                   <div
                     key={`interval-${scene.id}`}
                     style={{ left: `${left}%`, width: `${width}%` }}
-                    className="absolute top-0 bottom-0 bg-[#ff5500]/80 border-x border-[#ff5500] shadow-[0_0_8px_rgba(255,85,0,0.5)] z-10"
-                    title={`AI Match: ${scene.title} (${scene.startTimeFormatted} - ${scene.endTimeFormatted})`}
+                    className="absolute top-0 bottom-0 bg-[#ff5500] rounded-full z-10 opacity-90"
+                    title={`Match: Scene ${scene.sceneNumber} (${scene.startTimeFormatted} - ${scene.endTimeFormatted})`}
                   />
                 );
               })}
           </div>
 
-          {/* AI Result Markers (ONLY visible when AI query is active) */}
+          {/* Active Scene Tooltip Floating above Knob (Clamped to avoid edge clipping) */}
+          {activeScene && (
+            <div
+              style={{ left: `clamp(75px, ${playheadPercent}%, calc(100% - 75px))` }}
+              className={`absolute bottom-full mb-1.5 -translate-x-1/2 px-2.5 py-0.5 rounded-lg border text-[11px] font-mono whitespace-nowrap shadow-lg pointer-events-none z-30 transition-all ${
+                isLight
+                  ? 'bg-white/95 border-[#e2e4ea] text-[#121316]'
+                  : 'bg-[#101117]/95 border-[#2b2e3e] text-white'
+              }`}
+            >
+              <span>Scene {activeScene.sceneNumber}</span>
+              <span className="text-[#717688] mx-1">·</span>
+              <span className={isLight ? 'text-[#525866]' : 'text-[#8a90a4]'}>
+                {activeScene.startTimeFormatted} - {activeScene.endTimeFormatted}
+              </span>
+            </div>
+          )}
+
+          {/* Discrete Scene Markers */}
           {hasActiveQuery &&
             matchedScenes.map((scene) => {
               const leftPct = Math.max(1, Math.min(99, (scene.startSeconds / durationSec) * 100));
@@ -212,14 +191,14 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
                     if (onSelectScene) onSelectScene(scene);
                   }}
                   style={{ left: `${leftPct}%` }}
-                  className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 flex items-center justify-center cursor-pointer z-30 group/dot"
-                  title={`Jump to Scene ${scene.sceneNumber}: ${scene.title}`}
+                  className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 flex items-center justify-center cursor-pointer z-25 group/dot"
+                  title={`Scene ${scene.sceneNumber}: ${scene.title}`}
                 >
                   <div
                     className={`rounded-full transition-all ${
                       isActive
-                        ? 'w-3 h-3 bg-white ring-2 ring-[#ff5500] shadow-[0_0_12px_#ff5500]'
-                        : 'w-2 h-2 bg-[#ff5500] group-hover/dot:scale-150 group-hover/dot:bg-white shadow-[0_0_6px_#ff5500]'
+                        ? 'w-2.5 h-2.5 bg-white ring-2 ring-[#ff5500]'
+                        : 'w-1.5 h-1.5 bg-[#ff5500] group-hover/dot:scale-125'
                     }`}
                   />
                 </div>
@@ -229,7 +208,7 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
           {/* Circular Playhead Knob */}
           <div
             style={{ left: `${playheadPercent}%` }}
-            className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-white rounded-full shadow-[0_0_12px_rgba(255,85,0,0.5)] z-20 pointer-events-none border-2 border-[#ff5500]"
+            className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-white rounded-full shadow-sm z-20 pointer-events-none border-2 border-[#ff5500]"
           />
 
           {/* Hover Tooltip Preview */}
