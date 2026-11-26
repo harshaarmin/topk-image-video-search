@@ -231,9 +231,9 @@ Expected output:
 ```text
 🔍 [TopK Cloud] Inspecting collections in region: aws-us-east-1-elastica...
 ✅ Found 2 collections:
-  • topk_image_assets (Schema fields: 11)
+  • topk_assets_v9_photographic (Schema fields: 7, 513 indexed assets)
     Sample queries working (5 sample records returned)
-  • topk_video_scenes (Schema fields: 9)
+  • topk_scenes_v9_videos (Schema fields: 5, 264 indexed scenes)
     Sample queries working (5 sample records returned)
 ```
 
@@ -265,8 +265,8 @@ The FastAPI backend exposes the following REST endpoints on port `3001`:
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
 | `GET` | `/api/health` | TopK Cloud status, region, collection metadata, and asset counts |
-| `POST` | `/api/search` | Multimodal semantic search across 402 balanced image assets in TopK |
-| `GET` | `/api/videos` | List all 9 video titles with duration and scene metadata |
+| `POST` | `/api/search` | Multimodal semantic search across 513 genuine photographic assets in TopK |
+| `GET` | `/api/videos` | List all 69 distinct video titles with duration and scene metadata |
 | `GET` | `/api/videos/{id}` | Detailed metadata for a single video including all temporal scenes |
 | `GET` | `/api/videos/{id}/scenes` | List temporal scenes partitioned for an individual video |
 | `POST` | `/api/videos/{id}/favorite` | Toggle favorite state for a video asset |
@@ -284,7 +284,7 @@ topk-image-video-search/
 │   ├── topk_service.py          # TopK Cloud client using topk-sdk
 │   ├── embeddings.py            # 512-dim multimodal semantic vector generator
 │   ├── query_parser.py          # Natural language intent & attribute extractor
-│   └── seed_data.json           # 402 image assets & 64 video scenes
+│   └── seed_data.json           # 513 photographic assets & 264 video scenes
 ├── scripts/
 │   ├── topk-inspect.py          # TopK Cloud diagnostic & verification script
 │   ├── download-videos.mjs      # Video asset asset downloader

@@ -27,8 +27,8 @@ TOPK_API_KEY = os.environ.get("TOPK_API_KEY", "")
 TOPK_REGION = os.environ.get("TOPK_REGION", "aws-us-east-1-elastica")
 TOPK_MIN_SIMILARITY = float(os.environ.get("TOPK_MIN_SIMILARITY", "0.45"))
 TOPK_MIN_SCORE_RATIO = float(os.environ.get("TOPK_MIN_SCORE_RATIO", "0.75"))
-IMAGE_COLLECTION = "topk_assets_v6_diverse"
-SCENE_COLLECTION = "topk_scenes_v6_diverse"
+IMAGE_COLLECTION = "topk_assets_v9_photographic"
+SCENE_COLLECTION = "topk_scenes_v9_videos"
 
 client: Optional[Client] = None
 is_healthy = False

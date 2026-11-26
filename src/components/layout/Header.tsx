@@ -187,13 +187,14 @@ export const Header: React.FC = () => {
           onClick={() => setIsUploadModalOpen(true)}
           className={`upload-cta h-[36px] min-h-[36px] max-h-[36px] flex items-center gap-1.5 px-3.5 rounded-xl font-semibold text-[12px] cursor-pointer shadow-xs active:scale-95 transition-all shrink-0 ${
             isLight
-              ? 'bg-[#121316] text-white hover:bg-black'
+              ? 'bg-[#121316] text-white hover:bg-[#23252d]'
               : 'bg-white text-black hover:bg-neutral-200'
           }`}
+          style={isLight ? { backgroundColor: '#121316', color: '#ffffff' } : { backgroundColor: '#ffffff', color: '#121316' }}
           title="Upload Visual Assets"
         >
-          <Upload className="w-3.5 h-3.5" />
-          <span>Upload</span>
+          <Upload className="w-3.5 h-3.5 shrink-0" style={{ color: isLight ? '#ffffff' : '#121316', stroke: isLight ? '#ffffff' : '#121316' }} />
+          <span style={{ color: isLight ? '#ffffff' : '#121316' }}>Upload</span>
         </button>
 
         {/* User Identity Avatar with Settings Dropdown */}
