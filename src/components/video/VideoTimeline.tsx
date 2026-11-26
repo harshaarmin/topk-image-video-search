@@ -98,10 +98,10 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
     }
   };
 
-  // Matched scenes when AI query is actually active
-  const matchedScenes = hasActiveQuery
+  // Displayed scenes on timeline: If AI query is active, highlight matched scenes; otherwise show key video scenes (matches reference Image 2)
+  const displayTimelineScenes = hasActiveQuery && matchedSceneIds.length > 0
     ? scenes.filter((s) => matchedSceneIds.includes(s.id))
-    : [];
+    : scenes.slice(0, 4);
 
   return (
     <div className="w-full pt-1 pb-1 select-none space-y-1">
@@ -141,21 +141,20 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
               }`}
             />
 
-            {/* Matched Interval Regions on Track (Subtle & clean orange segments without harsh glow) */}
-            {hasActiveQuery &&
-              matchedScenes.map((scene) => {
-                const left = Math.max(0, Math.min(100, (scene.startSeconds / durationSec) * 100));
-                const width = Math.max(1.2, Math.min(100 - left, (scene.durationSeconds / durationSec) * 100));
+            {/* Interval Regions on Track (Subtle & clean orange segments matching Image 2) */}
+            {displayTimelineScenes.map((scene) => {
+              const left = Math.max(0, Math.min(100, (scene.startSeconds / durationSec) * 100));
+              const width = Math.max(1.2, Math.min(100 - left, (scene.durationSeconds / durationSec) * 100));
 
-                return (
-                  <div
-                    key={`interval-${scene.id}`}
-                    style={{ left: `${left}%`, width: `${width}%` }}
-                    className="absolute top-0 bottom-0 bg-[#ff5500] rounded-full z-10 opacity-90"
-                    title={`Match: Scene ${scene.sceneNumber} (${scene.startTimeFormatted} - ${scene.endTimeFormatted})`}
-                  />
-                );
-              })}
+              return (
+                <div
+                  key={`interval-${scene.id}`}
+                  style={{ left: `${left}%`, width: `${width}%` }}
+                  className="absolute top-0 bottom-0 bg-[#ff5500] rounded-full z-10 opacity-90"
+                  title={`Scene ${scene.sceneNumber}: ${scene.title} (${scene.startTimeFormatted} - ${scene.endTimeFormatted})`}
+                />
+              );
+            })}
           </div>
 
           {/* Active Scene Tooltip Floating above Knob (Clamped to avoid edge clipping) */}
@@ -177,33 +176,32 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
           )}
 
           {/* Discrete Scene Markers */}
-          {hasActiveQuery &&
-            matchedScenes.map((scene) => {
-              const leftPct = Math.max(1, Math.min(99, (scene.startSeconds / durationSec) * 100));
-              const isActive = scene.id === activeScene?.id;
+          {displayTimelineScenes.map((scene) => {
+            const leftPct = Math.max(1, Math.min(99, (scene.startSeconds / durationSec) * 100));
+            const isActive = scene.id === activeScene?.id;
 
-              return (
+            return (
+              <div
+                key={`marker-${scene.id}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSeek(scene.startSeconds);
+                  if (onSelectScene) onSelectScene(scene);
+                }}
+                style={{ left: `${leftPct}%` }}
+                className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 flex items-center justify-center cursor-pointer z-25 group/dot"
+                title={`Scene ${scene.sceneNumber}: ${scene.title}`}
+              >
                 <div
-                  key={`marker-${scene.id}`}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onSeek(scene.startSeconds);
-                    if (onSelectScene) onSelectScene(scene);
-                  }}
-                  style={{ left: `${leftPct}%` }}
-                  className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 flex items-center justify-center cursor-pointer z-25 group/dot"
-                  title={`Scene ${scene.sceneNumber}: ${scene.title}`}
-                >
-                  <div
-                    className={`rounded-full transition-all ${
-                      isActive
-                        ? 'w-2.5 h-2.5 bg-white ring-2 ring-[#ff5500]'
-                        : 'w-1.5 h-1.5 bg-[#ff5500] group-hover/dot:scale-125'
-                    }`}
-                  />
-                </div>
-              );
-            })}
+                  className={`rounded-full transition-all ${
+                    isActive
+                      ? 'w-2.5 h-2.5 bg-white ring-2 ring-[#ff5500]'
+                      : 'w-1.5 h-1.5 bg-[#ff5500] group-hover/dot:scale-125'
+                  }`}
+                />
+              </div>
+            );
+          })}
 
           {/* Circular Playhead Knob */}
           <div

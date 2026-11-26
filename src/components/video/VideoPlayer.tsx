@@ -58,8 +58,10 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   useEffect(() => {
     if (seekTime !== null && seekTime !== undefined && videoRef.current) {
       isSeekingRef.current = true;
-      const fileDuration = videoRef.current.duration || 7.2;
-      const targetPhysical = fileDuration > 0 ? (seekTime % fileDuration) : 0;
+      const rawFileDur = videoRef.current.duration;
+      const fileDuration = rawFileDur && !isNaN(rawFileDur) && rawFileDur > 0 ? rawFileDur : 7.38;
+      // Proportional seek matching the video position to the virtual timeline position
+      const targetPhysical = duration > 0 ? Math.min(fileDuration, Math.max(0, (seekTime / duration) * fileDuration)) : 0;
 
       videoRef.current.currentTime = targetPhysical;
       lastPhysicalTimeRef.current = targetPhysical;
@@ -119,8 +121,9 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     const newTime = Math.max(0, Math.min(duration, currentTimeRef.current + sec));
     currentTimeRef.current = newTime;
     if (videoRef.current) {
-      const fileDuration = videoRef.current.duration || 7.2;
-      const targetPhysical = fileDuration > 0 ? (newTime % fileDuration) : 0;
+      const rawFileDur = videoRef.current.duration;
+      const fileDuration = rawFileDur && !isNaN(rawFileDur) && rawFileDur > 0 ? rawFileDur : 7.38;
+      const targetPhysical = duration > 0 ? Math.min(fileDuration, Math.max(0, (newTime / duration) * fileDuration)) : 0;
       videoRef.current.currentTime = targetPhysical;
       lastPhysicalTimeRef.current = targetPhysical;
     }
