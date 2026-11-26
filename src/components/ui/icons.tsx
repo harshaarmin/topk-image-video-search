@@ -58,6 +58,8 @@ export {
   Sliders,
   SlidersHorizontal,
   Sparkles,
+  Sun,
+  Moon,
   Tag,
   Trash2,
   Upload,

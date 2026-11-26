@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { X } from '../ui/icons';
 import { useLibrary } from '../../context/LibraryContext';
 import { useVideoLibrary } from '../../context/VideoLibraryContext';
+import { useTheme } from '../../context/ThemeContext';
 import { DominantColor, Orientation } from '../../types';
 import { VideoDurationFilter, VideoResolutionFilter } from '../../types/video';
 
@@ -28,6 +29,8 @@ const VIDEO_RESOLUTIONS: { label: string; val: VideoResolutionFilter | 'any' }[]
 export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, onClose }) => {
   const location = useLocation();
   const isVideoRoute = location.pathname.startsWith('/video-library');
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
 
   const {
     activeFilters: imageFilters,
@@ -75,29 +78,35 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
     <div className="fixed inset-0 z-50 flex flex-col justify-end bg-black/75 backdrop-blur-xs">
       <div className="flex-1" onClick={onClose} />
 
-      <div className="w-full max-h-[80vh] bg-[#0e0f12] border-t border-[#22242d] rounded-t-2xl flex flex-col shadow-2xl overflow-hidden pb-safe">
+      <div className={`w-full max-h-[80vh] border-t rounded-t-2xl flex flex-col shadow-2xl overflow-hidden pb-safe transition-colors ${
+        isLight ? 'bg-white border-[#e2e4ea] text-[#121316]' : 'bg-[#0e0f12] border-[#22242d] text-white'
+      }`}>
         {/* Drag handle */}
         <div className="w-full pt-2.5 pb-1 flex justify-center">
-          <div className="w-10 h-1 bg-[#2e313d] rounded-full" />
+          <div className={`w-10 h-1 rounded-full ${isLight ? 'bg-[#d0d4dc]' : 'bg-[#2e313d]'}`} />
         </div>
 
         {/* Header */}
-        <div className="px-4 py-3 border-b border-[#181920] flex items-center justify-between">
-          <h2 className="font-semibold text-white text-[14px]">
+        <div className={`px-4 py-3 border-b flex items-center justify-between ${
+          isLight ? 'border-[#e8e5df]' : 'border-[#181920]'
+        }`}>
+          <h2 className={`font-semibold text-[14px] ${isLight ? 'text-[#121316]' : 'text-white'}`}>
             {isVideoRoute ? 'Video Filters' : 'Filters'}
           </h2>
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={handleReset}
-              className="text-xs text-[#717688] hover:text-white cursor-pointer"
+              className={`text-xs cursor-pointer ${isLight ? 'text-[#717688] hover:text-[#ff5500]' : 'text-[#717688] hover:text-white'}`}
             >
               Reset all
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-full bg-[#181922] text-[#717688] hover:text-white cursor-pointer"
+              className={`p-1.5 rounded-full cursor-pointer ${
+                isLight ? 'bg-[#f4f2ee] text-[#525866] hover:text-[#121316]' : 'bg-[#181922] text-[#717688] hover:text-white'
+              }`}
               aria-label="Close filters"
             >
               <X className="w-4 h-4" />
@@ -109,7 +118,9 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
         <div className="flex-1 overflow-y-auto p-4 space-y-4 text-[13px]">
           {/* Active Selections Summary at top of popup */}
           {!isVideoRoute && activeFilterChips.length > 0 && (
-            <div className="p-3 rounded-xl bg-[#141620] border border-[#26293a] space-y-2">
+            <div className={`p-3 rounded-xl border space-y-2 ${
+              isLight ? 'bg-[#faf8f5] border-[#e8e5df]' : 'bg-[#141620] border-[#26293a]'
+            }`}>
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-semibold text-[#717688] uppercase tracking-wider">
                   Selected Filters ({activeFilterChips.length})
@@ -117,7 +128,7 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
                 <button
                   type="button"
                   onClick={resetImageFilters}
-                  className="text-[11px] text-red-400 hover:text-red-300 font-medium cursor-pointer"
+                  className="text-[11px] text-red-500 hover:text-red-400 font-medium cursor-pointer"
                 >
                   Clear all
                 </button>
@@ -126,13 +137,15 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
                 {activeFilterChips.map(chip => (
                   <span
                     key={chip.id}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#1e212d] border border-[#383d52] text-xs font-medium text-white shadow-xs"
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-medium shadow-xs ${
+                      isLight ? 'bg-white border-[#e2e4ea] text-[#121316]' : 'bg-[#1e212d] border-[#383d52] text-white'
+                    }`}
                   >
                     <span>{chip.label}</span>
                     <button
                       type="button"
                       onClick={() => removeFilterChip(chip.label)}
-                      className="text-[#717688] hover:text-white cursor-pointer ml-0.5 inline-flex items-center"
+                      className="text-[#717688] hover:text-[#ff5500] cursor-pointer ml-0.5 inline-flex items-center"
                       title={`Remove ${chip.label}`}
                     >
                       <X className="w-3 h-3 stroke-[1.75]" />
@@ -147,7 +160,7 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
             <>
               {/* Video Category Filter */}
               <div>
-                <div className="font-medium text-white mb-2 text-xs">Category</div>
+                <div className={`font-medium mb-2 text-xs ${isLight ? 'text-[#121316]' : 'text-white'}`}>Category</div>
                 <div className="flex flex-wrap gap-1.5">
                   {VIDEO_CATEGORIES.map(cat => {
                     const isSelected =
@@ -162,7 +175,11 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
                         onClick={() => setVideoFilter('category', cat === 'All' ? null : cat)}
                         className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer ${
                           isSelected
-                            ? 'bg-white text-black font-semibold shadow-xs'
+                            ? isLight
+                              ? 'bg-[#121316] text-white font-semibold shadow-xs'
+                              : 'bg-white text-black font-semibold shadow-xs'
+                            : isLight
+                            ? 'bg-[#f4f2ee] border border-[#e2e4ea] text-[#525866] hover:text-[#121316]'
                             : 'bg-[#14151a] border border-[#232532] text-[#717688] hover:text-white'
                         }`}
                       >
@@ -175,7 +192,7 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
 
               {/* Video Duration Filter */}
               <div>
-                <div className="font-medium text-white mb-2 text-xs">Duration</div>
+                <div className={`font-medium mb-2 text-xs ${isLight ? 'text-[#121316]' : 'text-white'}`}>Duration</div>
                 <div className="grid grid-cols-2 gap-1.5">
                   {VIDEO_DURATIONS.map(d => {
                     const isSelected =
@@ -189,7 +206,11 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
                         onClick={() => setVideoFilter('duration', d.val === 'any' ? null : d.val)}
                         className={`px-3 py-2 rounded-xl text-xs font-medium text-center transition-all cursor-pointer ${
                           isSelected
-                            ? 'bg-[#1c1d27] border border-[#ff8a24]/60 text-[#ff8a24] font-semibold'
+                            ? isLight
+                              ? 'bg-[#fff4ec] border border-[#ffd7bd] text-[#ff5500] font-semibold'
+                              : 'bg-[#1c1d27] border border-[#ff8a24]/60 text-[#ff8a24] font-semibold'
+                            : isLight
+                            ? 'bg-[#f8f6f2] border border-[#e2e4ea] text-[#525866] hover:text-[#121316]'
                             : 'bg-[#14151a] border border-[#232532] text-[#717688] hover:text-white'
                         }`}
                       >
@@ -202,7 +223,7 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
 
               {/* Video Resolution Filter */}
               <div>
-                <div className="font-medium text-white mb-2 text-xs">Resolution</div>
+                <div className={`font-medium mb-2 text-xs ${isLight ? 'text-[#121316]' : 'text-white'}`}>Resolution</div>
                 <div className="grid grid-cols-2 gap-1.5">
                   {VIDEO_RESOLUTIONS.map(r => {
                     const isSelected =
@@ -216,7 +237,11 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
                         onClick={() => setVideoFilter('resolution', r.val === 'any' ? null : r.val)}
                         className={`px-3 py-2 rounded-xl text-xs font-medium text-center transition-all cursor-pointer ${
                           isSelected
-                            ? 'bg-[#1c1d27] border border-[#ff8a24]/60 text-[#ff8a24] font-semibold'
+                            ? isLight
+                              ? 'bg-[#fff4ec] border border-[#ffd7bd] text-[#ff5500] font-semibold'
+                              : 'bg-[#1c1d27] border border-[#ff8a24]/60 text-[#ff8a24] font-semibold'
+                            : isLight
+                            ? 'bg-[#f8f6f2] border border-[#e2e4ea] text-[#525866] hover:text-[#121316]'
                             : 'bg-[#14151a] border border-[#232532] text-[#717688] hover:text-white'
                         }`}
                       >
@@ -231,22 +256,26 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
             <>
               {/* Image Category */}
               <div>
-                <div className="font-medium text-white mb-2 text-xs">Category</div>
+                <div className={`font-medium mb-2 text-xs ${isLight ? 'text-[#121316]' : 'text-white'}`}>Category</div>
                 <div className="space-y-2">
                   {(Object.keys(categoryCounts) as (keyof typeof categoryCounts)[]).map(cat => {
                     const isChecked = imageFilters.category === cat;
                     return (
-                      <label key={cat} className="flex items-center justify-between text-[#717688] cursor-pointer">
+                      <label key={cat} className={`flex items-center justify-between cursor-pointer ${isLight ? 'text-[#525866] hover:text-[#121316]' : 'text-[#717688] hover:text-[#9ea3b8]'}`}>
                         <div className="flex items-center gap-2">
                           <input
                             type="checkbox"
                             checked={isChecked}
                             onChange={() => setImageFilter('category', isChecked ? null : cat)}
-                            className="w-4 h-4 rounded border-[#323540] bg-[#14151a] checked:bg-white checked:border-white text-black cursor-pointer"
+                            className={`w-4 h-4 rounded cursor-pointer ${
+                              isLight
+                                ? 'border-[#d0d4dc] bg-white checked:bg-[#ff5500] checked:border-[#ff5500] text-white focus:ring-0'
+                                : 'border-[#323540] bg-[#14151a] checked:bg-white checked:border-white text-black'
+                            }`}
                           />
-                          <span className={isChecked ? 'text-white font-medium' : ''}>{cat}</span>
+                          <span className={isChecked ? (isLight ? 'text-[#121316] font-semibold' : 'text-white font-medium') : ''}>{cat}</span>
                         </div>
-                        <span className="text-xs text-[#717688]">{categoryCounts[cat]}</span>
+                        <span className={`text-xs ${isLight ? 'text-[#717688]' : 'text-[#717688]'}`}>{categoryCounts[cat]}</span>
                       </label>
                     );
                   })}
@@ -255,16 +284,20 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
 
               {/* Image Orientation */}
               <div>
-                <div className="font-medium text-white mb-2 text-xs">Orientation</div>
-                <div className="flex items-center gap-1 bg-[#131418] p-1 rounded-lg border border-[#20222a]">
+                <div className={`font-medium mb-2 text-xs ${isLight ? 'text-[#121316]' : 'text-white'}`}>Orientation</div>
+                <div className={`flex items-center gap-1 p-1 rounded-lg border ${isLight ? 'bg-[#f0ede8] border-[#e2ded7]' : 'bg-[#131418] border-[#20222a]'}`}>
                   {(['any', 'landscape', 'portrait'] as Orientation[]).map(ori => (
                     <button
                       type="button"
                       key={ori}
                       onClick={() => setImageFilter('orientation', ori)}
-                      className={`flex-1 py-1.5 text-center text-xs rounded-md capitalize font-medium cursor-pointer ${
+                      className={`flex-1 py-1.5 text-center text-xs rounded-md capitalize font-medium cursor-pointer transition-colors ${
                         (imageFilters.orientation || 'any') === ori
-                          ? 'bg-white text-black'
+                          ? isLight
+                            ? 'bg-white text-[#121316] shadow-xs font-semibold'
+                            : 'bg-white text-black'
+                          : isLight
+                          ? 'text-[#525866] hover:text-[#121316]'
                           : 'text-[#717688]'
                       }`}
                     >
@@ -276,7 +309,7 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
 
               {/* Image Dominant Color */}
               <div>
-                <div className="font-medium text-white mb-2 text-xs">Dominant color</div>
+                <div className={`font-medium mb-2 text-xs ${isLight ? 'text-[#121316]' : 'text-white'}`}>Dominant color</div>
                 <div className="flex flex-wrap gap-2 items-center">
                   {colors.map(c => {
                     const isSelected = imageFilters.dominantColor === c.name;
@@ -285,8 +318,12 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
                         type="button"
                         key={c.name}
                         onClick={() => setImageFilter('dominantColor', isSelected ? null : c.name)}
-                        className={`w-7 h-7 rounded-md ${c.bgClass} cursor-pointer ${
-                          isSelected ? 'ring-2 ring-white ring-offset-2 ring-offset-[#0e0f12]' : ''
+                        className={`w-7 h-7 rounded-md ${c.bgClass} cursor-pointer transition-all ${
+                          isSelected
+                            ? isLight
+                              ? 'ring-2 ring-[#121316] ring-offset-2 ring-offset-white scale-110 shadow-md'
+                              : 'ring-2 ring-white ring-offset-2 ring-offset-[#0e0f12]'
+                            : ''
                         }`}
                       />
                     );
@@ -298,11 +335,15 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
         </div>
 
         {/* Footer Button */}
-        <div className="p-4 border-t border-[#181920] bg-[#0c0d10]">
+        <div className={`p-4 border-t ${isLight ? 'border-[#e8e5df] bg-[#faf8f5]' : 'border-[#181920] bg-[#0c0d10]'}`}>
           <button
             type="button"
             onClick={onClose}
-            className="w-full h-[36px] min-h-[36px] max-h-[36px] flex items-center justify-center rounded-xl bg-white text-black font-semibold text-xs shadow-xs hover:bg-neutral-200 transition-colors cursor-pointer"
+            className={`w-full h-[36px] min-h-[36px] max-h-[36px] flex items-center justify-center rounded-xl font-semibold text-xs shadow-xs transition-colors cursor-pointer ${
+              isLight
+                ? 'bg-[#121316] text-white hover:bg-black'
+                : 'bg-white text-black hover:bg-neutral-200'
+            }`}
           >
             Apply Filters
           </button>

@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Download, FolderPlus, MoreHorizontal, ChevronDown, Link as LinkIcon } from '../ui/icons';
 import { useLibrary } from '../../context/LibraryContext';
 import { useToast } from '../../context/ToastContext';
+import { useTheme } from '../../context/ThemeContext';
 import { FloatingSelectionToolbar } from '../shared/FloatingSelectionToolbar';
 
 export const SelectionToolbar: React.FC = () => {
@@ -15,6 +16,8 @@ export const SelectionToolbar: React.FC = () => {
     copySelectedIdentifiers
   } = useLibrary();
   const { showToast } = useToast();
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
 
   const [isCollectionMenuOpen, setIsCollectionMenuOpen] = useState(false);
   const [isMoreMenuOpen, setIsMoreMenuOpen] = useState(false);
@@ -58,15 +61,23 @@ export const SelectionToolbar: React.FC = () => {
             setIsCollectionMenuOpen(prev => !prev);
             setIsMoreMenuOpen(false);
           }}
-          className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#1d1f2a] border border-[#2d3040] text-[#9ea3b8] hover:text-white text-[11px] sm:text-[12px] cursor-pointer hover:border-[#ff5500]/50 transition-colors shrink-0"
+          className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border text-[11px] sm:text-[12px] cursor-pointer hover:border-[#ff5500]/50 transition-colors shrink-0 shadow-xs ${
+            isLight
+              ? 'bg-white border-[#e2e4ea] text-[#525866] hover:text-[#121316]'
+              : 'bg-[#1d1f2a] border-[#2d3040] text-[#9ea3b8] hover:text-white'
+          }`}
         >
-          <FolderPlus className="w-3.5 h-3.5 text-[#ff8a24]" />
+          <FolderPlus className="w-3.5 h-3.5 text-[#ff5500]" />
           <span className="hidden sm:inline">Add to Collection</span>
-          <ChevronDown className="w-3 h-3 text-[#717688]" />
+          <ChevronDown className={`w-3 h-3 ${isLight ? 'text-[#64748b]' : 'text-[#717688]'}`} />
         </button>
 
         {isCollectionMenuOpen && (
-          <div className="absolute right-0 bottom-full mb-2 w-52 bg-[#12131b] border border-[#292c3d] rounded-xl shadow-2xl py-1 z-50 animate-fade-in">
+          <div className={`absolute right-0 bottom-full mb-2 w-52 border rounded-xl shadow-2xl py-1 z-50 animate-fade-in ${
+            isLight
+              ? 'bg-white border-[#e2e4ea] divide-y divide-[#f5f3ef] shadow-[0_12px_36px_rgba(0,0,0,0.12)]'
+              : 'bg-[#12131b] border-[#292c3d]'
+          }`}>
             <div className="px-3 py-1 text-[10px] uppercase font-semibold text-[#717688] tracking-wider">
               Select Collection
             </div>
@@ -79,7 +90,11 @@ export const SelectionToolbar: React.FC = () => {
                   showToast(`Added ${selectedAssetIds.length} asset(s) to "${col.name}"`, 'success');
                   setIsCollectionMenuOpen(false);
                 }}
-                className="w-full text-left px-3 py-1.5 text-xs text-[#9ea3b8] hover:text-white hover:bg-[#1a1c27] flex items-center justify-between cursor-pointer"
+                className={`w-full text-left px-3 py-1.5 text-xs flex items-center justify-between cursor-pointer transition-colors ${
+                  isLight
+                    ? 'text-[#525866] hover:text-[#121316] hover:bg-[#f5f3ef]'
+                    : 'text-[#9ea3b8] hover:text-white hover:bg-[#1a1c27]'
+                }`}
               >
                 <span>{col.name}</span>
                 <span className="text-[10px] text-[#717688] font-mono">{col.assetIds?.length || 0}</span>
@@ -96,18 +111,30 @@ export const SelectionToolbar: React.FC = () => {
             setIsMoreMenuOpen(prev => !prev);
             setIsCollectionMenuOpen(false);
           }}
-          className="p-1.5 sm:p-2 rounded-xl bg-[#1d1f2a] border border-[#2d3040] text-[#9ea3b8] hover:text-white cursor-pointer hover:border-[#ff5500]/50 transition-colors shrink-0"
+          className={`p-1.5 sm:p-2 rounded-xl border cursor-pointer hover:border-[#ff5500]/50 transition-colors shrink-0 shadow-xs ${
+            isLight
+              ? 'bg-white border-[#e2e4ea] text-[#525866] hover:text-[#121316]'
+              : 'bg-[#1d1f2a] border-[#2d3040] text-[#9ea3b8] hover:text-white'
+          }`}
           title="More actions"
         >
           <MoreHorizontal className="w-4 h-4" />
         </button>
 
         {isMoreMenuOpen && (
-          <div className="absolute right-0 bottom-full mb-2 w-48 bg-[#12131b] border border-[#292c3d] rounded-xl shadow-2xl py-1 z-50 animate-fade-in">
+          <div className={`absolute right-0 bottom-full mb-2 w-48 border rounded-xl shadow-2xl py-1 z-50 animate-fade-in ${
+            isLight
+              ? 'bg-white border-[#e2e4ea] shadow-[0_12px_36px_rgba(0,0,0,0.12)] divide-y divide-[#f5f3ef]'
+              : 'bg-[#12131b] border-[#292c3d]'
+          }`}>
             <button
               type="button"
               onClick={handleExportCSV}
-              className="w-full flex items-center gap-2 px-3 py-2 text-xs text-[#9ea3b8] hover:text-white hover:bg-[#1a1c27] cursor-pointer"
+              className={`w-full flex items-center gap-2 px-3 py-2 text-xs cursor-pointer transition-colors ${
+                isLight
+                  ? 'text-[#525866] hover:text-[#121316] hover:bg-[#f5f3ef]'
+                  : 'text-[#9ea3b8] hover:text-white hover:bg-[#1a1c27]'
+              }`}
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export Metadata (CSV)</span>
@@ -115,7 +142,11 @@ export const SelectionToolbar: React.FC = () => {
             <button
               type="button"
               onClick={handleCopyIds}
-              className="w-full flex items-center gap-2 px-3 py-2 text-xs text-[#9ea3b8] hover:text-white hover:bg-[#1a1c27] cursor-pointer"
+              className={`w-full flex items-center gap-2 px-3 py-2 text-xs cursor-pointer transition-colors ${
+                isLight
+                  ? 'text-[#525866] hover:text-[#121316] hover:bg-[#f5f3ef]'
+                  : 'text-[#9ea3b8] hover:text-white hover:bg-[#1a1c27]'
+              }`}
             >
               <LinkIcon className="w-3.5 h-3.5" />
               <span>Copy Asset Identifiers</span>

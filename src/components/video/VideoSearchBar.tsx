@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { X, Sparkles, ChevronDown, RotateCcw, Check } from '../ui/icons';
 import { useVideoLibrary } from '../../context/VideoLibraryContext';
 import { useLibrary } from '../../context/LibraryContext';
+import { useTheme } from '../../context/ThemeContext';
 import { VideoDurationFilter, VideoResolutionFilter } from '../../types/video';
 import { MediaWorkspaceToolbar } from '../shared/MediaWorkspaceToolbar';
 
@@ -39,6 +40,8 @@ export const VideoSearchBar: React.FC = () => {
   const [isDurationOpen, setIsDurationOpen] = useState(false);
   const [isResolutionOpen, setIsResolutionOpen] = useState(false);
   const dropdownContainerRef = useRef<HTMLDivElement>(null);
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
 
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
@@ -75,33 +78,49 @@ export const VideoSearchBar: React.FC = () => {
       : 'All';
 
   const aiBannerSlot = isAISearchActive ? (
-    <div className="p-3.5 rounded-2xl bg-[#141219] border border-[#ff5500]/35 flex flex-wrap items-center justify-between gap-3 animate-fade-in">
+    <div className={`p-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-3 animate-fade-in border ${
+      isLight ? 'bg-[#fff7f2] border-[#ffd7bd]' : 'bg-[#141219] border-[#ff5500]/35'
+    }`}>
       <div className="flex items-start gap-2.5 min-w-0">
-        <div className="p-1.5 rounded-lg bg-[#ff5500]/20 text-[#ff8a24] shrink-0 mt-0.5">
+        <div className={`p-1.5 rounded-lg shrink-0 mt-0.5 ${
+          isLight ? 'bg-[#ff5500]/15 text-[#ff5500]' : 'bg-[#ff5500]/20 text-[#ff8a24]'
+        }`}>
           <Sparkles className="w-4 h-4" />
         </div>
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#ff8a24]">
+            <span className={`text-[11px] font-extrabold uppercase tracking-wider ${
+              isLight ? 'text-[#ff5500]' : 'text-[#ff8a24]'
+            }`}>
               AI Scene Discovery Active
             </span>
             <span className="text-[#717688] text-xs">·</span>
-            <span className="text-[12px] font-semibold text-white font-mono">
+            <span className={`text-[12px] font-semibold font-mono ${
+              isLight ? 'text-[#121316]' : 'text-white'
+            }`}>
               "{aiSearchState.query}"
             </span>
           </div>
-          <p className="text-xs text-[#9ea3b8] mt-0.5">{aiSearchState.queryExplanation}</p>
+          <p className={`text-xs mt-0.5 ${isLight ? 'text-[#525866]' : 'text-[#9ea3b8]'}`}>{aiSearchState.queryExplanation}</p>
         </div>
       </div>
 
       <div className="flex items-center gap-2 shrink-0">
-        <span className="px-2.5 py-1 rounded-lg bg-[#1a1724] border border-[#2f273b] text-[#ff8a24] text-[11px] font-mono font-bold">
+        <span className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold border ${
+          isLight
+            ? 'bg-white border-[#ffd7bd] text-[#ff5500]'
+            : 'bg-[#1a1724] border-[#2f273b] text-[#ff8a24]'
+        }`}>
           {aiSearchState.totalScenesMatched} scenes / {aiSearchState.totalMatches} videos
         </span>
         <button
           type="button"
           onClick={clearAISearch}
-          className="flex items-center gap-1 px-3 py-1 rounded-lg bg-[#1e202c] hover:bg-[#282a3a] text-white text-[12px] font-medium transition-colors cursor-pointer"
+          className={`flex items-center gap-1 px-3 py-1 rounded-lg text-[12px] font-medium transition-colors cursor-pointer ${
+            isLight
+              ? 'bg-[#121316] text-white hover:bg-black shadow-xs'
+              : 'bg-[#1e202c] hover:bg-[#282a3a] text-white'
+          }`}
           title="Return to standard video catalog"
         >
           <X className="w-3 h-3" />
@@ -126,7 +145,11 @@ export const VideoSearchBar: React.FC = () => {
             onClick={() => setFilter('category', cat === 'All' ? null : cat)}
             className={`inline-flex items-center justify-center px-3 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               isSelected
-                ? 'bg-[#1e212d] text-white border border-[#383d52] shadow-xs'
+                ? isLight
+                  ? 'bg-[#121316] text-white shadow-xs'
+                  : 'bg-[#1e212d] text-white border border-[#383d52] shadow-xs'
+                : isLight
+                ? 'bg-white hover:bg-[#f5f3ef] text-[#525866] hover:text-[#121316] border border-[#e2e4ea]'
                 : 'bg-[#111218] hover:bg-[#181a24] text-[#717688] hover:text-white border border-[#1e202b]'
             }`}
           >
@@ -139,7 +162,7 @@ export const VideoSearchBar: React.FC = () => {
         <button
           type="button"
           onClick={resetAllFilters}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 hover:text-red-300 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-500 hover:text-red-400 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0"
           title="Reset all filters"
         >
           <RotateCcw className="w-3 h-3 stroke-[1.75]" />
@@ -164,21 +187,29 @@ export const VideoSearchBar: React.FC = () => {
             setIsDurationOpen(prev => !prev);
             setIsResolutionOpen(false);
           }}
-          className={`compact-btn h-[36px] min-h-[36px] max-h-[36px] w-[150px] justify-between flex items-center gap-1.5 px-3 rounded-xl bg-[#111218] border text-[12px] transition-colors cursor-pointer whitespace-nowrap ${
+          className={`compact-btn h-[36px] min-h-[36px] max-h-[36px] w-[150px] justify-between flex items-center gap-1.5 px-3 rounded-xl border text-[12px] transition-colors cursor-pointer whitespace-nowrap shadow-xs ${
             activeFilters.duration && activeFilters.duration !== 'any'
-              ? 'border-[#ff5500]/60 text-white font-medium'
-              : 'border-[#222533] text-[#717688] hover:text-white hover:border-[#35394d]'
+              ? isLight
+                ? 'border-[#ff5500] bg-[#fff4ec] text-[#ff5500] font-semibold'
+                : 'border-[#ff5500]/60 text-white font-medium'
+              : isLight
+              ? 'bg-white border-[#e2e4ea] text-[#525866] hover:border-[#ff5500]/50'
+              : 'bg-[#111218] border-[#222533] text-[#717688] hover:text-white hover:border-[#35394d]'
           }`}
         >
           <span className="flex items-center gap-1.5">
-            <span className="text-[#717688]">Duration:</span>
-            <span className="font-medium text-white">{currentDurationLabel}</span>
+            <span className={isLight ? 'text-[#717688]' : 'text-[#717688]'}>Duration:</span>
+            <span className={`font-semibold ${isLight ? 'text-[#121316]' : 'text-white'}`}>{currentDurationLabel}</span>
           </span>
-          <ChevronDown className="w-3 h-3 text-[#717688] shrink-0" />
+          <ChevronDown className={`w-3 h-3 shrink-0 ${isLight ? 'text-[#64748b]' : 'text-[#717688]'}`} />
         </button>
 
         {isDurationOpen && (
-          <div className="absolute right-0 mt-1.5 w-[150px] bg-[#111219] border border-[#262939] rounded-xl shadow-2xl py-1 z-30 animate-fade-in text-xs divide-y divide-[#1b1c28]">
+          <div className={`absolute right-0 mt-1.5 w-[150px] border rounded-xl shadow-2xl py-1 z-30 animate-fade-in text-xs divide-y ${
+            isLight
+              ? 'bg-white border-[#e2e4ea] divide-[#f0ede8] shadow-[0_12px_32px_rgba(0,0,0,0.12)]'
+              : 'bg-[#111219] border-[#262939] divide-[#1b1c28]'
+          }`}>
             {[
               { label: 'All Durations', val: 'any' },
               { label: '< 1 min', val: 'under_1_min' },
@@ -194,13 +225,17 @@ export const VideoSearchBar: React.FC = () => {
                 }}
                 className={`w-full flex items-center justify-between px-3 py-1.5 text-left transition-colors cursor-pointer ${
                   (opt.val === 'any' && !activeFilters.duration) || activeFilters.duration === opt.val
-                    ? 'text-[#ff8a24] font-medium bg-[#1a1b24]'
+                    ? isLight
+                      ? 'text-[#ff5500] font-semibold bg-[#fff4ec]'
+                      : 'text-[#ff8a24] font-medium bg-[#1a1b24]'
+                    : isLight
+                    ? 'text-[#525866] hover:bg-[#f5f3ef] hover:text-[#121316]'
                     : 'text-[#9ea3b8] hover:bg-[#171922] hover:text-white'
                 }`}
               >
                 <span>{opt.label}</span>
                 {((opt.val === 'any' && !activeFilters.duration) || activeFilters.duration === opt.val) && (
-                  <Check className="w-3 h-3 text-[#ff8a24]" />
+                  <Check className={`w-3 h-3 ${isLight ? 'text-[#ff5500]' : 'text-[#ff8a24]'}`} />
                 )}
               </button>
             ))}
@@ -216,23 +251,31 @@ export const VideoSearchBar: React.FC = () => {
             setIsResolutionOpen(prev => !prev);
             setIsDurationOpen(false);
           }}
-          className={`compact-btn h-[36px] min-h-[36px] max-h-[36px] w-[156px] justify-between flex items-center gap-1.5 px-3 rounded-xl bg-[#111218] border text-[12px] transition-colors cursor-pointer whitespace-nowrap ${
+          className={`compact-btn h-[36px] min-h-[36px] max-h-[36px] w-[156px] justify-between flex items-center gap-1.5 px-3 rounded-xl border text-[12px] transition-colors cursor-pointer whitespace-nowrap shadow-xs ${
             activeFilters.resolution && activeFilters.resolution !== 'any'
-              ? 'border-[#ff5500]/60 text-white font-medium'
-              : 'border-[#222533] text-[#717688] hover:text-white hover:border-[#35394d]'
+              ? isLight
+                ? 'border-[#ff5500] bg-[#fff4ec] text-[#ff5500] font-semibold'
+                : 'border-[#ff5500]/60 text-white font-medium'
+              : isLight
+              ? 'bg-white border-[#e2e4ea] text-[#525866] hover:border-[#ff5500]/50'
+              : 'bg-[#111218] border-[#222533] text-[#717688] hover:text-white hover:border-[#35394d]'
           }`}
         >
           <span className="flex items-center gap-1.5">
-            <span className="text-[#717688]">Resolution:</span>
-            <span className="font-medium text-white">
+            <span className={isLight ? 'text-[#717688]' : 'text-[#717688]'}>Resolution:</span>
+            <span className={`font-semibold ${isLight ? 'text-[#121316]' : 'text-white'}`}>
               {activeFilters.resolution ? activeFilters.resolution.toUpperCase() : 'All'}
             </span>
           </span>
-          <ChevronDown className="w-3 h-3 text-[#717688] shrink-0" />
+          <ChevronDown className={`w-3 h-3 shrink-0 ${isLight ? 'text-[#64748b]' : 'text-[#717688]'}`} />
         </button>
 
         {isResolutionOpen && (
-          <div className="absolute right-0 mt-1.5 w-[156px] bg-[#111219] border border-[#262939] rounded-xl shadow-2xl py-1 z-30 animate-fade-in text-xs divide-y divide-[#1b1c28]">
+          <div className={`absolute right-0 mt-1.5 w-[156px] border rounded-xl shadow-2xl py-1 z-30 animate-fade-in text-xs divide-y ${
+            isLight
+              ? 'bg-white border-[#e2e4ea] divide-[#f0ede8] shadow-[0_12px_32px_rgba(0,0,0,0.12)]'
+              : 'bg-[#111219] border-[#262939] divide-[#1b1c28]'
+          }`}>
             {[
               { label: 'All Resolutions', val: 'any' },
               { label: '1080p', val: '1080p' },
@@ -248,13 +291,17 @@ export const VideoSearchBar: React.FC = () => {
                 }}
                 className={`w-full flex items-center justify-between px-3 py-1.5 text-left transition-colors cursor-pointer ${
                   (opt.val === 'any' && !activeFilters.resolution) || activeFilters.resolution === opt.val
-                    ? 'text-[#ff8a24] font-medium bg-[#1a1b24]'
+                    ? isLight
+                      ? 'text-[#ff5500] font-semibold bg-[#fff4ec]'
+                      : 'text-[#ff8a24] font-medium bg-[#1a1b24]'
+                    : isLight
+                    ? 'text-[#525866] hover:bg-[#f5f3ef] hover:text-[#121316]'
                     : 'text-[#9ea3b8] hover:bg-[#171922] hover:text-white'
                 }`}
               >
                 <span>{opt.label}</span>
                 {((opt.val === 'any' && !activeFilters.resolution) || activeFilters.resolution === opt.val) && (
-                  <Check className="w-3 h-3 text-[#ff8a24]" />
+                  <Check className={`w-3 h-3 ${isLight ? 'text-[#ff5500]' : 'text-[#ff8a24]'}`} />
                 )}
               </button>
             ))}

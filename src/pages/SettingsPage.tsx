@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useLibrary } from '../context/LibraryContext';
 import { useToast } from '../context/ToastContext';
+import { useTheme } from '../context/ThemeContext';
 import { assetRepository } from '../services/repositories/AssetRepository';
 import {
   Database,
@@ -17,8 +18,10 @@ import {
 } from '../components/ui/icons';
 
 export const SettingsPage: React.FC = () => {
-  const { allAssets, collections, activity, refreshLibrary } = useLibrary();
+  const { allAssets, collections, refreshLibrary } = useLibrary();
   const { showToast } = useToast();
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
   const [resetting, setResetting] = useState(false);
   const [resetSuccess, setResetSuccess] = useState(false);
   const [clearingCache, setClearingCache] = useState(false);
@@ -41,22 +44,28 @@ export const SettingsPage: React.FC = () => {
   };
 
   return (
-    <div className="studio-page flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 text-[13px] w-full max-w-7xl mx-auto bg-[#090a0f] pb-24">
+    <div className={`studio-page flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 text-[13px] w-full max-w-7xl mx-auto pb-24 transition-colors ${
+      isLight ? 'bg-[#faf8f5] text-[#121316]' : 'bg-[#090a0f] text-white'
+    }`}>
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#181923] pb-5">
+      <div className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b pb-5 ${
+        isLight ? 'border-[#e8e5df]' : 'border-[#181923]'
+      }`}>
         <div>
-          <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#ff8a24] mb-0.5">
+          <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#ff5500] mb-0.5">
             Infrastructure & Diagnostics
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">System Settings</h1>
-          <p className="text-xs text-[#9ea3b8] mt-1">
+          <h1 className={`text-2xl sm:text-3xl font-bold tracking-tight ${isLight ? 'text-[#121316]' : 'text-white'}`}>
+            System Settings
+          </h1>
+          <p className={`text-xs mt-1 ${isLight ? 'text-[#525866]' : 'text-[#9ea3b8]'}`}>
             TopK Cloud Vector Engine configuration, client-side database management, and service health.
           </p>
         </div>
 
         <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
-          <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-semibold">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 text-[11px] font-semibold">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>TopK Cloud Active</span>
           </span>
         </div>
@@ -64,46 +73,62 @@ export const SettingsPage: React.FC = () => {
 
       {/* Top Metric Strip: 4 summary cards on desktop, 2x2 on mobile */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="p-4 rounded-2xl bg-[#111218] border border-[#1e202b] shadow-sm flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-xl bg-[#171924] border border-[#252837] flex items-center justify-center shrink-0">
-            <Cpu className="w-5 h-5 text-[#ff8a24]" />
+        <div className={`p-4 rounded-2xl border shadow-xs flex items-center gap-3.5 transition-colors ${
+          isLight ? 'bg-white border-[#e5e7eb]' : 'bg-[#111218] border-[#1e202b]'
+        }`}>
+          <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${
+            isLight ? 'bg-[#fff4ec] border-[#ffd7bd]' : 'bg-[#171924] border-[#252837]'
+          }`}>
+            <Cpu className="w-5 h-5 text-[#ff5500]" />
           </div>
           <div className="min-w-0">
             <span className="text-[10px] font-semibold text-[#717688] uppercase tracking-wider block">Engine Health</span>
-            <span className="text-sm font-bold text-white block truncate">Operational</span>
-            <span className="text-[11px] text-emerald-400 font-mono font-medium block">8–14 ms latency</span>
+            <span className={`text-sm font-bold block truncate ${isLight ? 'text-[#121316]' : 'text-white'}`}>Operational</span>
+            <span className="text-[11px] text-emerald-500 font-mono font-medium block">8–14 ms latency</span>
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-[#111218] border border-[#1e202b] shadow-sm flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-xl bg-[#171924] border border-[#252837] flex items-center justify-center shrink-0">
-            <Layers className="w-5 h-5 text-[#ff8a24]" />
+        <div className={`p-4 rounded-2xl border shadow-xs flex items-center gap-3.5 transition-colors ${
+          isLight ? 'bg-white border-[#e5e7eb]' : 'bg-[#111218] border-[#1e202b]'
+        }`}>
+          <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${
+            isLight ? 'bg-[#fff4ec] border-[#ffd7bd]' : 'bg-[#171924] border-[#252837]'
+          }`}>
+            <Layers className="w-5 h-5 text-[#ff5500]" />
           </div>
           <div className="min-w-0">
             <span className="text-[10px] font-semibold text-[#717688] uppercase tracking-wider block">Vectors Indexed</span>
-            <span className="text-sm font-bold text-white block font-mono truncate">{allAssets.length + 64} total</span>
+            <span className={`text-sm font-bold block font-mono truncate ${isLight ? 'text-[#121316]' : 'text-white'}`}>{allAssets.length + 64} total</span>
             <span className="text-[11px] text-[#717688] block truncate">{allAssets.length} img · 64 video</span>
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-[#111218] border border-[#1e202b] shadow-sm flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-xl bg-[#171924] border border-[#252837] flex items-center justify-center shrink-0">
-            <Sparkles className="w-5 h-5 text-[#ff8a24]" />
+        <div className={`p-4 rounded-2xl border shadow-xs flex items-center gap-3.5 transition-colors ${
+          isLight ? 'bg-white border-[#e5e7eb]' : 'bg-[#111218] border-[#1e202b]'
+        }`}>
+          <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${
+            isLight ? 'bg-[#fff4ec] border-[#ffd7bd]' : 'bg-[#171924] border-[#252837]'
+          }`}>
+            <Sparkles className="w-5 h-5 text-[#ff5500]" />
           </div>
           <div className="min-w-0">
             <span className="text-[10px] font-semibold text-[#717688] uppercase tracking-wider block">Model Space</span>
-            <span className="text-sm font-bold text-white block font-mono truncate">512-dim Dense</span>
+            <span className={`text-sm font-bold block font-mono truncate ${isLight ? 'text-[#121316]' : 'text-white'}`}>512-dim Dense</span>
             <span className="text-[11px] text-[#717688] block truncate">ViT-B/32 multimodal</span>
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-[#111218] border border-[#1e202b] shadow-sm flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-xl bg-[#171924] border border-[#252837] flex items-center justify-center shrink-0">
-            <HardDrive className="w-5 h-5 text-emerald-400" />
+        <div className={`p-4 rounded-2xl border shadow-xs flex items-center gap-3.5 transition-colors ${
+          isLight ? 'bg-white border-[#e5e7eb]' : 'bg-[#111218] border-[#1e202b]'
+        }`}>
+          <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${
+            isLight ? 'bg-emerald-50 border-emerald-200' : 'bg-[#171924] border-[#252837]'
+          }`}>
+            <HardDrive className="w-5 h-5 text-emerald-500" />
           </div>
           <div className="min-w-0">
             <span className="text-[10px] font-semibold text-[#717688] uppercase tracking-wider block">Local Storage</span>
-            <span className="text-sm font-bold text-white block truncate">IndexedDB v4</span>
+            <span className={`text-sm font-bold block truncate ${isLight ? 'text-[#121316]' : 'text-white'}`}>IndexedDB v4</span>
             <span className="text-[11px] text-[#717688] block truncate">~124 MB cached</span>
           </div>
         </div>
@@ -188,10 +213,10 @@ export const SettingsPage: React.FC = () => {
                 <span className="text-[10px] text-[#717688] block">Saved Sets</span>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#141620] border border-[#222432]">
-                <span className="text-[10px] text-[#717688] uppercase font-semibold block">Audit Logs</span>
-                <span className="text-base font-bold text-white font-mono mt-0.5 block">{activity.length}</span>
-                <span className="text-[10px] text-[#717688] block">Events</span>
+              <div className={`p-3 rounded-xl border ${isLight ? 'bg-[#faf8f5] border-[#e8e5df]' : 'bg-[#141620] border-[#222432]'}`}>
+                <span className="text-[10px] text-[#717688] uppercase font-semibold block">Vector Index</span>
+                <span className={`text-base font-bold font-mono mt-0.5 block ${isLight ? 'text-[#121316]' : 'text-white'}`}>512</span>
+                <span className="text-[10px] text-[#717688] block">Dimensions</span>
               </div>
             </div>
           </div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Sparkles, Plus, X, User, ArrowRight, Image as ImageIcon, Camera, Paperclip, ArrowUpRight, RotateCcw } from '../ui/icons';
 import { useAiPanelWidth } from '../../hooks/useAiPanelWidth';
+import { useTheme } from '../../context/ThemeContext';
 import { AIMessage } from '../../types';
 
 export interface AIScenarioItem {
@@ -58,6 +59,8 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
   onReferenceImageClick
 }) => {
   const { panelWidth, isResizing, startResizing } = useAiPanelWidth();
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
 
   if (!isOpen) {
     return null;
@@ -70,9 +73,9 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
   return (
     <aside
       style={panelStyle}
-      className={`ai-dock shrink-0 bg-[#0e0f13] border-l border-[#252936] h-full flex flex-col text-[12px] relative overflow-hidden ${
-        isResizing ? 'select-none' : ''
-      }`}
+      className={`ai-dock shrink-0 border-l h-full flex flex-col text-[12px] relative overflow-hidden transition-colors ${
+        isLight ? 'bg-white border-[#e2e4ea] text-[#121316]' : 'bg-[#0e0f13] border-[#252936] text-white'
+      } ${isResizing ? 'select-none' : ''}`}
     >
       {/* Dynamic Drag Handle on Left Edge for Resizing Width */}
       <div
@@ -82,7 +85,9 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
         }`}
         title="Drag left/right to resize Ask AI width"
       >
-        <div className="w-1 h-8 rounded-full bg-white/20 group-hover:bg-[#FF5500] transition-colors" />
+        <div className={`w-1 h-8 rounded-full transition-colors ${
+          isLight ? 'bg-black/15 group-hover:bg-[#FF5500]' : 'bg-white/20 group-hover:bg-[#FF5500]'
+        }`} />
       </div>
 
       {/* Soft Ambient Glow in Top-Right in Brand Orange (matching mobile) */}
@@ -92,14 +97,16 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
       />
 
       {/* AI Panel Header (clean transparent background over ambient glow) */}
-      <div className="px-4 py-3 border-b border-[#181920] flex items-center justify-between relative z-10">
+      <div className={`px-4 py-3 border-b flex items-center justify-between relative z-10 ${
+        isLight ? 'border-[#e8e5df]' : 'border-[#181920]'
+      }`}>
         <div className="flex items-center gap-2.5">
-          <div className="p-1.5 rounded-lg bg-[#1f1612] border border-[#FF5500]/40 text-[#FF5500] shadow-xs shrink-0">
+          <div className="p-1.5 rounded-lg bg-[#ff5500]/15 border border-[#FF5500]/40 text-[#FF5500] shadow-xs shrink-0">
             <Sparkles className="w-3.5 h-3.5 fill-[#FF5500]" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="font-semibold text-white text-[14px] tracking-tight">Ask AI</h2>
+              <h2 className={`font-semibold text-[14px] tracking-tight ${isLight ? 'text-[#121316]' : 'text-white'}`}>Ask AI</h2>
               <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-[#FF5500]/15 text-[#FF5500] border border-[#FF5500]/30">
                 TopK Cloud
               </span>
@@ -113,7 +120,11 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
           <button
             type="button"
             onClick={onClearConversation}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#181922] hover:bg-[#20222e] text-[#717688] hover:text-white text-[11px] font-medium transition-colors cursor-pointer border border-[#252837]"
+            className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer border ${
+              isLight
+                ? 'bg-[#f4f2ee] hover:bg-[#eae7e0] text-[#525866] hover:text-[#121316] border-[#e2e4ea]'
+                : 'bg-[#181922] hover:bg-[#20222e] text-[#717688] hover:text-white border-[#252837]'
+            }`}
             title={resetTitle || "Reset conversation"}
           >
             <RotateCcw className="w-3 h-3" />
@@ -122,7 +133,9 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#717688] hover:text-white hover:bg-[#181922] transition-colors cursor-pointer"
+            className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+              isLight ? 'text-[#717688] hover:text-[#121316] hover:bg-[#f4f2ee]' : 'text-[#717688] hover:text-white hover:bg-[#181922]'
+            }`}
             title="Close panel"
             aria-label="Close panel"
           >
@@ -144,10 +157,16 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
                 type="button"
                 key={item.label}
                 onClick={() => onScenarioClick(item.prompt)}
-                className="w-full text-left p-2.5 rounded-xl bg-[#131418] hover:bg-[#1c1613] border border-[#20222a] hover:border-[#FF5500]/40 text-[11px] transition-all cursor-pointer group flex items-center justify-between"
+                className={`w-full text-left p-2.5 rounded-xl border text-[11px] transition-all cursor-pointer group flex items-center justify-between ${
+                  isLight
+                    ? 'bg-[#f8f6f2] hover:bg-[#fff4ec] border-[#e2e4ea] hover:border-[#FF5500]/50'
+                    : 'bg-[#131418] hover:bg-[#1c1613] border-[#20222a] hover:border-[#FF5500]/40'
+                }`}
               >
                 <div className="min-w-0 pr-2">
-                  <span className="font-medium text-[#9ea3b8] group-hover:text-white block">
+                  <span className={`font-medium block ${
+                    isLight ? 'text-[#121316] group-hover:text-[#ff5500]' : 'text-[#9ea3b8] group-hover:text-white'
+                  }`}>
                     {item.label}
                   </span>
                   <span className="text-[10px] text-[#717688] block mt-0.5 truncate">
@@ -165,17 +184,19 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
                 <div className="flex items-center gap-1.5 text-[11px] text-[#717688]">
                   {msg.sender === 'user' ? (
                     <>
-                      <div className="w-4 h-4 rounded-full bg-[#20222a] flex items-center justify-center text-white">
+                      <div className={`w-4 h-4 rounded-full flex items-center justify-center ${
+                        isLight ? 'bg-[#e2e4ea] text-[#121316]' : 'bg-[#20222a] text-white'
+                      }`}>
                         <User className="w-2.5 h-2.5" />
                       </div>
-                      <span className="font-medium text-[#9ea3b8]">You</span>
+                      <span className={`font-medium ${isLight ? 'text-[#525866]' : 'text-[#9ea3b8]'}`}>You</span>
                     </>
                   ) : (
                     <>
-                      <div className="w-4 h-4 rounded-full bg-[#2a170f] border border-[#FF5500]/50 flex items-center justify-center">
+                      <div className="w-4 h-4 rounded-full bg-[#ff5500]/15 border border-[#FF5500]/50 flex items-center justify-center">
                         <span className="w-1.5 h-1.5 bg-[#FF5500] rounded-xs" />
                       </div>
-                      <span className="font-medium text-white">TopK AI</span>
+                      <span className={`font-medium ${isLight ? 'text-[#121316]' : 'text-white'}`}>TopK AI</span>
                     </>
                   )}
                   {msg.timestamp && (
@@ -189,7 +210,11 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
                 <div
                   className={`p-3 rounded-xl border text-[12px] leading-relaxed ${
                     msg.sender === 'user'
-                      ? 'bg-[#181921] border-[#252836] text-white'
+                      ? isLight
+                        ? 'bg-[#f0f2f5] border-[#e2e4ea] text-[#121316]'
+                        : 'bg-[#181921] border-[#252836] text-white'
+                      : isLight
+                      ? 'bg-white border-[#ffd7bd] text-[#121316] shadow-2xs'
                       : 'bg-[#161413] border-[#311f18] text-white shadow-xs'
                   }`}
                 >
@@ -206,15 +231,23 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
       </div>
 
       {/* AI Composer Bottom Input (matching 44px height across bar and outside buttons) */}
-      <div className="p-3 border-t border-[#181920] bg-[#0c0d10] relative z-10">
+      <div className={`p-3 border-t relative z-10 transition-colors ${
+        isLight ? 'border-[#e8e5df] bg-white' : 'border-[#181920] bg-[#0c0d10]'
+      }`}>
         <form onSubmit={onSend} className="flex items-center gap-2 w-full">
-          <div className="ai-composer-box flex-1 h-[44px] min-h-[44px] max-h-[44px] flex items-center bg-[#171b24] ring-1 ring-[#303746] ring-inset hover:ring-[#4a5366] focus-within:ring-[#68748b] focus-within:bg-[#1b202b] focus-within:shadow-[0_0_0_1px_rgba(104,116,139,0.42),0_12px_28px_rgba(0,0,0,0.3)] rounded-xl px-3 transition-all shadow-[0_8px_20px_rgba(0,0,0,0.16)]">
+          <div className={`ai-composer-box flex-1 h-[44px] min-h-[44px] max-h-[44px] flex items-center rounded-xl px-3 transition-all ${
+            isLight
+              ? 'bg-[#f8f6f2] ring-1 ring-[#d9dfe8] ring-inset hover:ring-[#c0c5d0] focus-within:ring-[#ff5500] focus-within:bg-white shadow-2xs'
+              : 'bg-[#171b24] ring-1 ring-[#303746] ring-inset hover:ring-[#4a5366] focus-within:ring-[#68748b] focus-within:bg-[#1b202b] shadow-[0_8px_20px_rgba(0,0,0,0.16)]'
+          }`}>
             <input
               type="text"
               value={inputPrompt}
               onChange={e => onInputChange(e.target.value)}
               placeholder={inputPlaceholder}
-              className="ai-composer-input h-[44px] min-h-[44px] max-h-[44px] flex-1 bg-transparent text-[12px] text-white placeholder-[#717688] focus:outline-none leading-[44px]"
+              className={`ai-composer-input h-[44px] min-h-[44px] max-h-[44px] flex-1 bg-transparent text-[12px] focus:outline-none leading-[44px] ${
+                isLight ? 'text-[#121316] placeholder-[#8d95a5]' : 'text-white placeholder-[#717688]'
+              }`}
             />
           </div>
 
@@ -222,11 +255,15 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
             <button
               type="button"
               onClick={onReferenceImageClick}
-              className="compact-btn h-[44px] w-[44px] min-h-[44px] min-w-[44px] max-h-[44px] max-w-[44px] p-0 rounded-xl bg-[#171b24] border border-[#303746] hover:border-[#4a5366] text-[#717688] hover:text-white flex items-center justify-center transition-all active:scale-95 cursor-pointer shrink-0"
+              className={`compact-btn h-[44px] w-[44px] min-h-[44px] min-w-[44px] max-h-[44px] max-w-[44px] p-0 rounded-xl border flex items-center justify-center transition-all active:scale-95 cursor-pointer shrink-0 ${
+                isLight
+                  ? 'bg-[#f8f6f2] border-[#d9dfe8] hover:border-[#ff5500]/50 text-[#525866] hover:text-[#121316]'
+                  : 'bg-[#171b24] border-[#303746] hover:border-[#4a5366] text-[#717688] hover:text-white'
+              }`}
               title={referenceImageTitle}
               aria-label={referenceImageTitle}
             >
-              <Paperclip className="w-4 h-4 text-[#ff8a24]" />
+              <Paperclip className="w-4 h-4 text-[#ff5500]" />
             </button>
           )}
 

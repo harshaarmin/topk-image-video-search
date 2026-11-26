@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Sparkles, ArrowRight, Play } from '../ui/icons';
 import { useVideoLibrary } from '../../context/VideoLibraryContext';
 import { useToast } from '../../context/ToastContext';
+import { useTheme } from '../../context/ThemeContext';
 import { SharedAskAIPanel, AIScenarioItem } from '../shared/SharedAskAIPanel';
 
 interface VideoAskAIPanelProps {
@@ -51,6 +52,9 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({
   currentVideoId,
   inDrawer = false
 }) => {
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
+
   const {
     aiMessages,
     aiSearchState,
@@ -100,10 +104,12 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({
 
   const matchedScenesSlot =
     matchedScenesForContext.length > 0 ? (
-      <div className="pt-2 border-t border-[#181920] space-y-2">
-        <div className="flex items-center justify-between text-[11px] text-[#717688] px-1 font-semibold uppercase tracking-wider">
+      <div className={`pt-2 border-t space-y-2 ${isLight ? 'border-[#e8e5df]' : 'border-[#181920]'}`}>
+        <div className={`flex items-center justify-between text-[11px] px-1 font-semibold uppercase tracking-wider ${
+          isLight ? 'text-[#525866]' : 'text-[#717688]'
+        }`}>
           <span>Matched Scenes ({matchedScenesForContext.length})</span>
-          <span className="text-[#ff8a24] font-mono text-[10px]">Click to seek</span>
+          <span className="text-[#ff5500] font-mono text-[10px]">Click to seek</span>
         </div>
 
         <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1">
@@ -112,14 +118,20 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({
               type="button"
               key={scene.id}
               onClick={() => handleSeekScene(scene.startSeconds, scene.sceneNumber, scene.title)}
-              className="w-full text-left p-2 rounded-xl bg-[#14151c] hover:bg-[#1d1f2b] border border-[#232635] hover:border-[#ff5500]/60 transition-all cursor-pointer group flex items-center justify-between"
+              className={`w-full text-left p-2 rounded-xl border transition-all cursor-pointer group flex items-center justify-between ${
+                isLight
+                  ? 'bg-white hover:bg-[#fff8f4] border-[#e2e4ea] hover:border-[#ff5500]'
+                  : 'bg-[#14151c] hover:bg-[#1d1f2b] border-[#232635] hover:border-[#ff5500]/60'
+              }`}
             >
               <div className="min-w-0 pr-2">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] font-bold text-[#ff8a24] font-mono uppercase">
+                  <span className="text-[10px] font-bold text-[#ff5500] font-mono uppercase">
                     Scene {scene.sceneNumber}
                   </span>
-                  <span className="text-[10px] font-medium text-white truncate">{scene.title}</span>
+                  <span className={`text-[10px] font-medium truncate ${isLight ? 'text-[#121316]' : 'text-white'}`}>
+                    {scene.title}
+                  </span>
                 </div>
                 <div className="text-[10px] text-[#717688] font-mono mt-0.5">
                   {scene.startTimeFormatted} – {scene.endTimeFormatted}
@@ -127,7 +139,11 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                <span className="px-1.5 py-0.5 rounded bg-[#ff5500]/15 border border-[#ff5500]/30 text-[#ff8a24] font-bold font-mono text-[10px]">
+                <span className={`px-1.5 py-0.5 rounded font-bold font-mono text-[10px] ${
+                  isLight
+                    ? 'bg-[#fff4ec] border border-[#ffd7bd] text-[#ff5500]'
+                    : 'bg-[#ff5500]/15 border border-[#ff5500]/30 text-[#ff8a24]'
+                }`}>
                   {scene.relevanceScore}%
                 </span>
                 <Play className="w-3 h-3 text-[#717688] group-hover:text-[#ff5500] fill-current" />
@@ -139,13 +155,15 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({
     ) : null;
 
   const interpretedAttributesSlot = currentInterpretedAttributes ? (
-    <div className="pt-2 border-t border-[#181920] space-y-2">
-      <div className="text-[11px] font-medium text-[#717688]">Interpreted as</div>
+    <div className={`pt-2 border-t space-y-2 ${isLight ? 'border-[#e8e5df]' : 'border-[#181920]'}`}>
+      <div className={`text-[11px] font-medium ${isLight ? 'text-[#525866]' : 'text-[#717688]'}`}>Interpreted as</div>
       <div className="flex flex-wrap gap-1.5">
         {currentInterpretedAttributes.subjects?.map(sub => (
           <span
             key={sub}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#16171d] border border-[#252836] text-[#9ea3b8] text-[11px]"
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] ${
+              isLight ? 'bg-[#f4f2ee] border-[#e2e4ea] text-[#121316]' : 'bg-[#16171d] border-[#252836] text-[#9ea3b8]'
+            }`}
           >
             <span className="capitalize">{sub}</span>
           </span>
@@ -153,7 +171,9 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({
         {currentInterpretedAttributes.shotTypes?.map(shot => (
           <span
             key={shot}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#16171d] border border-[#252836] text-[#9ea3b8] text-[11px]"
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] ${
+              isLight ? 'bg-[#f4f2ee] border-[#e2e4ea] text-[#121316]' : 'bg-[#16171d] border-[#252836] text-[#9ea3b8]'
+            }`}
           >
             <span className="capitalize">{shot}</span>
           </span>
@@ -164,17 +184,21 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({
 
   const refinementsSlot =
     currentRefinements && currentRefinements.length > 0 ? (
-      <div className="pt-2 border-t border-[#181920] space-y-2">
-        <div className="text-[11px] font-medium text-[#717688]">Refine scene results</div>
+      <div className={`pt-2 border-t space-y-2 ${isLight ? 'border-[#e8e5df]' : 'border-[#181920]'}`}>
+        <div className={`text-[11px] font-medium ${isLight ? 'text-[#525866]' : 'text-[#717688]'}`}>Refine scene results</div>
         <div className="space-y-1.5">
           {currentRefinements.map((ref, idx) => (
             <button
               type="button"
               key={idx}
               onClick={() => applyRefinement(ref)}
-              className="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#14151a] hover:bg-[#1c1511] border border-[#22242f] hover:border-[#FF5500]/40 text-left transition-all cursor-pointer group"
+              className={`w-full flex items-center justify-between p-2.5 rounded-xl border text-left transition-all cursor-pointer group ${
+                isLight
+                  ? 'bg-[#faf8f5] hover:bg-[#fff4ec] border-[#e2e4ea] hover:border-[#ffd7bd]'
+                  : 'bg-[#14151a] hover:bg-[#1c1511] border-[#22242f] hover:border-[#FF5500]/40'
+              }`}
             >
-              <div className="flex items-center gap-2 text-[#9ea3b8] group-hover:text-white">
+              <div className={`flex items-center gap-2 ${isLight ? 'text-[#121316] group-hover:text-[#ff5500]' : 'text-[#9ea3b8] group-hover:text-white'}`}>
                 <Sparkles className="w-3.5 h-3.5 text-[#FF5500] shrink-0" />
                 <span className="text-[11px] line-clamp-1">{ref}</span>
               </div>

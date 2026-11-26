@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { VideoAsset } from '../../types/video';
 import { useVideoLibrary } from '../../context/VideoLibraryContext';
 import { useToast } from '../../context/ToastContext';
+import { useTheme } from '../../context/ThemeContext';
 
 interface VideoCardProps {
   video: VideoAsset;
@@ -14,6 +15,8 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
   const navigate = useNavigate();
   const { selectedVideoIds, toggleSelectVideo, toggleFavoriteVideo, isAISearchActive } = useVideoLibrary();
   const { showToast } = useToast();
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
 
   const isSelected = selectedVideoIds.includes(video.id);
   const showAiMatch = isAISearchActive && video.relevanceScore !== undefined;
@@ -40,15 +43,21 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
 
   return (
     <div
-      className={`video-card h-full group relative flex flex-col rounded-[18px] bg-[#13151c] border transition-all duration-200 overflow-hidden cursor-pointer select-none ${
+      className={`video-card h-full group relative flex flex-col rounded-[18px] border transition-all duration-200 overflow-hidden cursor-pointer select-none ${
         isSelected
-          ? 'border-[#ff5500] ring-1 ring-[#ff5500]/50 bg-[#151722] shadow-[0_0_24px_rgba(255,85,0,0.18)]'
-        : 'border-[#292d3a] hover:border-[#4a5062] hover:bg-[#191c25] hover:shadow-[0_16px_34px_rgba(0,0,0,0.28)]'
+          ? isLight
+            ? 'border-[#ff5500] ring-2 ring-[#ff5500]/50 bg-white shadow-[0_4px_24px_rgba(255,85,0,0.18)]'
+            : 'border-[#ff5500] ring-1 ring-[#ff5500]/50 bg-[#151722] shadow-[0_0_24px_rgba(255,85,0,0.18)]'
+          : isLight
+          ? 'border-[#e5e7eb] hover:border-[#ffaa80] bg-white shadow-xs hover:shadow-xl'
+          : 'border-[#292d3a] hover:border-[#4a5062] hover:bg-[#191c25] hover:shadow-[0_16px_34px_rgba(0,0,0,0.28)]'
       }`}
       onClick={handleCardClick}
     >
       {/* Media Section: Clean 16:9 Aspect Ratio */}
-      <div className="video-card-media relative w-full shrink-0 aspect-video bg-black overflow-hidden flex items-center justify-center">
+      <div className={`video-card-media relative w-full shrink-0 aspect-video overflow-hidden flex items-center justify-center ${
+        isLight ? 'bg-[#f4f2ee]' : 'bg-black'
+      }`}>
         <img
           src={video.thumbnailUrl}
           alt={video.title}
@@ -63,10 +72,16 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40 pointer-events-none" />
 
         {/* Quick Action Overlay (desktop hover only) */}
-        <div className="hidden md:flex absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition-opacity duration-200 items-center justify-center z-20 pointer-events-none">
+        <div className={`hidden md:flex absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 items-center justify-center z-20 pointer-events-none ${
+          isLight ? 'bg-black/35' : 'bg-black/55'
+        }`}>
           <div
             onClick={e => e.stopPropagation()}
-            className="pointer-events-auto flex items-center gap-1.5 bg-[#0e1017]/95 backdrop-blur-xl border border-[#2e3244] p-1.5 rounded-2xl shadow-2xl"
+            className={`pointer-events-auto flex items-center gap-1.5 backdrop-blur-xl p-1.5 rounded-2xl shadow-2xl ${
+              isLight
+                ? 'bg-white/95 border border-[#e2e4ea] shadow-[0_12px_36px_rgba(0,0,0,0.18)]'
+                : 'bg-[#0e1017]/95 border border-[#2e3244]'
+            }`}
           >
             <button
               type="button"
@@ -74,7 +89,11 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
                 e.stopPropagation();
                 navigate(`/video-library/${video.id}`);
               }}
-              className="compact-btn p-2 rounded-xl text-[#9ea3b8] hover:text-white hover:bg-[#1e212d] active:scale-95 transition-all cursor-pointer"
+              className={`compact-btn p-2 rounded-xl active:scale-95 transition-all cursor-pointer ${
+                isLight
+                  ? 'text-[#121316] hover:text-[#ff5500] hover:bg-[#f4f2ee]'
+                  : 'text-[#9ea3b8] hover:text-white hover:bg-[#1e212d]'
+              }`}
               title="Play video scene details"
               aria-label="Play video scene details"
             >
@@ -97,7 +116,11 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
                 navigator.clipboard.writeText(video.id);
                 showToast(`Copied ${video.id} to clipboard`, 'info');
               }}
-              className="compact-btn p-2 rounded-xl text-[#9ea3b8] hover:text-white hover:bg-[#1e212d] active:scale-95 transition-all cursor-pointer"
+              className={`compact-btn p-2 rounded-xl active:scale-95 transition-all cursor-pointer ${
+                isLight
+                  ? 'text-[#121316] hover:text-[#ff5500] hover:bg-[#f4f2ee]'
+                  : 'text-[#9ea3b8] hover:text-white hover:bg-[#1e212d]'
+              }`}
               title="Copy Video ID"
               aria-label="Copy Video ID"
             >
@@ -118,6 +141,8 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
               className={`flex items-center justify-center w-5 h-5 rounded-md transition-all cursor-pointer ${
                 isSelected
                   ? 'bg-[#ff5500] text-white shadow-sm'
+                  : isLight
+                  ? 'border border-black/25 bg-white/90 backdrop-blur-md hover:border-black/60 text-transparent shadow-xs'
                   : 'bg-[#0d0e14]/80 backdrop-blur-md border border-[#34384b] hover:border-white text-transparent'
               }`}
               title={isSelected ? 'Deselect video' : 'Select video'}
@@ -136,7 +161,11 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
 
           {/* STRICT RULE: Only show relevance % when AI search actually ran */}
           {showAiMatch && (
-            <div className="pointer-events-auto px-2 py-0.5 rounded-lg bg-[#0d0e14]/90 backdrop-blur-md border border-[#ff5500]/40 text-[11px] font-mono font-bold text-[#ff8a24] shadow-sm">
+            <div className={`pointer-events-auto px-2 py-0.5 rounded-lg backdrop-blur-md border text-[11px] font-mono font-bold shadow-sm ${
+              isLight
+                ? 'bg-white/90 border-[#e2e4ea] text-[#ff5500]'
+                : 'bg-[#0d0e14]/90 border-[#ff5500]/40 text-[#ff8a24]'
+            }`}>
               <span>{video.relevanceScore}%</span>
             </div>
           )}
@@ -165,19 +194,31 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
       </div>
 
       {/* Information Section */}
-      <div className="video-card-info p-3 bg-[#101117] flex flex-col justify-between flex-1 gap-2 text-[12px] border-t border-[#1d202b]">
+      <div className={`video-card-info p-3 flex flex-col justify-between flex-1 gap-2 text-[12px] border-t ${
+        isLight
+          ? 'bg-white border-[#f0ede8]'
+          : 'bg-[#101117] border-[#1d202b]'
+      }`}>
         {/* Top: Dedicated full-width row solely for the video file name and title */}
         <div className="w-full min-w-0">
-          <p className="video-card-file-name font-semibold text-white text-[13px] truncate group-hover:text-[#ff8a24] transition-colors tracking-tight">
+          <p className={`video-card-file-name font-semibold text-[13px] truncate transition-colors tracking-tight ${
+            isLight
+              ? 'text-[#121316] group-hover:text-[#ff5500]'
+              : 'text-white group-hover:text-[#ff8a24]'
+          }`}>
             {video.fileName}
           </p>
-          <p className="video-card-title text-[11.5px] text-[#9ea3b8] truncate mt-0.5">
+          <p className={`video-card-title text-[11.5px] truncate mt-0.5 ${
+            isLight ? 'text-[#64748b]' : 'text-[#9ea3b8]'
+          }`}>
             {video.title}
           </p>
         </div>
 
         {/* Bottom: Metadata on left, Heart Icon on right */}
-        <div className="flex items-center justify-between gap-1 pt-1.5 border-t border-[#181a24] mt-auto">
+        <div className={`flex items-center justify-between gap-1 pt-1.5 border-t mt-auto ${
+          isLight ? 'border-[#f0ede8]' : 'border-[#181a24]'
+        }`}>
           <div className="video-card-details flex items-center gap-1.5 text-[10.5px] text-[#717688] font-medium min-w-0 flex-1 truncate">
             <span className="truncate">{video.category}</span>
             <span className="text-[#717688]">·</span>
@@ -187,12 +228,16 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
           </div>
 
           {/* Action: Heart Icon Only */}
-          <div className="video-card-actions flex items-center shrink-0">
+          <div className="asset-card-actions flex items-center shrink-0">
             <button
               type="button"
               onClick={handleToggleFavorite}
-              className={`compact-btn w-6 h-6 p-0 rounded-md flex items-center justify-center hover:bg-[#1c1e29] transition-colors cursor-pointer ${
-                video.isFavourite ? 'is-favorite text-red-500' : 'text-[#717688] hover:text-white'
+              className={`compact-btn w-6 h-6 p-0 rounded-md flex items-center justify-center transition-colors cursor-pointer ${
+                video.isFavourite
+                  ? 'is-favorite text-red-500'
+                  : isLight
+                  ? 'text-[#8c92a4] hover:text-[#121316] hover:bg-[#f5f3ef]'
+                  : 'text-[#717688] hover:text-white hover:bg-[#1c1e29]'
               }`}
               title={video.isFavourite ? 'Remove from favorites' : 'Add to favorites'}
             >

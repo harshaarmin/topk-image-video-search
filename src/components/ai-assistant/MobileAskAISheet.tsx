@@ -9,6 +9,7 @@ import {
   Sliders
 } from '../ui/icons';
 import { useLibrary } from '../../context/LibraryContext';
+import { useTheme } from '../../context/ThemeContext';
 import { RefinementOption } from '../../types';
 import { SharedMobileAskAISheet } from '../shared/SharedMobileAskAISheet';
 import { AIScenarioItem } from '../shared/SharedAskAIPanel';
@@ -38,6 +39,9 @@ const MOBILE_IMAGE_SCENARIOS: AIScenarioItem[] = [
 ];
 
 export const MobileAskAISheet: React.FC<MobileAskAISheetProps> = ({ isOpen, onClose }) => {
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
+
   const {
     aiMessages,
     executeAISearch,
@@ -89,16 +93,22 @@ export const MobileAskAISheet: React.FC<MobileAskAISheetProps> = ({ isOpen, onCl
   };
 
   const interpretedAttributesSlot = currentInterpretedAttributes ? (
-    <div className="pt-2 border-t border-[#181920] space-y-2">
-      <div className="text-[11px] font-medium text-[#717688]">Interpreted as</div>
+    <div className={`pt-2 border-t space-y-2 ${isLight ? 'border-[#e8e5df]' : 'border-[#181920]'}`}>
+      <div className={`text-[11px] font-medium ${isLight ? 'text-[#525866]' : 'text-[#717688]'}`}>Interpreted as</div>
       <div className="flex flex-wrap gap-1.5">
         {currentInterpretedAttributes.subject?.map(s => (
           <span
             key={s}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#16171d] border border-[#252836] text-[#9ea3b8] text-[11px]"
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] ${
+              isLight ? 'bg-[#f4f2ee] border-[#e2e4ea] text-[#121316]' : 'bg-[#16171d] border-[#252836] text-[#9ea3b8]'
+            }`}
           >
             <span className="capitalize">{s}</span>
-            <button type="button" onClick={() => removeFilterChip(s)} className="text-[#717688]">
+            <button
+              type="button"
+              onClick={() => removeFilterChip(s)}
+              className={`cursor-pointer ${isLight ? 'text-[#717688] hover:text-[#121316]' : 'text-[#717688]'}`}
+            >
               ×
             </button>
           </span>
@@ -106,10 +116,16 @@ export const MobileAskAISheet: React.FC<MobileAskAISheetProps> = ({ isOpen, onCl
         {currentInterpretedAttributes.dominantColor?.map(c => (
           <span
             key={c}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#1e1511] border border-[#FF5500]/30 text-[#ff8f59] text-[11px]"
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] ${
+              isLight ? 'bg-[#fff4ec] border-[#ffd7bd] text-[#ff5500]' : 'bg-[#1e1511] border-[#FF5500]/30 text-[#ff8f59]'
+            }`}
           >
             <span className="capitalize">{c}</span>
-            <button type="button" onClick={() => removeFilterChip(c)} className="text-[#8a4a2b]">
+            <button
+              type="button"
+              onClick={() => removeFilterChip(c)}
+              className={`cursor-pointer ${isLight ? 'text-[#ff5500]/70 hover:text-[#ff5500]' : 'text-[#8a4a2b]'}`}
+            >
               ×
             </button>
           </span>
@@ -117,10 +133,16 @@ export const MobileAskAISheet: React.FC<MobileAskAISheetProps> = ({ isOpen, onCl
         {currentInterpretedAttributes.background?.map(b => (
           <span
             key={b}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#16171d] border border-[#252836] text-[#9ea3b8] text-[11px]"
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] ${
+              isLight ? 'bg-[#f4f2ee] border-[#e2e4ea] text-[#121316]' : 'bg-[#16171d] border-[#252836] text-[#9ea3b8]'
+            }`}
           >
             <span className="capitalize">{b}</span>
-            <button type="button" onClick={() => removeFilterChip(b)} className="text-[#717688]">
+            <button
+              type="button"
+              onClick={() => removeFilterChip(b)}
+              className={`cursor-pointer ${isLight ? 'text-[#717688] hover:text-[#121316]' : 'text-[#717688]'}`}
+            >
               ×
             </button>
           </span>
@@ -131,21 +153,25 @@ export const MobileAskAISheet: React.FC<MobileAskAISheetProps> = ({ isOpen, onCl
 
   const refinementsSlot =
     currentRefinements && currentRefinements.length > 0 ? (
-      <div className="pt-2 border-t border-[#181920] space-y-2">
-        <div className="text-[11px] font-medium text-[#717688]">Refine results</div>
+      <div className={`pt-2 border-t space-y-2 ${isLight ? 'border-[#e8e5df]' : 'border-[#181920]'}`}>
+        <div className={`text-[11px] font-medium ${isLight ? 'text-[#525866]' : 'text-[#717688]'}`}>Refine results</div>
         <div className="space-y-1.5">
           {currentRefinements.map(ref => (
             <button
               type="button"
               key={ref.id}
               onClick={() => applyRefinement(ref)}
-              className="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#14151a] border border-[#22242f] text-left cursor-pointer"
+              className={`w-full flex items-center justify-between p-2.5 rounded-xl border text-left cursor-pointer transition-all ${
+                isLight
+                  ? 'bg-[#faf8f5] hover:bg-[#fff4ec] border-[#e2e4ea] hover:border-[#ffd7bd]'
+                  : 'bg-[#14151a] hover:bg-[#1c1511] border-[#22242f] hover:border-[#FF5500]/40'
+              }`}
             >
-              <div className="flex items-center gap-2 text-[#9ea3b8]">
+              <div className={`flex items-center gap-2 ${isLight ? 'text-[#121316]' : 'text-[#9ea3b8]'}`}>
                 {getRefinementIcon(ref.iconName)}
                 <span className="text-[11px]">{ref.label}</span>
               </div>
-              <ArrowRight className="w-3.5 h-3.5 text-[#717688]" />
+              <ArrowRight className={`w-3.5 h-3.5 ${isLight ? 'text-[#717688]' : 'text-[#717688]'}`} />
             </button>
           ))}
         </div>

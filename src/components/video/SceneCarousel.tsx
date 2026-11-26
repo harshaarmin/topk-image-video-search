@@ -1,6 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, Layers } from '../ui/icons';
 import { VideoScene } from '../../types/video';
+import { useTheme } from '../../context/ThemeContext';
 import { SceneCard } from './SceneCard';
 
 interface SceneCarouselProps {
@@ -20,6 +21,8 @@ export const SceneCarousel: React.FC<SceneCarouselProps> = ({
   onToggleSelectScene,
   onOpenSceneBrowser
 }) => {
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
@@ -54,7 +57,9 @@ export const SceneCarousel: React.FC<SceneCarouselProps> = ({
       {/* Header Row: Title (3 of 12) + Controls */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <h3 className="text-sm sm:text-base font-bold text-white flex items-center gap-1.5">
+          <h3 className={`text-sm sm:text-base font-bold flex items-center gap-1.5 ${
+            isLight ? 'text-[#121316]' : 'text-white'
+          }`}>
             <span>Scenes</span>
             <span className="text-xs font-normal text-[#717688]">
               ({visibleCount} of {scenes.length})
@@ -66,19 +71,29 @@ export const SceneCarousel: React.FC<SceneCarouselProps> = ({
           {/* View All Scenes Button */}
           <button type="button"
             onClick={onOpenSceneBrowser}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#14151b] border border-[#242633] text-[#9ea3b8] hover:text-white hover:border-[#383c50] text-xs font-medium transition-all cursor-pointer shadow-xs active:scale-95"
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium transition-all cursor-pointer shadow-xs active:scale-95 ${
+              isLight
+                ? 'bg-white hover:bg-[#f5f3ef] border-[#e2e4ea] text-[#525866] hover:text-[#121316]'
+                : 'bg-[#14151b] border-[#242633] text-[#9ea3b8] hover:text-white hover:border-[#383c50]'
+            }`}
           >
-            <Layers className="w-3.5 h-3.5 text-[#FF8A24]" />
+            <Layers className="w-3.5 h-3.5 text-[#ff5500]" />
             <span>View all scenes ({scenes.length})</span>
           </button>
 
           {/* Previous / Next Arrow Controls */}
-          <div className="flex items-center gap-1 bg-[#121318] border border-[#22242f] rounded-xl p-0.5">
+          <div className={`flex items-center gap-1 border rounded-xl p-0.5 ${
+            isLight ? 'bg-white border-[#e2e4ea]' : 'bg-[#121318] border-[#22242f]'
+          }`}>
             <button type="button"
               onClick={() => scrollByDirection('left')}
               disabled={!canScrollLeft}
               className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                canScrollLeft ? 'text-white hover:bg-[#1f212c]' : 'text-[#717688] cursor-not-allowed'
+                canScrollLeft
+                  ? isLight
+                    ? 'text-[#121316] hover:bg-[#f5f3ef]'
+                    : 'text-white hover:bg-[#1f212c]'
+                  : 'text-[#a0a5b5] cursor-not-allowed'
               }`}
               title="Previous scenes"
             >
@@ -88,7 +103,11 @@ export const SceneCarousel: React.FC<SceneCarouselProps> = ({
               onClick={() => scrollByDirection('right')}
               disabled={!canScrollRight}
               className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                canScrollRight ? 'text-white hover:bg-[#1f212c]' : 'text-[#717688] cursor-not-allowed'
+                canScrollRight
+                  ? isLight
+                    ? 'text-[#121316] hover:bg-[#f5f3ef]'
+                    : 'text-white hover:bg-[#1f212c]'
+                  : 'text-[#a0a5b5] cursor-not-allowed'
               }`}
               title="Next scenes"
             >
@@ -128,7 +147,11 @@ export const SceneCarousel: React.FC<SceneCarouselProps> = ({
             <div
               key={idx}
               className={`h-1.5 rounded-full transition-all ${
-                currentPage === idx ? 'w-5 bg-[#FF8A24]' : 'w-1.5 bg-[#2b2d3d]'
+                currentPage === idx
+                  ? 'w-5 bg-[#ff5500]'
+                  : isLight
+                  ? 'w-1.5 bg-[#e2e4ea]'
+                  : 'w-1.5 bg-[#2b2d3d]'
               }`}
             />
           ))}

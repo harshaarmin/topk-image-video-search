@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useTheme } from '../../context/ThemeContext';
 import {
   Play,
   Pause,
@@ -30,6 +31,9 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   onLoadedMetadata,
   seekTime
 }) => {
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
+
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -192,7 +196,9 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     <div
       ref={containerRef}
       onMouseMove={handleMouseMove}
-      className="relative w-full aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl group border border-[#1e202d] select-none"
+      className={`relative w-full aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl group select-none border ${
+        isLight ? 'border-[#e2e4ea]' : 'border-[#1e202d]'
+      }`}
     >
       <video
         ref={videoRef}

@@ -1,13 +1,16 @@
 import React from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Folder, Heart, Home, Zap, Download, FolderPlus, Link as LinkIcon, Copy } from '../ui/icons';
+import { Folder, Heart, Home, Download, FolderPlus, Link as LinkIcon, Copy } from '../ui/icons';
 import { useLibrary } from '../../context/LibraryContext';
 import { useVideoLibrary } from '../../context/VideoLibraryContext';
 import { useToast } from '../../context/ToastContext';
+import { useTheme } from '../../context/ThemeContext';
 
 export const MobileBottomNav: React.FC = () => {
   const location = useLocation();
   const isVideoRoute = location.pathname.startsWith('/video-library');
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
 
   // Image Library Context
   const {
@@ -78,23 +81,31 @@ export const MobileBottomNav: React.FC = () => {
     <div className="md:hidden fixed bottom-0 left-0 right-0 z-40">
       {/* Sticky Contextual Selection Action Bar */}
       {selectedCount > 0 && (
-        <div className="mx-3 mb-2 px-4 py-2.5 rounded-2xl bg-[#141520] border border-[#2b2f42] shadow-2xl flex items-center justify-between animate-slide-up text-xs">
+        <div className={`mx-3 mb-2 px-4 py-2.5 rounded-2xl border shadow-2xl flex items-center justify-between animate-slide-up text-xs transition-colors ${
+          isLight
+            ? 'bg-white/95 border-[#e2e4ea] text-[#121316]'
+            : 'bg-[#141520] border-[#2b2f42] text-white'
+        }`}>
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-white">{selectedCount} selected</span>
+            <span className={`font-semibold ${isLight ? 'text-[#121316]' : 'text-white'}`}>{selectedCount} selected</span>
             <button
               type="button"
               onClick={handleClearSelection}
-              className="text-[#717688] hover:text-white underline text-[11px] cursor-pointer"
+              className={`underline text-[11px] cursor-pointer ${
+                isLight ? 'text-[#717688] hover:text-[#121316]' : 'text-[#717688] hover:text-white'
+              }`}
             >
               Clear
             </button>
           </div>
 
-          <div className="flex items-center gap-3 text-[#9ea3b8]">
+          <div className={`flex items-center gap-3 ${isLight ? 'text-[#525866]' : 'text-[#9ea3b8]'}`}>
             <button
               type="button"
               onClick={handleDownload}
-              className="p-1 hover:text-white cursor-pointer transition-colors"
+              className={`p-1 cursor-pointer transition-colors ${
+                isLight ? 'hover:text-[#121316]' : 'hover:text-white'
+              }`}
               title="Download selected"
               aria-label="Download selected"
             >
@@ -110,7 +121,9 @@ export const MobileBottomNav: React.FC = () => {
                   showToast('Added to collection', 'success');
                 }
               }}
-              className="p-1 hover:text-white cursor-pointer transition-colors"
+              className={`p-1 cursor-pointer transition-colors ${
+                isLight ? 'hover:text-[#121316]' : 'hover:text-white'
+              }`}
               title="Add to collection"
               aria-label="Add to collection"
             >
@@ -119,7 +132,9 @@ export const MobileBottomNav: React.FC = () => {
             <button
               type="button"
               onClick={handleCopyOrLink}
-              className="p-1 hover:text-white cursor-pointer transition-colors"
+              className={`p-1 cursor-pointer transition-colors ${
+                isLight ? 'hover:text-[#121316]' : 'hover:text-white'
+              }`}
               title={isSingle ? 'Copy ID' : 'Copy share link'}
               aria-label={isSingle ? 'Copy ID' : 'Copy share link'}
             >
@@ -133,8 +148,12 @@ export const MobileBottomNav: React.FC = () => {
         </div>
       )}
 
-      {/* Fixed Bottom Navigation Tabs: Home, Collections, Favorites (Heart), Activity */}
-      <nav className="mobile-bottom-nav h-16 bg-[#090a0f]/95 backdrop-blur-md border-t border-[#181923] px-6 flex items-center justify-around pb-safe">
+      {/* Fixed Bottom Navigation Tabs: Home, Collections, Favorites (Heart) */}
+      <nav className={`mobile-bottom-nav h-16 backdrop-blur-md border-t px-6 flex items-center justify-around pb-safe transition-colors ${
+        isLight
+          ? 'bg-white/95 border-[#e8e5df]'
+          : 'bg-[#090a0f]/95 border-[#181923]'
+      }`}>
         <NavLink
           to="/library"
           className={({ isActive }) => {
@@ -173,18 +192,6 @@ export const MobileBottomNav: React.FC = () => {
           {favouriteAssets.length > 0 && (
             <span className="absolute -top-1 right-2 w-2 h-2 rounded-full bg-red-500" />
           )}
-        </NavLink>
-
-        <NavLink
-          to="/activity"
-          className={({ isActive }) =>
-            `flex flex-col items-center gap-1 text-[12px] font-medium transition-colors ${
-              isActive ? 'text-[#ff5500]' : 'text-[#717688]'
-            }`
-          }
-        >
-          <Zap className="w-5 h-5" />
-          <span>Activity</span>
         </NavLink>
       </nav>
     </div>

@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { VideoScene } from '../../types/video';
+import { useTheme } from '../../context/ThemeContext';
 
 interface VideoTimelineProps {
   duration: number; // in seconds
@@ -22,6 +23,8 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
   onSeek,
   onSelectScene
 }) => {
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
   const timelineRef = useRef<HTMLDivElement>(null);
   const [hoverTime, setHoverTime] = useState<number | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -110,15 +113,19 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
               <button
                 type="button"
                 onClick={() => onSeek(activeScene.startSeconds)}
-                className="flex items-center gap-2 px-3 py-1 rounded-xl bg-[#141620] border border-[#ff5500]/40 text-[12px] font-semibold text-white shadow-xs cursor-pointer hover:border-[#ff5500] transition-all truncate"
+                className={`flex items-center gap-2 px-3 py-1 rounded-xl text-[12px] font-semibold shadow-xs cursor-pointer transition-all truncate border ${
+                  isLight
+                    ? 'bg-white border-[#ffd7bd] text-[#121316] hover:border-[#ff5500]'
+                    : 'bg-[#141620] border-[#ff5500]/40 text-white hover:border-[#ff5500]'
+                }`}
               >
                 <span className="w-2 h-2 rounded-full bg-[#ff5500] shadow-[0_0_8px_#ff5500] animate-pulse" />
-                <span className="text-[#ff8a24]">
+                <span className="text-[#ff5500]">
                   Scene {activeScene.sceneNumber}
                 </span>
                 <span className="text-[#717688]">·</span>
-                <span className="text-[#9ea3b8] truncate max-w-[200px] sm:max-w-xs">{activeScene.title}</span>
-                <span className="text-[#ff8a24] font-mono text-[10px]">
+                <span className={`truncate max-w-[200px] sm:max-w-xs ${isLight ? 'text-[#525866]' : 'text-[#9ea3b8]'}`}>{activeScene.title}</span>
+                <span className="text-[#ff5500] font-mono text-[10px]">
                   ({activeScene.startTimeFormatted} – {activeScene.endTimeFormatted})
                 </span>
               </button>
@@ -126,7 +133,11 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
           </div>
 
           <div className="flex items-center gap-2 text-[11px] shrink-0 font-medium">
-            <span className="px-2 py-0.5 rounded-md bg-[#ff5500]/15 text-[#ff8a24] font-semibold border border-[#ff5500]/30 font-mono">
+            <span className={`px-2 py-0.5 rounded-md font-semibold font-mono border ${
+              isLight
+                ? 'bg-[#fff4ec] text-[#ff5500] border-[#ffd7bd]'
+                : 'bg-[#ff5500]/15 text-[#ff8a24] border-[#ff5500]/30'
+            }`}>
               {matchedScenes.length} matched moment{matchedScenes.length > 1 ? 's' : ''}
             </span>
           </div>
@@ -136,7 +147,9 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
       {/* Main Interactive Timeline Scrubber */}
       <div className="flex items-center gap-3">
         {/* Left Current Timecode */}
-        <span className="text-[12px] font-mono text-[#9ea3b8] shrink-0 font-medium">
+        <span className={`text-[12px] font-mono shrink-0 font-medium ${
+          isLight ? 'text-[#525866]' : 'text-[#9ea3b8]'
+        }`}>
           {formatTime(currentTime)}
         </span>
 
@@ -154,11 +167,17 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
           className="relative flex-1 py-3 cursor-pointer group/timeline flex items-center"
         >
           {/* Main Track Bar */}
-          <div className="relative w-full h-2.5 bg-[#171924] group-hover/timeline:bg-[#1f2130] rounded-full overflow-hidden transition-colors pointer-events-none border border-[#272a3b]">
+          <div className={`relative w-full h-2.5 rounded-full overflow-hidden transition-colors pointer-events-none border ${
+            isLight
+              ? 'bg-[#e8e5df] group-hover/timeline:bg-[#ddd9d0] border-[#d8d5ce]'
+              : 'bg-[#171924] group-hover/timeline:bg-[#1f2130] border-[#272a3b]'
+          }`}>
             {/* Neutral playback progress */}
             <div
               style={{ width: `${playheadPercent}%` }}
-              className="absolute top-0 bottom-0 left-0 bg-[#d8dbe5]/40 rounded-full"
+              className={`absolute top-0 bottom-0 left-0 rounded-full ${
+                isLight ? 'bg-[#121316]/40' : 'bg-[#d8dbe5]/40'
+              }`}
             />
 
             {/* AI Result State: Actual Matched Interval Regions on Track */}
@@ -171,7 +190,7 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
                   <div
                     key={`interval-${scene.id}`}
                     style={{ left: `${left}%`, width: `${width}%` }}
-                    className="absolute top-0 bottom-0 bg-[#ff5500]/70 border-x border-[#ff8a24] shadow-[0_0_8px_rgba(255,85,0,0.5)] z-10"
+                    className="absolute top-0 bottom-0 bg-[#ff5500]/80 border-x border-[#ff5500] shadow-[0_0_8px_rgba(255,85,0,0.5)] z-10"
                     title={`AI Match: ${scene.title} (${scene.startTimeFormatted} - ${scene.endTimeFormatted})`}
                   />
                 );
@@ -200,7 +219,7 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
                     className={`rounded-full transition-all ${
                       isActive
                         ? 'w-3 h-3 bg-white ring-2 ring-[#ff5500] shadow-[0_0_12px_#ff5500]'
-                        : 'w-2 h-2 bg-[#ff8a24] group-hover/dot:scale-150 group-hover/dot:bg-white shadow-[0_0_6px_#ff8a24]'
+                        : 'w-2 h-2 bg-[#ff5500] group-hover/dot:scale-150 group-hover/dot:bg-white shadow-[0_0_6px_#ff5500]'
                     }`}
                   />
                 </div>
@@ -210,7 +229,7 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
           {/* Circular Playhead Knob */}
           <div
             style={{ left: `${playheadPercent}%` }}
-            className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-white rounded-full shadow-[0_0_12px_rgba(255,255,255,0.9)] z-20 pointer-events-none border-2 border-[#ff5500]"
+            className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-white rounded-full shadow-[0_0_12px_rgba(255,85,0,0.5)] z-20 pointer-events-none border-2 border-[#ff5500]"
           />
 
           {/* Hover Tooltip Preview */}
@@ -219,17 +238,23 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
               style={{
                 left: `${Math.max(15, Math.min(85, (hoverTime / durationSec) * 100))}%`
               }}
-              className="absolute bottom-full mb-3 -translate-x-1/2 p-1.5 rounded-xl bg-[#101118]/95 border border-[#2b2e3e] shadow-2xl pointer-events-none z-40 flex flex-col items-center gap-1 animate-scale-in"
+              className={`absolute bottom-full mb-3 -translate-x-1/2 p-1.5 rounded-xl border shadow-2xl pointer-events-none z-40 flex flex-col items-center gap-1 animate-scale-in ${
+                isLight ? 'bg-white/95 border-[#e2e4ea] text-[#121316]' : 'bg-[#101118]/95 border-[#2b2e3e] text-white'
+              }`}
             >
               {hoverScene?.thumbnailUrl && (
                 <img
                   src={hoverScene.thumbnailUrl}
                   alt={hoverScene.title}
-                  className="w-24 h-14 object-cover rounded-lg border border-[#232635]"
+                  className={`w-24 h-14 object-cover rounded-lg border ${
+                    isLight ? 'border-[#e2e4ea]' : 'border-[#232635]'
+                  }`}
                 />
               )}
-              <div className="flex items-center gap-1.5 text-[10px] font-mono text-white px-1">
-                <span className="text-[#ff8a24] font-semibold">{formatTime(hoverTime)}</span>
+              <div className={`flex items-center gap-1.5 text-[10px] font-mono px-1 ${
+                isLight ? 'text-[#121316]' : 'text-white'
+              }`}>
+                <span className="text-[#ff5500] font-semibold">{formatTime(hoverTime)}</span>
                 {hoverScene && (
                   <span className="text-[#717688] truncate max-w-[120px]">· Scene {hoverScene.sceneNumber}</span>
                 )}
@@ -239,7 +264,9 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
         </div>
 
         {/* Right Total Duration Timecode */}
-        <span className="text-[12px] font-mono text-[#9ea3b8] shrink-0 font-medium">
+        <span className={`text-[12px] font-mono shrink-0 font-medium ${
+          isLight ? 'text-[#525866]' : 'text-[#9ea3b8]'
+        }`}>
           {formatTime(durationSec)}
         </span>
       </div>

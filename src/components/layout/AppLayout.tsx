@@ -14,6 +14,7 @@ import { UploadModal } from '../upload/UploadModal';
 import { useLibrary } from '../../context/LibraryContext';
 import { useVideoLibrary } from '../../context/VideoLibraryContext';
 import { useAiPanelWidth } from '../../hooks/useAiPanelWidth';
+import { useTheme } from '../../context/ThemeContext';
 import { X, Sparkles } from '../ui/icons';
 
 export const AppLayout: React.FC = () => {
@@ -52,9 +53,10 @@ export const AppLayout: React.FC = () => {
   const [isMobileVideoAskAIOpen, setIsMobileVideoAskAIOpen] = useState(false);
 
   const isMobileAiOpen = isVideoRoute ? isMobileVideoAskAIOpen : isMobileAskAIOpen;
+  const { theme } = useTheme();
 
   return (
-    <div className="app-shell fresh-design flex h-screen w-screen overflow-hidden bg-[#0b0c0e] text-white">
+    <div className={`app-shell ${theme === 'light' ? 'theme-light bg-[#faf8f5] text-[#121316]' : 'fresh-design theme-dark bg-[#0b0c0e] text-white'} flex h-screen w-screen overflow-hidden`}>
       {/* Permanent Desktop Left Sidebar (>= 1180px) */}
       <div className="hidden xl:block shrink-0 h-full">
         <Sidebar />

@@ -4,16 +4,19 @@ import { router } from './router';
 import { LibraryProvider } from '../context/LibraryContext';
 import { VideoLibraryProvider } from '../context/VideoLibraryContext';
 import { ToastProvider } from '../context/ToastContext';
+import { ThemeProvider } from '../context/ThemeContext';
 
 export const App: React.FC = () => {
   return (
-    <ToastProvider>
-      <LibraryProvider>
-        <VideoLibraryProvider>
-          <RouterProvider router={router} />
-        </VideoLibraryProvider>
-      </LibraryProvider>
-    </ToastProvider>
+    <ThemeProvider>
+      <ToastProvider>
+        <LibraryProvider>
+          <VideoLibraryProvider>
+            <RouterProvider router={router} />
+          </VideoLibraryProvider>
+        </LibraryProvider>
+      </ToastProvider>
+    </ThemeProvider>
   );
 };
 

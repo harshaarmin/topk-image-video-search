@@ -6,7 +6,6 @@ import { VideoLibraryPage } from '../pages/VideoLibraryPage';
 import { VideoDetailPage } from '../pages/VideoDetailPage';
 import { CollectionsPage } from '../pages/CollectionsPage';
 import { CollectionDetailPage } from '../pages/CollectionDetailPage';
-import { ActivityPage } from '../pages/ActivityPage';
 import { SettingsPage } from '../pages/SettingsPage';
 import { FavoritesPage } from '../pages/FavoritesPage';
 
@@ -42,10 +41,6 @@ export const router = createBrowserRouter([
       {
         path: 'favorites',
         element: <FavoritesPage />
-      },
-      {
-        path: 'activity',
-        element: <ActivityPage />
       },
       {
         path: 'settings',
