@@ -8,6 +8,7 @@ interface VideoTimelineProps {
   scenes: VideoScene[];
   matchedSceneIds?: string[];
   activeSceneId?: string | null;
+  hoveredSceneId?: string | null;
   hasActiveQuery?: boolean;
   onSeek: (timeSeconds: number) => void;
   onSelectScene?: (scene: VideoScene) => void;
@@ -19,6 +20,7 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
   scenes,
   matchedSceneIds = [],
   activeSceneId,
+  hoveredSceneId,
   hasActiveQuery = false,
   onSeek,
   onSelectScene
@@ -69,6 +71,9 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
     scenes.find((s) => s.id === activeSceneId) ||
     scenes.find((s) => currentTime >= s.startSeconds && currentTime <= s.endSeconds);
 
+  // Find scene under hover from bottom cards
+  const hoveredScene = scenes.find((s) => s.id === hoveredSceneId);
+
   // Find scene under hover
   const hoverScene = hoverTime !== null
     ? scenes.find((s) => hoverTime >= s.startSeconds && hoverTime <= s.endSeconds)
@@ -97,11 +102,6 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
       handleSeekInternal(ratio);
     }
   };
-
-  // Displayed scenes on timeline: If AI query is active, highlight matched scenes; otherwise show key video scenes (matches reference Image 2)
-  const displayTimelineScenes = hasActiveQuery && matchedSceneIds.length > 0
-    ? scenes.filter((s) => matchedSceneIds.includes(s.id))
-    : scenes.slice(0, 4);
 
   return (
     <div className="w-full pt-1 pb-1 select-none space-y-1">
@@ -133,24 +133,35 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
               ? 'bg-[#e8e5df] group-hover/timeline:bg-[#ddd9d0] border-[#d8d5ce]'
               : 'bg-[#181a24] group-hover/timeline:bg-[#1e202c] border-[#272a3a]'
           }`}>
-            {/* Playback progress */}
+            {/* Playback progress background */}
             <div
               style={{ width: `${playheadPercent}%` }}
               className={`absolute top-0 bottom-0 left-0 rounded-full ${
-                isLight ? 'bg-[#121316]/30' : 'bg-white/30'
+                isLight ? 'bg-[#121316]/20' : 'bg-white/20'
               }`}
             />
 
-            {/* Interval Regions on Track (Subtle & clean orange segments matching Image 2) */}
-            {displayTimelineScenes.map((scene) => {
+            {/* All 12 Scene Intervals on Track: light orange by default, bright orange when playing or hovered */}
+            {scenes.map((scene) => {
               const left = Math.max(0, Math.min(100, (scene.startSeconds / durationSec) * 100));
-              const width = Math.max(1.2, Math.min(100 - left, (scene.durationSeconds / durationSec) * 100));
+              const width = Math.max(0.8, Math.min(100 - left, (scene.durationSeconds / durationSec) * 100));
+              const isPlayingThisScene = currentTime >= scene.startSeconds && currentTime <= scene.endSeconds;
+              const isSceneActive = scene.id === activeSceneId || isPlayingThisScene;
+              const isSceneHovered = scene.id === hoveredSceneId || scene.id === hoverScene?.id;
 
               return (
                 <div
                   key={`interval-${scene.id}`}
                   style={{ left: `${left}%`, width: `${width}%` }}
-                  className="absolute top-0 bottom-0 bg-[#ff5500] rounded-full z-10 opacity-90"
+                  className={`absolute top-0 bottom-0 z-10 transition-all duration-150 border-r ${
+                    isLight ? 'border-white/50' : 'border-black/50'
+                  } ${
+                    isSceneActive || isSceneHovered
+                      ? 'bg-[#ff5500] opacity-100 shadow-[0_0_8px_rgba(255,85,0,0.7)] z-20'
+                      : isLight
+                      ? 'bg-[#ff5500]/30 hover:bg-[#ff5500]/55 opacity-90'
+                      : 'bg-[#ff5500]/35 hover:bg-[#ff5500]/55 opacity-90'
+                  }`}
                   title={`Scene ${scene.sceneNumber}: ${scene.title} (${scene.startTimeFormatted} - ${scene.endTimeFormatted})`}
                 />
               );
@@ -175,10 +186,32 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
             </div>
           )}
 
+          {/* Hovered Scene Tooltip from bottom card hover (when not already active) */}
+          {hoveredScene && hoveredScene.id !== activeScene?.id && (
+            <div
+              style={{
+                left: `clamp(75px, ${((hoveredScene.startSeconds + hoveredScene.durationSeconds / 2) / durationSec) * 100}%, calc(100% - 75px))`
+              }}
+              className={`absolute bottom-full mb-1.5 -translate-x-1/2 px-2.5 py-0.5 rounded-lg border text-[11px] font-mono whitespace-nowrap shadow-xl pointer-events-none z-30 transition-all animate-fade-in ${
+                isLight
+                  ? 'bg-white/95 border-[#ff5500] text-[#121316] ring-1 ring-[#ff5500]/40'
+                  : 'bg-[#101117]/95 border-[#ff5500] text-white ring-1 ring-[#ff5500]/40'
+              }`}
+            >
+              <span className="font-semibold text-[#ff5500]">Scene {hoveredScene.sceneNumber}</span>
+              <span className="text-[#717688] mx-1">·</span>
+              <span className={isLight ? 'text-[#525866]' : 'text-[#8a90a4]'}>
+                {hoveredScene.startTimeFormatted} - {hoveredScene.endTimeFormatted}
+              </span>
+            </div>
+          )}
+
           {/* Discrete Scene Markers */}
-          {displayTimelineScenes.map((scene) => {
+          {scenes.map((scene) => {
             const leftPct = Math.max(1, Math.min(99, (scene.startSeconds / durationSec) * 100));
-            const isActive = scene.id === activeScene?.id;
+            const isPlayingThisScene = currentTime >= scene.startSeconds && currentTime <= scene.endSeconds;
+            const isActive = scene.id === activeScene?.id || isPlayingThisScene;
+            const isHovered = scene.id === hoveredSceneId;
 
             return (
               <div
@@ -190,13 +223,13 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
                 }}
                 style={{ left: `${leftPct}%` }}
                 className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 flex items-center justify-center cursor-pointer z-25 group/dot"
-                title={`Scene ${scene.sceneNumber}: ${scene.title}`}
+                title={`Scene ${scene.sceneNumber}: ${scene.title} (${scene.startTimeFormatted} - ${scene.endTimeFormatted})`}
               >
                 <div
                   className={`rounded-full transition-all ${
-                    isActive
-                      ? 'w-2.5 h-2.5 bg-white ring-2 ring-[#ff5500]'
-                      : 'w-1.5 h-1.5 bg-[#ff5500] group-hover/dot:scale-125'
+                    isActive || isHovered
+                      ? 'w-2.5 h-2.5 bg-white ring-2 ring-[#ff5500] scale-125'
+                      : 'w-1 h-1 bg-[#ff5500]/70 group-hover/dot:scale-150'
                   }`}
                 />
               </div>

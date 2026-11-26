@@ -119,6 +119,7 @@ export const VideoDetailPage: React.FC = () => {
   const [isSceneBrowserOpen, setIsSceneBrowserOpen] = useState(false);
   const [carouselIndex, setCarouselIndex] = useState(0);
   const [selectedSceneId, setSelectedSceneId] = useState<string | null>(null);
+  const [hoveredSceneId, setHoveredSceneId] = useState<string | null>(null);
   const [isDownloading, setIsDownloading] = useState(false);
   const [isShareCopied, setIsShareCopied] = useState(false);
 
@@ -515,6 +516,7 @@ export const VideoDetailPage: React.FC = () => {
               scenes={allScenes}
               matchedSceneIds={matchedSceneIds}
               activeSceneId={currentActiveScene?.id}
+              hoveredSceneId={hoveredSceneId}
               hasActiveQuery={hasActiveAIQuery}
               onSeek={(t) => handleSeek(t)}
               onSelectScene={(s) => handlePlayScene(s)}
@@ -636,6 +638,8 @@ export const VideoDetailPage: React.FC = () => {
                       <div
                         key={scene.id}
                         onClick={() => handlePlayScene(scene)}
+                        onMouseEnter={() => setHoveredSceneId(scene.id)}
+                        onMouseLeave={() => setHoveredSceneId(null)}
                         className={`group relative flex flex-col border rounded-2xl overflow-hidden cursor-pointer transition-all duration-200 select-none ${
                           isCurrent
                             ? isLight
