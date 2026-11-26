@@ -148,8 +148,8 @@ export const Header: React.FC = () => {
           <span>Upload</span>
         </button>
 
-        {/* User Identity Profile Dropdown */}
-        <ProfileDropdown align="right" size="md" />
+        {/* User Identity Avatar with Settings Dropdown */}
+        <ProfileDropdown />
       </div>
     </header>
   );

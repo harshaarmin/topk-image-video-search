@@ -94,7 +94,7 @@ export const AppLayout: React.FC = () => {
         </main>
       </div>
 
-      {/* Floating Search AI Button for Mobile (< 768px) */}
+      {/* Floating Ask AI Button for Mobile (< 768px) */}
       {!isMobileAiOpen && (
         <button type="button"
           onClick={() => {
@@ -105,22 +105,22 @@ export const AppLayout: React.FC = () => {
             }
           }}
           className="md:hidden fixed bottom-20 right-4 z-40 flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-[#FF5500] hover:bg-[#ff6a1a] text-white font-bold text-[13px] shadow-[0_0_24px_rgba(255,85,0,0.45)] active:scale-95 transition-all cursor-pointer"
-          title="Open Search AI"
+          title="Open Ask AI"
         >
           <Sparkles className="w-4 h-4 text-white fill-white animate-pulse" />
-          <span>Search here</span>
+          <span>Ask AI</span>
         </button>
       )}
 
-      {/* Floating Search AI Button for Tablet & Desktop (>= 768px when panel is closed) */}
+      {/* Floating Ask AI Button for Tablet & Desktop (>= 768px when panel is closed) */}
       {!isCurrentAiOpen && (
         <button type="button"
           onClick={toggleCurrentAi}
           className="hidden md:flex fixed bottom-6 right-6 z-40 items-center gap-3 px-5 py-3.5 rounded-full bg-[#FF5500] hover:bg-[#ff6a1a] text-white font-bold text-[14px] shadow-[0_0_28px_rgba(255,85,0,0.45)] hover:shadow-[0_0_40px_rgba(255,85,0,0.65)] hover:scale-105 active:scale-95 transition-all cursor-pointer group"
-          title="Open Search AI"
+          title="Open Ask AI Retrieval"
         >
           <Sparkles className="w-5 h-5 text-white fill-white group-hover:rotate-12 transition-transform" />
-          <span>Search here</span>
+          <span>Ask AI</span>
         </button>
       )}
 

@@ -168,7 +168,7 @@ export const MobileAskAISheet: React.FC<MobileAskAISheetProps> = ({ isOpen, onCl
       inputPrompt={inputPrompt}
       onInputChange={setInputPrompt}
       onSend={handleSend}
-      inputPlaceholder="Search here..."
+      inputPlaceholder="Describe what you're looking for or refine..."
       isSendDisabled={!inputPrompt.trim()}
       onReferenceImageClick={handleReferenceImageClick}
     />

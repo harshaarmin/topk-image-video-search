@@ -3,9 +3,9 @@ import { NavLink, useLocation } from 'react-router-dom';
 import {
   Image as ImageIcon,
   Film,
-  Home,
   Folder,
   Heart,
+  Home,
   Zap,
   ChevronDown,
   ChevronUp,
@@ -24,13 +24,8 @@ interface SidebarProps {
 export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
   const location = useLocation();
   const isVideoRoute = location.pathname.startsWith('/video-library');
-  const isMediaLibraryRoute =
-    location.pathname === '/' ||
-    location.pathname === '/library' ||
-    location.pathname.startsWith('/library/') ||
-    location.pathname === '/video-library' ||
-    location.pathname.startsWith('/video-library/') ||
-    location.pathname.startsWith('/asset/');
+  const isImageRoute = location.pathname === '/' || location.pathname.startsWith('/library') || location.pathname.startsWith('/asset/');
+  const showFilters = isImageRoute || isVideoRoute;
 
   // Image Library Context
   const {
@@ -166,14 +161,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
         <NavLink
           to="/library"
           onClick={onCloseMobile}
-          className={() => {
-            const isHomeActive =
-              location.pathname === '/' ||
-              location.pathname === '/library' ||
-              location.pathname.startsWith('/library/') ||
-              location.pathname === '/video-library' ||
-              location.pathname.startsWith('/video-library/') ||
-              location.pathname.startsWith('/asset/');
+          className={({ isActive }) => {
+            const isHomeActive = isActive || location.pathname === '/' || location.pathname.startsWith('/library') || location.pathname.startsWith('/video-library') || location.pathname.startsWith('/asset/');
             return `flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium transition-all ${
               isHomeActive
                 ? 'relative bg-[#181b26] text-white border border-[#303548] shadow-[inset_3px_0_0_#ff6b1c,0_8px_22px_rgba(0,0,0,0.18)]'
@@ -238,8 +227,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
         </NavLink>
       </nav>
 
-      {/* Filters Section (Only displayed when in image or video library section) */}
-      {isMediaLibraryRoute ? (
+      {/* Filter Section: ONLY displayed when on Image or Video section */}
+      {showFilters && (
         <>
           {/* Filters Header with Active Badge & Clear Action */}
           <div className="pt-3 pb-2 px-4 flex items-center justify-between border-t border-[#191b24]">
@@ -568,8 +557,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
         )}
       </div>
         </>
-      ) : (
-        <div className="flex-1" />
       )}
     </aside>
   );

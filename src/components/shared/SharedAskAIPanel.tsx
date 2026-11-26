@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, Plus, X, User, ArrowRight, Image as ImageIcon, Camera, Paperclip, ArrowUpRight, RotateCcw } from '../ui/icons';
+import { Sparkles, Plus, X, User, ArrowRight, Image as ImageIcon, Camera, ArrowUpRight, RotateCcw } from '../ui/icons';
 import { useAiPanelWidth } from '../../hooks/useAiPanelWidth';
 import { AIMessage } from '../../types';
 
@@ -132,9 +132,9 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
       </div>
 
       {/* Conversation or Welcome State */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4 relative z-10 flex flex-col">
+      <div className="flex-1 overflow-y-auto p-4 space-y-4 relative z-10">
         {messages.length === 0 ? (
-          <div className="space-y-2 mt-auto">
+          <div className="space-y-2">
             {/* Clickable Example Scenarios */}
             <div className="text-[11px] font-semibold text-[#717688] uppercase tracking-wider px-1">
               {scenariosHeading}
@@ -223,10 +223,10 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
               type="button"
               onClick={onReferenceImageClick}
               className="compact-btn h-[44px] w-[44px] min-h-[44px] min-w-[44px] max-h-[44px] max-w-[44px] p-0 rounded-xl bg-[#171b24] border border-[#303746] hover:border-[#4a5366] text-[#717688] hover:text-white flex items-center justify-center transition-all active:scale-95 cursor-pointer shrink-0"
-              title={referenceImageTitle || "Attach files"}
-              aria-label={referenceImageTitle || "Attach files"}
+              title={referenceImageTitle}
+              aria-label={referenceImageTitle}
             >
-              <Paperclip className="w-4 h-4 text-[#ff8a24]" />
+              <Camera className="w-4 h-4 text-[#ff8a24]" />
             </button>
           )}
 

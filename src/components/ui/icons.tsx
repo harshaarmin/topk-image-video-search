@@ -45,7 +45,6 @@ export {
   Minimize,
   Menu,
   MoreHorizontal,
-  Paperclip,
   Pause,
   Play,
   Plus,

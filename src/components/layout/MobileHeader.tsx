@@ -114,7 +114,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = () => {
           </div>
         </div>
 
-        {/* Right Actions: Upload Button + Profile Dropdown */}
+        {/* Right Actions: Upload Button + Profile with Settings Dropdown */}
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
@@ -125,8 +125,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = () => {
             <Upload className="w-3.5 h-3.5" />
             <span>Upload</span>
           </button>
-
-          <ProfileDropdown align="right" size="sm" />
+          <ProfileDropdown />
         </div>
       </div>
     </header>

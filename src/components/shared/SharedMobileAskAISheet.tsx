@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, X, User, ArrowRight, ArrowUpRight, RotateCcw, Camera, Paperclip } from '../ui/icons';
+import { Sparkles, X, User, ArrowRight, ArrowUpRight, RotateCcw, Camera } from '../ui/icons';
 import { AIMessage } from '../../types';
 import { AIScenarioItem } from './SharedAskAIPanel';
 
@@ -108,9 +108,9 @@ export const SharedMobileAskAISheet: React.FC<SharedMobileAskAISheetProps> = ({
         </div>
 
         {/* Scrollable Conversation / Scenarios Body */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-4 text-[12px] relative z-10 flex flex-col">
+        <div className="flex-1 overflow-y-auto p-4 space-y-4 text-[12px] relative z-10">
           {messages.length === 0 ? (
-            <div className="space-y-2 mt-auto">
+            <div className="space-y-2">
               <div className="text-[10px] font-semibold text-[#717688] uppercase tracking-wider px-1">
                 {scenariosHeading}
               </div>
@@ -197,10 +197,10 @@ export const SharedMobileAskAISheet: React.FC<SharedMobileAskAISheetProps> = ({
                 type="button"
                 onClick={onReferenceImageClick}
                 className="compact-btn h-[44px] w-[44px] min-h-[44px] min-w-[44px] max-h-[44px] max-w-[44px] p-0 rounded-xl bg-[#14151a] border border-[#242733] hover:border-[#3e4256] text-[#717688] hover:text-white flex items-center justify-center transition-all active:scale-95 cursor-pointer shrink-0"
-                title="Attach files"
-                aria-label="Attach files"
+                title="Add reference image"
+                aria-label="Add reference image"
               >
-                <Paperclip className="w-4 h-4 text-[#ff8a24]" />
+                <Camera className="w-4 h-4 text-[#ff8a24]" />
               </button>
             )}
             <button

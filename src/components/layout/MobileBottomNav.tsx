@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Home, Folder, Heart, Zap, Download, FolderPlus, Link as LinkIcon, Copy } from '../ui/icons';
+import { Folder, Heart, Home, Zap, Download, FolderPlus, Link as LinkIcon, Copy } from '../ui/icons';
 import { useLibrary } from '../../context/LibraryContext';
 import { useVideoLibrary } from '../../context/VideoLibraryContext';
 import { useToast } from '../../context/ToastContext';
@@ -134,16 +134,12 @@ export const MobileBottomNav: React.FC = () => {
       )}
 
       {/* Fixed Bottom Navigation Tabs: Home, Collections, Favorites (Heart), Activity */}
-      <nav className="mobile-bottom-nav h-16 bg-[#090a0f]/95 backdrop-blur-md border-t border-[#181923] px-4 flex items-center justify-around pb-safe">
+      <nav className="mobile-bottom-nav h-16 bg-[#090a0f]/95 backdrop-blur-md border-t border-[#181923] px-6 flex items-center justify-around pb-safe">
         <NavLink
           to="/library"
-          className={() => {
-            const isHomeActive =
-              location.pathname === '/' ||
-              location.pathname.startsWith('/library') ||
-              location.pathname.startsWith('/video-library') ||
-              location.pathname.startsWith('/asset');
-            return `flex flex-col items-center gap-1 text-[11px] font-medium transition-colors ${
+          className={({ isActive }) => {
+            const isHomeActive = isActive || location.pathname === '/' || location.pathname.startsWith('/library') || location.pathname.startsWith('/video-library') || location.pathname.startsWith('/asset/');
+            return `flex flex-col items-center gap-1 text-[12px] font-medium transition-colors ${
               isHomeActive ? 'text-[#ff5500]' : 'text-[#717688]'
             }`;
           }}
@@ -155,7 +151,7 @@ export const MobileBottomNav: React.FC = () => {
         <NavLink
           to="/collections"
           className={({ isActive }) =>
-            `flex flex-col items-center gap-1 text-[11px] font-medium transition-colors ${
+            `flex flex-col items-center gap-1 text-[12px] font-medium transition-colors ${
               isActive ? 'text-[#ff5500]' : 'text-[#717688]'
             }`
           }
@@ -167,7 +163,7 @@ export const MobileBottomNav: React.FC = () => {
         <NavLink
           to="/favorites"
           className={({ isActive }) =>
-            `flex flex-col items-center gap-1 text-[11px] font-medium transition-colors relative ${
+            `flex flex-col items-center gap-1 text-[12px] font-medium transition-colors relative ${
               isActive ? 'text-[#ff5500]' : 'text-[#717688]'
             }`
           }
@@ -182,7 +178,7 @@ export const MobileBottomNav: React.FC = () => {
         <NavLink
           to="/activity"
           className={({ isActive }) =>
-            `flex flex-col items-center gap-1 text-[11px] font-medium transition-colors ${
+            `flex flex-col items-center gap-1 text-[12px] font-medium transition-colors ${
               isActive ? 'text-[#ff5500]' : 'text-[#717688]'
             }`
           }
