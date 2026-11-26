@@ -8,6 +8,7 @@ import {
 } from '../ui/icons';
 import { useLibrary } from '../../context/LibraryContext';
 import { Link, useLocation } from 'react-router-dom';
+import { ProfileDropdown } from './ProfileDropdown';
 
 interface MobileHeaderProps {
   onOpenFilters?: () => void;
@@ -113,16 +114,20 @@ export const MobileHeader: React.FC<MobileHeaderProps> = () => {
           </div>
         </div>
 
-        {/* Right Action: Permanent Upload Button (never goes away in scroll) */}
-        <button
-          type="button"
-          onClick={() => setIsUploadModalOpen(true)}
-          className="compact-btn h-[36px] flex items-center gap-1.5 px-3.5 rounded-xl bg-white text-black font-semibold text-[12px] shadow-xs active:scale-95 transition-all cursor-pointer hover:bg-neutral-200 shrink-0"
-          title="Upload Assets"
-        >
-          <Upload className="w-3.5 h-3.5" />
-          <span>Upload</span>
-        </button>
+        {/* Right Actions: Upload Button + Profile Dropdown */}
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setIsUploadModalOpen(true)}
+            className="compact-btn h-[36px] flex items-center gap-1.5 px-3 rounded-xl bg-white text-black font-semibold text-[12px] shadow-xs active:scale-95 transition-all cursor-pointer hover:bg-neutral-200 shrink-0"
+            title="Upload Assets"
+          >
+            <Upload className="w-3.5 h-3.5" />
+            <span>Upload</span>
+          </button>
+
+          <ProfileDropdown align="right" size="sm" />
+        </div>
       </div>
     </header>
   );

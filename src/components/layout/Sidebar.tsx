@@ -3,10 +3,10 @@ import { NavLink, useLocation } from 'react-router-dom';
 import {
   Image as ImageIcon,
   Film,
+  Home,
   Folder,
   Heart,
   Zap,
-  Settings,
   ChevronDown,
   ChevronUp,
   X,
@@ -24,6 +24,13 @@ interface SidebarProps {
 export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
   const location = useLocation();
   const isVideoRoute = location.pathname.startsWith('/video-library');
+  const isMediaLibraryRoute =
+    location.pathname === '/' ||
+    location.pathname === '/library' ||
+    location.pathname.startsWith('/library/') ||
+    location.pathname === '/video-library' ||
+    location.pathname.startsWith('/video-library/') ||
+    location.pathname.startsWith('/asset/');
 
   // Image Library Context
   const {
@@ -154,8 +161,30 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
         )}
       </div>
 
-      {/* Primary Navigation */}
+      {/* Primary Navigation: Home, Collections, Favorites, Activity */}
       <nav className="p-3 space-y-1">
+        <NavLink
+          to="/library"
+          onClick={onCloseMobile}
+          className={() => {
+            const isHomeActive =
+              location.pathname === '/' ||
+              location.pathname === '/library' ||
+              location.pathname.startsWith('/library/') ||
+              location.pathname === '/video-library' ||
+              location.pathname.startsWith('/video-library/') ||
+              location.pathname.startsWith('/asset/');
+            return `flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium transition-all ${
+              isHomeActive
+                ? 'relative bg-[#181b26] text-white border border-[#303548] shadow-[inset_3px_0_0_#ff6b1c,0_8px_22px_rgba(0,0,0,0.18)]'
+                : 'text-[#717688] hover:text-white hover:bg-[#111219]'
+            }`;
+          }}
+        >
+          <Home className="w-4 h-4 text-[#717688]" />
+          <span>Home</span>
+        </NavLink>
+
         <NavLink
           to="/collections"
           onClick={onCloseMobile}
@@ -205,47 +234,35 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
           }
         >
           <Zap className="w-4 h-4 text-[#717688]" />
-          <span>Audit Activity</span>
-        </NavLink>
-
-        <NavLink
-          to="/settings"
-          onClick={onCloseMobile}
-          className={({ isActive }) =>
-            `flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium transition-all ${
-              isActive
-                ? 'relative bg-[#181b26] text-white border border-[#303548] shadow-[inset_3px_0_0_#ff6b1c,0_8px_22px_rgba(0,0,0,0.18)]'
-                : 'text-[#717688] hover:text-white hover:bg-[#111219]'
-            }`
-          }
-        >
-          <Settings className="w-4 h-4 text-[#717688]" />
-          <span>Settings</span>
+          <span>Activity</span>
         </NavLink>
       </nav>
 
-      {/* Filters Header with Active Badge & Clear Action */}
-      <div className="pt-3 pb-2 px-4 flex items-center justify-between border-t border-[#191b24]">
-        <div className="flex items-center gap-2 font-semibold text-white text-[12px]">
-          <SlidersHorizontal className="w-3.5 h-3.5 text-[#ff8a24]" />
-          <span>{isVideoRoute ? 'Video Filters' : 'Asset Filters'}</span>
-          {activeCount > 0 && (
-            <span className="px-1.5 py-0.2 rounded-full bg-[#ff5500]/20 text-[#ff8a24] text-[10px] font-bold border border-[#ff5500]/30">
-              {activeCount}
-            </span>
-          )}
-        </div>
-        {activeCount > 0 && (
-          <button type="button"
-            onClick={isVideoRoute ? resetAllVideoFilters : resetAllFilters}
-            className="flex items-center gap-1 text-[11px] text-[#717688] hover:text-white transition-colors cursor-pointer"
-            title="Reset active filters"
-          >
-            <RotateCcw className="w-3 h-3" />
-            <span>Reset</span>
-          </button>
-        )}
-      </div>
+      {/* Filters Section (Only displayed when in image or video library section) */}
+      {isMediaLibraryRoute ? (
+        <>
+          {/* Filters Header with Active Badge & Clear Action */}
+          <div className="pt-3 pb-2 px-4 flex items-center justify-between border-t border-[#191b24]">
+            <div className="flex items-center gap-2 font-semibold text-white text-[12px]">
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#ff8a24]" />
+              <span>{isVideoRoute ? 'Video Filters' : 'Asset Filters'}</span>
+              {activeCount > 0 && (
+                <span className="px-1.5 py-0.2 rounded-full bg-[#ff5500]/20 text-[#ff8a24] text-[10px] font-bold border border-[#ff5500]/30">
+                  {activeCount}
+                </span>
+              )}
+            </div>
+            {activeCount > 0 && (
+              <button type="button"
+                onClick={isVideoRoute ? resetAllVideoFilters : resetAllFilters}
+                className="flex items-center gap-1 text-[11px] text-[#717688] hover:text-white transition-colors cursor-pointer"
+                title="Reset active filters"
+              >
+                <RotateCcw className="w-3 h-3" />
+                <span>Reset</span>
+              </button>
+            )}
+          </div>
 
       {/* Scrollable Filter Controls */}
       <div className="flex-1 overflow-y-auto px-4 pb-6 space-y-4 text-[12px]">
@@ -550,6 +567,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
           </>
         )}
       </div>
+        </>
+      ) : (
+        <div className="flex-1" />
+      )}
     </aside>
   );
 };

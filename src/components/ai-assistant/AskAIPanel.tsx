@@ -208,9 +208,9 @@ export const AskAIPanel: React.FC<AskAIPanelProps> = ({ inDrawer = false }) => {
       inputPrompt={inputPrompt}
       onInputChange={setInputPrompt}
       onSend={handleSend}
-      inputPlaceholder="Describe what you're looking for or refine results..."
+      inputPlaceholder="Search here..."
       isSendDisabled={!inputPrompt.trim()}
-      referenceImageTitle="Add reference image"
+      referenceImageTitle="Attach files"
       onReferenceImageClick={handleReferenceImageClick}
     />
   );

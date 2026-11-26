@@ -204,9 +204,7 @@ export const MobileVideoAskAISheet: React.FC<MobileVideoAskAISheetProps> = ({
       inputPrompt={inputPrompt}
       onInputChange={setInputPrompt}
       onSend={handleSend}
-      inputPlaceholder={
-        currentVideoId ? `Ask about scenes in ${currentVideoId}...` : 'Ask AI to find a moment...'
-      }
+      inputPlaceholder="Search here..."
       isSendDisabled={!inputPrompt.trim() || aiSearchState.isSearching}
       onReferenceImageClick={handleReferenceImageClick}
     />

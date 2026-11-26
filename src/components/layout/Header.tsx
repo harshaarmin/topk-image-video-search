@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { ChevronDown, Upload, Check, Menu, Image as ImageIcon, Film, Activity, Cpu } from '../ui/icons';
 import { useLibrary } from '../../context/LibraryContext';
 import { Link, useLocation } from 'react-router-dom';
+import { ProfileDropdown } from './ProfileDropdown';
 
 export const Header: React.FC = () => {
   const {
@@ -101,7 +102,7 @@ export const Header: React.FC = () => {
                 >
                   <div className="flex items-center gap-2">
                     <ImageIcon className={`w-3.5 h-3.5 ${!isVideoRoute ? 'text-[#ff8a24]' : 'text-[#717688]'}`} />
-                    <span>Images (402 assets)</span>
+                    <span>Images</span>
                   </div>
                   {!isVideoRoute && <Check className="w-3.5 h-3.5 text-[#ff8a24]" />}
                 </Link>
@@ -117,7 +118,7 @@ export const Header: React.FC = () => {
                 >
                   <div className="flex items-center gap-2">
                     <Film className={`w-3.5 h-3.5 ${isVideoRoute ? 'text-[#ff8a24]' : 'text-[#717688]'}`} />
-                    <span>Videos (9 titles / 64 scenes)</span>
+                    <span>Videos</span>
                   </div>
                   {isVideoRoute && <Check className="w-3.5 h-3.5 text-[#ff8a24]" />}
                 </Link>
@@ -147,13 +148,8 @@ export const Header: React.FC = () => {
           <span>Upload</span>
         </button>
 
-        {/* User Identity Avatar */}
-        <div
-          className="w-7 h-7 rounded-full bg-[#1f212d] border border-[#303446] flex items-center justify-center text-[11px] font-semibold text-white select-none shrink-0"
-          title="Signed in as Team Lead"
-        >
-          HS
-        </div>
+        {/* User Identity Profile Dropdown */}
+        <ProfileDropdown align="right" size="md" />
       </div>
     </header>
   );

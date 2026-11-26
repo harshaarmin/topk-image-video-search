@@ -208,11 +208,9 @@ export const VideoAskAIPanel: React.FC<VideoAskAIPanelProps> = ({
       inputPrompt={inputPrompt}
       onInputChange={setInputPrompt}
       onSend={handleSend}
-      inputPlaceholder={
-        currentVideoId ? `Ask about scenes in ${currentVideoId}...` : 'Ask AI to find a moment or action...'
-      }
+      inputPlaceholder="Search here..."
       isSendDisabled={!inputPrompt.trim() || aiSearchState.isSearching}
-      referenceImageTitle="Add reference image or frame"
+      referenceImageTitle="Attach files"
       onReferenceImageClick={handleReferenceImageClick}
     />
   );
