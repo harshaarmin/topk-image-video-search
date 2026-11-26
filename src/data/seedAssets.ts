@@ -7,7 +7,7 @@ export const SEED_ASSETS: Asset[] = [
     "title": "Vibrant Dragon Fruit & Citrus Smoothie Jar",
     "imageUrl": "/assets/culinary/CUL-1015.svg",
     "thumbnailUrl": "/assets/culinary/CUL-1015.svg",
-    "category": "Lifestyle",
+    "category": "Culinary",
     "tags": [
       "culinary",
       "food",
@@ -30,7 +30,7 @@ export const SEED_ASSETS: Asset[] = [
     "fileFormat": "SVG",
     "addedAt": "2026-10-20T10:00:00Z",
     "collectionIds": [
-      "col-lifestyle"
+      "col-culinary"
     ],
     "isFavourite": false,
     "photographer": "Gourmet Table"
@@ -41,7 +41,7 @@ export const SEED_ASSETS: Asset[] = [
     "title": "Cast Iron Seared Prime Ribeye Steak Rosemary",
     "imageUrl": "/assets/culinary/CUL-1014.svg",
     "thumbnailUrl": "/assets/culinary/CUL-1014.svg",
-    "category": "Lifestyle",
+    "category": "Culinary",
     "tags": [
       "culinary",
       "food",
@@ -64,7 +64,7 @@ export const SEED_ASSETS: Asset[] = [
     "fileFormat": "SVG",
     "addedAt": "2026-10-20T10:00:00Z",
     "collectionIds": [
-      "col-lifestyle"
+      "col-culinary"
     ],
     "isFavourite": false,
     "photographer": "Gourmet Table"
@@ -75,7 +75,7 @@ export const SEED_ASSETS: Asset[] = [
     "title": "Belgian Dark Chocolate Truffle Assortment",
     "imageUrl": "/assets/culinary/CUL-1013.svg",
     "thumbnailUrl": "/assets/culinary/CUL-1013.svg",
-    "category": "Lifestyle",
+    "category": "Culinary",
     "tags": [
       "culinary",
       "food",
@@ -98,7 +98,7 @@ export const SEED_ASSETS: Asset[] = [
     "fileFormat": "SVG",
     "addedAt": "2026-10-20T10:00:00Z",
     "collectionIds": [
-      "col-lifestyle"
+      "col-culinary"
     ],
     "isFavourite": false,
     "photographer": "Gourmet Table"
@@ -109,7 +109,7 @@ export const SEED_ASSETS: Asset[] = [
     "title": "Mediterranean Mezze Platter Warm Pita Hummus",
     "imageUrl": "/assets/culinary/CUL-1012.svg",
     "thumbnailUrl": "/assets/culinary/CUL-1012.svg",
-    "category": "Lifestyle",
+    "category": "Culinary",
     "tags": [
       "culinary",
       "food",
@@ -132,7 +132,7 @@ export const SEED_ASSETS: Asset[] = [
     "fileFormat": "SVG",
     "addedAt": "2026-10-20T10:00:00Z",
     "collectionIds": [
-      "col-lifestyle"
+      "col-culinary"
     ],
     "isFavourite": false,
     "photographer": "Gourmet Table"
@@ -143,7 +143,7 @@ export const SEED_ASSETS: Asset[] = [
     "title": "Smoked Old Fashioned Cocktail Orange Peel",
     "imageUrl": "/assets/culinary/CUL-1011.svg",
     "thumbnailUrl": "/assets/culinary/CUL-1011.svg",
-    "category": "Lifestyle",
+    "category": "Culinary",
     "tags": [
       "culinary",
       "food",
@@ -166,7 +166,7 @@ export const SEED_ASSETS: Asset[] = [
     "fileFormat": "SVG",
     "addedAt": "2026-10-20T10:00:00Z",
     "collectionIds": [
-      "col-lifestyle"
+      "col-culinary"
     ],
     "isFavourite": false,
     "photographer": "Gourmet Table"
@@ -177,7 +177,7 @@ export const SEED_ASSETS: Asset[] = [
     "title": "Artisan French Butter Croissant Golden & Flaky",
     "imageUrl": "/assets/culinary/CUL-1010.svg",
     "thumbnailUrl": "/assets/culinary/CUL-1010.svg",
-    "category": "Lifestyle",
+    "category": "Culinary",
     "tags": [
       "culinary",
       "food",
@@ -200,7 +200,7 @@ export const SEED_ASSETS: Asset[] = [
     "fileFormat": "SVG",
     "addedAt": "2026-10-20T10:00:00Z",
     "collectionIds": [
-      "col-lifestyle"
+      "col-culinary"
     ],
     "isFavourite": false,
     "photographer": "Gourmet Table"
@@ -211,7 +211,7 @@ export const SEED_ASSETS: Asset[] = [
     "title": "Acai Breakfast Bowl Fresh Berries & Chia Seeds",
     "imageUrl": "/assets/culinary/CUL-1009.svg",
     "thumbnailUrl": "/assets/culinary/CUL-1009.svg",
-    "category": "Lifestyle",
+    "category": "Culinary",
     "tags": [
       "culinary",
       "food",
@@ -234,7 +234,7 @@ export const SEED_ASSETS: Asset[] = [
     "fileFormat": "SVG",
     "addedAt": "2026-10-20T10:00:00Z",
     "collectionIds": [
-      "col-lifestyle"
+      "col-culinary"
     ],
     "isFavourite": false,
     "photographer": "Gourmet Table"
@@ -245,7 +245,7 @@ export const SEED_ASSETS: Asset[] = [
     "title": "Traditional Japanese Edomae Nigiri Sushi Selection",
     "imageUrl": "/assets/culinary/CUL-1008.svg",
     "thumbnailUrl": "/assets/culinary/CUL-1008.svg",
-    "category": "Lifestyle",
+    "category": "Culinary",
     "tags": [
       "culinary",
       "food",
@@ -268,7 +268,7 @@ export const SEED_ASSETS: Asset[] = [
     "fileFormat": "SVG",
     "addedAt": "2026-10-20T10:00:00Z",
     "collectionIds": [
-      "col-lifestyle"
+      "col-culinary"
     ],
     "isFavourite": false,
     "photographer": "Gourmet Table"
@@ -279,7 +279,7 @@ export const SEED_ASSETS: Asset[] = [
     "title": "Neapolitan Margherita Pizza Fresh Buffalo Mozzarella",
     "imageUrl": "/assets/culinary/CUL-1007.svg",
     "thumbnailUrl": "/assets/culinary/CUL-1007.svg",
-    "category": "Lifestyle",
+    "category": "Culinary",
     "tags": [
       "culinary",
       "food",
@@ -302,7 +302,7 @@ export const SEED_ASSETS: Asset[] = [
     "fileFormat": "SVG",
     "addedAt": "2026-10-20T10:00:00Z",
     "collectionIds": [
-      "col-lifestyle"
+      "col-culinary"
     ],
     "isFavourite": false,
     "photographer": "Gourmet Table"
@@ -313,7 +313,7 @@ export const SEED_ASSETS: Asset[] = [
     "title": "Pour-Over Single Origin Coffee Glass Chemex",
     "imageUrl": "/assets/culinary/CUL-1006.svg",
     "thumbnailUrl": "/assets/culinary/CUL-1006.svg",
-    "category": "Lifestyle",
+    "category": "Culinary",
     "tags": [
       "culinary",
       "food",
@@ -336,7 +336,7 @@ export const SEED_ASSETS: Asset[] = [
     "fileFormat": "SVG",
     "addedAt": "2026-10-20T10:00:00Z",
     "collectionIds": [
-      "col-lifestyle"
+      "col-culinary"
     ],
     "isFavourite": false,
     "photographer": "Gourmet Table"
@@ -347,7 +347,7 @@ export const SEED_ASSETS: Asset[] = [
     "title": "Ceremonial Japanese Matcha Bamboo Whisk Bowl",
     "imageUrl": "/assets/culinary/CUL-1005.svg",
     "thumbnailUrl": "/assets/culinary/CUL-1005.svg",
-    "category": "Lifestyle",
+    "category": "Culinary",
     "tags": [
       "culinary",
       "food",
@@ -370,7 +370,7 @@ export const SEED_ASSETS: Asset[] = [
     "fileFormat": "SVG",
     "addedAt": "2026-10-20T10:00:00Z",
     "collectionIds": [
-      "col-lifestyle"
+      "col-culinary"
     ],
     "isFavourite": false,
     "photographer": "Gourmet Table"
@@ -381,7 +381,7 @@ export const SEED_ASSETS: Asset[] = [
     "title": "Hand-Rolled Tagliatelle Shaved Black Truffle",
     "imageUrl": "/assets/culinary/CUL-1004.svg",
     "thumbnailUrl": "/assets/culinary/CUL-1004.svg",
-    "category": "Lifestyle",
+    "category": "Culinary",
     "tags": [
       "culinary",
       "food",
@@ -404,7 +404,7 @@ export const SEED_ASSETS: Asset[] = [
     "fileFormat": "SVG",
     "addedAt": "2026-10-20T10:00:00Z",
     "collectionIds": [
-      "col-lifestyle"
+      "col-culinary"
     ],
     "isFavourite": false,
     "photographer": "Gourmet Table"
@@ -415,7 +415,7 @@ export const SEED_ASSETS: Asset[] = [
     "title": "Farmers Market Organic Heirloom Vegetable Bowl",
     "imageUrl": "/assets/culinary/CUL-1003.svg",
     "thumbnailUrl": "/assets/culinary/CUL-1003.svg",
-    "category": "Lifestyle",
+    "category": "Culinary",
     "tags": [
       "culinary",
       "food",
@@ -438,7 +438,7 @@ export const SEED_ASSETS: Asset[] = [
     "fileFormat": "SVG",
     "addedAt": "2026-10-20T10:00:00Z",
     "collectionIds": [
-      "col-lifestyle"
+      "col-culinary"
     ],
     "isFavourite": false,
     "photographer": "Gourmet Table"
@@ -449,7 +449,7 @@ export const SEED_ASSETS: Asset[] = [
     "title": "Crusty Hearth-Baked Country Sourdough Loaf",
     "imageUrl": "/assets/culinary/CUL-1002.svg",
     "thumbnailUrl": "/assets/culinary/CUL-1002.svg",
-    "category": "Lifestyle",
+    "category": "Culinary",
     "tags": [
       "culinary",
       "food",
@@ -472,7 +472,7 @@ export const SEED_ASSETS: Asset[] = [
     "fileFormat": "SVG",
     "addedAt": "2026-10-20T10:00:00Z",
     "collectionIds": [
-      "col-lifestyle"
+      "col-culinary"
     ],
     "isFavourite": false,
     "photographer": "Gourmet Table"
@@ -483,7 +483,7 @@ export const SEED_ASSETS: Asset[] = [
     "title": "Double Shot Artisanal Espresso Rosette Foam",
     "imageUrl": "/assets/culinary/CUL-1001.svg",
     "thumbnailUrl": "/assets/culinary/CUL-1001.svg",
-    "category": "Lifestyle",
+    "category": "Culinary",
     "tags": [
       "culinary",
       "food",
@@ -506,7 +506,7 @@ export const SEED_ASSETS: Asset[] = [
     "fileFormat": "SVG",
     "addedAt": "2026-10-20T10:00:00Z",
     "collectionIds": [
-      "col-lifestyle"
+      "col-culinary"
     ],
     "isFavourite": false,
     "photographer": "Gourmet Table"

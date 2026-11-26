@@ -123,7 +123,7 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
             imageLoaded ? 'opacity-100' : 'opacity-0'
           }`}
           onError={e => {
-            (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop&q=80';
+            (e.target as HTMLImageElement).src = '/assets/architecture/ARC-2001.jpg';
             setImageLoaded(true);
           }}
         />

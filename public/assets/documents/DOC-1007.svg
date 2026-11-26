@@ -65,7 +65,7 @@
   <text x="470" y="862" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Total Balance</text>
   <text x="690" y="862" font-family="monospace" font-size="14" font-weight="800" fill="#ff5500" text-anchor="end">$4,850.00</text>
   
-  <!-- Barcode & Footer -->
+  <!-- Barcode &amp; Footer -->
   <g transform="translate(90, 930)">
     <rect x="0" y="0" width="3" height="35" fill="#111827"/>
     <rect x="5" y="0" width="2" height="35" fill="#111827"/>

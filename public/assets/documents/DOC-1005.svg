@@ -70,11 +70,11 @@
         <text x="700" y="602" font-family="monospace" font-size="13" font-weight="600" fill="#111827" text-anchor="end">$24.00</text>
         <line x1="100" y1="614" x2="700" y2="614" stroke="#f3f4f6" stroke-width="1"/>
         
-        <text x="100" y="644" font-family="-apple-system, sans-serif" font-size="13" fill="#374151">Fresh Basil & Herbs Bunch</text>
+        <text x="100" y="644" font-family="-apple-system, sans-serif" font-size="13" fill="#374151">Fresh Basil &amp; Herbs Bunch</text>
         <text x="700" y="644" font-family="monospace" font-size="13" font-weight="600" fill="#111827" text-anchor="end">$4.20</text>
         <line x1="100" y1="656" x2="700" y2="656" stroke="#f3f4f6" stroke-width="1"/>
         
-        <text x="100" y="686" font-family="-apple-system, sans-serif" font-size="13" fill="#374151">Subtotal & Local Sales Tax</text>
+        <text x="100" y="686" font-family="-apple-system, sans-serif" font-size="13" fill="#374151">Subtotal &amp; Local Sales Tax</text>
         <text x="700" y="686" font-family="monospace" font-size="13" font-weight="600" fill="#111827" text-anchor="end">$10.90</text>
         <line x1="100" y1="698" x2="700" y2="698" stroke="#f3f4f6" stroke-width="1"/>
         
@@ -89,7 +89,7 @@
   <text x="470" y="862" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Total Balance</text>
   <text x="690" y="862" font-family="monospace" font-size="14" font-weight="800" fill="#ff5500" text-anchor="end">$112.40</text>
   
-  <!-- Barcode & Footer -->
+  <!-- Barcode &amp; Footer -->
   <g transform="translate(90, 930)">
     <rect x="0" y="0" width="3" height="35" fill="#111827"/>
     <rect x="5" y="0" width="2" height="35" fill="#111827"/>

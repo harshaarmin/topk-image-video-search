@@ -24,7 +24,7 @@
   
   <!-- Meta Fields -->
   <text x="90" y="175" font-family="-apple-system, sans-serif" font-size="11" font-weight="600" fill="#9ca3af">DOCUMENT TITLE</text>
-  <text x="90" y="196" font-family="-apple-system, sans-serif" font-size="15" font-weight="700" fill="#1f2937">Heavy Equipment & Generator Rental Agreement Bill</text>
+  <text x="90" y="196" font-family="-apple-system, sans-serif" font-size="15" font-weight="700" fill="#1f2937">Heavy Equipment &amp; Generator Rental Agreement Bill</text>
   
   <text x="90" y="235" font-family="-apple-system, sans-serif" font-size="11" font-weight="600" fill="#9ca3af">DATE OF ISSUE</text>
   <text x="90" y="254" font-family="monospace" font-size="13" font-weight="500" fill="#374151">2026-09-18</text>
@@ -46,7 +46,7 @@
         <text x="700" y="350" font-family="monospace" font-size="13" font-weight="600" fill="#111827" text-anchor="end">$600.00</text>
         <line x1="100" y1="362" x2="700" y2="362" stroke="#f3f4f6" stroke-width="1"/>
         
-        <text x="100" y="392" font-family="-apple-system, sans-serif" font-size="13" fill="#374151">Heavy Transport Drop-off & Pickup Delivery</text>
+        <text x="100" y="392" font-family="-apple-system, sans-serif" font-size="13" fill="#374151">Heavy Transport Drop-off &amp; Pickup Delivery</text>
         <text x="700" y="392" font-family="monospace" font-size="13" font-weight="600" fill="#111827" text-anchor="end">$120.00</text>
         <line x1="100" y1="404" x2="700" y2="404" stroke="#f3f4f6" stroke-width="1"/>
         
@@ -65,7 +65,7 @@
   <text x="470" y="862" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Total Balance</text>
   <text x="690" y="862" font-family="monospace" font-size="14" font-weight="800" fill="#ff5500" text-anchor="end">$780.00</text>
   
-  <!-- Barcode & Footer -->
+  <!-- Barcode &amp; Footer -->
   <g transform="translate(90, 930)">
     <rect x="0" y="0" width="3" height="35" fill="#111827"/>
     <rect x="5" y="0" width="2" height="35" fill="#111827"/>

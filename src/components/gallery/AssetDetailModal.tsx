@@ -247,7 +247,7 @@ export const AssetDetailModal: React.FC = () => {
                 alt={previewAsset.title}
                 className="h-full w-full max-h-full max-w-full object-contain rounded-2xl shadow-2xl transition-transform duration-200 group-hover:scale-[1.01]"
                 onError={e => {
-                  (e.target as HTMLImageElement).src = `https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000&auto=format&fit=crop&q=80`;
+                  (e.target as HTMLImageElement).src = `/assets/architecture/ARC-2001.jpg`;
                 }}
               />
             </div>
@@ -547,7 +547,7 @@ export const AssetDetailModal: React.FC = () => {
               draggable={false}
               className="max-h-[82vh] max-w-[90vw] object-contain rounded-xl shadow-2xl pointer-events-none"
               onError={e => {
-                (e.target as HTMLImageElement).src = `https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000&auto=format&fit=crop&q=80`;
+                (e.target as HTMLImageElement).src = `/assets/architecture/ARC-2001.jpg`;
               }}
             />
           </div>

@@ -46,7 +46,7 @@
         <text x="700" y="350" font-family="monospace" font-size="13" font-weight="600" fill="#111827" text-anchor="end">$268.00</text>
         <line x1="100" y1="362" x2="700" y2="362" stroke="#f3f4f6" stroke-width="1"/>
         
-        <text x="100" y="392" font-family="-apple-system, sans-serif" font-size="13" fill="#374151">Airport Taxi & Rideshare Transport</text>
+        <text x="100" y="392" font-family="-apple-system, sans-serif" font-size="13" fill="#374151">Airport Taxi &amp; Rideshare Transport</text>
         <text x="700" y="392" font-family="monospace" font-size="13" font-weight="600" fill="#111827" text-anchor="end">$94.50</text>
         <line x1="100" y1="404" x2="700" y2="404" stroke="#f3f4f6" stroke-width="1"/>
         
@@ -65,7 +65,7 @@
   <text x="470" y="862" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Total Balance</text>
   <text x="690" y="862" font-family="monospace" font-size="14" font-weight="800" fill="#ff5500" text-anchor="end">$432.50</text>
   
-  <!-- Barcode & Footer -->
+  <!-- Barcode &amp; Footer -->
   <g transform="translate(90, 930)">
     <rect x="0" y="0" width="3" height="35" fill="#111827"/>
     <rect x="5" y="0" width="2" height="35" fill="#111827"/>

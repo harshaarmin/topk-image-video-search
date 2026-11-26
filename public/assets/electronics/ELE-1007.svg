@@ -48,6 +48,6 @@
   <text x="400" y="495" font-family="monospace" font-size="12" font-weight="600" fill="#9ca3af" text-anchor="middle">ELE-1007 · SMARTWATCH</text>
   
   <!-- Title Typography -->
-  <text x="400" y="650" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">Smart Health & Fitness Tracker Magnetic Dock</text>
+  <text x="400" y="650" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">Smart Health &amp; Fitness Tracker Magnetic Dock</text>
   <text x="400" y="680" font-family="-apple-system, sans-serif" font-size="13" font-weight="500" fill="#ff5500" text-anchor="middle">Flagship Hardware Edition · TopK Verified</text>
 </svg>
