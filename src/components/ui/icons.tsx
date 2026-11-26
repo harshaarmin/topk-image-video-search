@@ -42,7 +42,9 @@ export {
   Link,
   List,
   Maximize,
+  Maximize2,
   Minimize,
+  Minimize2,
   Menu,
   MoreHorizontal,
   Pause,
@@ -70,4 +72,6 @@ export {
   VolumeX,
   X,
   Zap,
+  ZoomIn,
+  ZoomOut,
 } from 'lucide-react';

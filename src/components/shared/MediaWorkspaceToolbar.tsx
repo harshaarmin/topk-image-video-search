@@ -156,17 +156,14 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
             </span>
           </div>
 
-          <div className={`justify-center flex items-center gap-1.5 md:gap-2 px-2 md:px-3.5 py-1.5 rounded-xl border shadow-xs whitespace-nowrap shrink-0 md:w-[136px] md:min-w-[136px] ${
+          <div className={`justify-center flex items-center gap-1.5 md:gap-2 px-2 md:px-3 py-1.5 rounded-xl border shadow-xs whitespace-nowrap shrink-0 md:w-auto md:min-w-[80px] ${
             isLight ? 'bg-[#faf8f5] border-[#e8e5df]' : 'bg-[#111218] border-[#202230]'
           }`}>
             <Zap
-              className={`w-3.5 h-3.5 shrink-0 ${isFilteredOrSearchActive ? 'text-[#ff5500]' : 'text-emerald-500'}`}
+              className={`w-3 h-3.5 shrink-0 ${isFilteredOrSearchActive ? 'text-[#ff5500]' : 'text-emerald-500'}`}
             />
             <span className={`text-[11px] md:text-[12px] font-bold font-mono tabular-nums ${isLight ? 'text-[#121316]' : 'text-white'}`}>
-              {queryTimeMs} ms
-            </span>
-            <span className={`text-[10px] md:text-[11px] whitespace-nowrap ${isLight ? 'text-[#717688]' : 'text-[#717688]'}`}>
-              <span className="hidden sm:inline">TopK </span>Cloud
+              {queryTimeMs}ms
             </span>
           </div>
         </div>
