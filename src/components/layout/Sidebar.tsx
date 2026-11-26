@@ -285,7 +285,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
               <button
                 type="button"
                 onClick={isVideoRoute ? resetAllVideoFilters : resetAllFilters}
-                className="text-[11.5px] font-medium text-[#ff5500] hover:text-[#e04b00] dark:text-[#ff5500] dark:hover:text-[#ff772e] transition-colors cursor-pointer"
+                className="sidebar-clear-btn text-[11.5px] font-semibold text-[#ff5500] hover:text-[#e04b00] dark:text-[#ff5500] dark:hover:text-[#ff772e] transition-colors cursor-pointer"
                 title="Clear all selected filters"
               >
                 Clear

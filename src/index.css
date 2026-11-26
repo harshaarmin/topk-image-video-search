@@ -667,6 +667,16 @@
   color: #121316 !important;
 }
 
+.theme-light .sidebar-shell button.sidebar-clear-btn,
+.theme-light .sidebar-shell .sidebar-clear-btn {
+  color: #ff5500 !important;
+}
+
+.theme-light .sidebar-shell button.sidebar-clear-btn:hover,
+.theme-light .sidebar-shell .sidebar-clear-btn:hover {
+  color: #e04b00 !important;
+}
+
 .theme-light .sidebar-shell .flex.items-center.text-white,
 .theme-light .sidebar-shell div.text-white,
 .theme-light .sidebar-shell div.text-white span,
