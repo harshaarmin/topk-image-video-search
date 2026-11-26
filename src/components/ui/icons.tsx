@@ -46,6 +46,7 @@ export {
   Menu,
   MoreHorizontal,
   Pause,
+  Paperclip,
   Play,
   Plus,
   RotateCcw,
