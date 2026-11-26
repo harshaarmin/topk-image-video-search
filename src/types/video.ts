@@ -70,8 +70,11 @@ export interface VideoQueryAttributes {
 
 export interface VideoSearchFilters {
   category: string | null;
+  categories?: string[];
   duration: VideoDurationFilter | null;
+  durations?: VideoDurationFilter[];
   resolution: VideoResolutionFilter | null;
+  resolutions?: VideoResolutionFilter[];
   addedDate: VideoAddedFilter | string | null;
   shotType?: string | null;
   tags?: string[];

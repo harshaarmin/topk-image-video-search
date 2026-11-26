@@ -549,6 +549,27 @@
   color: #121316 !important;
 }
 
+/* Explicitly preserve crisp white text & icon for dark/black CTA buttons in header (e.g. Upload button) */
+.theme-light .site-header button[class*='bg-[#121316]'],
+.theme-light .site-header button[class*='bg-black'],
+.theme-light .site-header .upload-cta,
+.theme-light .site-mobile-header button[class*='bg-[#121316]'],
+.theme-light .site-mobile-header button[class*='bg-black'],
+.theme-light .site-mobile-header .upload-cta {
+  background-color: #121316 !important;
+  color: #ffffff !important;
+}
+
+.theme-light .site-header button[class*='bg-[#121316]'] *,
+.theme-light .site-header button[class*='bg-black'] *,
+.theme-light .site-header .upload-cta *,
+.theme-light .site-mobile-header button[class*='bg-[#121316]'] *,
+.theme-light .site-mobile-header button[class*='bg-black'] *,
+.theme-light .site-mobile-header .upload-cta * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
 .theme-light .site-header button[class*='bg-[#12131a]'],
 .theme-light .site-header button[class*='bg-[#13141c]'],
 .theme-light .site-mobile-header button[class*='bg-[#14151b]'] {

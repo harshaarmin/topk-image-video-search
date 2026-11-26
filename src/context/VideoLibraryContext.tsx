@@ -89,8 +89,11 @@ interface VideoLibraryContextType {
 
 const initialFilters: VideoSearchFilters = {
   category: null,
+  categories: [],
   duration: null,
+  durations: [],
   resolution: null,
+  resolutions: [],
   addedDate: 'any_time',
   shotType: null,
   tags: []
@@ -170,28 +173,47 @@ export const VideoLibraryProvider: React.FC<{ children: React.ReactNode }> = ({ 
       );
     }
 
-    // 2. Category filter
-    if (activeFilters.category && activeFilters.category.toLowerCase() !== 'all') {
-      result = result.filter(
-        (v) => v.category.toLowerCase() === activeFilters.category!.toLowerCase()
+    // 2. Category filter (supports multi-select)
+    const targetCats =
+      activeFilters.categories && activeFilters.categories.length > 0
+        ? activeFilters.categories
+        : activeFilters.category && activeFilters.category.toLowerCase() !== 'all'
+        ? [activeFilters.category]
+        : [];
+    if (targetCats.length > 0) {
+      result = result.filter((v) =>
+        targetCats.some((cat) => v.category.toLowerCase().includes(cat.toLowerCase()))
       );
     }
 
-    // 3. Duration filter
-    if (activeFilters.duration && activeFilters.duration !== 'any') {
-      if (activeFilters.duration === 'under_1_min' || activeFilters.duration === 'short') {
-        result = result.filter((v) => v.durationSeconds < 60);
-      } else if (activeFilters.duration === '1_to_3_min' || activeFilters.duration === 'medium') {
-        result = result.filter((v) => v.durationSeconds >= 60 && v.durationSeconds <= 180);
-      } else if (activeFilters.duration === 'over_3_min' || activeFilters.duration === 'long') {
-        result = result.filter((v) => v.durationSeconds > 180);
-      }
+    // 3. Duration filter (supports multi-select)
+    const activeDurs =
+      activeFilters.durations && activeFilters.durations.length > 0
+        ? activeFilters.durations
+        : activeFilters.duration && activeFilters.duration !== 'any'
+        ? [activeFilters.duration]
+        : [];
+    if (activeDurs.length > 0) {
+      result = result.filter((v) =>
+        activeDurs.some((dur) => {
+          if (dur === 'under_1_min' || dur === 'short') return v.durationSeconds < 60;
+          if (dur === '1_to_3_min' || dur === 'medium') return v.durationSeconds >= 60 && v.durationSeconds <= 180;
+          if (dur === 'over_3_min' || dur === 'long') return v.durationSeconds > 180;
+          return true;
+        })
+      );
     }
 
-    // 4. Resolution filter
-    if (activeFilters.resolution && activeFilters.resolution !== 'any') {
+    // 4. Resolution filter (supports multi-select)
+    const activeRes =
+      activeFilters.resolutions && activeFilters.resolutions.length > 0
+        ? activeFilters.resolutions
+        : activeFilters.resolution && activeFilters.resolution !== 'any'
+        ? [activeFilters.resolution]
+        : [];
+    if (activeRes.length > 0) {
       result = result.filter((v) =>
-        v.resolution.toLowerCase().includes(activeFilters.resolution!.toLowerCase())
+        activeRes.some((r) => v.resolution.toLowerCase().includes(r.toLowerCase()))
       );
     }
 

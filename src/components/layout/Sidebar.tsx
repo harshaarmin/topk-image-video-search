@@ -97,7 +97,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
   // Active filter count calculation
   const activeImageFiltersCount = useMemo(() => {
     let count = 0;
-    if (activeFilters.category) count++;
+    if (activeFilters.categories && activeFilters.categories.length > 0) {
+      count += activeFilters.categories.length;
+    } else if (activeFilters.category) {
+      count++;
+    }
     if (activeFilters.dominantColor) count++;
     if (activeFilters.orientation && activeFilters.orientation !== 'any') count++;
     if (activeFilters.addedDate && activeFilters.addedDate !== 'any_time') count++;
@@ -108,9 +112,21 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
 
   const activeVideoFiltersCount = useMemo(() => {
     let count = 0;
-    if (videoFilters.category) count++;
-    if (videoFilters.duration && videoFilters.duration !== 'any') count++;
-    if (videoFilters.resolution && videoFilters.resolution !== 'any') count++;
+    if (videoFilters.categories && videoFilters.categories.length > 0) {
+      count += videoFilters.categories.length;
+    } else if (videoFilters.category) {
+      count++;
+    }
+    if (videoFilters.durations && videoFilters.durations.length > 0) {
+      count += videoFilters.durations.length;
+    } else if (videoFilters.duration && videoFilters.duration !== 'any') {
+      count++;
+    }
+    if (videoFilters.resolutions && videoFilters.resolutions.length > 0) {
+      count += videoFilters.resolutions.length;
+    } else if (videoFilters.resolution && videoFilters.resolution !== 'any') {
+      count++;
+    }
     if (videoFilters.addedDate && videoFilters.addedDate !== 'any_time') count++;
     return count;
   }, [videoFilters]);
@@ -299,7 +315,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
               {openSections.category && (
                 <div className="mt-2 space-y-1.5">
                   {videoCategories.map(cat => {
-                    const isChecked = videoFilters.category?.toLowerCase() === cat.toLowerCase();
+                    const selectedCats = videoFilters.categories || (videoFilters.category ? [videoFilters.category] : []);
+                    const isChecked = selectedCats.some(c => c.toLowerCase() === cat.toLowerCase());
                     const count = dynamicVideoCategoryCounts[cat] || 0;
                     return (
                       <label
@@ -313,7 +330,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
                             type="checkbox"
                             checked={isChecked}
                             onChange={() => {
-                              setVideoFilter('category', isChecked ? null : cat);
+                              const next = isChecked
+                                ? selectedCats.filter(c => c.toLowerCase() !== cat.toLowerCase())
+                                : [...selectedCats, cat];
+                              setVideoFilter('categories', next);
+                              setVideoFilter('category', next.length === 1 ? next[0] : null);
                             }}
                             className={`w-3.5 h-3.5 rounded cursor-pointer transition-colors ${
                               isLight
@@ -346,11 +367,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
               {openSections.duration && (
                 <div className="mt-2 space-y-1.5">
                   {[
-                    { label: '< 1 min', value: 'under_1_min' },
-                    { label: '1–3 min', value: '1_to_3_min' },
-                    { label: '> 3 min', value: 'over_3_min' }
+                    { label: '< 1 min', value: 'under_1_min' as const },
+                    { label: '1–3 min', value: '1_to_3_min' as const },
+                    { label: '> 3 min', value: 'over_3_min' as const }
                   ].map(opt => {
-                    const isChecked = videoFilters.duration === opt.value;
+                    const selectedDurs = videoFilters.durations || (videoFilters.duration ? [videoFilters.duration] : []);
+                    const isChecked = selectedDurs.includes(opt.value);
                     return (
                       <label
                         key={opt.value}
@@ -362,7 +384,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
                           type="checkbox"
                           checked={isChecked}
                           onChange={() => {
-                            setVideoFilter('duration', isChecked ? null : opt.value);
+                            const next = isChecked
+                              ? selectedDurs.filter(d => d !== opt.value)
+                              : [...selectedDurs, opt.value];
+                            setVideoFilter('durations', next);
+                            setVideoFilter('duration', next.length === 1 ? next[0] : null);
                           }}
                           className={`w-3.5 h-3.5 rounded cursor-pointer transition-colors ${
                             isLight
@@ -393,10 +419,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
               {openSections.resolution && (
                 <div className="mt-2 space-y-1.5">
                   {[
-                    { label: '4K UHD (3840×2160)', value: '4k' },
-                    { label: '1080p Full HD (1920×1080)', value: '1080p' }
+                    { label: '4K UHD (3840×2160)', value: '4k' as const },
+                    { label: '1080p Full HD (1920×1080)', value: '1080p' as const }
                   ].map(opt => {
-                    const isChecked = videoFilters.resolution === opt.value;
+                    const selectedRes = videoFilters.resolutions || (videoFilters.resolution ? [videoFilters.resolution] : []);
+                    const isChecked = selectedRes.includes(opt.value as any);
                     return (
                       <label
                         key={opt.value}
@@ -408,7 +435,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
                           type="checkbox"
                           checked={isChecked}
                           onChange={() => {
-                            setVideoFilter('resolution', isChecked ? null : opt.value);
+                            const next = isChecked
+                              ? selectedRes.filter(r => r !== opt.value)
+                              : [...selectedRes, opt.value as any];
+                            setVideoFilter('resolutions', next);
+                            setVideoFilter('resolution', next.length === 1 ? next[0] : null);
                           }}
                           className={`w-3.5 h-3.5 rounded cursor-pointer transition-colors ${
                             isLight
@@ -487,7 +518,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
               {openSections.category && (
                 <div className="mt-2 space-y-1.5">
                   {categories.map(cat => {
-                    const isChecked = activeFilters.category?.toLowerCase() === cat.toLowerCase();
+                    const selectedCats = activeFilters.categories || (activeFilters.category ? [activeFilters.category] : []);
+                    const isChecked = selectedCats.some(c => c.toLowerCase() === cat.toLowerCase());
                     const count = dynamicCategoryCounts[cat] || 0;
                     return (
                       <label
@@ -501,7 +533,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
                             type="checkbox"
                             checked={isChecked}
                             onChange={() => {
-                              setFilter('category', isChecked ? null : cat);
+                              const next = isChecked
+                                ? selectedCats.filter(c => c.toLowerCase() !== cat.toLowerCase())
+                                : [...selectedCats, cat];
+                              setFilter('categories', next);
+                              setFilter('category', next.length === 1 ? next[0] : null);
                             }}
                             className={`w-3.5 h-3.5 rounded cursor-pointer transition-colors ${
                               isLight

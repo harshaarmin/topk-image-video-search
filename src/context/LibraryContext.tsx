@@ -93,6 +93,7 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [isAiSearchActive, setIsAiSearchActive] = useState(false);
   const [activeFilters, setActiveFilters] = useState<SearchFilters>({
     category: null,
+    categories: [],
     dominantColor: null,
     background: null,
     orientation: 'any',
@@ -145,6 +146,7 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
           isAI: false,
           filters: {
             category: null,
+            categories: [],
             dominantColor: null,
             background: null,
             orientation: 'any',
@@ -383,7 +385,7 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
       const updated = { ...activeFilters, [key]: value };
 
       // If user is selecting a category or color directly, clear residual search-specific tags
-      if (key === 'category' || key === 'dominantColor') {
+      if (key === 'category' || key === 'categories' || key === 'dominantColor') {
         updated.tags = [];
       }
 
@@ -446,6 +448,7 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const resetAllFilters = useCallback(async () => {
     const blankFilters: SearchFilters = {
       category: null,
+      categories: [],
       dominantColor: null,
       background: null,
       orientation: 'any',
@@ -482,7 +485,11 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const removeFilterChip = useCallback(
     (label: string) => {
       const l = label.toLowerCase();
-      if (activeFilters.category?.toLowerCase() === l) {
+      if (activeFilters.categories && activeFilters.categories.some(c => c.toLowerCase() === l)) {
+        const next = activeFilters.categories.filter(c => c.toLowerCase() !== l);
+        setFilter('categories', next);
+        setFilter('category', next.length === 1 ? next[0] : null);
+      } else if (activeFilters.category?.toLowerCase() === l) {
         clearFilter('category');
       } else if (activeFilters.dominantColor?.toLowerCase() === l) {
         clearFilter('dominantColor');
@@ -509,7 +516,11 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
       chips.push(chip);
     };
 
-    if (activeFilters.category) {
+    if (activeFilters.categories && activeFilters.categories.length > 0) {
+      for (const cat of activeFilters.categories) {
+        addChip({ id: `f-cat-${cat}`, label: cat, key: 'categories', value: cat });
+      }
+    } else if (activeFilters.category) {
       addChip({ id: 'f-cat', label: activeFilters.category, key: 'category' });
     }
     if (activeFilters.dominantColor) {

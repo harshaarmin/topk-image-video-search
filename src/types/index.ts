@@ -82,6 +82,7 @@ export interface ActivityItem {
 
 export interface SearchFilters {
   category?: Category | string | null;
+  categories?: string[];
   orientation?: Orientation;
   dominantColor?: DominantColor | string | null;
   addedDate?: 'last_7_days' | 'last_30_days' | 'any_time';

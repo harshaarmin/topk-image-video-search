@@ -23,34 +23,56 @@ export class DemoVideoSearchProvider implements VideoSearchProvider {
     const targetVideoId = query.videoId;
 
     const parsed = parseVideoQuery(rawText);
-    const targetCategory = filters.category || parsed.detectedCategory || null;
+    const targetCategories =
+      filters.categories && filters.categories.length > 0
+        ? filters.categories
+        : filters.category && filters.category.toLowerCase() !== 'all'
+        ? [filters.category]
+        : parsed.detectedCategory && parsed.detectedCategory.toLowerCase() !== 'all'
+        ? [parsed.detectedCategory]
+        : [];
 
     let candidateVideos = targetVideoId
       ? SEED_VIDEOS.filter((v) => v.id === targetVideoId)
       : [...SEED_VIDEOS];
 
-    // Filter by category
-    if (targetCategory && targetCategory.toLowerCase() !== 'all') {
-      candidateVideos = candidateVideos.filter(
-        (v) => v.category.toLowerCase() === targetCategory.toLowerCase()
+    // Filter by categories (multi-select)
+    if (targetCategories.length > 0) {
+      candidateVideos = candidateVideos.filter((v) =>
+        targetCategories.some((cat) => v.category.toLowerCase().includes(cat.toLowerCase()))
       );
     }
 
-    // Filter by duration
-    if (filters.duration && filters.duration !== 'any') {
-      if (filters.duration === 'under_1_min' || filters.duration === 'short') {
-        candidateVideos = candidateVideos.filter((v) => v.durationSeconds < 60);
-      } else if (filters.duration === '1_to_3_min' || filters.duration === 'medium') {
-        candidateVideos = candidateVideos.filter((v) => v.durationSeconds >= 60 && v.durationSeconds <= 180);
-      } else if (filters.duration === 'over_3_min' || filters.duration === 'long') {
-        candidateVideos = candidateVideos.filter((v) => v.durationSeconds > 180);
-      }
+    // Filter by duration (multi-select)
+    const activeDurations =
+      filters.durations && filters.durations.length > 0
+        ? filters.durations
+        : filters.duration && filters.duration !== 'any'
+        ? [filters.duration]
+        : [];
+
+    if (activeDurations.length > 0) {
+      candidateVideos = candidateVideos.filter((v) =>
+        activeDurations.some((dur) => {
+          if (dur === 'under_1_min' || dur === 'short') return v.durationSeconds < 60;
+          if (dur === '1_to_3_min' || dur === 'medium') return v.durationSeconds >= 60 && v.durationSeconds <= 180;
+          if (dur === 'over_3_min' || dur === 'long') return v.durationSeconds > 180;
+          return true;
+        })
+      );
     }
 
-    // Filter by resolution
-    if (filters.resolution && filters.resolution !== 'any') {
+    // Filter by resolution (multi-select)
+    const activeResolutions =
+      filters.resolutions && filters.resolutions.length > 0
+        ? filters.resolutions
+        : filters.resolution && filters.resolution !== 'any'
+        ? [filters.resolution]
+        : [];
+
+    if (activeResolutions.length > 0) {
       candidateVideos = candidateVideos.filter((v) =>
-        v.resolution.toLowerCase().includes(filters.resolution!.toLowerCase())
+        activeResolutions.some((res) => v.resolution.toLowerCase().includes(res.toLowerCase()))
       );
     }
 

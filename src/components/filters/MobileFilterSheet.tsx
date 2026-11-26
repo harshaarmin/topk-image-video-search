@@ -259,18 +259,25 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
                 <div className={`font-medium mb-2 text-xs ${isLight ? 'text-[#121316]' : 'text-white'}`}>Category</div>
                 <div className="space-y-2">
                   {(Object.keys(categoryCounts) as (keyof typeof categoryCounts)[]).map(cat => {
-                    const isChecked = imageFilters.category === cat;
+                    const selectedCats = imageFilters.categories || (imageFilters.category ? [imageFilters.category] : []);
+                    const isChecked = selectedCats.some(c => c.toLowerCase() === cat.toLowerCase());
                     return (
                       <label key={cat} className={`flex items-center justify-between cursor-pointer ${isLight ? 'text-[#525866] hover:text-[#121316]' : 'text-[#717688] hover:text-[#9ea3b8]'}`}>
                         <div className="flex items-center gap-2">
                           <input
                             type="checkbox"
                             checked={isChecked}
-                            onChange={() => setImageFilter('category', isChecked ? null : cat)}
+                            onChange={() => {
+                              const next = isChecked
+                                ? selectedCats.filter(c => c.toLowerCase() !== cat.toLowerCase())
+                                : [...selectedCats, cat];
+                              setImageFilter('categories', next);
+                              setImageFilter('category', next.length === 1 ? next[0] : null);
+                            }}
                             className={`w-4 h-4 rounded cursor-pointer ${
                               isLight
                                 ? 'border-[#d0d4dc] bg-white checked:bg-[#ff5500] checked:border-[#ff5500] text-white focus:ring-0'
-                                : 'border-[#323540] bg-[#14151a] checked:bg-white checked:border-white text-black'
+                                : 'border-[#323540] bg-[#14151a] checked:bg-[#ff5500] checked:border-[#ff5500] text-white focus:ring-0'
                             }`}
                           />
                           <span className={isChecked ? (isLight ? 'text-[#121316] font-semibold' : 'text-white font-medium') : ''}>{cat}</span>

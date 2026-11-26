@@ -153,7 +153,14 @@ export class DemoSearchProvider implements SearchProvider {
     }
 
     // Determine target constraints from appliedFilters and parsed attributes
-    const targetCategory = appliedFilters.category || (!isAI && parsed.detectedCategory ? parsed.detectedCategory : null);
+    const targetCategories =
+      appliedFilters.categories && appliedFilters.categories.length > 0
+        ? appliedFilters.categories
+        : appliedFilters.category
+        ? [appliedFilters.category]
+        : !isAI && parsed.detectedCategory
+        ? [parsed.detectedCategory]
+        : [];
     const targetColor = appliedFilters.dominantColor || (!isAI && parsed.detectedColor ? parsed.detectedColor : null);
     const targetBackground = appliedFilters.background || (!isAI && parsed.detectedBackground ? parsed.detectedBackground : null);
     const targetOrientation =
@@ -172,9 +179,10 @@ export class DemoSearchProvider implements SearchProvider {
         return true;
       }
 
-      // Category constraint
-      if (targetCategory) {
-        if (!assetMatchesCategory(asset, targetCategory)) {
+      // Category constraint (supports single or multi-select categories)
+      if (targetCategories.length > 0) {
+        const matchesAnyCat = targetCategories.some(cat => assetMatchesCategory(asset, cat));
+        if (!matchesAnyCat) {
           return false;
         }
       }

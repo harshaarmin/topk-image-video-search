@@ -153,7 +153,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = () => {
           <button
             type="button"
             onClick={() => setIsUploadModalOpen(true)}
-            className={`compact-btn h-[36px] flex items-center gap-1.5 px-3 rounded-xl font-semibold text-[12px] shadow-xs active:scale-95 transition-all cursor-pointer shrink-0 ${
+            className={`upload-cta compact-btn h-[36px] flex items-center gap-1.5 px-3 rounded-xl font-semibold text-[12px] shadow-xs active:scale-95 transition-all cursor-pointer shrink-0 ${
               isLight
                 ? 'bg-[#121316] text-white hover:bg-black'
                 : 'bg-white text-black hover:bg-neutral-200'

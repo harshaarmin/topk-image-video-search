@@ -185,7 +185,7 @@ export const Header: React.FC = () => {
         {/* Upload Action */}
         <button type="button"
           onClick={() => setIsUploadModalOpen(true)}
-          className={`h-[36px] min-h-[36px] max-h-[36px] flex items-center gap-1.5 px-3.5 rounded-xl font-semibold text-[12px] cursor-pointer shadow-xs active:scale-95 transition-all shrink-0 ${
+          className={`upload-cta h-[36px] min-h-[36px] max-h-[36px] flex items-center gap-1.5 px-3.5 rounded-xl font-semibold text-[12px] cursor-pointer shadow-xs active:scale-95 transition-all shrink-0 ${
             isLight
               ? 'bg-[#121316] text-white hover:bg-black'
               : 'bg-white text-black hover:bg-neutral-200'
