@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <radialGradient id="ele_glow_ELE-1001" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#ff5500" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#090a0f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ele_metal_ELE-1001" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a2e3d"/>
+      <stop offset="50%" stop-color="#181b24"/>
+      <stop offset="100%" stop-color="#0f1117"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="#0c0d12"/>
+  <rect width="800" height="800" fill="url(#ele_glow_ELE-1001)"/>
+  
+  <!-- Subtle Grid Pattern -->
+  <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
+    <line x1="100" y1="0" x2="100" y2="800"/>
+    <line x1="200" y1="0" x2="200" y2="800"/>
+    <line x1="300" y1="0" x2="300" y2="800"/>
+    <line x1="400" y1="0" x2="400" y2="800"/>
+    <line x1="500" y1="0" x2="500" y2="800"/>
+    <line x1="600" y1="0" x2="600" y2="800"/>
+    <line x1="700" y1="0" x2="700" y2="800"/>
+    <line x1="0" y1="100" x2="800" y2="100"/>
+    <line x1="0" y1="200" x2="800" y2="200"/>
+    <line x1="0" y1="300" x2="800" y2="300"/>
+    <line x1="0" y1="400" x2="800" y2="400"/>
+    <line x1="0" y1="500" x2="800" y2="500"/>
+    <line x1="0" y1="600" x2="800" y2="600"/>
+    <line x1="0" y1="700" x2="800" y2="700"/>
+  </g>
+  
+  <!-- Device Chassis Rendering -->
+  <rect x="180" y="140" width="440" height="440" rx="28" fill="url(#ele_metal_ELE-1001)" stroke="#3b4252" stroke-width="2"/>
+  <rect x="200" y="160" width="400" height="400" rx="20" fill="#06070a"/>
+  
+  <!-- Display / Glass Accent -->
+  <rect x="220" y="180" width="360" height="360" rx="14" fill="#ff5500" fill-opacity="0.08" stroke="#ff5500" stroke-opacity="0.3" stroke-width="1.5"/>
+  
+  <!-- Sleek Tech Graphic Accents -->
+  <circle cx="400" cy="360" r="80" fill="none" stroke="#ff5500" stroke-width="2" stroke-dasharray="6,4"/>
+  <circle cx="400" cy="360" r="50" fill="#ff5500" fill-opacity="0.15" stroke="#ff5500" stroke-width="2"/>
+  <circle cx="400" cy="360" r="16" fill="#ff5500"/>
+  
+  <!-- Specs Badge -->
+  <rect x="240" y="470" width="320" height="40" rx="8" fill="#151722" stroke="#2a2e3f" stroke-width="1"/>
+  <text x="400" y="495" font-family="monospace" font-size="12" font-weight="600" fill="#9ca3af" text-anchor="middle">ELE-1001 · SMARTPHONE</text>
+  
+  <!-- Title Typography -->
+  <text x="400" y="650" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">Flagship Titanium Smartphone Ultra Bezel</text>
+  <text x="400" y="680" font-family="-apple-system, sans-serif" font-size="13" font-weight="500" fill="#ff5500" text-anchor="middle">Flagship Hardware Edition · TopK Verified</text>
+</svg>

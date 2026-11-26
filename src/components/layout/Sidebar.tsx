@@ -62,7 +62,17 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
   };
 
   // Image categories
-  const categories = ['Footwear', 'Apparel', 'Accessories', 'Lifestyle', 'Portraits', 'Architecture'];
+  const categories = [
+    'Footwear',
+    'Apparel',
+    'Accessories',
+    'Lifestyle',
+    'Portraits',
+    'Architecture',
+    'Documents & Bills',
+    'Electronics',
+    'Culinary'
+  ];
 
   // Video categories
   const videoCategories = [
@@ -73,7 +83,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
     'Studio',
     'Architecture',
     'Fashion',
-    'Sports'
+    'Sports',
+    'Culinary',
+    'Interview',
+    'Product'
   ];
 
   // Dynamically compute category counts from loaded assets

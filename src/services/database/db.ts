@@ -19,16 +19,16 @@ export class TopKDatabase extends Dexie {
 
   async initializeSeedData(forceReset = false): Promise<void> {
     const assetCount = await this.assets.count();
-    const hasResetAssets = localStorage.getItem('topk_assets_v4_402');
+    const hasResetAssets = localStorage.getItem('topk_assets_v6_diverse_full');
     if (assetCount === 0 || forceReset || !hasResetAssets || assetCount !== SEED_ASSETS.length) {
       await this.assets.clear();
       await this.collections.clear();
       await this.activity.clear();
 
-      // Store all 402 balanced image assets across 6 categories
+      // Store diverse image assets across all categories
       await this.assets.bulkAdd(SEED_ASSETS);
       await this.collections.bulkAdd(SEED_COLLECTIONS);
-      localStorage.setItem('topk_assets_v4_402', 'true');
+      localStorage.setItem('topk_assets_v6_diverse_full', 'true');
       localStorage.setItem('topk_unhearted_v1', 'true');
 
       // Seed initial activity history
@@ -36,13 +36,13 @@ export class TopKDatabase extends Dexie {
         {
           id: 'act-init-1',
           type: 'search',
-          title: 'AI Search: Red sneakers on white background',
-          description: 'Executed natural language retrieval query "red sneakers on a white background, studio shots only"',
+          title: 'AI Search: Modern architecture and interior documents',
+          description: 'Executed natural language retrieval query "clean architectural facades and official invoices"',
           timestamp: '2026-10-18T09:52:00Z',
-          matchCount: 42,
+          matchCount: 24,
           metadata: {
-            query: 'red sneakers on a white background, studio shots only',
-            filters: { category: 'Footwear', dominantColor: 'red', background: 'white' }
+            query: 'clean architectural facades and official invoices',
+            filters: { category: 'Architecture', background: 'neutral' }
           }
         },
         {

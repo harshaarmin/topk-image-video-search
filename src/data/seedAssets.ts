@@ -2,6 +2,2141 @@ import { Asset } from '../types';
 
 export const SEED_ASSETS: Asset[] = [
   {
+    "id": "CUL-1015",
+    "fileName": "CUL-1015.svg",
+    "title": "Vibrant Dragon Fruit & Citrus Smoothie Jar",
+    "imageUrl": "/assets/culinary/CUL-1015.svg",
+    "thumbnailUrl": "/assets/culinary/CUL-1015.svg",
+    "category": "Lifestyle",
+    "tags": [
+      "culinary",
+      "food",
+      "gourmet",
+      "artisanal",
+      "cooking",
+      "cold smoothie"
+    ],
+    "dominantColor": "orange",
+    "background": "neutral",
+    "orientation": "square",
+    "style": [
+      "culinary",
+      "tableware",
+      "lifestyle"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "28 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-20T10:00:00Z",
+    "collectionIds": [
+      "col-lifestyle"
+    ],
+    "isFavourite": false,
+    "photographer": "Gourmet Table"
+  },
+  {
+    "id": "CUL-1014",
+    "fileName": "CUL-1014.svg",
+    "title": "Cast Iron Seared Prime Ribeye Steak Rosemary",
+    "imageUrl": "/assets/culinary/CUL-1014.svg",
+    "thumbnailUrl": "/assets/culinary/CUL-1014.svg",
+    "category": "Lifestyle",
+    "tags": [
+      "culinary",
+      "food",
+      "gourmet",
+      "artisanal",
+      "cooking",
+      "steakhouse cut"
+    ],
+    "dominantColor": "orange",
+    "background": "neutral",
+    "orientation": "square",
+    "style": [
+      "culinary",
+      "tableware",
+      "lifestyle"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "28 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-20T10:00:00Z",
+    "collectionIds": [
+      "col-lifestyle"
+    ],
+    "isFavourite": false,
+    "photographer": "Gourmet Table"
+  },
+  {
+    "id": "CUL-1013",
+    "fileName": "CUL-1013.svg",
+    "title": "Belgian Dark Chocolate Truffle Assortment",
+    "imageUrl": "/assets/culinary/CUL-1013.svg",
+    "thumbnailUrl": "/assets/culinary/CUL-1013.svg",
+    "category": "Lifestyle",
+    "tags": [
+      "culinary",
+      "food",
+      "gourmet",
+      "artisanal",
+      "cooking",
+      "artisan chocolate"
+    ],
+    "dominantColor": "orange",
+    "background": "neutral",
+    "orientation": "square",
+    "style": [
+      "culinary",
+      "tableware",
+      "lifestyle"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "28 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-20T10:00:00Z",
+    "collectionIds": [
+      "col-lifestyle"
+    ],
+    "isFavourite": false,
+    "photographer": "Gourmet Table"
+  },
+  {
+    "id": "CUL-1012",
+    "fileName": "CUL-1012.svg",
+    "title": "Mediterranean Mezze Platter Warm Pita Hummus",
+    "imageUrl": "/assets/culinary/CUL-1012.svg",
+    "thumbnailUrl": "/assets/culinary/CUL-1012.svg",
+    "category": "Lifestyle",
+    "tags": [
+      "culinary",
+      "food",
+      "gourmet",
+      "artisanal",
+      "cooking",
+      "mezze platter"
+    ],
+    "dominantColor": "orange",
+    "background": "neutral",
+    "orientation": "square",
+    "style": [
+      "culinary",
+      "tableware",
+      "lifestyle"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "28 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-20T10:00:00Z",
+    "collectionIds": [
+      "col-lifestyle"
+    ],
+    "isFavourite": false,
+    "photographer": "Gourmet Table"
+  },
+  {
+    "id": "CUL-1011",
+    "fileName": "CUL-1011.svg",
+    "title": "Smoked Old Fashioned Cocktail Orange Peel",
+    "imageUrl": "/assets/culinary/CUL-1011.svg",
+    "thumbnailUrl": "/assets/culinary/CUL-1011.svg",
+    "category": "Lifestyle",
+    "tags": [
+      "culinary",
+      "food",
+      "gourmet",
+      "artisanal",
+      "cooking",
+      "craft cocktail"
+    ],
+    "dominantColor": "orange",
+    "background": "neutral",
+    "orientation": "square",
+    "style": [
+      "culinary",
+      "tableware",
+      "lifestyle"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "28 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-20T10:00:00Z",
+    "collectionIds": [
+      "col-lifestyle"
+    ],
+    "isFavourite": false,
+    "photographer": "Gourmet Table"
+  },
+  {
+    "id": "CUL-1010",
+    "fileName": "CUL-1010.svg",
+    "title": "Artisan French Butter Croissant Golden & Flaky",
+    "imageUrl": "/assets/culinary/CUL-1010.svg",
+    "thumbnailUrl": "/assets/culinary/CUL-1010.svg",
+    "category": "Lifestyle",
+    "tags": [
+      "culinary",
+      "food",
+      "gourmet",
+      "artisanal",
+      "cooking",
+      "pastry bakery"
+    ],
+    "dominantColor": "orange",
+    "background": "neutral",
+    "orientation": "square",
+    "style": [
+      "culinary",
+      "tableware",
+      "lifestyle"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "28 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-20T10:00:00Z",
+    "collectionIds": [
+      "col-lifestyle"
+    ],
+    "isFavourite": false,
+    "photographer": "Gourmet Table"
+  },
+  {
+    "id": "CUL-1009",
+    "fileName": "CUL-1009.svg",
+    "title": "Acai Breakfast Bowl Fresh Berries & Chia Seeds",
+    "imageUrl": "/assets/culinary/CUL-1009.svg",
+    "thumbnailUrl": "/assets/culinary/CUL-1009.svg",
+    "category": "Lifestyle",
+    "tags": [
+      "culinary",
+      "food",
+      "gourmet",
+      "artisanal",
+      "cooking",
+      "breakfast bowl"
+    ],
+    "dominantColor": "orange",
+    "background": "neutral",
+    "orientation": "square",
+    "style": [
+      "culinary",
+      "tableware",
+      "lifestyle"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "28 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-20T10:00:00Z",
+    "collectionIds": [
+      "col-lifestyle"
+    ],
+    "isFavourite": false,
+    "photographer": "Gourmet Table"
+  },
+  {
+    "id": "CUL-1008",
+    "fileName": "CUL-1008.svg",
+    "title": "Traditional Japanese Edomae Nigiri Sushi Selection",
+    "imageUrl": "/assets/culinary/CUL-1008.svg",
+    "thumbnailUrl": "/assets/culinary/CUL-1008.svg",
+    "category": "Lifestyle",
+    "tags": [
+      "culinary",
+      "food",
+      "gourmet",
+      "artisanal",
+      "cooking",
+      "sushi omakase"
+    ],
+    "dominantColor": "orange",
+    "background": "neutral",
+    "orientation": "square",
+    "style": [
+      "culinary",
+      "tableware",
+      "lifestyle"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "28 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-20T10:00:00Z",
+    "collectionIds": [
+      "col-lifestyle"
+    ],
+    "isFavourite": false,
+    "photographer": "Gourmet Table"
+  },
+  {
+    "id": "CUL-1007",
+    "fileName": "CUL-1007.svg",
+    "title": "Neapolitan Margherita Pizza Fresh Buffalo Mozzarella",
+    "imageUrl": "/assets/culinary/CUL-1007.svg",
+    "thumbnailUrl": "/assets/culinary/CUL-1007.svg",
+    "category": "Lifestyle",
+    "tags": [
+      "culinary",
+      "food",
+      "gourmet",
+      "artisanal",
+      "cooking",
+      "wood-fired pizza"
+    ],
+    "dominantColor": "orange",
+    "background": "neutral",
+    "orientation": "square",
+    "style": [
+      "culinary",
+      "tableware",
+      "lifestyle"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "28 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-20T10:00:00Z",
+    "collectionIds": [
+      "col-lifestyle"
+    ],
+    "isFavourite": false,
+    "photographer": "Gourmet Table"
+  },
+  {
+    "id": "CUL-1006",
+    "fileName": "CUL-1006.svg",
+    "title": "Pour-Over Single Origin Coffee Glass Chemex",
+    "imageUrl": "/assets/culinary/CUL-1006.svg",
+    "thumbnailUrl": "/assets/culinary/CUL-1006.svg",
+    "category": "Lifestyle",
+    "tags": [
+      "culinary",
+      "food",
+      "gourmet",
+      "artisanal",
+      "cooking",
+      "pour-over brew"
+    ],
+    "dominantColor": "orange",
+    "background": "neutral",
+    "orientation": "square",
+    "style": [
+      "culinary",
+      "tableware",
+      "lifestyle"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "28 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-20T10:00:00Z",
+    "collectionIds": [
+      "col-lifestyle"
+    ],
+    "isFavourite": false,
+    "photographer": "Gourmet Table"
+  },
+  {
+    "id": "CUL-1005",
+    "fileName": "CUL-1005.svg",
+    "title": "Ceremonial Japanese Matcha Bamboo Whisk Bowl",
+    "imageUrl": "/assets/culinary/CUL-1005.svg",
+    "thumbnailUrl": "/assets/culinary/CUL-1005.svg",
+    "category": "Lifestyle",
+    "tags": [
+      "culinary",
+      "food",
+      "gourmet",
+      "artisanal",
+      "cooking",
+      "matcha tea"
+    ],
+    "dominantColor": "orange",
+    "background": "neutral",
+    "orientation": "square",
+    "style": [
+      "culinary",
+      "tableware",
+      "lifestyle"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "28 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-20T10:00:00Z",
+    "collectionIds": [
+      "col-lifestyle"
+    ],
+    "isFavourite": false,
+    "photographer": "Gourmet Table"
+  },
+  {
+    "id": "CUL-1004",
+    "fileName": "CUL-1004.svg",
+    "title": "Hand-Rolled Tagliatelle Shaved Black Truffle",
+    "imageUrl": "/assets/culinary/CUL-1004.svg",
+    "thumbnailUrl": "/assets/culinary/CUL-1004.svg",
+    "category": "Lifestyle",
+    "tags": [
+      "culinary",
+      "food",
+      "gourmet",
+      "artisanal",
+      "cooking",
+      "gourmet pasta"
+    ],
+    "dominantColor": "orange",
+    "background": "neutral",
+    "orientation": "square",
+    "style": [
+      "culinary",
+      "tableware",
+      "lifestyle"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "28 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-20T10:00:00Z",
+    "collectionIds": [
+      "col-lifestyle"
+    ],
+    "isFavourite": false,
+    "photographer": "Gourmet Table"
+  },
+  {
+    "id": "CUL-1003",
+    "fileName": "CUL-1003.svg",
+    "title": "Farmers Market Organic Heirloom Vegetable Bowl",
+    "imageUrl": "/assets/culinary/CUL-1003.svg",
+    "thumbnailUrl": "/assets/culinary/CUL-1003.svg",
+    "category": "Lifestyle",
+    "tags": [
+      "culinary",
+      "food",
+      "gourmet",
+      "artisanal",
+      "cooking",
+      "farm produce"
+    ],
+    "dominantColor": "orange",
+    "background": "neutral",
+    "orientation": "square",
+    "style": [
+      "culinary",
+      "tableware",
+      "lifestyle"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "28 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-20T10:00:00Z",
+    "collectionIds": [
+      "col-lifestyle"
+    ],
+    "isFavourite": false,
+    "photographer": "Gourmet Table"
+  },
+  {
+    "id": "CUL-1002",
+    "fileName": "CUL-1002.svg",
+    "title": "Crusty Hearth-Baked Country Sourdough Loaf",
+    "imageUrl": "/assets/culinary/CUL-1002.svg",
+    "thumbnailUrl": "/assets/culinary/CUL-1002.svg",
+    "category": "Lifestyle",
+    "tags": [
+      "culinary",
+      "food",
+      "gourmet",
+      "artisanal",
+      "cooking",
+      "bakery loaf"
+    ],
+    "dominantColor": "orange",
+    "background": "neutral",
+    "orientation": "square",
+    "style": [
+      "culinary",
+      "tableware",
+      "lifestyle"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "28 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-20T10:00:00Z",
+    "collectionIds": [
+      "col-lifestyle"
+    ],
+    "isFavourite": false,
+    "photographer": "Gourmet Table"
+  },
+  {
+    "id": "CUL-1001",
+    "fileName": "CUL-1001.svg",
+    "title": "Double Shot Artisanal Espresso Rosette Foam",
+    "imageUrl": "/assets/culinary/CUL-1001.svg",
+    "thumbnailUrl": "/assets/culinary/CUL-1001.svg",
+    "category": "Lifestyle",
+    "tags": [
+      "culinary",
+      "food",
+      "gourmet",
+      "artisanal",
+      "cooking",
+      "specialty coffee"
+    ],
+    "dominantColor": "orange",
+    "background": "neutral",
+    "orientation": "square",
+    "style": [
+      "culinary",
+      "tableware",
+      "lifestyle"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "28 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-20T10:00:00Z",
+    "collectionIds": [
+      "col-lifestyle"
+    ],
+    "isFavourite": false,
+    "photographer": "Gourmet Table"
+  },
+  {
+    "id": "ELE-1020",
+    "fileName": "ELE-1020.svg",
+    "title": "Compact 4K Action Camera Waterproof Housing",
+    "imageUrl": "/assets/electronics/ELE-1020.svg",
+    "thumbnailUrl": "/assets/electronics/ELE-1020.svg",
+    "category": "Electronics",
+    "tags": [
+      "electronics",
+      "tech",
+      "hardware",
+      "gadget",
+      "device",
+      "action camera",
+      "digital"
+    ],
+    "dominantColor": "black",
+    "background": "studio",
+    "orientation": "square",
+    "style": [
+      "product",
+      "modern",
+      "studio"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "36 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-19T10:00:00Z",
+    "collectionIds": [
+      "col-product"
+    ],
+    "isFavourite": false,
+    "photographer": "Apex Studio"
+  },
+  {
+    "id": "ELE-1019",
+    "fileName": "ELE-1019.svg",
+    "title": "Programmable Mechanical Macro Keypad RGB",
+    "imageUrl": "/assets/electronics/ELE-1019.svg",
+    "thumbnailUrl": "/assets/electronics/ELE-1019.svg",
+    "category": "Electronics",
+    "tags": [
+      "electronics",
+      "tech",
+      "hardware",
+      "gadget",
+      "device",
+      "macro pad",
+      "digital"
+    ],
+    "dominantColor": "black",
+    "background": "studio",
+    "orientation": "square",
+    "style": [
+      "product",
+      "modern",
+      "studio"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "36 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-19T10:00:00Z",
+    "collectionIds": [
+      "col-product"
+    ],
+    "isFavourite": false,
+    "photographer": "Apex Studio"
+  },
+  {
+    "id": "ELE-1018",
+    "fileName": "ELE-1018.svg",
+    "title": "USB-C Studio Audio Interface Dual XLR Preamps",
+    "imageUrl": "/assets/electronics/ELE-1018.svg",
+    "thumbnailUrl": "/assets/electronics/ELE-1018.svg",
+    "category": "Electronics",
+    "tags": [
+      "electronics",
+      "tech",
+      "hardware",
+      "gadget",
+      "device",
+      "audio interface",
+      "digital"
+    ],
+    "dominantColor": "black",
+    "background": "studio",
+    "orientation": "square",
+    "style": [
+      "product",
+      "modern",
+      "studio"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "36 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-19T10:00:00Z",
+    "collectionIds": [
+      "col-product"
+    ],
+    "isFavourite": false,
+    "photographer": "Apex Studio"
+  },
+  {
+    "id": "ELE-1017",
+    "fileName": "ELE-1017.svg",
+    "title": "High-Performance Tri-Band Wi-Fi 7 Mesh Router",
+    "imageUrl": "/assets/electronics/ELE-1017.svg",
+    "thumbnailUrl": "/assets/electronics/ELE-1017.svg",
+    "category": "Electronics",
+    "tags": [
+      "electronics",
+      "tech",
+      "hardware",
+      "gadget",
+      "device",
+      "networking",
+      "digital"
+    ],
+    "dominantColor": "black",
+    "background": "studio",
+    "orientation": "square",
+    "style": [
+      "product",
+      "modern",
+      "studio"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "36 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-19T10:00:00Z",
+    "collectionIds": [
+      "col-product"
+    ],
+    "isFavourite": false,
+    "photographer": "Apex Studio"
+  },
+  {
+    "id": "ELE-1016",
+    "fileName": "ELE-1016.svg",
+    "title": "Home Cinema 4K Smart Laser Projector Compact",
+    "imageUrl": "/assets/electronics/ELE-1016.svg",
+    "thumbnailUrl": "/assets/electronics/ELE-1016.svg",
+    "category": "Electronics",
+    "tags": [
+      "electronics",
+      "tech",
+      "hardware",
+      "gadget",
+      "device",
+      "projector",
+      "digital"
+    ],
+    "dominantColor": "black",
+    "background": "studio",
+    "orientation": "square",
+    "style": [
+      "product",
+      "modern",
+      "studio"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "36 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-19T10:00:00Z",
+    "collectionIds": [
+      "col-product"
+    ],
+    "isFavourite": false,
+    "photographer": "Apex Studio"
+  },
+  {
+    "id": "ELE-1015",
+    "fileName": "ELE-1015.svg",
+    "title": "Noise-Cancelling True Wireless Earbuds Charging Case",
+    "imageUrl": "/assets/electronics/ELE-1015.svg",
+    "thumbnailUrl": "/assets/electronics/ELE-1015.svg",
+    "category": "Electronics",
+    "tags": [
+      "electronics",
+      "tech",
+      "hardware",
+      "gadget",
+      "device",
+      "earbuds",
+      "digital"
+    ],
+    "dominantColor": "black",
+    "background": "studio",
+    "orientation": "square",
+    "style": [
+      "product",
+      "modern",
+      "studio"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "36 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-19T10:00:00Z",
+    "collectionIds": [
+      "col-product"
+    ],
+    "isFavourite": false,
+    "photographer": "Apex Studio"
+  },
+  {
+    "id": "ELE-1014",
+    "fileName": "ELE-1014.svg",
+    "title": "Digital Drawing Tablet Pressure Sensitive Stylus",
+    "imageUrl": "/assets/electronics/ELE-1014.svg",
+    "thumbnailUrl": "/assets/electronics/ELE-1014.svg",
+    "category": "Electronics",
+    "tags": [
+      "electronics",
+      "tech",
+      "hardware",
+      "gadget",
+      "device",
+      "pen tablet",
+      "digital"
+    ],
+    "dominantColor": "black",
+    "background": "studio",
+    "orientation": "square",
+    "style": [
+      "product",
+      "modern",
+      "studio"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "36 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-19T10:00:00Z",
+    "collectionIds": [
+      "col-product"
+    ],
+    "isFavourite": false,
+    "photographer": "Apex Studio"
+  },
+  {
+    "id": "ELE-1013",
+    "fileName": "ELE-1013.svg",
+    "title": "Rugged 2TB Portable NVMe External SSD",
+    "imageUrl": "/assets/electronics/ELE-1013.svg",
+    "thumbnailUrl": "/assets/electronics/ELE-1013.svg",
+    "category": "Electronics",
+    "tags": [
+      "electronics",
+      "tech",
+      "hardware",
+      "gadget",
+      "device",
+      "storage ssd",
+      "digital"
+    ],
+    "dominantColor": "black",
+    "background": "studio",
+    "orientation": "square",
+    "style": [
+      "product",
+      "modern",
+      "studio"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "36 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-19T10:00:00Z",
+    "collectionIds": [
+      "col-product"
+    ],
+    "isFavourite": false,
+    "photographer": "Apex Studio"
+  },
+  {
+    "id": "ELE-1012",
+    "fileName": "ELE-1012.svg",
+    "title": "Wireless Studio Condenser Microphone Boom Arm",
+    "imageUrl": "/assets/electronics/ELE-1012.svg",
+    "thumbnailUrl": "/assets/electronics/ELE-1012.svg",
+    "category": "Electronics",
+    "tags": [
+      "electronics",
+      "tech",
+      "hardware",
+      "gadget",
+      "device",
+      "microphone",
+      "digital"
+    ],
+    "dominantColor": "black",
+    "background": "studio",
+    "orientation": "square",
+    "style": [
+      "product",
+      "modern",
+      "studio"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "36 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-19T10:00:00Z",
+    "collectionIds": [
+      "col-product"
+    ],
+    "isFavourite": false,
+    "photographer": "Apex Studio"
+  },
+  {
+    "id": "ELE-1011",
+    "fileName": "ELE-1011.svg",
+    "title": "34-Inch Curved Ultrawide Ergonomic Monitor",
+    "imageUrl": "/assets/electronics/ELE-1011.svg",
+    "thumbnailUrl": "/assets/electronics/ELE-1011.svg",
+    "category": "Electronics",
+    "tags": [
+      "electronics",
+      "tech",
+      "hardware",
+      "gadget",
+      "device",
+      "monitor",
+      "digital"
+    ],
+    "dominantColor": "black",
+    "background": "studio",
+    "orientation": "square",
+    "style": [
+      "product",
+      "modern",
+      "studio"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "36 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-19T10:00:00Z",
+    "collectionIds": [
+      "col-product"
+    ],
+    "isFavourite": false,
+    "photographer": "Apex Studio"
+  },
+  {
+    "id": "ELE-1010",
+    "fileName": "ELE-1010.svg",
+    "title": "Minimalist Smart Home Climate Wall Thermostat",
+    "imageUrl": "/assets/electronics/ELE-1010.svg",
+    "thumbnailUrl": "/assets/electronics/ELE-1010.svg",
+    "category": "Electronics",
+    "tags": [
+      "electronics",
+      "tech",
+      "hardware",
+      "gadget",
+      "device",
+      "smart home",
+      "digital"
+    ],
+    "dominantColor": "black",
+    "background": "studio",
+    "orientation": "square",
+    "style": [
+      "product",
+      "modern",
+      "studio"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "36 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-19T10:00:00Z",
+    "collectionIds": [
+      "col-product"
+    ],
+    "isFavourite": false,
+    "photographer": "Apex Studio"
+  },
+  {
+    "id": "ELE-1009",
+    "fileName": "ELE-1009.svg",
+    "title": "Handheld Retro OLED Portable Gaming Console",
+    "imageUrl": "/assets/electronics/ELE-1009.svg",
+    "thumbnailUrl": "/assets/electronics/ELE-1009.svg",
+    "category": "Electronics",
+    "tags": [
+      "electronics",
+      "tech",
+      "hardware",
+      "gadget",
+      "device",
+      "gaming device",
+      "digital"
+    ],
+    "dominantColor": "black",
+    "background": "studio",
+    "orientation": "square",
+    "style": [
+      "product",
+      "modern",
+      "studio"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "36 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-19T10:00:00Z",
+    "collectionIds": [
+      "col-product"
+    ],
+    "isFavourite": false,
+    "photographer": "Apex Studio"
+  },
+  {
+    "id": "ELE-1008",
+    "fileName": "ELE-1008.svg",
+    "title": "Vintage Analogue Vacuum Tube Audio Amplifier",
+    "imageUrl": "/assets/electronics/ELE-1008.svg",
+    "thumbnailUrl": "/assets/electronics/ELE-1008.svg",
+    "category": "Electronics",
+    "tags": [
+      "electronics",
+      "tech",
+      "hardware",
+      "gadget",
+      "device",
+      "audio amp",
+      "digital"
+    ],
+    "dominantColor": "black",
+    "background": "studio",
+    "orientation": "square",
+    "style": [
+      "product",
+      "modern",
+      "studio"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "36 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-19T10:00:00Z",
+    "collectionIds": [
+      "col-product"
+    ],
+    "isFavourite": false,
+    "photographer": "Apex Studio"
+  },
+  {
+    "id": "ELE-1007",
+    "fileName": "ELE-1007.svg",
+    "title": "Smart Health & Fitness Tracker Magnetic Dock",
+    "imageUrl": "/assets/electronics/ELE-1007.svg",
+    "thumbnailUrl": "/assets/electronics/ELE-1007.svg",
+    "category": "Electronics",
+    "tags": [
+      "electronics",
+      "tech",
+      "hardware",
+      "gadget",
+      "device",
+      "smartwatch",
+      "digital"
+    ],
+    "dominantColor": "black",
+    "background": "studio",
+    "orientation": "square",
+    "style": [
+      "product",
+      "modern",
+      "studio"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "36 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-19T10:00:00Z",
+    "collectionIds": [
+      "col-product"
+    ],
+    "isFavourite": false,
+    "photographer": "Apex Studio"
+  },
+  {
+    "id": "ELE-1006",
+    "fileName": "ELE-1006.svg",
+    "title": "Compact Folding Drone 4K 3-Axis Gimbal",
+    "imageUrl": "/assets/electronics/ELE-1006.svg",
+    "thumbnailUrl": "/assets/electronics/ELE-1006.svg",
+    "category": "Electronics",
+    "tags": [
+      "electronics",
+      "tech",
+      "hardware",
+      "gadget",
+      "device",
+      "drone",
+      "digital"
+    ],
+    "dominantColor": "black",
+    "background": "studio",
+    "orientation": "square",
+    "style": [
+      "product",
+      "modern",
+      "studio"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "36 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-19T10:00:00Z",
+    "collectionIds": [
+      "col-product"
+    ],
+    "isFavourite": false,
+    "photographer": "Apex Studio"
+  },
+  {
+    "id": "ELE-1005",
+    "fileName": "ELE-1005.svg",
+    "title": "Professional 45MP Mirrorless Camera 50mm Prime",
+    "imageUrl": "/assets/electronics/ELE-1005.svg",
+    "thumbnailUrl": "/assets/electronics/ELE-1005.svg",
+    "category": "Electronics",
+    "tags": [
+      "electronics",
+      "tech",
+      "hardware",
+      "gadget",
+      "device",
+      "camera",
+      "digital"
+    ],
+    "dominantColor": "black",
+    "background": "studio",
+    "orientation": "square",
+    "style": [
+      "product",
+      "modern",
+      "studio"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "36 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-19T10:00:00Z",
+    "collectionIds": [
+      "col-product"
+    ],
+    "isFavourite": false,
+    "photographer": "Apex Studio"
+  },
+  {
+    "id": "ELE-1004",
+    "fileName": "ELE-1004.svg",
+    "title": "Audiophile Open-Back Reference Studio Headphones",
+    "imageUrl": "/assets/electronics/ELE-1004.svg",
+    "thumbnailUrl": "/assets/electronics/ELE-1004.svg",
+    "category": "Electronics",
+    "tags": [
+      "electronics",
+      "tech",
+      "hardware",
+      "gadget",
+      "device",
+      "headphones",
+      "digital"
+    ],
+    "dominantColor": "black",
+    "background": "studio",
+    "orientation": "square",
+    "style": [
+      "product",
+      "modern",
+      "studio"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "36 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-19T10:00:00Z",
+    "collectionIds": [
+      "col-product"
+    ],
+    "isFavourite": false,
+    "photographer": "Apex Studio"
+  },
+  {
+    "id": "ELE-1003",
+    "fileName": "ELE-1003.svg",
+    "title": "Custom Mechanical Keyboard Brass Plate PBT",
+    "imageUrl": "/assets/electronics/ELE-1003.svg",
+    "thumbnailUrl": "/assets/electronics/ELE-1003.svg",
+    "category": "Electronics",
+    "tags": [
+      "electronics",
+      "tech",
+      "hardware",
+      "gadget",
+      "device",
+      "keyboard",
+      "digital"
+    ],
+    "dominantColor": "black",
+    "background": "studio",
+    "orientation": "square",
+    "style": [
+      "product",
+      "modern",
+      "studio"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "36 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-19T10:00:00Z",
+    "collectionIds": [
+      "col-product"
+    ],
+    "isFavourite": false,
+    "photographer": "Apex Studio"
+  },
+  {
+    "id": "ELE-1002",
+    "fileName": "ELE-1002.svg",
+    "title": "Space Grey Aluminum Laptop on Walnut Desk",
+    "imageUrl": "/assets/electronics/ELE-1002.svg",
+    "thumbnailUrl": "/assets/electronics/ELE-1002.svg",
+    "category": "Electronics",
+    "tags": [
+      "electronics",
+      "tech",
+      "hardware",
+      "gadget",
+      "device",
+      "laptop",
+      "digital"
+    ],
+    "dominantColor": "black",
+    "background": "studio",
+    "orientation": "square",
+    "style": [
+      "product",
+      "modern",
+      "studio"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "36 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-19T10:00:00Z",
+    "collectionIds": [
+      "col-product"
+    ],
+    "isFavourite": false,
+    "photographer": "Apex Studio"
+  },
+  {
+    "id": "ELE-1001",
+    "fileName": "ELE-1001.svg",
+    "title": "Flagship Titanium Smartphone Ultra Bezel",
+    "imageUrl": "/assets/electronics/ELE-1001.svg",
+    "thumbnailUrl": "/assets/electronics/ELE-1001.svg",
+    "category": "Electronics",
+    "tags": [
+      "electronics",
+      "tech",
+      "hardware",
+      "gadget",
+      "device",
+      "smartphone",
+      "digital"
+    ],
+    "dominantColor": "black",
+    "background": "studio",
+    "orientation": "square",
+    "style": [
+      "product",
+      "modern",
+      "studio"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 800",
+    "fileSize": "36 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-19T10:00:00Z",
+    "collectionIds": [
+      "col-product"
+    ],
+    "isFavourite": false,
+    "photographer": "Apex Studio"
+  },
+  {
+    "id": "DOC-1025",
+    "fileName": "DOC-1025.svg",
+    "title": "Courier Overnight Express Document Delivery Slip",
+    "imageUrl": "/assets/documents/DOC-1025.svg",
+    "thumbnailUrl": "/assets/documents/DOC-1025.svg",
+    "category": "Documents & Bills",
+    "tags": [
+      "document",
+      "bill",
+      "invoice",
+      "receipt",
+      "statement",
+      "delivery slip",
+      "fedex express worldwide",
+      "financial",
+      "paperwork"
+    ],
+    "dominantColor": "white",
+    "background": "neutral",
+    "orientation": "portrait",
+    "style": [
+      "document",
+      "vector",
+      "crisp"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 1050",
+    "fileSize": "42 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-18T10:00:00Z",
+    "collectionIds": [
+      "col-documents"
+    ],
+    "isFavourite": false,
+    "photographer": "FedEx Express Worldwide"
+  },
+  {
+    "id": "DOC-1024",
+    "fileName": "DOC-1024.svg",
+    "title": "State Department of Motor Vehicles Vehicle Registration",
+    "imageUrl": "/assets/documents/DOC-1024.svg",
+    "thumbnailUrl": "/assets/documents/DOC-1024.svg",
+    "category": "Documents & Bills",
+    "tags": [
+      "document",
+      "bill",
+      "invoice",
+      "receipt",
+      "statement",
+      "registration form",
+      "department of motor vehicles",
+      "financial",
+      "paperwork"
+    ],
+    "dominantColor": "white",
+    "background": "neutral",
+    "orientation": "portrait",
+    "style": [
+      "document",
+      "vector",
+      "crisp"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 1050",
+    "fileSize": "42 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-18T10:00:00Z",
+    "collectionIds": [
+      "col-documents"
+    ],
+    "isFavourite": false,
+    "photographer": "Department of Motor Vehicles"
+  },
+  {
+    "id": "DOC-1023",
+    "fileName": "DOC-1023.svg",
+    "title": "Residential Apartment Monthly Rent Payment Receipt",
+    "imageUrl": "/assets/documents/DOC-1023.svg",
+    "thumbnailUrl": "/assets/documents/DOC-1023.svg",
+    "category": "Documents & Bills",
+    "tags": [
+      "document",
+      "bill",
+      "invoice",
+      "receipt",
+      "statement",
+      "rent receipt",
+      "skyline residential management",
+      "financial",
+      "paperwork"
+    ],
+    "dominantColor": "white",
+    "background": "neutral",
+    "orientation": "portrait",
+    "style": [
+      "document",
+      "vector",
+      "crisp"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 1050",
+    "fileSize": "42 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-18T10:00:00Z",
+    "collectionIds": [
+      "col-documents"
+    ],
+    "isFavourite": false,
+    "photographer": "Skyline Residential Management"
+  },
+  {
+    "id": "DOC-1022",
+    "fileName": "DOC-1022.svg",
+    "title": "Legal Retainer & Corporate Advisory Services Invoice",
+    "imageUrl": "/assets/documents/DOC-1022.svg",
+    "thumbnailUrl": "/assets/documents/DOC-1022.svg",
+    "category": "Documents & Bills",
+    "tags": [
+      "document",
+      "bill",
+      "invoice",
+      "receipt",
+      "statement",
+      "legal invoice",
+      "sterling & croft llp",
+      "financial",
+      "paperwork"
+    ],
+    "dominantColor": "white",
+    "background": "neutral",
+    "orientation": "portrait",
+    "style": [
+      "document",
+      "vector",
+      "crisp"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 1050",
+    "fileSize": "42 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-18T10:00:00Z",
+    "collectionIds": [
+      "col-documents"
+    ],
+    "isFavourite": false,
+    "photographer": "Sterling & Croft LLP"
+  },
+  {
+    "id": "DOC-1021",
+    "fileName": "DOC-1021.svg",
+    "title": "Cloud Infrastructure Server Compute & Storage Bill",
+    "imageUrl": "/assets/documents/DOC-1021.svg",
+    "thumbnailUrl": "/assets/documents/DOC-1021.svg",
+    "category": "Documents & Bills",
+    "tags": [
+      "document",
+      "bill",
+      "invoice",
+      "receipt",
+      "statement",
+      "cloud bill",
+      "amazon web services",
+      "financial",
+      "paperwork"
+    ],
+    "dominantColor": "white",
+    "background": "neutral",
+    "orientation": "portrait",
+    "style": [
+      "document",
+      "vector",
+      "crisp"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 1050",
+    "fileSize": "42 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-18T10:00:00Z",
+    "collectionIds": [
+      "col-documents"
+    ],
+    "isFavourite": false,
+    "photographer": "Amazon Web Services"
+  },
+  {
+    "id": "DOC-1020",
+    "fileName": "DOC-1020.svg",
+    "title": "Corporate Employee Expense Reimbursement Voucher",
+    "imageUrl": "/assets/documents/DOC-1020.svg",
+    "thumbnailUrl": "/assets/documents/DOC-1020.svg",
+    "category": "Documents & Bills",
+    "tags": [
+      "document",
+      "bill",
+      "invoice",
+      "receipt",
+      "statement",
+      "expense voucher",
+      "corporate finance operations",
+      "financial",
+      "paperwork"
+    ],
+    "dominantColor": "white",
+    "background": "neutral",
+    "orientation": "portrait",
+    "style": [
+      "document",
+      "vector",
+      "crisp"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 1050",
+    "fileSize": "42 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-18T10:00:00Z",
+    "collectionIds": [
+      "col-documents"
+    ],
+    "isFavourite": false,
+    "photographer": "Corporate Finance Operations"
+  },
+  {
+    "id": "DOC-1019",
+    "fileName": "DOC-1019.svg",
+    "title": "Boutique Retail Apparel Cash Register Itemized Receipt",
+    "imageUrl": "/assets/documents/DOC-1019.svg",
+    "thumbnailUrl": "/assets/documents/DOC-1019.svg",
+    "category": "Documents & Bills",
+    "tags": [
+      "document",
+      "bill",
+      "invoice",
+      "receipt",
+      "statement",
+      "store receipt",
+      "atelier heritage garments",
+      "financial",
+      "paperwork"
+    ],
+    "dominantColor": "white",
+    "background": "neutral",
+    "orientation": "portrait",
+    "style": [
+      "document",
+      "vector",
+      "crisp"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 1050",
+    "fileSize": "42 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-18T10:00:00Z",
+    "collectionIds": [
+      "col-documents"
+    ],
+    "isFavourite": false,
+    "photographer": "Atelier Heritage Garments"
+  },
+  {
+    "id": "DOC-1018",
+    "fileName": "DOC-1018.svg",
+    "title": "Heavy Equipment & Generator Rental Agreement Bill",
+    "imageUrl": "/assets/documents/DOC-1018.svg",
+    "thumbnailUrl": "/assets/documents/DOC-1018.svg",
+    "category": "Documents & Bills",
+    "tags": [
+      "document",
+      "bill",
+      "invoice",
+      "receipt",
+      "statement",
+      "equipment bill",
+      "united rentals industrial",
+      "financial",
+      "paperwork"
+    ],
+    "dominantColor": "white",
+    "background": "neutral",
+    "orientation": "portrait",
+    "style": [
+      "document",
+      "vector",
+      "crisp"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 1050",
+    "fileSize": "42 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-18T10:00:00Z",
+    "collectionIds": [
+      "col-documents"
+    ],
+    "isFavourite": false,
+    "photographer": "United Rentals Industrial"
+  },
+  {
+    "id": "DOC-1017",
+    "fileName": "DOC-1017.svg",
+    "title": "Titanium Rewards Credit Card Monthly Statement Summary",
+    "imageUrl": "/assets/documents/DOC-1017.svg",
+    "thumbnailUrl": "/assets/documents/DOC-1017.svg",
+    "category": "Documents & Bills",
+    "tags": [
+      "document",
+      "bill",
+      "invoice",
+      "receipt",
+      "statement",
+      "credit statement",
+      "apex titanium card",
+      "financial",
+      "paperwork"
+    ],
+    "dominantColor": "white",
+    "background": "neutral",
+    "orientation": "portrait",
+    "style": [
+      "document",
+      "vector",
+      "crisp"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 1050",
+    "fileSize": "42 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-18T10:00:00Z",
+    "collectionIds": [
+      "col-documents"
+    ],
+    "isFavourite": false,
+    "photographer": "Apex Titanium Card"
+  },
+  {
+    "id": "DOC-1016",
+    "fileName": "DOC-1016.svg",
+    "title": "Comprehensive Auto Insurance Policy & Premium Notice",
+    "imageUrl": "/assets/documents/DOC-1016.svg",
+    "thumbnailUrl": "/assets/documents/DOC-1016.svg",
+    "category": "Documents & Bills",
+    "tags": [
+      "document",
+      "bill",
+      "invoice",
+      "receipt",
+      "statement",
+      "insurance bill",
+      "state mutual insurance",
+      "financial",
+      "paperwork"
+    ],
+    "dominantColor": "white",
+    "background": "neutral",
+    "orientation": "portrait",
+    "style": [
+      "document",
+      "vector",
+      "crisp"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 1050",
+    "fileSize": "42 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-18T10:00:00Z",
+    "collectionIds": [
+      "col-documents"
+    ],
+    "isFavourite": false,
+    "photographer": "State Mutual Insurance"
+  },
+  {
+    "id": "DOC-1015",
+    "fileName": "DOC-1015.svg",
+    "title": "Maritime Ocean Freight Container Bill of Lading",
+    "imageUrl": "/assets/documents/DOC-1015.svg",
+    "thumbnailUrl": "/assets/documents/DOC-1015.svg",
+    "category": "Documents & Bills",
+    "tags": [
+      "document",
+      "bill",
+      "invoice",
+      "receipt",
+      "statement",
+      "bill of lading",
+      "maersk ocean logistics",
+      "financial",
+      "paperwork"
+    ],
+    "dominantColor": "white",
+    "background": "neutral",
+    "orientation": "portrait",
+    "style": [
+      "document",
+      "vector",
+      "crisp"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 1050",
+    "fileSize": "42 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-18T10:00:00Z",
+    "collectionIds": [
+      "col-documents"
+    ],
+    "isFavourite": false,
+    "photographer": "Maersk Ocean Logistics"
+  },
+  {
+    "id": "DOC-1014",
+    "fileName": "DOC-1014.svg",
+    "title": "Prescription Healthcare Claim Explanation & Receipt",
+    "imageUrl": "/assets/documents/DOC-1014.svg",
+    "thumbnailUrl": "/assets/documents/DOC-1014.svg",
+    "category": "Documents & Bills",
+    "tags": [
+      "document",
+      "bill",
+      "invoice",
+      "receipt",
+      "statement",
+      "medical bill",
+      "apex health insurance",
+      "financial",
+      "paperwork"
+    ],
+    "dominantColor": "white",
+    "background": "neutral",
+    "orientation": "portrait",
+    "style": [
+      "document",
+      "vector",
+      "crisp"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 1050",
+    "fileSize": "42 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-18T10:00:00Z",
+    "collectionIds": [
+      "col-documents"
+    ],
+    "isFavourite": false,
+    "photographer": "Apex Health Insurance"
+  },
+  {
+    "id": "DOC-1013",
+    "fileName": "DOC-1013.svg",
+    "title": "International Air Freight Waybill Manifest Document",
+    "imageUrl": "/assets/documents/DOC-1013.svg",
+    "thumbnailUrl": "/assets/documents/DOC-1013.svg",
+    "category": "Documents & Bills",
+    "tags": [
+      "document",
+      "bill",
+      "invoice",
+      "receipt",
+      "statement",
+      "shipping manifest",
+      "dhl global forwarding",
+      "financial",
+      "paperwork"
+    ],
+    "dominantColor": "white",
+    "background": "neutral",
+    "orientation": "portrait",
+    "style": [
+      "document",
+      "vector",
+      "crisp"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 1050",
+    "fileSize": "42 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-18T10:00:00Z",
+    "collectionIds": [
+      "col-documents"
+    ],
+    "isFavourite": false,
+    "photographer": "DHL Global Forwarding"
+  },
+  {
+    "id": "DOC-1012",
+    "fileName": "DOC-1012.svg",
+    "title": "Standard Annual Employee W-2 Wage & Tax Compliance Statement",
+    "imageUrl": "/assets/documents/DOC-1012.svg",
+    "thumbnailUrl": "/assets/documents/DOC-1012.svg",
+    "category": "Documents & Bills",
+    "tags": [
+      "document",
+      "bill",
+      "invoice",
+      "receipt",
+      "statement",
+      "tax document",
+      "department of the treasury",
+      "financial",
+      "paperwork"
+    ],
+    "dominantColor": "white",
+    "background": "neutral",
+    "orientation": "portrait",
+    "style": [
+      "document",
+      "vector",
+      "crisp"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 1050",
+    "fileSize": "42 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-18T10:00:00Z",
+    "collectionIds": [
+      "col-documents"
+    ],
+    "isFavourite": false,
+    "photographer": "Department of the Treasury"
+  },
+  {
+    "id": "DOC-1011",
+    "fileName": "DOC-1011.svg",
+    "title": "Mutual Corporate Non-Disclosure Agreement (NDA)",
+    "imageUrl": "/assets/documents/DOC-1011.svg",
+    "thumbnailUrl": "/assets/documents/DOC-1011.svg",
+    "category": "Documents & Bills",
+    "tags": [
+      "document",
+      "bill",
+      "invoice",
+      "receipt",
+      "statement",
+      "legal agreement",
+      "lexis counsel partners",
+      "financial",
+      "paperwork"
+    ],
+    "dominantColor": "white",
+    "background": "neutral",
+    "orientation": "portrait",
+    "style": [
+      "document",
+      "vector",
+      "crisp"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 1050",
+    "fileSize": "42 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-18T10:00:00Z",
+    "collectionIds": [
+      "col-documents"
+    ],
+    "isFavourite": false,
+    "photographer": "Lexis Counsel Partners"
+  },
+  {
+    "id": "DOC-1010",
+    "fileName": "DOC-1010.svg",
+    "title": "Commercial Creative Loft Real Estate Lease Contract",
+    "imageUrl": "/assets/documents/DOC-1010.svg",
+    "thumbnailUrl": "/assets/documents/DOC-1010.svg",
+    "category": "Documents & Bills",
+    "tags": [
+      "document",
+      "bill",
+      "invoice",
+      "receipt",
+      "statement",
+      "lease contract",
+      "metropolitan properties group",
+      "financial",
+      "paperwork"
+    ],
+    "dominantColor": "white",
+    "background": "neutral",
+    "orientation": "portrait",
+    "style": [
+      "document",
+      "vector",
+      "crisp"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 1050",
+    "fileSize": "42 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-18T10:00:00Z",
+    "collectionIds": [
+      "col-documents"
+    ],
+    "isFavourite": false,
+    "photographer": "Metropolitan Properties Group"
+  },
+  {
+    "id": "DOC-1009",
+    "fileName": "DOC-1009.svg",
+    "title": "Commercial Banking Checking Monthly Account Statement",
+    "imageUrl": "/assets/documents/DOC-1009.svg",
+    "thumbnailUrl": "/assets/documents/DOC-1009.svg",
+    "category": "Documents & Bills",
+    "tags": [
+      "document",
+      "bill",
+      "invoice",
+      "receipt",
+      "statement",
+      "bank statement",
+      "continental first bank",
+      "financial",
+      "paperwork"
+    ],
+    "dominantColor": "white",
+    "background": "neutral",
+    "orientation": "portrait",
+    "style": [
+      "document",
+      "vector",
+      "crisp"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 1050",
+    "fileSize": "42 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-18T10:00:00Z",
+    "collectionIds": [
+      "col-documents"
+    ],
+    "isFavourite": false,
+    "photographer": "Continental First Bank"
+  },
+  {
+    "id": "DOC-1008",
+    "fileName": "DOC-1008.svg",
+    "title": "Enterprise Cloud Vector Infrastructure Annual License",
+    "imageUrl": "/assets/documents/DOC-1008.svg",
+    "thumbnailUrl": "/assets/documents/DOC-1008.svg",
+    "category": "Documents & Bills",
+    "tags": [
+      "document",
+      "bill",
+      "invoice",
+      "receipt",
+      "statement",
+      "saas invoice",
+      "topk technologies inc.",
+      "financial",
+      "paperwork"
+    ],
+    "dominantColor": "white",
+    "background": "neutral",
+    "orientation": "portrait",
+    "style": [
+      "document",
+      "vector",
+      "crisp"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 1050",
+    "fileSize": "42 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-18T10:00:00Z",
+    "collectionIds": [
+      "col-documents"
+    ],
+    "isFavourite": false,
+    "photographer": "TopK Technologies Inc."
+  },
+  {
+    "id": "DOC-1007",
+    "fileName": "DOC-1007.svg",
+    "title": "Freelance Senior UI/UX Design Statement of Work Invoice",
+    "imageUrl": "/assets/documents/DOC-1007.svg",
+    "thumbnailUrl": "/assets/documents/DOC-1007.svg",
+    "category": "Documents & Bills",
+    "tags": [
+      "document",
+      "bill",
+      "invoice",
+      "receipt",
+      "statement",
+      "consulting invoice",
+      "studio north design labs",
+      "financial",
+      "paperwork"
+    ],
+    "dominantColor": "white",
+    "background": "neutral",
+    "orientation": "portrait",
+    "style": [
+      "document",
+      "vector",
+      "crisp"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 1050",
+    "fileSize": "42 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-18T10:00:00Z",
+    "collectionIds": [
+      "col-documents"
+    ],
+    "isFavourite": false,
+    "photographer": "Studio North Design Labs"
+  },
+  {
+    "id": "DOC-1006",
+    "fileName": "DOC-1006.svg",
+    "title": "Boutique Luxury Hotel Accommodation & Room Service Folio",
+    "imageUrl": "/assets/documents/DOC-1006.svg",
+    "thumbnailUrl": "/assets/documents/DOC-1006.svg",
+    "category": "Documents & Bills",
+    "tags": [
+      "document",
+      "bill",
+      "invoice",
+      "receipt",
+      "statement",
+      "hotel invoice",
+      "the grand meridian hotel",
+      "financial",
+      "paperwork"
+    ],
+    "dominantColor": "white",
+    "background": "neutral",
+    "orientation": "portrait",
+    "style": [
+      "document",
+      "vector",
+      "crisp"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 1050",
+    "fileSize": "42 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-18T10:00:00Z",
+    "collectionIds": [
+      "col-documents"
+    ],
+    "isFavourite": false,
+    "photographer": "The Grand Meridian Hotel"
+  },
+  {
+    "id": "DOC-1005",
+    "fileName": "DOC-1005.svg",
+    "title": "Organic Supermarket Grocery Register Checkout Slip",
+    "imageUrl": "/assets/documents/DOC-1005.svg",
+    "thumbnailUrl": "/assets/documents/DOC-1005.svg",
+    "category": "Documents & Bills",
+    "tags": [
+      "document",
+      "bill",
+      "invoice",
+      "receipt",
+      "statement",
+      "register slip",
+      "whole harvest organics",
+      "financial",
+      "paperwork"
+    ],
+    "dominantColor": "white",
+    "background": "neutral",
+    "orientation": "portrait",
+    "style": [
+      "document",
+      "vector",
+      "crisp"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 1050",
+    "fileSize": "42 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-18T10:00:00Z",
+    "collectionIds": [
+      "col-documents"
+    ],
+    "isFavourite": false,
+    "photographer": "Whole Harvest Organics"
+  },
+  {
+    "id": "DOC-1004",
+    "fileName": "DOC-1004.svg",
+    "title": "Artisan Coffee Roasters Point-of-Sale Register Receipt",
+    "imageUrl": "/assets/documents/DOC-1004.svg",
+    "thumbnailUrl": "/assets/documents/DOC-1004.svg",
+    "category": "Documents & Bills",
+    "tags": [
+      "document",
+      "bill",
+      "invoice",
+      "receipt",
+      "statement",
+      "pos receipt",
+      "craft & hearth coffee",
+      "financial",
+      "paperwork"
+    ],
+    "dominantColor": "white",
+    "background": "neutral",
+    "orientation": "portrait",
+    "style": [
+      "document",
+      "vector",
+      "crisp"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 1050",
+    "fileSize": "42 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-18T10:00:00Z",
+    "collectionIds": [
+      "col-documents"
+    ],
+    "isFavourite": false,
+    "photographer": "Craft & Hearth Coffee"
+  },
+  {
+    "id": "DOC-1003",
+    "fileName": "DOC-1003.svg",
+    "title": "Gigabit Fiber Broadband & Telecom Monthly Statement",
+    "imageUrl": "/assets/documents/DOC-1003.svg",
+    "thumbnailUrl": "/assets/documents/DOC-1003.svg",
+    "category": "Documents & Bills",
+    "tags": [
+      "document",
+      "bill",
+      "invoice",
+      "receipt",
+      "statement",
+      "telecom bill",
+      "apex fiber telecom",
+      "financial",
+      "paperwork"
+    ],
+    "dominantColor": "white",
+    "background": "neutral",
+    "orientation": "portrait",
+    "style": [
+      "document",
+      "vector",
+      "crisp"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 1050",
+    "fileSize": "42 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-18T10:00:00Z",
+    "collectionIds": [
+      "col-documents"
+    ],
+    "isFavourite": false,
+    "photographer": "Apex Fiber Telecom"
+  },
+  {
+    "id": "DOC-1002",
+    "fileName": "DOC-1002.svg",
+    "title": "City Municipal Water & Sewerage Service Statement",
+    "imageUrl": "/assets/documents/DOC-1002.svg",
+    "thumbnailUrl": "/assets/documents/DOC-1002.svg",
+    "category": "Documents & Bills",
+    "tags": [
+      "document",
+      "bill",
+      "invoice",
+      "receipt",
+      "statement",
+      "utility bill",
+      "city municipal water works",
+      "financial",
+      "paperwork"
+    ],
+    "dominantColor": "white",
+    "background": "neutral",
+    "orientation": "portrait",
+    "style": [
+      "document",
+      "vector",
+      "crisp"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 1050",
+    "fileSize": "42 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-18T10:00:00Z",
+    "collectionIds": [
+      "col-documents"
+    ],
+    "isFavourite": false,
+    "photographer": "City Municipal Water Works"
+  },
+  {
+    "id": "DOC-1001",
+    "fileName": "DOC-1001.svg",
+    "title": "Metropolis Electric Power Utility Monthly Invoice",
+    "imageUrl": "/assets/documents/DOC-1001.svg",
+    "thumbnailUrl": "/assets/documents/DOC-1001.svg",
+    "category": "Documents & Bills",
+    "tags": [
+      "document",
+      "bill",
+      "invoice",
+      "receipt",
+      "statement",
+      "utility bill",
+      "metropolis power grid",
+      "financial",
+      "paperwork"
+    ],
+    "dominantColor": "white",
+    "background": "neutral",
+    "orientation": "portrait",
+    "style": [
+      "document",
+      "vector",
+      "crisp"
+    ],
+    "hasPeople": false,
+    "resolution": "800 x 1050",
+    "fileSize": "42 KB",
+    "fileFormat": "SVG",
+    "addedAt": "2026-10-18T10:00:00Z",
+    "collectionIds": [
+      "col-documents"
+    ],
+    "isFavourite": false,
+    "photographer": "Metropolis Power Grid"
+  },
+  {
     "id": "ACC-2000",
     "fileName": "ACC-2000.jpg",
     "title": "Automatic Chronograph Watch \u2014 Silver Edition",
@@ -772,7 +2907,7 @@ export const SEED_ASSETS: Asset[] = [
   {
     "id": "ACC-2024",
     "fileName": "ACC-2024.jpg",
-    "title": "Vintage Classic Car — Farmer Boy Edition",
+    "title": "Vintage Classic Car \u2014 Farmer Boy Edition",
     "imageUrl": "/assets/accessories/ACC-2024.jpg",
     "category": "Accessories",
     "tags": [
@@ -10818,38 +12953,6 @@ export const SEED_ASSETS: Asset[] = [
     "photographer": "Ryan Plomp"
   },
   {
-    "id": "SNK-0215",
-    "fileName": "SNK-0215.jpg",
-    "title": "Athletic Runner Crimson Edition",
-    "imageUrl": "/assets/footwear/SNK-0215.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "studio",
-      "white background",
-      "side view",
-      "running",
-      "mesh"
-    ],
-    "dominantColor": "red",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "profile"
-    ],
-    "hasPeople": false,
-    "resolution": "1600 x 1200",
-    "fileSize": "1.1 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-10-10T16:45:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "REVOLT"
-  },
-  {
     "id": "SNK-0234",
     "fileName": "SNK-0234.jpg",
     "title": "Low Top Casual Grey",
@@ -10877,37 +12980,6 @@ export const SEED_ASSETS: Asset[] = [
     ],
     "isFavourite": false,
     "photographer": "Giorgio Trovato"
-  },
-  {
-    "id": "SNK-0345",
-    "fileName": "SNK-0345.jpg",
-    "title": "Retro Court Ruby Low",
-    "imageUrl": "/assets/footwear/SNK-0345.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "studio",
-      "white background",
-      "side view",
-      "ruby"
-    ],
-    "dominantColor": "red",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "side view"
-    ],
-    "hasPeople": false,
-    "resolution": "1800 x 1200",
-    "fileSize": "1.5 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-09-15T12:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Sun Lee"
   },
   {
     "id": "SNK-0360",
@@ -10940,70 +13012,6 @@ export const SEED_ASSETS: Asset[] = [
     "photographer": "Tayler Ashley"
   },
   {
-    "id": "SNK-0412",
-    "fileName": "SNK-0412.jpg",
-    "title": "Nike Dunk Low Retro University Red",
-    "imageUrl": "/assets/footwear/SNK-0412.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "studio",
-      "white background",
-      "side view",
-      "nike",
-      "retro",
-      "clean"
-    ],
-    "dominantColor": "red",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "product"
-    ],
-    "hasPeople": false,
-    "resolution": "1600 x 1200",
-    "fileSize": "1.4 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-10-15T09:30:00Z",
-    "collectionIds": [
-      "col-product",
-      "col-campaign"
-    ],
-    "isFavourite": false,
-    "photographer": "Lefteris kallergis"
-  },
-  {
-    "id": "SNK-0456",
-    "fileName": "SNK-0456.jpg",
-    "title": "Urban Glide Fire Engine Red",
-    "imageUrl": "/assets/footwear/SNK-0456.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "studio",
-      "white background",
-      "profile"
-    ],
-    "dominantColor": "red",
-    "background": "white",
-    "orientation": "portrait",
-    "style": [
-      "studio",
-      "profile"
-    ],
-    "hasPeople": false,
-    "resolution": "1200 x 1600",
-    "fileSize": "1.2 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-09-10T14:30:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Marius Kristensen"
-  },
-  {
     "id": "SNK-0567",
     "fileName": "SNK-0567.jpg",
     "title": "Speedform Volt Electric",
@@ -11032,1764 +13040,5 @@ export const SEED_ASSETS: Asset[] = [
     ],
     "isFavourite": false,
     "photographer": "Lefteris kallergis"
-  },
-  {
-    "id": "SNK-0598",
-    "fileName": "SNK-0598.jpg",
-    "title": "Court Legend High OG Basketball",
-    "imageUrl": "/assets/footwear/SNK-0598.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "basketball",
-      "court",
-      "outdoor",
-      "black"
-    ],
-    "dominantColor": "black",
-    "background": "outdoor",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "side view"
-    ],
-    "hasPeople": false,
-    "resolution": "1800 x 1350",
-    "fileSize": "1.6 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-10-08T10:05:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Maksim Larin"
-  },
-  {
-    "id": "SNK-0678",
-    "fileName": "SNK-0678.jpg",
-    "title": "Classic Canvas Skate Sneaker Maroon",
-    "imageUrl": "/assets/footwear/SNK-0678.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "skate",
-      "maroon",
-      "yellow background"
-    ],
-    "dominantColor": "maroon",
-    "background": "yellow",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "top view"
-    ],
-    "hasPeople": false,
-    "resolution": "1600 x 1200",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-09-05T08:45:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Hermes Rivera"
-  },
-  {
-    "id": "SNK-0733",
-    "fileName": "SNK-0733.jpg",
-    "title": "Nike Air High Top Red Suede",
-    "imageUrl": "/assets/footwear/SNK-0733.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "studio",
-      "white background",
-      "side view",
-      "high top",
-      "suede"
-    ],
-    "dominantColor": "red",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "side view"
-    ],
-    "hasPeople": false,
-    "resolution": "2000 x 1500",
-    "fileSize": "1.8 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-10-12T14:15:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Malvestida"
-  },
-  {
-    "id": "SNK-0789",
-    "fileName": "SNK-0789.jpg",
-    "title": "Marathon Volt Lime Runner",
-    "imageUrl": "/assets/footwear/SNK-0789.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "runner",
-      "green",
-      "yellow background"
-    ],
-    "dominantColor": "green",
-    "background": "yellow",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "side view"
-    ],
-    "hasPeople": false,
-    "resolution": "1800 x 1350",
-    "fileSize": "1.5 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-09-01T16:20:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Domino Studio"
-  },
-  {
-    "id": "SNK-0821",
-    "fileName": "SNK-0821.jpg",
-    "title": "Aero Sprint Racer Blue Horizon",
-    "imageUrl": "/assets/footwear/SNK-0821.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "runner",
-      "blue",
-      "speed"
-    ],
-    "dominantColor": "black",
-    "background": "blue",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "product"
-    ],
-    "hasPeople": false,
-    "resolution": "2000 x 1500",
-    "fileSize": "1.9 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-10-02T13:20:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "USAMA AKRAM"
-  },
-  {
-    "id": "SNK-0890",
-    "fileName": "SNK-0890.jpg",
-    "title": "Urban Comfort Low Grey",
-    "imageUrl": "/assets/footwear/SNK-0890.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "comfort",
-      "grey"
-    ],
-    "dominantColor": "grey",
-    "background": "grey",
-    "orientation": "square",
-    "style": [
-      "studio",
-      "close-up"
-    ],
-    "hasPeople": false,
-    "resolution": "1400 x 1400",
-    "fileSize": "1.4 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-08-28T13:40:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Irene K"
-  },
-  {
-    "id": "SNK-0904",
-    "fileName": "SNK-0904.jpg",
-    "title": "Streetwise Low Red White Edge",
-    "imageUrl": "/assets/footwear/SNK-0904.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "studio",
-      "white background",
-      "side view",
-      "streetwear"
-    ],
-    "dominantColor": "red",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "side view"
-    ],
-    "hasPeople": false,
-    "resolution": "1800 x 1350",
-    "fileSize": "1.4 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-09-25T11:10:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Fachry Zella"
-  },
-  {
-    "id": "SNK-0991",
-    "fileName": "SNK-0991.jpg",
-    "title": "Street Mesh Runner Grey",
-    "imageUrl": "/assets/footwear/SNK-0991.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "streetwear",
-      "grey",
-      "outdoor",
-      "urban"
-    ],
-    "dominantColor": "grey",
-    "background": "outdoor",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "isolated"
-    ],
-    "hasPeople": true,
-    "resolution": "1600 x 1200",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-08-25T11:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Mnz"
-  },
-  {
-    "id": "SNK-1002",
-    "fileName": "SNK-1002.jpg",
-    "title": "Court Classic Red Leather",
-    "imageUrl": "/assets/footwear/SNK-1002.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "studio",
-      "white background",
-      "side view"
-    ],
-    "dominantColor": "red",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "side view"
-    ],
-    "hasPeople": false,
-    "resolution": "1800 x 1350",
-    "fileSize": "1.6 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-08-20T09:10:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Ox Street"
-  },
-  {
-    "id": "SNK-1013",
-    "fileName": "SNK-1013.jpg",
-    "title": "Trail Blazer Brick Red",
-    "imageUrl": "/assets/footwear/SNK-1013.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "studio",
-      "white background",
-      "product"
-    ],
-    "dominantColor": "red",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "product"
-    ],
-    "hasPeople": false,
-    "resolution": "1600 x 1200",
-    "fileSize": "1.4 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-08-18T15:50:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Grailify"
-  },
-  {
-    "id": "SNK-1024",
-    "fileName": "SNK-1024.jpg",
-    "title": "Skate Pro Infrared Court Red",
-    "imageUrl": "/assets/footwear/SNK-1024.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "studio",
-      "white background",
-      "profile"
-    ],
-    "dominantColor": "red",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "profile"
-    ],
-    "hasPeople": false,
-    "resolution": "1600 x 1200",
-    "fileSize": "1.2 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-08-15T12:30:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Amanda Jones"
-  },
-  {
-    "id": "SNK-1035",
-    "fileName": "SNK-1035.jpg",
-    "title": "All Star High Canvas Carmine",
-    "imageUrl": "/assets/footwear/SNK-1035.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "studio",
-      "white background",
-      "side view"
-    ],
-    "dominantColor": "red",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "side view"
-    ],
-    "hasPeople": false,
-    "resolution": "1600 x 1200",
-    "fileSize": "1.4 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-08-10T14:15:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Manki Kim"
-  },
-  {
-    "id": "SNK-1046",
-    "fileName": "SNK-1046.jpg",
-    "title": "Minimalist Trainer Crimson Edition",
-    "imageUrl": "/assets/footwear/SNK-1046.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "studio",
-      "white background",
-      "minimal"
-    ],
-    "dominantColor": "red",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "minimal"
-    ],
-    "hasPeople": false,
-    "resolution": "1800 x 1350",
-    "fileSize": "1.5 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-08-05T10:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Usama Akram"
-  },
-  {
-    "id": "SNK-1057",
-    "fileName": "SNK-1057.jpg",
-    "title": "Retro Court University Red Low",
-    "imageUrl": "/assets/footwear/SNK-1057.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "studio",
-      "white background",
-      "side view"
-    ],
-    "dominantColor": "red",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "side view"
-    ],
-    "hasPeople": false,
-    "resolution": "1600 x 1200",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-08-01T08:30:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Arthur Humeau"
-  },
-  {
-    "id": "SNK-1068",
-    "fileName": "SNK-1068.jpg",
-    "title": "Court Legend High OG Basketball",
-    "imageUrl": "/assets/footwear/SNK-1068.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "basketball",
-      "court",
-      "outdoor",
-      "black"
-    ],
-    "dominantColor": "black",
-    "background": "outdoor",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "isolated"
-    ],
-    "hasPeople": false,
-    "resolution": "1600 x 1200",
-    "fileSize": "1.2 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-07-28T16:40:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Imani Clovis"
-  },
-  {
-    "id": "SNK-1079",
-    "fileName": "SNK-1079.jpg",
-    "title": "Cloud Cushion Trainer Cyan",
-    "imageUrl": "/assets/footwear/SNK-1079.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "trainer",
-      "cyan",
-      "running"
-    ],
-    "dominantColor": "white",
-    "background": "cyan",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "clean"
-    ],
-    "hasPeople": false,
-    "resolution": "1600 x 1200",
-    "fileSize": "1.4 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-07-25T11:20:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Sun Lee"
-  },
-  {
-    "id": "SNK-1080",
-    "fileName": "SNK-1080.jpg",
-    "title": "Aero Sprint Racer Blue Horizon",
-    "imageUrl": "/assets/footwear/SNK-1080.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "runner",
-      "blue",
-      "speed"
-    ],
-    "dominantColor": "black",
-    "background": "blue",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "side view"
-    ],
-    "hasPeople": false,
-    "resolution": "1800 x 1350",
-    "fileSize": "1.6 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-07-20T13:10:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Malvestida"
-  },
-  {
-    "id": "SNK-1091",
-    "fileName": "SNK-1091.jpg",
-    "title": "Stealth Knit Runner Onyx",
-    "imageUrl": "/assets/footwear/SNK-1091.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "stealth",
-      "black",
-      "dark"
-    ],
-    "dominantColor": "black",
-    "background": "black",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "product"
-    ],
-    "hasPeople": false,
-    "resolution": "1600 x 1200",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-07-15T09:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Fachry Zella"
-  },
-  {
-    "id": "SNK-1102",
-    "fileName": "SNK-1102.jpg",
-    "title": "Air Zoom Crimson Flash",
-    "imageUrl": "/assets/footwear/SNK-1102.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "studio",
-      "white background",
-      "side view"
-    ],
-    "dominantColor": "red",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "side view"
-    ],
-    "hasPeople": false,
-    "resolution": "1600 x 1200",
-    "fileSize": "1.4 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-07-12T14:50:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Lefteris kallergis"
-  },
-  {
-    "id": "SNK-1113",
-    "fileName": "SNK-1113.jpg",
-    "title": "Court Legend High OG Basketball",
-    "imageUrl": "/assets/footwear/SNK-1113.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "basketball",
-      "court",
-      "outdoor",
-      "black"
-    ],
-    "dominantColor": "black",
-    "background": "outdoor",
-    "orientation": "portrait",
-    "style": [
-      "studio",
-      "profile"
-    ],
-    "hasPeople": false,
-    "resolution": "1200 x 1600",
-    "fileSize": "1.2 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-07-08T10:30:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Maksim Larin"
-  },
-  {
-    "id": "SNK-1124",
-    "fileName": "SNK-1124.jpg",
-    "title": "Sport Pro Speed Scarlet",
-    "imageUrl": "/assets/footwear/SNK-1124.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "studio",
-      "white background",
-      "isolated"
-    ],
-    "dominantColor": "red",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "isolated"
-    ],
-    "hasPeople": false,
-    "resolution": "1600 x 1200",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-07-05T08:15:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Paul Volkmer"
-  },
-  {
-    "id": "SNK-1135",
-    "fileName": "SNK-1135.jpg",
-    "title": "Metro Walk Coral Flame",
-    "imageUrl": "/assets/footwear/SNK-1135.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "studio",
-      "white background",
-      "side view"
-    ],
-    "dominantColor": "red",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "side view"
-    ],
-    "hasPeople": false,
-    "resolution": "1800 x 1350",
-    "fileSize": "1.5 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-07-01T15:20:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "REVOLT"
-  },
-  {
-    "id": "SNK-1146",
-    "fileName": "SNK-1146.jpg",
-    "title": "Aero Sprint Racer Blue Horizon",
-    "imageUrl": "/assets/footwear/SNK-1146.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "runner",
-      "blue",
-      "speed"
-    ],
-    "dominantColor": "black",
-    "background": "blue",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "product"
-    ],
-    "hasPeople": false,
-    "resolution": "1600 x 1200",
-    "fileSize": "1.4 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-06-28T12:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "USAMA AKRAM"
-  },
-  {
-    "id": "SNK-1157",
-    "fileName": "SNK-1157.jpg",
-    "title": "Cloud Cushion Trainer Cyan",
-    "imageUrl": "/assets/footwear/SNK-1157.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "trainer",
-      "cyan",
-      "running"
-    ],
-    "dominantColor": "white",
-    "background": "cyan",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "side view"
-    ],
-    "hasPeople": false,
-    "resolution": "1600 x 1200",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-06-25T09:40:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Ryan Plomp"
-  },
-  {
-    "id": "SNK-1168",
-    "fileName": "SNK-1168.jpg",
-    "title": "Stealth Knit Runner Onyx",
-    "imageUrl": "/assets/footwear/SNK-1168.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "stealth",
-      "black",
-      "dark"
-    ],
-    "dominantColor": "black",
-    "background": "black",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "profile"
-    ],
-    "hasPeople": false,
-    "resolution": "1600 x 1200",
-    "fileSize": "1.4 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-06-20T17:10:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Tayler Ashley"
-  },
-  {
-    "id": "SNK-1179",
-    "fileName": "SNK-1179.jpg",
-    "title": "Classic Canvas Skate Sneaker Maroon",
-    "imageUrl": "/assets/footwear/SNK-1179.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "skate",
-      "maroon",
-      "yellow background"
-    ],
-    "dominantColor": "maroon",
-    "background": "yellow",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "pair"
-    ],
-    "hasPeople": false,
-    "resolution": "1800 x 1200",
-    "fileSize": "1.6 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-06-15T14:30:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Hermes Rivera"
-  },
-  {
-    "id": "SNK-1180",
-    "fileName": "SNK-1180.jpg",
-    "title": "Marathon Volt Lime Runner",
-    "imageUrl": "/assets/footwear/SNK-1180.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "runner",
-      "green",
-      "yellow background"
-    ],
-    "dominantColor": "green",
-    "background": "yellow",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "isolated"
-    ],
-    "hasPeople": false,
-    "resolution": "1600 x 1200",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-06-10T11:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Domino Studio"
-  },
-  {
-    "id": "SNK-1191",
-    "fileName": "SNK-1191.jpg",
-    "title": "Heritage Dunk Infrared Low",
-    "imageUrl": "/assets/footwear/SNK-1191.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "studio",
-      "white background",
-      "side view"
-    ],
-    "dominantColor": "red",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "side view"
-    ],
-    "hasPeople": false,
-    "resolution": "1600 x 1200",
-    "fileSize": "1.4 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-06-05T08:50:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Sun Lee"
-  },
-  {
-    "id": "SNK-1202",
-    "fileName": "SNK-1202.jpg",
-    "title": "Pro Stride Vermilion Low",
-    "imageUrl": "/assets/footwear/SNK-1202.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "studio",
-      "white background",
-      "profile"
-    ],
-    "dominantColor": "red",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "profile"
-    ],
-    "hasPeople": false,
-    "resolution": "1800 x 1350",
-    "fileSize": "1.5 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-06-01T13:20:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Giorgio Trovato"
-  },
-  {
-    "id": "SNK-1213",
-    "fileName": "SNK-1213.jpg",
-    "title": "Aero Court Fire Edition",
-    "imageUrl": "/assets/footwear/SNK-1213.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "studio",
-      "white background",
-      "side view"
-    ],
-    "dominantColor": "red",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "side view"
-    ],
-    "hasPeople": false,
-    "resolution": "1600 x 1200",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-05-28T16:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Ox Street"
-  },
-  {
-    "id": "SNK-1224",
-    "fileName": "SNK-1224.jpg",
-    "title": "Challenger Low Scarlet",
-    "imageUrl": "/assets/footwear/SNK-1224.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "studio",
-      "white background",
-      "product"
-    ],
-    "dominantColor": "red",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "product"
-    ],
-    "hasPeople": false,
-    "resolution": "1600 x 1200",
-    "fileSize": "1.4 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-05-25T10:15:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Grailify"
-  },
-  {
-    "id": "SNK-1235",
-    "fileName": "SNK-1235.jpg",
-    "title": "City Runner Chili Pepper Red",
-    "imageUrl": "/assets/footwear/SNK-1235.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "studio",
-      "white background",
-      "side view"
-    ],
-    "dominantColor": "red",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio",
-      "side view"
-    ],
-    "hasPeople": false,
-    "resolution": "2000 x 1500",
-    "fileSize": "1.7 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-05-20T09:30:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Lefteris kallergis"
-  },
-  {
-    "id": "SNK-2042",
-    "fileName": "SNK-2042.jpg",
-    "title": "Runner \u2014 Red Edition",
-    "imageUrl": "/assets/footwear/SNK-2042.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "running",
-      "athletic",
-      "mesh",
-      "sport",
-      "red",
-      "footwear"
-    ],
-    "dominantColor": "red",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio"
-    ],
-    "hasPeople": false,
-    "resolution": "800 x 600",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-10-01T10:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Alejandro Escamilla"
-  },
-  {
-    "id": "SNK-2043",
-    "fileName": "SNK-2043.jpg",
-    "title": "Leather Boot \u2014 Brown Edition",
-    "imageUrl": "/assets/footwear/SNK-2043.jpg",
-    "category": "Footwear",
-    "tags": [
-      "boots",
-      "leather",
-      "rugged",
-      "outdoor",
-      "footwear",
-      "brown",
-      "footwear"
-    ],
-    "dominantColor": "brown",
-    "background": "outdoor",
-    "orientation": "portrait",
-    "style": [
-      "studio"
-    ],
-    "hasPeople": false,
-    "resolution": "600 x 800",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-09-02T10:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Alejandro Escamilla"
-  },
-  {
-    "id": "SNK-2044",
-    "fileName": "SNK-2044.jpg",
-    "title": "Low Top Court \u2014 White Edition",
-    "imageUrl": "/assets/footwear/SNK-2044.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "court",
-      "classic",
-      "minimal",
-      "streetwear",
-      "white",
-      "footwear"
-    ],
-    "dominantColor": "white",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio"
-    ],
-    "hasPeople": false,
-    "resolution": "800 x 600",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-08-03T10:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Alejandro Escamilla"
-  },
-  {
-    "id": "SNK-2045",
-    "fileName": "SNK-2045.jpg",
-    "title": "High Top Trainer \u2014 Black Edition",
-    "imageUrl": "/assets/footwear/SNK-2045.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "high top",
-      "basketball",
-      "urban",
-      "black",
-      "footwear"
-    ],
-    "dominantColor": "black",
-    "background": "neutral",
-    "orientation": "landscape",
-    "style": [
-      "studio"
-    ],
-    "hasPeople": false,
-    "resolution": "800 x 600",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-07-04T10:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Alejandro Escamilla"
-  },
-  {
-    "id": "SNK-2046",
-    "fileName": "SNK-2046.jpg",
-    "title": "Suede Loafer \u2014 Brown Edition",
-    "imageUrl": "/assets/footwear/SNK-2046.jpg",
-    "category": "Footwear",
-    "tags": [
-      "shoes",
-      "loafer",
-      "suede",
-      "classic",
-      "formal",
-      "brown",
-      "footwear"
-    ],
-    "dominantColor": "brown",
-    "background": "neutral",
-    "orientation": "landscape",
-    "style": [
-      "studio"
-    ],
-    "hasPeople": false,
-    "resolution": "800 x 600",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-06-05T10:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Alejandro Escamilla"
-  },
-  {
-    "id": "SNK-2047",
-    "fileName": "SNK-2047.jpg",
-    "title": "Trail Running Shoe \u2014 Blue Edition",
-    "imageUrl": "/assets/footwear/SNK-2047.jpg",
-    "category": "Footwear",
-    "tags": [
-      "running",
-      "trail",
-      "sport",
-      "mesh",
-      "grip",
-      "blue",
-      "footwear"
-    ],
-    "dominantColor": "blue",
-    "background": "outdoor",
-    "orientation": "landscape",
-    "style": [
-      "outdoor"
-    ],
-    "hasPeople": false,
-    "resolution": "800 x 600",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-05-06T10:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Alejandro Escamilla"
-  },
-  {
-    "id": "SNK-2048",
-    "fileName": "SNK-2048.jpg",
-    "title": "Slip-On Canvas \u2014 White Edition",
-    "imageUrl": "/assets/footwear/SNK-2048.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "canvas",
-      "casual",
-      "clean",
-      "minimal",
-      "white",
-      "footwear"
-    ],
-    "dominantColor": "white",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio"
-    ],
-    "hasPeople": false,
-    "resolution": "800 x 600",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-10-07T10:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Alejandro Escamilla"
-  },
-  {
-    "id": "SNK-2049",
-    "fileName": "SNK-2049.jpg",
-    "title": "Retro Court Trainer \u2014 Yellow Edition",
-    "imageUrl": "/assets/footwear/SNK-2049.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "retro",
-      "vintage",
-      "urban",
-      "yellow",
-      "footwear"
-    ],
-    "dominantColor": "yellow",
-    "background": "neutral",
-    "orientation": "landscape",
-    "style": [
-      "studio"
-    ],
-    "hasPeople": false,
-    "resolution": "800 x 600",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-09-08T10:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Alejandro Escamilla"
-  },
-  {
-    "id": "SNK-2050",
-    "fileName": "SNK-2050.jpg",
-    "title": "Speed Racer Low \u2014 Green Edition",
-    "imageUrl": "/assets/footwear/SNK-2050.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "lightweight",
-      "running",
-      "neon",
-      "green",
-      "footwear"
-    ],
-    "dominantColor": "green",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio"
-    ],
-    "hasPeople": false,
-    "resolution": "800 x 600",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-08-09T10:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Alejandro Escamilla"
-  },
-  {
-    "id": "SNK-2051",
-    "fileName": "SNK-2051.jpg",
-    "title": "Oxford Leather Shoe \u2014 Black Edition",
-    "imageUrl": "/assets/footwear/SNK-2051.jpg",
-    "category": "Footwear",
-    "tags": [
-      "shoes",
-      "oxford",
-      "formal",
-      "dress",
-      "leather",
-      "black",
-      "footwear"
-    ],
-    "dominantColor": "black",
-    "background": "studio",
-    "orientation": "landscape",
-    "style": [
-      "studio"
-    ],
-    "hasPeople": false,
-    "resolution": "800 x 600",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-07-10T10:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Alejandro Escamilla"
-  },
-  {
-    "id": "SNK-2052",
-    "fileName": "SNK-2052.jpg",
-    "title": "Runner \u2014 Red Edition",
-    "imageUrl": "/assets/footwear/SNK-2052.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "running",
-      "athletic",
-      "mesh",
-      "sport",
-      "red",
-      "footwear"
-    ],
-    "dominantColor": "red",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio"
-    ],
-    "hasPeople": false,
-    "resolution": "800 x 600",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-06-11T10:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Paul Jarvis"
-  },
-  {
-    "id": "SNK-2053",
-    "fileName": "SNK-2053.jpg",
-    "title": "Leather Boot \u2014 Brown Edition",
-    "imageUrl": "/assets/footwear/SNK-2053.jpg",
-    "category": "Footwear",
-    "tags": [
-      "boots",
-      "leather",
-      "rugged",
-      "outdoor",
-      "footwear",
-      "brown",
-      "footwear"
-    ],
-    "dominantColor": "brown",
-    "background": "outdoor",
-    "orientation": "portrait",
-    "style": [
-      "studio"
-    ],
-    "hasPeople": false,
-    "resolution": "600 x 800",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-05-12T10:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Paul Jarvis"
-  },
-  {
-    "id": "SNK-2054",
-    "fileName": "SNK-2054.jpg",
-    "title": "Low Top Court \u2014 White Edition",
-    "imageUrl": "/assets/footwear/SNK-2054.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "court",
-      "classic",
-      "minimal",
-      "streetwear",
-      "white",
-      "footwear"
-    ],
-    "dominantColor": "white",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio"
-    ],
-    "hasPeople": false,
-    "resolution": "800 x 600",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-10-13T10:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Paul Jarvis"
-  },
-  {
-    "id": "SNK-2055",
-    "fileName": "SNK-2055.jpg",
-    "title": "High Top Trainer \u2014 Black Edition",
-    "imageUrl": "/assets/footwear/SNK-2055.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "high top",
-      "basketball",
-      "urban",
-      "black",
-      "footwear"
-    ],
-    "dominantColor": "black",
-    "background": "neutral",
-    "orientation": "landscape",
-    "style": [
-      "studio"
-    ],
-    "hasPeople": false,
-    "resolution": "800 x 600",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-09-14T10:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Paul Jarvis"
-  },
-  {
-    "id": "SNK-2056",
-    "fileName": "SNK-2056.jpg",
-    "title": "Suede Loafer \u2014 Brown Edition",
-    "imageUrl": "/assets/footwear/SNK-2056.jpg",
-    "category": "Footwear",
-    "tags": [
-      "shoes",
-      "loafer",
-      "suede",
-      "classic",
-      "formal",
-      "brown",
-      "footwear"
-    ],
-    "dominantColor": "brown",
-    "background": "neutral",
-    "orientation": "landscape",
-    "style": [
-      "studio"
-    ],
-    "hasPeople": false,
-    "resolution": "800 x 600",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-08-15T10:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Paul Jarvis"
-  },
-  {
-    "id": "SNK-2057",
-    "fileName": "SNK-2057.jpg",
-    "title": "Trail Running Shoe \u2014 Blue Edition",
-    "imageUrl": "/assets/footwear/SNK-2057.jpg",
-    "category": "Footwear",
-    "tags": [
-      "running",
-      "trail",
-      "sport",
-      "mesh",
-      "grip",
-      "blue",
-      "footwear"
-    ],
-    "dominantColor": "blue",
-    "background": "outdoor",
-    "orientation": "landscape",
-    "style": [
-      "outdoor"
-    ],
-    "hasPeople": false,
-    "resolution": "800 x 600",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-07-16T10:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Paul Jarvis"
-  },
-  {
-    "id": "SNK-2058",
-    "fileName": "SNK-2058.jpg",
-    "title": "Slip-On Canvas \u2014 White Edition",
-    "imageUrl": "/assets/footwear/SNK-2058.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "canvas",
-      "casual",
-      "clean",
-      "minimal",
-      "white",
-      "footwear"
-    ],
-    "dominantColor": "white",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio"
-    ],
-    "hasPeople": false,
-    "resolution": "800 x 600",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-06-17T10:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Paul Jarvis"
-  },
-  {
-    "id": "SNK-2059",
-    "fileName": "SNK-2059.jpg",
-    "title": "Retro Court Trainer \u2014 Yellow Edition",
-    "imageUrl": "/assets/footwear/SNK-2059.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "retro",
-      "vintage",
-      "urban",
-      "yellow",
-      "footwear"
-    ],
-    "dominantColor": "yellow",
-    "background": "neutral",
-    "orientation": "landscape",
-    "style": [
-      "studio"
-    ],
-    "hasPeople": false,
-    "resolution": "800 x 600",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-05-18T10:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Paul Jarvis"
-  },
-  {
-    "id": "SNK-2060",
-    "fileName": "SNK-2060.jpg",
-    "title": "Speed Racer Low \u2014 Green Edition",
-    "imageUrl": "/assets/footwear/SNK-2060.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "lightweight",
-      "running",
-      "neon",
-      "green",
-      "footwear"
-    ],
-    "dominantColor": "green",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio"
-    ],
-    "hasPeople": false,
-    "resolution": "800 x 600",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-10-19T10:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Paul Jarvis"
-  },
-  {
-    "id": "SNK-2061",
-    "fileName": "SNK-2061.jpg",
-    "title": "Oxford Leather Shoe \u2014 Black Edition",
-    "imageUrl": "/assets/footwear/SNK-2061.jpg",
-    "category": "Footwear",
-    "tags": [
-      "shoes",
-      "oxford",
-      "formal",
-      "dress",
-      "leather",
-      "black",
-      "footwear"
-    ],
-    "dominantColor": "black",
-    "background": "studio",
-    "orientation": "landscape",
-    "style": [
-      "studio"
-    ],
-    "hasPeople": false,
-    "resolution": "800 x 600",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-09-20T10:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Paul Jarvis"
-  },
-  {
-    "id": "SNK-2062",
-    "fileName": "SNK-2062.jpg",
-    "title": "Runner \u2014 Red Edition",
-    "imageUrl": "/assets/footwear/SNK-2062.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "running",
-      "athletic",
-      "mesh",
-      "sport",
-      "red",
-      "footwear"
-    ],
-    "dominantColor": "red",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio"
-    ],
-    "hasPeople": false,
-    "resolution": "800 x 600",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-08-21T10:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Aleks Dorohovich"
-  },
-  {
-    "id": "SNK-2063",
-    "fileName": "SNK-2063.jpg",
-    "title": "Leather Boot \u2014 Brown Edition",
-    "imageUrl": "/assets/footwear/SNK-2063.jpg",
-    "category": "Footwear",
-    "tags": [
-      "boots",
-      "leather",
-      "rugged",
-      "outdoor",
-      "footwear",
-      "brown",
-      "footwear"
-    ],
-    "dominantColor": "brown",
-    "background": "outdoor",
-    "orientation": "portrait",
-    "style": [
-      "studio"
-    ],
-    "hasPeople": false,
-    "resolution": "600 x 800",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-07-22T10:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Alejandro Escamilla"
-  },
-  {
-    "id": "SNK-2064",
-    "fileName": "SNK-2064.jpg",
-    "title": "Low Top Court \u2014 White Edition",
-    "imageUrl": "/assets/footwear/SNK-2064.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "court",
-      "classic",
-      "minimal",
-      "streetwear",
-      "white",
-      "footwear"
-    ],
-    "dominantColor": "white",
-    "background": "white",
-    "orientation": "landscape",
-    "style": [
-      "studio"
-    ],
-    "hasPeople": false,
-    "resolution": "800 x 600",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-06-23T10:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Alejandro Escamilla"
-  },
-  {
-    "id": "SNK-2065",
-    "fileName": "SNK-2065.jpg",
-    "title": "High Top Trainer \u2014 Black Edition",
-    "imageUrl": "/assets/footwear/SNK-2065.jpg",
-    "category": "Footwear",
-    "tags": [
-      "sneakers",
-      "high top",
-      "basketball",
-      "urban",
-      "black",
-      "footwear"
-    ],
-    "dominantColor": "black",
-    "background": "neutral",
-    "orientation": "landscape",
-    "style": [
-      "studio"
-    ],
-    "hasPeople": false,
-    "resolution": "800 x 600",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-05-24T10:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Alejandro Escamilla"
-  },
-  {
-    "id": "SNK-2066",
-    "fileName": "SNK-2066.jpg",
-    "title": "Suede Loafer \u2014 Brown Edition",
-    "imageUrl": "/assets/footwear/SNK-2066.jpg",
-    "category": "Footwear",
-    "tags": [
-      "shoes",
-      "loafer",
-      "suede",
-      "classic",
-      "formal",
-      "brown",
-      "footwear"
-    ],
-    "dominantColor": "brown",
-    "background": "neutral",
-    "orientation": "landscape",
-    "style": [
-      "studio"
-    ],
-    "hasPeople": false,
-    "resolution": "800 x 600",
-    "fileSize": "1.3 MB",
-    "fileFormat": "JPG",
-    "addedAt": "2026-10-25T10:00:00Z",
-    "collectionIds": [
-      "col-product"
-    ],
-    "isFavourite": false,
-    "photographer": "Alejandro Escamilla"
   }
 ];

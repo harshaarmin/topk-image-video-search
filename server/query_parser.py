@@ -19,7 +19,7 @@ COLOR_ALIASES = {
 CATEGORY_DEFINITIONS = [
     {
         "category": "Footwear",
-        "regex": re.compile(r"\b(sneaker|sneakers|shoe|shoes|runner|runners|trainer|trainers|kicks|footwear|court|high-top|low-top|slip-on)\b", re.IGNORECASE),
+        "regex": re.compile(r"\b(sneaker|sneakers|shoe|shoes|runner|runners|trainer|trainers|kicks|footwear|court|high-top|low-top|slip-on|boot|boots|oxford|oxfords|loafer|loafers)\b", re.IGNORECASE),
         "label": "Sneakers"
     },
     {
@@ -46,6 +46,21 @@ CATEGORY_DEFINITIONS = [
         "category": "Lifestyle",
         "regex": re.compile(r"\b(lifestyle|coffee|desk|interior|skincare|ceramic|tableware|leaf|plant)\b", re.IGNORECASE),
         "label": "Lifestyle"
+    },
+    {
+        "category": "Documents & Bills",
+        "regex": re.compile(r"\b(bill|bills|invoice|invoices|receipt|receipts|statement|statements|contract|contracts|tax|shipping|slip|slips|document|documents|utility|electric|water|subscription)\b", re.IGNORECASE),
+        "label": "Documents & Bills"
+    },
+    {
+        "category": "Electronics",
+        "regex": re.compile(r"\b(electronics|electronic|phone|phones|smartphone|smartphones|laptop|laptops|keyboard|keyboards|headphone|headphones|audio|camera|cameras|drone|drones|smartwatch|gadget|gadgets|mic|microphone|tablet)\b", re.IGNORECASE),
+        "label": "Electronics"
+    },
+    {
+        "category": "Culinary",
+        "regex": re.compile(r"\b(culinary|food|dish|recipe|pasta|sourdough|bread|croissant|croissants|espresso|coffee|latte|sushi|omakase|meal|snack|truffle|beverage)\b", re.IGNORECASE),
+        "label": "Culinary"
     }
 ]
 
@@ -182,7 +197,7 @@ def parse_video_query(text: str, previous_context: dict = None) -> dict:
 
     for w in words:
         # Subject checks
-        if w in ("car", "vehicle", "automobile"):
+        if w in ("car", "vehicle", "automobile", "supercar", "hypercar"):
             subjects.add("Car")
         if w in ("sneaker", "sneakers", "shoe", "shoes", "footwear"):
             subjects.add("Sneakers")
@@ -190,19 +205,38 @@ def parse_video_query(text: str, previous_context: dict = None) -> dict:
         if w in ("handbag", "handbags", "bag", "bags", "purse"):
             subjects.add("Handbag")
             detected_category = "Product"
-        if w in ("presenter", "speaker", "interview"):
+        if w in ("presenter", "speaker", "interview", "physicist", "director"):
             subjects.add("Presenter")
             detected_category = "Interview"
-        if w in ("ocean", "sea", "waves"):
+        if w in ("ocean", "sea", "waves", "coral", "reef"):
             subjects.add("Ocean")
-        if w in ("mountain", "mountains", "flora"):
+        if w in ("mountain", "mountains", "flora", "alpine", "peak", "glacier"):
             subjects.add("Mountain")
+            detected_category = "Nature"
+        if w in ("coffee", "espresso", "barista", "latte", "roasting", "sourdough", "bread", "baking", "sushi", "omakase"):
+            subjects.add("Culinary")
+            detected_category = "Culinary"
+        if w in ("racing", "pitstop", "track", "f1", "speed"):
+            subjects.add("Racing")
+            detected_category = "Sports"
+        if w in ("surfing", "surf", "wave", "mtb", "biking", "kayak"):
+            subjects.add("Sports")
+            detected_category = "Sports"
+        if w in ("drone", "aerial"):
+            shot_types.add("Aerial")
+            detected_category = "Aerial"
+        if w in ("watch", "keyboard", "phone", "robot", "robotics"):
+            subjects.add("Tech")
+            detected_category = "Studio"
+        if w in ("fashion", "runway", "model", "couture"):
+            subjects.add("Fashion")
+            detected_category = "Fashion"
         if w in ("city", "skyline", "traffic"):
             subjects.add("City")
         if w in ("building", "buildings", "skyscraper", "skyscrapers", "architecture"):
             subjects.add("Building")
             locations.add("City")
-            detected_category = "Campaign"
+            detected_category = "Architecture"
 
         # Action checks
         if w in ("driving", "drive", "cruising", "cruise"):

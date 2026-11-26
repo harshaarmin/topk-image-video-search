@@ -18,7 +18,11 @@ export type Category =
   | 'Lifestyle'
   | 'Campaign'
   | 'Architecture'
-  | 'Portraits';
+  | 'Portraits'
+  | 'Documents & Bills'
+  | 'Electronics'
+  | 'Culinary'
+  | string;
 
 export interface Asset {
   id: string;

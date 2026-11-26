@@ -101,7 +101,7 @@ export function parseVideoQuery(text: string, previousContext?: Partial<VideoQue
 
   for (const w of words) {
     // Subject checks
-    if (['car', 'vehicle', 'automobile'].includes(w)) subjects.add('Car');
+    if (['car', 'vehicle', 'automobile', 'supercar', 'hypercar'].includes(w)) subjects.add('Car');
     if (['sneaker', 'sneakers', 'shoe', 'shoes', 'footwear'].includes(w)) {
       subjects.add('Sneakers');
       detectedCategory = 'Product';
@@ -110,17 +110,44 @@ export function parseVideoQuery(text: string, previousContext?: Partial<VideoQue
       subjects.add('Handbag');
       detectedCategory = 'Product';
     }
-    if (['presenter', 'speaker', 'interview'].includes(w)) {
+    if (['presenter', 'speaker', 'interview', 'physicist', 'director'].includes(w)) {
       subjects.add('Presenter');
       detectedCategory = 'Interview';
     }
-    if (['ocean', 'sea', 'waves'].includes(w)) subjects.add('Ocean');
-    if (['mountain', 'mountains', 'flora'].includes(w)) subjects.add('Mountain');
+    if (['ocean', 'sea', 'waves', 'coral', 'reef'].includes(w)) subjects.add('Ocean');
+    if (['mountain', 'mountains', 'alpine', 'peak', 'glacier'].includes(w)) {
+      subjects.add('Mountain');
+      detectedCategory = 'Nature';
+    }
+    if (['coffee', 'espresso', 'barista', 'latte', 'roasting', 'sourdough', 'bread', 'baking', 'sushi', 'omakase'].includes(w)) {
+      subjects.add('Culinary');
+      detectedCategory = 'Culinary';
+    }
+    if (['racing', 'pitstop', 'track', 'f1', 'speed'].includes(w)) {
+      subjects.add('Racing');
+      detectedCategory = 'Sports';
+    }
+    if (['surfing', 'surf', 'wave', 'mtb', 'biking', 'kayak'].includes(w)) {
+      subjects.add('Sports');
+      detectedCategory = 'Sports';
+    }
+    if (['drone', 'aerial'].includes(w)) {
+      shotTypes.add('Aerial');
+      detectedCategory = 'Aerial';
+    }
+    if (['watch', 'keyboard', 'phone', 'robot', 'robotics'].includes(w)) {
+      subjects.add('Tech');
+      detectedCategory = 'Studio';
+    }
+    if (['fashion', 'runway', 'model', 'couture'].includes(w)) {
+      subjects.add('Fashion');
+      detectedCategory = 'Fashion';
+    }
     if (['city', 'skyline', 'traffic'].includes(w)) subjects.add('City');
     if (['building', 'buildings', 'skyscraper', 'skyscrapers', 'architecture'].includes(w)) {
       subjects.add('Building');
       locations.add('City');
-      detectedCategory = 'Campaign';
+      detectedCategory = 'Architecture';
     }
 
     // Action checks

@@ -27,8 +27,8 @@ TOPK_API_KEY = os.environ.get("TOPK_API_KEY", "")
 TOPK_REGION = os.environ.get("TOPK_REGION", "aws-us-east-1-elastica")
 TOPK_MIN_SIMILARITY = float(os.environ.get("TOPK_MIN_SIMILARITY", "0.45"))
 TOPK_MIN_SCORE_RATIO = float(os.environ.get("TOPK_MIN_SCORE_RATIO", "0.75"))
-IMAGE_COLLECTION = "topk_assets_v4"
-SCENE_COLLECTION = "topk_scenes_v3"
+IMAGE_COLLECTION = "topk_assets_v6_diverse"
+SCENE_COLLECTION = "topk_scenes_v6_diverse"
 
 client: Optional[Client] = None
 is_healthy = False
@@ -75,9 +75,11 @@ def _has_catalog_term(query_text: str) -> bool:
 def _asset_image(asset: dict):
     """Return a TopK image value, compressing oversized local files in memory."""
     path = Path(__file__).parent.parent / "public" / asset["imageUrl"].lstrip("/")
-    if not path.exists():
+    if not path.exists() or path.suffix.lower() not in [".jpg", ".jpeg", ".png"]:
         return None
     raw = path.read_bytes()
+    if not (raw.startswith(b"\xff\xd8\xff") or raw.startswith(b"\x89PNG\r\n\x1a\n")):
+        return None
     if len(raw) <= 512 * 1024:
         return data_image(raw)
     with Image.open(BytesIO(raw)) as source:
@@ -173,36 +175,67 @@ def search_topk_images(query_text: str, category: str = None, filters: dict = No
     if not is_healthy or not client or not query_text.strip():
         return []
     try:
-        query = select("category", "dominant_color", "background", "orientation", "has_people",
-                       similarity=fn.semantic_similarity("image", query_text))
-        # For a single token, require a real TopK keyword hit as well as
-        # semantic ranking. This keeps exact metadata intent precise while
-        # leaving descriptive multi-token prompts semantic.
-        if category:
-            query = query.filter(field("category") == category)
-        for key in ("dominant_color", "background", "orientation"):
-            if filters and filters.get(key):
-                query = query.filter(field(key) == filters[key])
-        if filters and filters.get("has_people") is not None:
-            query = query.filter(field("has_people") == bool(filters["has_people"]))
+        def build_filtered_query(sim_field):
+            q = select("category", "dominant_color", "background", "orientation", "has_people",
+                       similarity=fn.semantic_similarity(sim_field, query_text))
+            if category:
+                q = q.filter(field("category") == category)
+            for key in ("dominant_color", "background", "orientation"):
+                if filters and filters.get(key):
+                    q = q.filter(field(key) == filters[key])
+            if filters and filters.get("has_people") is not None:
+                q = q.filter(field("has_people") == bool(filters["has_people"]))
+            return q
+
         normalized_query = query_text.strip()
         is_identifier = bool(re.fullmatch(r"[a-z0-9]+(?:[-_][a-z0-9]+)*(?:\.[a-z0-9]{2,5})?", normalized_query, re.IGNORECASE))
         keyword_query = _keyword_query(re.sub(r"\.[a-z0-9]{2,5}$", "", normalized_query, flags=re.IGNORECASE)) if is_identifier else ""
-        ranked_query = query
-        if keyword_query:
-            ranked_query = query.filter(match(keyword_query, field="search_text"))
-        rows = list(client.collection(IMAGE_COLLECTION).query(
-            ranked_query.sort(field("similarity"), asc=False).limit(limit)
-        ))
-        if not rows and keyword_query and _has_catalog_term(query_text):
-            rows = list(client.collection(IMAGE_COLLECTION).query(
-                query.sort(field("similarity"), asc=False).limit(limit)
+
+        hits_by_id = {}
+
+        # 1. Text semantic search (especially strong for documents, bills, invoices, tech specs)
+        try:
+            t_query = build_filtered_query("search_text")
+            if keyword_query:
+                t_query = t_query.filter(match(keyword_query, field="search_text"))
+            t_rows = list(client.collection(IMAGE_COLLECTION).query(
+                t_query.sort(field("similarity"), asc=False).limit(limit)
             ))
-        scores = [float(row.get("similarity", 0.0)) for row in rows]
+            for row in t_rows:
+                s = float(row.get("similarity", 0.0))
+                hits_by_id[row.get("_id")] = s
+        except Exception as e:
+            print(f"[TopK SDK] text query failed: {e}")
+
+        # 2. Image visual search (strong for visual apparel, architecture, lifestyle, portraits)
+        try:
+            i_query = build_filtered_query("image")
+            if keyword_query:
+                i_query = i_query.filter(match(keyword_query, field="search_text"))
+            i_rows = list(client.collection(IMAGE_COLLECTION).query(
+                i_query.sort(field("similarity"), asc=False).limit(limit)
+            ))
+            for row in i_rows:
+                s = float(row.get("similarity", 0.0))
+                rid = row.get("_id")
+                if rid not in hits_by_id or s > hits_by_id[rid]:
+                    hits_by_id[rid] = s
+        except Exception as e:
+            print(f"[TopK SDK] image visual query failed: {e}")
+
+        if not hits_by_id:
+            return []
+
+        scores = list(hits_by_id.values())
         max_score = max(scores, default=0.0)
         cutoff = max(TOPK_MIN_SIMILARITY, max_score * TOPK_MIN_SCORE_RATIO)
-        return [{"id": row.get("_id"), "score": float(row.get("similarity", 0.0))}
-                for row in rows if float(row.get("similarity", 0.0)) >= cutoff]
+
+        sorted_hits = sorted(
+            [{"id": rid, "score": s} for rid, s in hits_by_id.items() if s >= cutoff],
+            key=lambda x: x["score"],
+            reverse=True
+        )
+        return sorted_hits[:limit]
     except Exception as error:
         print(f"[TopK SDK] image search failed: {error}")
         return []
@@ -242,8 +275,9 @@ def search_topk_scenes(query_text: str, video_id: str = None, limit: int = 30) -
 
 
 def get_topk_status() -> dict:
+    data = _seed_data()
     return {"status": "ready" if is_healthy else "degraded", "engine": "TopK Cloud semantic index",
             "provider": "TopK", "sdk": "topk-sdk (Python)", "region": TOPK_REGION,
             "collections": {"images": IMAGE_COLLECTION, "scenes": SCENE_COLLECTION},
-            "indexedAssets": 402, "indexedScenes": 64, "minSimilarity": TOPK_MIN_SIMILARITY,
+            "indexedAssets": len(data.get("assets", [])), "indexedScenes": len(data.get("scenes", [])), "minSimilarity": TOPK_MIN_SIMILARITY,
             "minScoreRatio": TOPK_MIN_SCORE_RATIO}

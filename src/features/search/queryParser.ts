@@ -15,7 +15,7 @@ export const COLOR_ALIASES: Record<string, string[]> = {
 export const CATEGORY_DEFINITIONS = [
   {
     category: 'Footwear' as Category,
-    regex: /\b(sneaker|sneakers|shoe|shoes|runner|runners|trainer|trainers|kicks|footwear|court|high-top|low-top|slip-on)\b/i,
+    regex: /\b(sneaker|sneakers|shoe|shoes|runner|runners|trainer|trainers|kicks|footwear|court|high-top|low-top|slip-on|boot|boots|oxford|oxfords|loafer|loafers)\b/i,
     label: 'Sneakers'
   },
   {
@@ -42,6 +42,21 @@ export const CATEGORY_DEFINITIONS = [
     category: 'Lifestyle' as Category,
     regex: /\b(lifestyle|coffee|desk|interior|skincare|ceramic|tableware|leaf|plant)\b/i,
     label: 'Lifestyle'
+  },
+  {
+    category: 'Documents & Bills' as Category,
+    regex: /\b(bill|bills|invoice|invoices|receipt|receipts|statement|statements|contract|contracts|tax|shipping|slip|slips|document|documents|utility|electric|water|subscription)\b/i,
+    label: 'Documents & Bills'
+  },
+  {
+    category: 'Electronics' as Category,
+    regex: /\b(electronics|electronic|phone|phones|smartphone|smartphones|laptop|laptops|keyboard|keyboards|headphone|headphones|audio|camera|cameras|drone|drones|smartwatch|gadget|gadgets|mic|microphone|tablet)\b/i,
+    label: 'Electronics'
+  },
+  {
+    category: 'Culinary' as Category,
+    regex: /\b(culinary|food|dish|recipe|pasta|sourdough|bread|croissant|croissants|espresso|coffee|latte|sushi|omakase|meal|snack|truffle|beverage)\b/i,
+    label: 'Culinary'
   }
 ];
 

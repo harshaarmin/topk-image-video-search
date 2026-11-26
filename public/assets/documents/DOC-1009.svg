@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1050" width="800" height="1050">
+  <defs>
+    <linearGradient id="doc_paper_DOC-1009" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f9fafb"/>
+    </linearGradient>
+    <filter id="doc_shadow_DOC-1009" x="-5%" y="-3%" width="110%" height="108%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#000000" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect width="800" height="1050" fill="#0d0f14"/>
+  <rect x="50" y="40" width="700" height="970" rx="10" fill="url(#doc_paper_DOC-1009)" filter="url(#doc_shadow_DOC-1009)"/>
+  <rect x="50" y="40" width="700" height="8" fill="#ff5500"/>
+  
+  <!-- Header Bar -->
+  <text x="90" y="95" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="800" fill="#111827" letter-spacing="0.5">CONTINENTAL FIRST BANK</text>
+  <text x="90" y="118" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="600" fill="#6b7280">BANK STATEMENT · REF #DOC-1009</text>
+  
+  <!-- Status Badge -->
+  <rect x="570" y="75" width="130" height="34" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="635" y="97" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#047857" text-anchor="middle">PAID</text>
+  
+  <line x1="90" y1="140" x2="710" y2="140" stroke="#e5e7eb" stroke-width="1.5"/>
+  
+  <!-- Meta Fields -->
+  <text x="90" y="175" font-family="-apple-system, sans-serif" font-size="11" font-weight="600" fill="#9ca3af">DOCUMENT TITLE</text>
+  <text x="90" y="196" font-family="-apple-system, sans-serif" font-size="15" font-weight="700" fill="#1f2937">Commercial Banking Checking Monthly Account Statement</text>
+  
+  <text x="90" y="235" font-family="-apple-system, sans-serif" font-size="11" font-weight="600" fill="#9ca3af">DATE OF ISSUE</text>
+  <text x="90" y="254" font-family="monospace" font-size="13" font-weight="500" fill="#374151">2026-10-01</text>
+  
+  <text x="350" y="235" font-family="-apple-system, sans-serif" font-size="11" font-weight="600" fill="#9ca3af">ACCOUNT / ID</text>
+  <text x="350" y="254" font-family="monospace" font-size="13" font-weight="600" fill="#374151">DOC-1009-X99</text>
+  
+  <text x="570" y="235" font-family="-apple-system, sans-serif" font-size="11" font-weight="600" fill="#9ca3af">TOTAL AMOUNT</text>
+  <text x="570" y="258" font-family="monospace" font-size="18" font-weight="800" fill="#ff5500">$18,420.50</text>
+  
+  <!-- Table Header -->
+  <rect x="90" y="295" width="620" height="32" rx="4" fill="#f3f4f6"/>
+  <text x="105" y="316" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#4b5563">ITEMIZED CHARGES &amp; DESCRIPTION</text>
+  <text x="695" y="316" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#4b5563" text-anchor="end">AMOUNT</text>
+  
+  <!-- Line Items -->
+  
+        <text x="100" y="350" font-family="-apple-system, sans-serif" font-size="13" fill="#374151">Opening Balance — Beginning of Period</text>
+        <text x="700" y="350" font-family="monospace" font-size="13" font-weight="600" fill="#111827" text-anchor="end">$14,210.00</text>
+        <line x1="100" y1="362" x2="700" y2="362" stroke="#f3f4f6" stroke-width="1"/>
+        
+        <text x="100" y="392" font-family="-apple-system, sans-serif" font-size="13" fill="#374151">Direct Deposit Payroll Credits (x2)</text>
+        <text x="700" y="392" font-family="monospace" font-size="13" font-weight="600" fill="#111827" text-anchor="end">+$8,500.00</text>
+        <line x1="100" y1="404" x2="700" y2="404" stroke="#f3f4f6" stroke-width="1"/>
+        
+        <text x="100" y="434" font-family="-apple-system, sans-serif" font-size="13" fill="#374151">Automated Bill Payments & Utility Cleared</text>
+        <text x="700" y="434" font-family="monospace" font-size="13" font-weight="600" fill="#111827" text-anchor="end">-$3,240.20</text>
+        <line x1="100" y1="446" x2="700" y2="446" stroke="#f3f4f6" stroke-width="1"/>
+        
+        <text x="100" y="476" font-family="-apple-system, sans-serif" font-size="13" fill="#374151">Debit Card POS Purchases Total</text>
+        <text x="700" y="476" font-family="monospace" font-size="13" font-weight="600" fill="#111827" text-anchor="end">-$1,049.30</text>
+        <line x1="100" y1="488" x2="700" y2="488" stroke="#f3f4f6" stroke-width="1"/>
+        
+        <text x="100" y="518" font-family="-apple-system, sans-serif" font-size="13" fill="#374151">Closing Ending Balance Available</text>
+        <text x="700" y="518" font-family="monospace" font-size="13" font-weight="600" fill="#111827" text-anchor="end">$18,420.50</text>
+        <line x1="100" y1="530" x2="700" y2="530" stroke="#f3f4f6" stroke-width="1"/>
+        
+  
+  <!-- Summary Box -->
+  <rect x="450" y="780" width="260" height="90" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="470" y="810" font-family="-apple-system, sans-serif" font-size="12" fill="#64748b">Subtotal</text>
+  <text x="690" y="810" font-family="monospace" font-size="12" fill="#1e293b" text-anchor="end">$18,420.50</text>
+  <text x="470" y="832" font-family="-apple-system, sans-serif" font-size="12" fill="#64748b">Sales Tax / VAT (0.00)</text>
+  <text x="690" y="832" font-family="monospace" font-size="12" fill="#1e293b" text-anchor="end">$0.00</text>
+  <line x1="470" y1="844" x2="690" y2="844" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="470" y="862" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Total Balance</text>
+  <text x="690" y="862" font-family="monospace" font-size="14" font-weight="800" fill="#ff5500" text-anchor="end">$18,420.50</text>
+  
+  <!-- Barcode & Footer -->
+  <g transform="translate(90, 930)">
+    <rect x="0" y="0" width="3" height="35" fill="#111827"/>
+    <rect x="5" y="0" width="2" height="35" fill="#111827"/>
+    <rect x="10" y="0" width="4" height="35" fill="#111827"/>
+    <rect x="16" y="0" width="1" height="35" fill="#111827"/>
+    <rect x="20" y="0" width="5" height="35" fill="#111827"/>
+    <rect x="28" y="0" width="2" height="35" fill="#111827"/>
+    <rect x="33" y="0" width="3" height="35" fill="#111827"/>
+    <rect x="39" y="0" width="1" height="35" fill="#111827"/>
+    <rect x="43" y="0" width="4" height="35" fill="#111827"/>
+    <rect x="50" y="0" width="2" height="35" fill="#111827"/>
+    <rect x="55" y="0" width="6" height="35" fill="#111827"/>
+    <rect x="64" y="0" width="2" height="35" fill="#111827"/>
+    <rect x="69" y="0" width="3" height="35" fill="#111827"/>
+    <rect x="75" y="0" width="5" height="35" fill="#111827"/>
+    <rect x="83" y="0" width="2" height="35" fill="#111827"/>
+    <rect x="88" y="0" width="4" height="35" fill="#111827"/>
+    <rect x="95" y="0" width="1" height="35" fill="#111827"/>
+    <rect x="99" y="0" width="5" height="35" fill="#111827"/>
+    <rect x="107" y="0" width="3" height="35" fill="#111827"/>
+    <rect x="113" y="0" width="2" height="35" fill="#111827"/>
+    <text x="60" y="48" font-family="monospace" font-size="10" fill="#6b7280" text-anchor="middle">*DOC-1009-99420*</text>
+  </g>
+  <text x="710" y="960" font-family="-apple-system, sans-serif" font-size="11" fill="#9ca3af" text-anchor="end">Official TopK Enterprise Verification Record</text>
+</svg>
