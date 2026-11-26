@@ -272,7 +272,6 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
                                 ? selectedCats.filter(c => c.toLowerCase() !== cat.toLowerCase())
                                 : [...selectedCats, cat];
                               setImageFilter('categories', next);
-                              setImageFilter('category', next.length === 1 ? next[0] : null);
                             }}
                             className={`w-4 h-4 rounded cursor-pointer ${
                               isLight

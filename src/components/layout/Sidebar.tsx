@@ -334,7 +334,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
                                 ? selectedCats.filter(c => c.toLowerCase() !== cat.toLowerCase())
                                 : [...selectedCats, cat];
                               setVideoFilter('categories', next);
-                              setVideoFilter('category', next.length === 1 ? next[0] : null);
                             }}
                             className={`w-3.5 h-3.5 rounded cursor-pointer transition-colors ${
                               isLight
@@ -388,7 +387,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
                               ? selectedDurs.filter(d => d !== opt.value)
                               : [...selectedDurs, opt.value];
                             setVideoFilter('durations', next);
-                            setVideoFilter('duration', next.length === 1 ? next[0] : null);
                           }}
                           className={`w-3.5 h-3.5 rounded cursor-pointer transition-colors ${
                             isLight
@@ -439,7 +437,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
                               ? selectedRes.filter(r => r !== opt.value)
                               : [...selectedRes, opt.value as any];
                             setVideoFilter('resolutions', next);
-                            setVideoFilter('resolution', next.length === 1 ? next[0] : null);
                           }}
                           className={`w-3.5 h-3.5 rounded cursor-pointer transition-colors ${
                             isLight
@@ -488,7 +485,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
                           name="videoAddedDate"
                           checked={isSelected}
                           onChange={() => setVideoFilter('addedDate', opt.value as any)}
-                          className={`w-3.5 h-3.5 cursor-pointer ${
+                          className={`w-3.5 h-3.5 cursor-pointer accent-[#ff5500] ${
                             isLight ? 'border-[#d0d4dc] bg-white text-[#ff5500] focus:ring-0' : 'border-[#323540] bg-[#14151a] text-[#ff5500] focus:ring-0'
                           }`}
                         />
@@ -537,7 +534,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
                                 ? selectedCats.filter(c => c.toLowerCase() !== cat.toLowerCase())
                                 : [...selectedCats, cat];
                               setFilter('categories', next);
-                              setFilter('category', next.length === 1 ? next[0] : null);
                             }}
                             className={`w-3.5 h-3.5 rounded cursor-pointer transition-colors ${
                               isLight
@@ -662,7 +658,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
                           name="addedDate"
                           checked={isSelected}
                           onChange={() => setFilter('addedDate', opt.value as any)}
-                          className={`w-3.5 h-3.5 cursor-pointer ${
+                          className={`w-3.5 h-3.5 cursor-pointer accent-[#ff5500] ${
                             isLight ? 'border-[#d0d4dc] bg-white text-[#ff5500] focus:ring-0' : 'border-[#323540] bg-[#14151a] text-[#ff5500] focus:ring-0'
                           }`}
                         />

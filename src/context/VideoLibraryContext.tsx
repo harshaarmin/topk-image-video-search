@@ -404,7 +404,29 @@ export const VideoLibraryProvider: React.FC<{ children: React.ReactNode }> = ({ 
   }, [refreshVideos]);
 
   const setFilter = useCallback((key: keyof VideoSearchFilters, value: any) => {
-    setActiveFilters((prev) => ({ ...prev, [key]: value }));
+    setActiveFilters((prev) => {
+      const updated = { ...prev, [key]: value };
+      if (key === 'categories') {
+        const cats = (value as string[]) || [];
+        updated.category = cats.length === 1 ? cats[0] : null;
+      } else if (key === 'category') {
+        const cat = value as string | null;
+        updated.categories = cat && cat.toLowerCase() !== 'all' ? [cat] : [];
+      } else if (key === 'durations') {
+        const durs = (value as any[]) || [];
+        updated.duration = durs.length === 1 ? durs[0] : null;
+      } else if (key === 'duration') {
+        const dur = value;
+        updated.durations = dur && dur !== 'any' ? [dur] : [];
+      } else if (key === 'resolutions') {
+        const res = (value as any[]) || [];
+        updated.resolution = res.length === 1 ? res[0] : null;
+      } else if (key === 'resolution') {
+        const r = value;
+        updated.resolutions = r && r !== 'any' ? [r] : [];
+      }
+      return updated;
+    });
   }, []);
 
   const resetAllFilters = useCallback(() => {

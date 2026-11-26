@@ -382,7 +382,16 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
   // Set single filter & re-run search cleanly
   const setFilter = useCallback(
     async <K extends keyof SearchFilters>(key: K, value: SearchFilters[K]) => {
-      const updated = { ...activeFilters, [key]: value };
+      const updated: SearchFilters = { ...activeFilters, [key]: value };
+
+      // Synchronize category <-> categories
+      if (key === 'categories') {
+        const cats = (value as string[]) || [];
+        updated.category = cats.length === 1 ? cats[0] : null;
+      } else if (key === 'category') {
+        const cat = value as string | null;
+        updated.categories = cat ? [cat] : [];
+      }
 
       // If user is selecting a category or color directly, clear residual search-specific tags
       if (key === 'category' || key === 'categories' || key === 'dominantColor') {
@@ -415,7 +424,11 @@ export const LibraryProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const clearFilter = useCallback(
     async (key: keyof SearchFilters) => {
-      const updated = { ...activeFilters, [key]: null };
+      const updated: SearchFilters = { ...activeFilters, [key]: null };
+      if (key === 'category' || key === 'categories') {
+        updated.category = null;
+        updated.categories = [];
+      }
       if (key === 'orientation') updated.orientation = 'any';
       if (key === 'addedDate') updated.addedDate = 'any_time';
       if (key === 'tags') updated.tags = [];
