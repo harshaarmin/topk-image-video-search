@@ -141,11 +141,12 @@ async def search_images(req: ImageSearchRequest):
 
     parsed = extract_image_query_attributes(clean_text)
 
-    parsed_category = (
-        filters.get("category")
-        or parsed.get("detectedCategory")
-        or (parsed.get("interpreted", {}).get("category"))
-    )
+    # Categories filter (supports single category or multi-select list of categories)
+    raw_cats = filters.get("categories") or ([filters.get("category")] if filters.get("category") else ([parsed.get("detectedCategory")] if parsed.get("detectedCategory") else []))
+    if isinstance(raw_cats, str):
+        raw_cats = [raw_cats]
+    target_categories_lower = [c.lower() for c in raw_cats if c and c.lower() != "all"]
+    parsed_category = ", ".join([c.capitalize() for c in target_categories_lower]) if target_categories_lower else None
 
     dominant_colors = parsed.get("interpreted", {}).get("dominantColor", [])
     target_color = (
@@ -184,8 +185,8 @@ async def search_images(req: ImageSearchRequest):
             if clean_text and not metadata_matches(asset, clean_text):
                 continue
 
-            # Exact filters
-            if parsed_category and asset.get("category", "").lower() != parsed_category.lower():
+            # Exact filters (supports multi-select category matching)
+            if target_categories_lower and asset.get("category", "").lower() not in target_categories_lower:
                 continue
             if target_color and not asset_matches_color(asset, target_color):
                 continue
@@ -508,7 +509,12 @@ async def search_videos(req: VideoSearchRequest):
 
     # Parse query for attributes
     parsed = parse_video_query(clean_text)
-    target_category = filters.get("category") or parsed.get("detectedCategory")
+
+    # Categories filter (supports multi-select)
+    video_categories = filters.get("categories") or ([filters.get("category")] if filters.get("category") and filters.get("category").lower() != "all" else ([parsed.get("detectedCategory")] if parsed.get("detectedCategory") and parsed.get("detectedCategory").lower() != "all" else []))
+    if isinstance(video_categories, str):
+        video_categories = [video_categories]
+    video_categories_lower = [c.lower() for c in video_categories if c and c.lower() != "all"]
 
     # Group all stored scenes by videoId
     scenes_by_video_id: dict[str, list] = {}
@@ -529,24 +535,31 @@ async def search_videos(req: VideoSearchRequest):
     else:
         candidate_videos = list(STORED_VIDEOS)
 
-    # Apply category filter
-    if target_category and target_category.lower() != "all":
-        candidate_videos = [v for v in candidate_videos if v.get("category", "").lower() == target_category.lower()]
+    # Apply category filter (multi-select)
+    if video_categories_lower:
+        candidate_videos = [v for v in candidate_videos if any(cat in v.get("category", "").lower() for cat in video_categories_lower)]
 
-    # Apply duration filter
-    dur_filter = filters.get("duration")
-    if dur_filter and dur_filter != "any":
-        if dur_filter in ("under_1_min", "short"):
-            candidate_videos = [v for v in candidate_videos if v.get("durationSeconds", 0) < 60]
-        elif dur_filter in ("1_to_3_min", "medium"):
-            candidate_videos = [v for v in candidate_videos if 60 <= v.get("durationSeconds", 0) <= 180]
-        elif dur_filter in ("over_3_min", "long"):
-            candidate_videos = [v for v in candidate_videos if v.get("durationSeconds", 0) > 180]
+    # Apply duration filter (multi-select)
+    dur_filters = filters.get("durations") or ([filters.get("duration")] if filters.get("duration") and filters.get("duration") != "any" else [])
+    if isinstance(dur_filters, str):
+        dur_filters = [dur_filters]
+    if dur_filters:
+        def match_dur(v):
+            sec = v.get("durationSeconds", 0)
+            return any(
+                (d in ("under_1_min", "short") and sec < 60) or
+                (d in ("1_to_3_min", "medium") and 60 <= sec <= 180) or
+                (d in ("over_3_min", "long") and sec > 180)
+                for d in dur_filters
+            )
+        candidate_videos = [v for v in candidate_videos if match_dur(v)]
 
-    # Apply resolution filter
-    res_filter = filters.get("resolution")
-    if res_filter and res_filter != "any":
-        candidate_videos = [v for v in candidate_videos if res_filter.lower() in v.get("resolution", "").lower()]
+    # Apply resolution filter (multi-select)
+    res_filters = filters.get("resolutions") or ([filters.get("resolution")] if filters.get("resolution") and filters.get("resolution") != "any" else [])
+    if isinstance(res_filters, str):
+        res_filters = [res_filters]
+    if res_filters:
+        candidate_videos = [v for v in candidate_videos if any(r.lower() in v.get("resolution", "").lower() for r in res_filters)]
 
     # -------------------------------------------------------------
     # MODE A: NORMAL VIDEO LIBRARY SEARCH (Metadata Lookup)

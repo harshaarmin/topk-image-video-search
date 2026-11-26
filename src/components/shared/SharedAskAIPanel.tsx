@@ -97,7 +97,7 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
       />
 
       {/* AI Panel Header (clean transparent background over ambient glow) */}
-      <div className={`px-4 py-3 border-b flex items-center justify-between relative z-10 ${
+      <div className={`ai-dock-header px-4 py-3 border-b flex items-center justify-between relative z-10 bg-transparent ${
         isLight ? 'border-[#e8e5df]' : 'border-[#181920]'
       }`}>
         <div className="flex items-center gap-2.5">

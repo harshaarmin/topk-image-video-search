@@ -62,44 +62,6 @@ export const SearchBar: React.FC = () => {
     </button>
   );
 
-  const filterChipsSlot = (
-    <div className="hidden md:flex flex-wrap items-center gap-1.5">
-      {activeFilterChips.map(chip => (
-        <div
-          key={chip.id}
-          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium shadow-xs whitespace-nowrap shrink-0 ${
-            isLight
-              ? 'bg-white border-[#e2e4ea] text-[#121316]'
-              : 'bg-[#1e212d] border-[#383d52] text-white'
-          }`}
-        >
-          <span className="text-[#717688]">Filter:</span>
-          <span className={`font-semibold ${isLight ? 'text-[#ff5500]' : 'text-white'}`}>{chip.label}</span>
-          <button
-            type="button"
-            onClick={() => removeFilterChip(chip.label)}
-            className="text-[#717688] hover:text-[#ff5500] transition-colors cursor-pointer ml-0.5 inline-flex items-center justify-center"
-            title={`Remove ${chip.label}`}
-          >
-            <X className="w-3 h-3 stroke-[1.75]" />
-          </button>
-        </div>
-      ))}
-
-      {activeFilterChips.length > 0 && (
-        <button
-          type="button"
-          onClick={resetAllFilters}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-500 hover:text-red-400 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0"
-          title="Reset all active filters"
-        >
-          <RotateCcw className="w-3 h-3 stroke-[1.75]" />
-          <span>Clear all filters</span>
-        </button>
-      )}
-    </div>
-  );
-
   const visualSearchModal = isVisualSearchModalOpen ? (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-fade-in">
       <div className={`relative w-full max-w-lg border rounded-2xl shadow-2xl p-5 space-y-4 ${
@@ -199,7 +161,7 @@ export const SearchBar: React.FC = () => {
       searchRightAction={visualSearchButton}
       searchInputPaddingClass="pr-20 sm:pr-36"
       containerRef={searchContainerRef}
-      leftToolbarSlot={filterChipsSlot}
+      leftToolbarSlot={null}
       sortOptions={IMAGE_SORT_OPTIONS}
       sortBy={sortBy}
       onSortChange={val => setSortBy(val as typeof sortBy)}

@@ -282,15 +282,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
               )}
             </div>
             {activeCount > 0 && (
-              <button type="button"
+              <button
+                type="button"
                 onClick={isVideoRoute ? resetAllVideoFilters : resetAllFilters}
-                className={`flex items-center gap-1 text-[11px] transition-colors cursor-pointer ${
-                  isLight ? 'text-[#717688] hover:text-[#ff5500]' : 'text-[#717688] hover:text-white'
-                }`}
-                title="Reset active filters"
+                className="text-[11.5px] font-medium text-[#ff5500] hover:text-[#e04b00] dark:text-[#ff5500] dark:hover:text-[#ff772e] transition-colors cursor-pointer"
+                title="Clear all selected filters"
               >
-                <RotateCcw className="w-3 h-3" />
-                <span>Reset</span>
+                Clear
               </button>
             )}
           </div>

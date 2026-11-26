@@ -1055,7 +1055,7 @@
 
 .theme-light .ai-dock-header,
 .theme-light .ai-dock > div:nth-child(3) {
-  background: #faf9f6 !important;
+  background: transparent !important;
   border-color: #e8e5df !important;
 }
 
