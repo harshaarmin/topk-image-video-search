@@ -1,2207 +1,1913 @@
 [
   {
     "id" : "VID-0001",
-    "fileName" : "VID-0001.mp4",
-    "width" : 768,
-    "height" : 432,
+    "width" : 3840,
+    "height" : 2160,
     "scenes" : [
       {
-        "endSeconds" : 7.5,
-        "extractSeconds" : 3.8,
         "sceneNumber" : 1,
-        "startSeconds" : 0
+        "startSeconds" : 0,
+        "endSeconds" : 2.3,
+        "extractSeconds" : 1.1
       },
       {
-        "endSeconds" : 15.1,
-        "extractSeconds" : 11.3,
         "sceneNumber" : 2,
-        "startSeconds" : 7.5
+        "startSeconds" : 2.3,
+        "endSeconds" : 4.6,
+        "extractSeconds" : 3.4
       },
       {
-        "endSeconds" : 22.6,
-        "extractSeconds" : 18.9,
         "sceneNumber" : 3,
-        "startSeconds" : 15.1
-      },
-      {
-        "endSeconds" : 30.2,
-        "extractSeconds" : 26.4,
-        "sceneNumber" : 4,
-        "startSeconds" : 22.6
+        "startSeconds" : 4.6,
+        "endSeconds" : 6.8,
+        "extractSeconds" : 5.7
       }
     ],
-    "durationSeconds" : 30.2
+    "durationSeconds" : 6.8,
+    "fileName" : "VID-0001.mp4"
   },
   {
     "id" : "VID-0002",
-    "fileName" : "VID-0002.mp4",
-    "width" : 720,
-    "height" : 404,
+    "width" : 1280,
+    "height" : 720,
     "scenes" : [
       {
+        "endSeconds" : 11.4,
         "sceneNumber" : 1,
         "startSeconds" : 0,
-        "extractSeconds" : 8.2,
-        "endSeconds" : 16.4
+        "extractSeconds" : 5.7
       },
       {
+        "endSeconds" : 22.8,
         "sceneNumber" : 2,
-        "startSeconds" : 16.4,
-        "extractSeconds" : 24.5,
-        "endSeconds" : 32.7
+        "startSeconds" : 11.4,
+        "extractSeconds" : 17.1
       },
       {
+        "endSeconds" : 34.2,
         "sceneNumber" : 3,
-        "startSeconds" : 32.7,
-        "extractSeconds" : 40.9,
-        "endSeconds" : 49.1
+        "startSeconds" : 22.8,
+        "extractSeconds" : 28.5
       },
       {
+        "endSeconds" : 45.6,
         "sceneNumber" : 4,
-        "startSeconds" : 49.1,
-        "extractSeconds" : 57.2,
-        "endSeconds" : 65.4
+        "startSeconds" : 34.2,
+        "extractSeconds" : 39.9
       }
     ],
-    "durationSeconds" : 65.4
+    "durationSeconds" : 45.6,
+    "fileName" : "VID-0002.mp4"
   },
   {
     "id" : "VID-0003",
-    "fileName" : "VID-0003.mp4",
+    "width" : 4096,
+    "height" : 2160,
+    "scenes" : [
+      {
+        "startSeconds" : 0,
+        "sceneNumber" : 1,
+        "endSeconds" : 4.2,
+        "extractSeconds" : 2.1
+      },
+      {
+        "startSeconds" : 4.2,
+        "sceneNumber" : 2,
+        "endSeconds" : 8.3,
+        "extractSeconds" : 6.2
+      },
+      {
+        "startSeconds" : 8.3,
+        "sceneNumber" : 3,
+        "endSeconds" : 12.5,
+        "extractSeconds" : 10.4
+      }
+    ],
+    "durationSeconds" : 12.5,
+    "fileName" : "VID-0003.mp4"
+  },
+  {
+    "id" : "VID-0004",
     "width" : 1920,
     "height" : 1080,
     "scenes" : [
       {
-        "endSeconds" : 8.2,
-        "startSeconds" : 0,
-        "sceneNumber" : 1,
-        "extractSeconds" : 4.1
-      },
-      {
-        "endSeconds" : 16.4,
-        "startSeconds" : 8.2,
-        "sceneNumber" : 2,
-        "extractSeconds" : 12.3
-      },
-      {
-        "endSeconds" : 24.6,
-        "startSeconds" : 16.4,
-        "sceneNumber" : 3,
-        "extractSeconds" : 20.5
-      },
-      {
-        "endSeconds" : 32.8,
-        "startSeconds" : 24.6,
-        "sceneNumber" : 4,
-        "extractSeconds" : 28.7
-      }
-    ],
-    "durationSeconds" : 32.8
-  },
-  {
-    "durationSeconds" : 39.9,
-    "height" : 360,
-    "scenes" : [
-      {
-        "endSeconds" : 10,
-        "extractSeconds" : 5,
-        "sceneNumber" : 1,
-        "startSeconds" : 0
-      },
-      {
-        "endSeconds" : 19.9,
-        "extractSeconds" : 14.9,
-        "sceneNumber" : 2,
-        "startSeconds" : 10
-      },
-      {
-        "endSeconds" : 29.9,
-        "extractSeconds" : 24.9,
-        "sceneNumber" : 3,
-        "startSeconds" : 19.9
-      },
-      {
-        "endSeconds" : 39.9,
-        "extractSeconds" : 34.9,
-        "sceneNumber" : 4,
-        "startSeconds" : 29.9
-      }
-    ],
-    "fileName" : "VID-0004.mp4",
-    "id" : "VID-0004",
-    "width" : 640
-  },
-  {
-    "durationSeconds" : 60.6,
-    "height" : 540,
-    "scenes" : [
-      {
         "sceneNumber" : 1,
         "startSeconds" : 0,
-        "extractSeconds" : 7.6,
-        "endSeconds" : 15.2
+        "endSeconds" : 7.1,
+        "extractSeconds" : 3.6
       },
       {
         "sceneNumber" : 2,
-        "startSeconds" : 15.2,
-        "extractSeconds" : 22.7,
-        "endSeconds" : 30.3
+        "startSeconds" : 7.1,
+        "endSeconds" : 14.2,
+        "extractSeconds" : 10.7
       },
       {
         "sceneNumber" : 3,
-        "startSeconds" : 30.3,
-        "extractSeconds" : 37.9,
-        "endSeconds" : 45.5
+        "startSeconds" : 14.2,
+        "endSeconds" : 21.4,
+        "extractSeconds" : 17.8
+      }
+    ],
+    "durationSeconds" : 21.4,
+    "fileName" : "VID-0004.mp4"
+  },
+  {
+    "scenes" : [
+      {
+        "endSeconds" : 3.8,
+        "extractSeconds" : 1.9,
+        "startSeconds" : 0,
+        "sceneNumber" : 1
       },
       {
-        "sceneNumber" : 4,
-        "startSeconds" : 45.5,
-        "extractSeconds" : 53,
-        "endSeconds" : 60.6
+        "endSeconds" : 7.7,
+        "extractSeconds" : 5.8,
+        "startSeconds" : 3.8,
+        "sceneNumber" : 2
+      },
+      {
+        "endSeconds" : 11.5,
+        "extractSeconds" : 9.6,
+        "startSeconds" : 7.7,
+        "sceneNumber" : 3
       }
     ],
     "fileName" : "VID-0005.mp4",
-    "id" : "VID-0005",
-    "width" : 960
+    "width" : 2160,
+    "height" : 3840,
+    "durationSeconds" : 11.5,
+    "id" : "VID-0005"
   },
   {
-    "durationSeconds" : 418.4,
-    "height" : 1080,
     "scenes" : [
       {
+        "endSeconds" : 5.1,
         "sceneNumber" : 1,
-        "endSeconds" : 104.6,
-        "startSeconds" : 0,
-        "extractSeconds" : 52.3
+        "extractSeconds" : 2.6,
+        "startSeconds" : 0
       },
       {
+        "endSeconds" : 10.2,
         "sceneNumber" : 2,
-        "endSeconds" : 209.2,
-        "startSeconds" : 104.6,
-        "extractSeconds" : 156.9
+        "extractSeconds" : 7.7,
+        "startSeconds" : 5.1
       },
       {
+        "endSeconds" : 15.3,
         "sceneNumber" : 3,
-        "endSeconds" : 313.8,
-        "startSeconds" : 209.2,
-        "extractSeconds" : 261.5
-      },
-      {
-        "sceneNumber" : 4,
-        "endSeconds" : 418.4,
-        "startSeconds" : 313.8,
-        "extractSeconds" : 366.1
+        "extractSeconds" : 12.8,
+        "startSeconds" : 10.2
       }
     ],
     "fileName" : "VID-0006.mp4",
-    "id" : "VID-0006",
-    "width" : 1920
+    "width" : 1920,
+    "height" : 1080,
+    "durationSeconds" : 15.3,
+    "id" : "VID-0006"
   },
   {
-    "durationSeconds" : 30.1,
-    "height" : 576,
     "scenes" : [
       {
-        "startSeconds" : 0,
-        "endSeconds" : 7.5,
+        "extractSeconds" : 1.7,
+        "endSeconds" : 3.5,
         "sceneNumber" : 1,
-        "extractSeconds" : 3.8
+        "startSeconds" : 0
       },
       {
-        "startSeconds" : 7.5,
-        "endSeconds" : 15,
+        "extractSeconds" : 5.2,
+        "endSeconds" : 6.9,
         "sceneNumber" : 2,
-        "extractSeconds" : 11.3
+        "startSeconds" : 3.5
       },
       {
-        "startSeconds" : 15,
-        "endSeconds" : 22.5,
+        "extractSeconds" : 8.7,
+        "endSeconds" : 10.4,
         "sceneNumber" : 3,
-        "extractSeconds" : 18.8
-      },
-      {
-        "startSeconds" : 22.5,
-        "endSeconds" : 30.1,
-        "sceneNumber" : 4,
-        "extractSeconds" : 26.3
+        "startSeconds" : 6.9
       }
     ],
     "fileName" : "VID-0007.mp4",
-    "id" : "VID-0007",
-    "width" : 1024
+    "width" : 3840,
+    "height" : 2160,
+    "durationSeconds" : 10.4,
+    "id" : "VID-0007"
   },
   {
-    "durationSeconds" : 98.1,
-    "height" : 1080,
     "scenes" : [
       {
+        "endSeconds" : 6.9,
         "sceneNumber" : 1,
-        "extractSeconds" : 12.3,
-        "startSeconds" : 0,
-        "endSeconds" : 24.5
+        "extractSeconds" : 3.4,
+        "startSeconds" : 0
       },
       {
+        "endSeconds" : 13.7,
         "sceneNumber" : 2,
-        "extractSeconds" : 36.8,
-        "startSeconds" : 24.5,
-        "endSeconds" : 49
+        "extractSeconds" : 10.3,
+        "startSeconds" : 6.9
       },
       {
+        "endSeconds" : 20.6,
         "sceneNumber" : 3,
-        "extractSeconds" : 61.3,
-        "startSeconds" : 49,
-        "endSeconds" : 73.6
-      },
-      {
-        "sceneNumber" : 4,
-        "extractSeconds" : 85.8,
-        "startSeconds" : 73.6,
-        "endSeconds" : 98.1
+        "extractSeconds" : 17.2,
+        "startSeconds" : 13.7
       }
     ],
     "fileName" : "VID-0008.mp4",
-    "id" : "VID-0008",
-    "width" : 1920
+    "width" : 3840,
+    "height" : 2160,
+    "durationSeconds" : 20.6,
+    "id" : "VID-0008"
   },
   {
-    "durationSeconds" : 61,
-    "height" : 432,
     "scenes" : [
       {
+        "endSeconds" : 5.6,
+        "extractSeconds" : 2.8,
         "startSeconds" : 0,
-        "endSeconds" : 15.3,
-        "extractSeconds" : 7.6,
         "sceneNumber" : 1
       },
       {
-        "startSeconds" : 15.3,
-        "endSeconds" : 30.5,
-        "extractSeconds" : 22.9,
+        "endSeconds" : 11.2,
+        "extractSeconds" : 8.4,
+        "startSeconds" : 5.6,
         "sceneNumber" : 2
       },
       {
-        "startSeconds" : 30.5,
-        "endSeconds" : 45.8,
-        "extractSeconds" : 38.1,
+        "endSeconds" : 16.8,
+        "extractSeconds" : 14,
+        "startSeconds" : 11.2,
         "sceneNumber" : 3
-      },
-      {
-        "startSeconds" : 45.8,
-        "endSeconds" : 61,
-        "extractSeconds" : 53.4,
-        "sceneNumber" : 4
       }
     ],
     "fileName" : "VID-0009.mp4",
-    "id" : "VID-0009",
-    "width" : 768
-  },
-  {
-    "durationSeconds" : 90.9,
-    "height" : 432,
-    "scenes" : [
-      {
-        "extractSeconds" : 11.4,
-        "startSeconds" : 0,
-        "endSeconds" : 22.7,
-        "sceneNumber" : 1
-      },
-      {
-        "extractSeconds" : 34.1,
-        "startSeconds" : 22.7,
-        "endSeconds" : 45.5,
-        "sceneNumber" : 2
-      },
-      {
-        "extractSeconds" : 56.8,
-        "startSeconds" : 45.5,
-        "endSeconds" : 68.2,
-        "sceneNumber" : 3
-      },
-      {
-        "endSeconds" : 90.9,
-        "startSeconds" : 68.2,
-        "sceneNumber" : 4,
-        "extractSeconds" : 79.6
-      }
-    ],
-    "fileName" : "VID-0010.mp4",
-    "id" : "VID-0010",
-    "width" : 768
-  },
-  {
-    "durationSeconds" : 49.7,
-    "height" : 432,
-    "scenes" : [
-      {
-        "sceneNumber" : 1,
-        "startSeconds" : 0,
-        "extractSeconds" : 6.2,
-        "endSeconds" : 12.4
-      },
-      {
-        "sceneNumber" : 2,
-        "startSeconds" : 12.4,
-        "extractSeconds" : 18.6,
-        "endSeconds" : 24.8
-      },
-      {
-        "sceneNumber" : 3,
-        "startSeconds" : 24.8,
-        "extractSeconds" : 31,
-        "endSeconds" : 37.3
-      },
-      {
-        "sceneNumber" : 4,
-        "startSeconds" : 37.3,
-        "extractSeconds" : 43.5,
-        "endSeconds" : 49.7
-      }
-    ],
-    "fileName" : "VID-0011.mp4",
-    "id" : "VID-0011",
-    "width" : 768
-  },
-  {
-    "id" : "VID-0012",
-    "fileName" : "VID-0012.mp4",
-    "width" : 768,
-    "height" : 432,
-    "durationSeconds" : 53.9,
-    "scenes" : [
-      {
-        "startSeconds" : 0,
-        "sceneNumber" : 1,
-        "endSeconds" : 13.5,
-        "extractSeconds" : 6.7
-      },
-      {
-        "startSeconds" : 13.5,
-        "sceneNumber" : 2,
-        "endSeconds" : 27,
-        "extractSeconds" : 20.2
-      },
-      {
-        "startSeconds" : 27,
-        "sceneNumber" : 3,
-        "endSeconds" : 40.4,
-        "extractSeconds" : 33.7
-      },
-      {
-        "startSeconds" : 40.4,
-        "sceneNumber" : 4,
-        "endSeconds" : 53.9,
-        "extractSeconds" : 47.2
-      }
-    ]
-  },
-  {
-    "id" : "VID-0013",
-    "fileName" : "VID-0013.mp4",
     "width" : 1920,
     "height" : 1080,
-    "durationSeconds" : 75.9,
-    "scenes" : [
-      {
-        "extractSeconds" : 9.5,
-        "sceneNumber" : 1,
-        "endSeconds" : 19,
-        "startSeconds" : 0
-      },
-      {
-        "extractSeconds" : 28.5,
-        "sceneNumber" : 2,
-        "endSeconds" : 37.9,
-        "startSeconds" : 19
-      },
-      {
-        "extractSeconds" : 47.4,
-        "sceneNumber" : 3,
-        "endSeconds" : 56.9,
-        "startSeconds" : 37.9
-      },
-      {
-        "extractSeconds" : 66.4,
-        "sceneNumber" : 4,
-        "endSeconds" : 75.9,
-        "startSeconds" : 56.9
-      }
-    ]
+    "durationSeconds" : 16.8,
+    "id" : "VID-0009"
   },
   {
-    "id" : "VID-0014",
-    "fileName" : "VID-0014.mp4",
-    "width" : 768,
-    "height" : 432,
-    "durationSeconds" : 143.3,
     "scenes" : [
       {
         "sceneNumber" : 1,
         "startSeconds" : 0,
-        "endSeconds" : 35.8,
-        "extractSeconds" : 17.9
-      },
-      {
-        "sceneNumber" : 2,
-        "startSeconds" : 35.8,
-        "endSeconds" : 71.6,
-        "extractSeconds" : 53.7
-      },
-      {
-        "sceneNumber" : 3,
-        "startSeconds" : 71.6,
-        "endSeconds" : 107.4,
-        "extractSeconds" : 89.5
-      },
-      {
-        "sceneNumber" : 4,
-        "startSeconds" : 107.4,
-        "endSeconds" : 143.3,
-        "extractSeconds" : 125.3
-      }
-    ]
-  },
-  {
-    "id" : "VID-0015",
-    "fileName" : "VID-0015.mp4",
-    "width" : 768,
-    "height" : 432,
-    "durationSeconds" : 134.6,
-    "scenes" : [
-      {
-        "sceneNumber" : 1,
-        "startSeconds" : 0,
-        "endSeconds" : 33.6,
-        "extractSeconds" : 16.8
-      },
-      {
-        "sceneNumber" : 2,
-        "startSeconds" : 33.6,
-        "endSeconds" : 67.3,
-        "extractSeconds" : 50.5
-      },
-      {
-        "sceneNumber" : 3,
-        "startSeconds" : 67.3,
-        "endSeconds" : 100.9,
-        "extractSeconds" : 84.1
-      },
-      {
-        "sceneNumber" : 4,
-        "startSeconds" : 100.9,
-        "endSeconds" : 134.6,
-        "extractSeconds" : 117.8
-      }
-    ]
-  },
-  {
-    "id" : "VID-0016",
-    "fileName" : "VID-0016.mp4",
-    "width" : 768,
-    "height" : 432,
-    "durationSeconds" : 133.7,
-    "scenes" : [
-      {
-        "startSeconds" : 0,
-        "endSeconds" : 33.4,
-        "extractSeconds" : 16.7,
-        "sceneNumber" : 1
-      },
-      {
-        "startSeconds" : 33.4,
-        "endSeconds" : 66.8,
-        "extractSeconds" : 50.1,
-        "sceneNumber" : 2
-      },
-      {
-        "startSeconds" : 66.8,
-        "endSeconds" : 100.3,
-        "extractSeconds" : 83.5,
-        "sceneNumber" : 3
-      },
-      {
-        "startSeconds" : 100.3,
-        "endSeconds" : 133.7,
-        "extractSeconds" : 117,
-        "sceneNumber" : 4
-      }
-    ]
-  },
-  {
-    "id" : "VID-0017",
-    "fileName" : "VID-0017.mp4",
-    "width" : 768,
-    "height" : 432,
-    "durationSeconds" : 139.4,
-    "scenes" : [
-      {
-        "sceneNumber" : 1,
-        "startSeconds" : 0,
-        "endSeconds" : 34.9,
-        "extractSeconds" : 17.4
-      },
-      {
-        "sceneNumber" : 2,
-        "startSeconds" : 34.9,
-        "endSeconds" : 69.7,
-        "extractSeconds" : 52.3
-      },
-      {
-        "sceneNumber" : 3,
-        "startSeconds" : 69.7,
-        "endSeconds" : 104.6,
-        "extractSeconds" : 87.1
-      },
-      {
-        "sceneNumber" : 4,
-        "startSeconds" : 104.6,
-        "endSeconds" : 139.4,
-        "extractSeconds" : 122
-      }
-    ]
-  },
-  {
-    "id" : "VID-0018",
-    "fileName" : "VID-0018.mp4",
-    "width" : 960,
-    "height" : 400,
-    "durationSeconds" : 46.6,
-    "scenes" : [
-      {
-        "extractSeconds" : 5.8,
-        "endSeconds" : 11.6,
-        "startSeconds" : 0,
-        "sceneNumber" : 1
-      },
-      {
-        "sceneNumber" : 2,
-        "startSeconds" : 11.6,
-        "endSeconds" : 23.3,
-        "extractSeconds" : 17.5
-      },
-      {
-        "sceneNumber" : 3,
-        "startSeconds" : 23.3,
-        "endSeconds" : 34.9,
-        "extractSeconds" : 29.1
-      },
-      {
-        "sceneNumber" : 4,
-        "startSeconds" : 34.9,
-        "endSeconds" : 46.6,
-        "extractSeconds" : 40.7
-      }
-    ]
-  },
-  {
-    "fileName" : "VID-0019.mp4",
-    "id" : "VID-0019",
-    "height" : 540,
-    "scenes" : [
-      {
-        "endSeconds" : 1.7,
-        "startSeconds" : 0,
-        "sceneNumber" : 1,
-        "extractSeconds" : 0.8
-      },
-      {
-        "endSeconds" : 3.3,
-        "startSeconds" : 1.7,
-        "sceneNumber" : 2,
+        "endSeconds" : 5,
         "extractSeconds" : 2.5
       },
       {
-        "endSeconds" : 5,
-        "startSeconds" : 3.3,
-        "sceneNumber" : 3,
-        "extractSeconds" : 4.2
-      }
-    ],
-    "width" : 960,
-    "durationSeconds" : 5
-  },
-  {
-    "fileName" : "VID-0020.mp4",
-    "id" : "VID-0020",
-    "height" : 288,
-    "scenes" : [
-      {
-        "extractSeconds" : 14.6,
-        "startSeconds" : 0,
-        "sceneNumber" : 1,
-        "endSeconds" : 29.2
-      },
-      {
-        "extractSeconds" : 43.8,
-        "startSeconds" : 29.2,
         "sceneNumber" : 2,
-        "endSeconds" : 58.4
+        "startSeconds" : 5,
+        "endSeconds" : 9.9,
+        "extractSeconds" : 7.4
       },
       {
-        "extractSeconds" : 72.9,
-        "startSeconds" : 58.4,
         "sceneNumber" : 3,
-        "endSeconds" : 87.5
-      },
-      {
-        "extractSeconds" : 102.1,
-        "startSeconds" : 87.5,
-        "sceneNumber" : 4,
-        "endSeconds" : 116.7
+        "startSeconds" : 9.9,
+        "endSeconds" : 14.9,
+        "extractSeconds" : 12.4
       }
     ],
-    "width" : 384,
-    "durationSeconds" : 116.7
+    "fileName" : "VID-0010.mp4",
+    "width" : 3840,
+    "height" : 2160,
+    "durationSeconds" : 14.9,
+    "id" : "VID-0010"
   },
   {
-    "fileName" : "VID-0021.mp4",
-    "id" : "VID-0021",
-    "height" : 1080,
     "scenes" : [
       {
         "sceneNumber" : 1,
-        "endSeconds" : 7.5,
-        "startSeconds" : 0,
-        "extractSeconds" : 3.8
+        "endSeconds" : 7.9,
+        "extractSeconds" : 3.9,
+        "startSeconds" : 0
       },
       {
         "sceneNumber" : 2,
-        "endSeconds" : 15,
-        "startSeconds" : 7.5,
-        "extractSeconds" : 11.3
+        "endSeconds" : 15.8,
+        "extractSeconds" : 11.8,
+        "startSeconds" : 7.9
       },
       {
         "sceneNumber" : 3,
-        "endSeconds" : 22.5,
-        "startSeconds" : 15,
-        "extractSeconds" : 18.8
+        "endSeconds" : 23.6,
+        "extractSeconds" : 19.7,
+        "startSeconds" : 15.8
       },
       {
         "sceneNumber" : 4,
-        "endSeconds" : 30,
-        "startSeconds" : 22.5,
-        "extractSeconds" : 26.3
+        "endSeconds" : 31.5,
+        "extractSeconds" : 27.6,
+        "startSeconds" : 23.6
       }
     ],
-    "width" : 1920,
-    "durationSeconds" : 30
+    "fileName" : "VID-0011.mp4",
+    "width" : 1080,
+    "height" : 1920,
+    "durationSeconds" : 31.5,
+    "id" : "VID-0011"
   },
   {
-    "fileName" : "VID-0022.mp4",
-    "id" : "VID-0022",
-    "height" : 480,
     "scenes" : [
       {
-        "startSeconds" : 0,
+        "extractSeconds" : 1.7,
+        "endSeconds" : 3.3,
         "sceneNumber" : 1,
-        "endSeconds" : 13.1,
+        "startSeconds" : 0
+      },
+      {
+        "extractSeconds" : 5,
+        "endSeconds" : 6.6,
+        "sceneNumber" : 2,
+        "startSeconds" : 3.3
+      },
+      {
+        "extractSeconds" : 8.3,
+        "endSeconds" : 9.9,
+        "sceneNumber" : 3,
+        "startSeconds" : 6.6
+      }
+    ],
+    "fileName" : "VID-0012.mp4",
+    "width" : 3840,
+    "height" : 2160,
+    "durationSeconds" : 9.9,
+    "id" : "VID-0012"
+  },
+  {
+    "scenes" : [
+      {
+        "endSeconds" : 2.6,
+        "extractSeconds" : 1.3,
+        "startSeconds" : 0,
+        "sceneNumber" : 1
+      },
+      {
+        "endSeconds" : 5.2,
+        "extractSeconds" : 3.9,
+        "startSeconds" : 2.6,
+        "sceneNumber" : 2
+      },
+      {
+        "endSeconds" : 7.7,
+        "extractSeconds" : 6.4,
+        "startSeconds" : 5.2,
+        "sceneNumber" : 3
+      }
+    ],
+    "fileName" : "VID-0013.mp4",
+    "id" : "VID-0013",
+    "durationSeconds" : 7.7,
+    "height" : 3840,
+    "width" : 2160
+  },
+  {
+    "scenes" : [
+      {
+        "sceneNumber" : 1,
+        "startSeconds" : 0,
+        "endSeconds" : 6.4,
+        "extractSeconds" : 3.2
+      },
+      {
+        "sceneNumber" : 2,
+        "startSeconds" : 6.4,
+        "endSeconds" : 12.8,
+        "extractSeconds" : 9.6
+      },
+      {
+        "sceneNumber" : 3,
+        "startSeconds" : 12.8,
+        "endSeconds" : 19.2,
+        "extractSeconds" : 16
+      }
+    ],
+    "fileName" : "VID-0014.mp4",
+    "id" : "VID-0014",
+    "durationSeconds" : 19.2,
+    "height" : 2160,
+    "width" : 4096
+  },
+  {
+    "scenes" : [
+      {
+        "sceneNumber" : 1,
+        "endSeconds" : 9.4,
+        "startSeconds" : 0,
+        "extractSeconds" : 4.7
+      },
+      {
+        "sceneNumber" : 2,
+        "endSeconds" : 18.9,
+        "startSeconds" : 9.4,
+        "extractSeconds" : 14.1
+      },
+      {
+        "sceneNumber" : 3,
+        "endSeconds" : 28.3,
+        "startSeconds" : 18.9,
+        "extractSeconds" : 23.6
+      }
+    ],
+    "fileName" : "VID-0015.mp4",
+    "id" : "VID-0015",
+    "durationSeconds" : 28.3,
+    "height" : 2160,
+    "width" : 3840
+  },
+  {
+    "scenes" : [
+      {
+        "extractSeconds" : 1.4,
+        "sceneNumber" : 1,
+        "startSeconds" : 0,
+        "endSeconds" : 2.9
+      },
+      {
+        "extractSeconds" : 4.3,
+        "sceneNumber" : 2,
+        "startSeconds" : 2.9,
+        "endSeconds" : 5.8
+      },
+      {
+        "extractSeconds" : 7.2,
+        "sceneNumber" : 3,
+        "startSeconds" : 5.8,
+        "endSeconds" : 8.7
+      }
+    ],
+    "fileName" : "VID-0016.mp4",
+    "id" : "VID-0016",
+    "durationSeconds" : 8.7,
+    "height" : 3840,
+    "width" : 2160
+  },
+  {
+    "scenes" : [
+      {
+        "sceneNumber" : 1,
+        "startSeconds" : 0,
+        "endSeconds" : 13,
         "extractSeconds" : 6.5
       },
       {
-        "startSeconds" : 13.1,
         "sceneNumber" : 2,
-        "endSeconds" : 26.1,
-        "extractSeconds" : 19.6
+        "startSeconds" : 13,
+        "endSeconds" : 26,
+        "extractSeconds" : 19.5
       },
       {
-        "startSeconds" : 26.1,
         "sceneNumber" : 3,
-        "endSeconds" : 39.2,
-        "extractSeconds" : 32.6
+        "startSeconds" : 26,
+        "endSeconds" : 39,
+        "extractSeconds" : 32.5
       },
       {
-        "startSeconds" : 39.2,
         "sceneNumber" : 4,
-        "endSeconds" : 52.2,
-        "extractSeconds" : 45.7
+        "startSeconds" : 39,
+        "endSeconds" : 52.1,
+        "extractSeconds" : 45.6
       }
     ],
-    "width" : 854,
-    "durationSeconds" : 52.2
+    "fileName" : "VID-0017.mp4",
+    "id" : "VID-0017",
+    "durationSeconds" : 52.1,
+    "height" : 1920,
+    "width" : 1080
+  },
+  {
+    "scenes" : [
+      {
+        "endSeconds" : 5.2,
+        "extractSeconds" : 2.6,
+        "startSeconds" : 0,
+        "sceneNumber" : 1
+      },
+      {
+        "endSeconds" : 10.4,
+        "extractSeconds" : 7.8,
+        "startSeconds" : 5.2,
+        "sceneNumber" : 2
+      },
+      {
+        "endSeconds" : 15.6,
+        "extractSeconds" : 13,
+        "startSeconds" : 10.4,
+        "sceneNumber" : 3
+      }
+    ],
+    "fileName" : "VID-0018.mp4",
+    "id" : "VID-0018",
+    "durationSeconds" : 15.6,
+    "height" : 2160,
+    "width" : 3840
+  },
+  {
+    "scenes" : [
+      {
+        "startSeconds" : 0,
+        "sceneNumber" : 1,
+        "extractSeconds" : 1.6,
+        "endSeconds" : 3.1
+      },
+      {
+        "startSeconds" : 3.1,
+        "sceneNumber" : 2,
+        "extractSeconds" : 4.7,
+        "endSeconds" : 6.3
+      },
+      {
+        "startSeconds" : 6.3,
+        "sceneNumber" : 3,
+        "extractSeconds" : 7.9,
+        "endSeconds" : 9.4
+      }
+    ],
+    "fileName" : "VID-0019.mp4",
+    "id" : "VID-0019",
+    "durationSeconds" : 9.4,
+    "height" : 2160,
+    "width" : 3840
+  },
+  {
+    "scenes" : [
+      {
+        "startSeconds" : 0,
+        "endSeconds" : 4,
+        "sceneNumber" : 1,
+        "extractSeconds" : 2
+      },
+      {
+        "startSeconds" : 4,
+        "endSeconds" : 8,
+        "sceneNumber" : 2,
+        "extractSeconds" : 6
+      },
+      {
+        "startSeconds" : 8,
+        "endSeconds" : 12,
+        "sceneNumber" : 3,
+        "extractSeconds" : 10
+      }
+    ],
+    "fileName" : "VID-0020.mp4",
+    "id" : "VID-0020",
+    "durationSeconds" : 12,
+    "height" : 3840,
+    "width" : 2160
+  },
+  {
+    "scenes" : [
+      {
+        "endSeconds" : 4.7,
+        "startSeconds" : 0,
+        "extractSeconds" : 2.3,
+        "sceneNumber" : 1
+      },
+      {
+        "endSeconds" : 9.3,
+        "startSeconds" : 4.7,
+        "extractSeconds" : 7,
+        "sceneNumber" : 2
+      },
+      {
+        "sceneNumber" : 3,
+        "startSeconds" : 9.3,
+        "endSeconds" : 14,
+        "extractSeconds" : 11.6
+      }
+    ],
+    "fileName" : "VID-0021.mp4",
+    "id" : "VID-0021",
+    "durationSeconds" : 14,
+    "height" : 3840,
+    "width" : 2160
+  },
+  {
+    "fileName" : "VID-0022.mp4",
+    "durationSeconds" : 16,
+    "width" : 1080,
+    "scenes" : [
+      {
+        "sceneNumber" : 1,
+        "startSeconds" : 0,
+        "extractSeconds" : 2.7,
+        "endSeconds" : 5.3
+      },
+      {
+        "sceneNumber" : 2,
+        "startSeconds" : 5.3,
+        "extractSeconds" : 8,
+        "endSeconds" : 10.7
+      },
+      {
+        "sceneNumber" : 3,
+        "startSeconds" : 10.7,
+        "extractSeconds" : 13.3,
+        "endSeconds" : 16
+      }
+    ],
+    "height" : 1920,
+    "id" : "VID-0022"
   },
   {
     "fileName" : "VID-0023.mp4",
-    "id" : "VID-0023",
-    "height" : 480,
+    "durationSeconds" : 11.4,
+    "width" : 3840,
     "scenes" : [
       {
-        "endSeconds" : 8.2,
-        "extractSeconds" : 4.1,
-        "sceneNumber" : 1,
-        "startSeconds" : 0
+        "endSeconds" : 3.8,
+        "extractSeconds" : 1.9,
+        "startSeconds" : 0,
+        "sceneNumber" : 1
       },
       {
-        "endSeconds" : 16.5,
-        "extractSeconds" : 12.4,
-        "sceneNumber" : 2,
-        "startSeconds" : 8.2
+        "endSeconds" : 7.6,
+        "extractSeconds" : 5.7,
+        "startSeconds" : 3.8,
+        "sceneNumber" : 2
       },
       {
-        "endSeconds" : 24.7,
-        "extractSeconds" : 20.6,
-        "sceneNumber" : 3,
-        "startSeconds" : 16.5
-      },
-      {
-        "endSeconds" : 33,
-        "extractSeconds" : 28.8,
-        "sceneNumber" : 4,
-        "startSeconds" : 24.7
+        "endSeconds" : 11.4,
+        "extractSeconds" : 9.5,
+        "startSeconds" : 7.6,
+        "sceneNumber" : 3
       }
     ],
-    "width" : 853,
-    "durationSeconds" : 33
+    "height" : 2160,
+    "id" : "VID-0023"
   },
   {
     "fileName" : "VID-0024.mp4",
-    "id" : "VID-0024",
-    "height" : 270,
+    "durationSeconds" : 9.7,
+    "width" : 2160,
     "scenes" : [
       {
-        "endSeconds" : 11.2,
-        "extractSeconds" : 5.6,
+        "startSeconds" : 0,
         "sceneNumber" : 1,
-        "startSeconds" : 0
+        "extractSeconds" : 1.6,
+        "endSeconds" : 3.2
       },
       {
-        "endSeconds" : 22.3,
-        "extractSeconds" : 16.7,
+        "startSeconds" : 3.2,
         "sceneNumber" : 2,
-        "startSeconds" : 11.2
+        "extractSeconds" : 4.9,
+        "endSeconds" : 6.5
       },
       {
-        "endSeconds" : 33.5,
-        "extractSeconds" : 27.9,
+        "startSeconds" : 6.5,
         "sceneNumber" : 3,
-        "startSeconds" : 22.3
-      },
-      {
-        "endSeconds" : 44.6,
-        "extractSeconds" : 39,
-        "sceneNumber" : 4,
-        "startSeconds" : 33.5
+        "extractSeconds" : 8.1,
+        "endSeconds" : 9.7
       }
     ],
-    "width" : 480,
-    "durationSeconds" : 44.6
+    "height" : 3840,
+    "id" : "VID-0024"
   },
   {
     "fileName" : "VID-0025.mp4",
-    "id" : "VID-0025",
-    "height" : 176,
+    "durationSeconds" : 14.2,
+    "width" : 1920,
     "scenes" : [
       {
         "sceneNumber" : 1,
         "startSeconds" : 0,
-        "extractSeconds" : 1.7,
-        "endSeconds" : 3.3
+        "extractSeconds" : 2.4,
+        "endSeconds" : 4.7
       },
       {
         "sceneNumber" : 2,
-        "startSeconds" : 3.3,
-        "extractSeconds" : 5,
-        "endSeconds" : 6.7
+        "startSeconds" : 4.7,
+        "extractSeconds" : 7.1,
+        "endSeconds" : 9.5
       },
       {
         "sceneNumber" : 3,
-        "startSeconds" : 6.7,
-        "extractSeconds" : 8.3,
-        "endSeconds" : 10
+        "startSeconds" : 9.5,
+        "extractSeconds" : 11.9,
+        "endSeconds" : 14.2
       }
     ],
-    "width" : 320,
-    "durationSeconds" : 10
+    "height" : 1080,
+    "id" : "VID-0025"
   },
   {
-    "width" : 320,
-    "scenes" : [
-      {
-        "sceneNumber" : 1,
-        "extractSeconds" : 12,
-        "endSeconds" : 23.9,
-        "startSeconds" : 0
-      },
-      {
-        "sceneNumber" : 2,
-        "extractSeconds" : 35.9,
-        "endSeconds" : 47.8,
-        "startSeconds" : 23.9
-      },
-      {
-        "sceneNumber" : 3,
-        "extractSeconds" : 59.8,
-        "endSeconds" : 71.8,
-        "startSeconds" : 47.8
-      },
-      {
-        "sceneNumber" : 4,
-        "extractSeconds" : 83.7,
-        "endSeconds" : 95.7,
-        "startSeconds" : 71.8
-      }
-    ],
-    "durationSeconds" : 95.7,
-    "height" : 180,
     "fileName" : "VID-0026.mp4",
-    "id" : "VID-0026"
-  },
-  {
-    "width" : 320,
+    "durationSeconds" : 7.1,
+    "width" : 2160,
     "scenes" : [
       {
-        "extractSeconds" : 12,
+        "endSeconds" : 2.4,
         "startSeconds" : 0,
-        "endSeconds" : 23.9,
-        "sceneNumber" : 1
-      },
-      {
-        "extractSeconds" : 35.9,
-        "startSeconds" : 23.9,
-        "endSeconds" : 47.8,
-        "sceneNumber" : 2
-      },
-      {
-        "extractSeconds" : 59.8,
-        "startSeconds" : 47.8,
-        "endSeconds" : 71.8,
-        "sceneNumber" : 3
-      },
-      {
-        "extractSeconds" : 83.7,
-        "startSeconds" : 71.8,
-        "endSeconds" : 95.7,
-        "sceneNumber" : 4
-      }
-    ],
-    "durationSeconds" : 95.7,
-    "height" : 180,
-    "fileName" : "VID-0027.mp4",
-    "id" : "VID-0027"
-  },
-  {
-    "width" : 320,
-    "scenes" : [
-      {
-        "endSeconds" : 17.6,
-        "extractSeconds" : 8.8,
         "sceneNumber" : 1,
-        "startSeconds" : 0
+        "extractSeconds" : 1.2
       },
       {
-        "endSeconds" : 35.2,
-        "extractSeconds" : 26.4,
+        "endSeconds" : 4.7,
+        "startSeconds" : 2.4,
         "sceneNumber" : 2,
-        "startSeconds" : 17.6
-      },
-      {
-        "endSeconds" : 52.8,
-        "extractSeconds" : 44,
-        "sceneNumber" : 3,
-        "startSeconds" : 35.2
-      },
-      {
-        "endSeconds" : 70.3,
-        "extractSeconds" : 61.5,
-        "sceneNumber" : 4,
-        "startSeconds" : 52.8
-      }
-    ],
-    "durationSeconds" : 70.3,
-    "height" : 180,
-    "fileName" : "VID-0028.mp4",
-    "id" : "VID-0028"
-  },
-  {
-    "width" : 320,
-    "scenes" : [
-      {
-        "sceneNumber" : 1,
-        "endSeconds" : 33.3,
-        "extractSeconds" : 16.6,
-        "startSeconds" : 0
-      },
-      {
-        "sceneNumber" : 2,
-        "endSeconds" : 66.5,
-        "extractSeconds" : 49.9,
-        "startSeconds" : 33.3
-      },
-      {
-        "sceneNumber" : 3,
-        "endSeconds" : 99.8,
-        "extractSeconds" : 83.1,
-        "startSeconds" : 66.5
-      },
-      {
-        "sceneNumber" : 4,
-        "endSeconds" : 133,
-        "extractSeconds" : 116.4,
-        "startSeconds" : 99.8
-      }
-    ],
-    "durationSeconds" : 133,
-    "height" : 180,
-    "fileName" : "VID-0029.mp4",
-    "id" : "VID-0029"
-  },
-  {
-    "width" : 320,
-    "scenes" : [
-      {
-        "startSeconds" : 0,
-        "sceneNumber" : 1,
-        "extractSeconds" : 3.8,
-        "endSeconds" : 7.5
-      },
-      {
-        "startSeconds" : 7.5,
-        "sceneNumber" : 2,
-        "extractSeconds" : 11.3,
-        "endSeconds" : 15.1
-      },
-      {
-        "startSeconds" : 15.1,
-        "sceneNumber" : 3,
-        "extractSeconds" : 18.8,
-        "endSeconds" : 22.6
-      },
-      {
-        "startSeconds" : 22.6,
-        "sceneNumber" : 4,
-        "extractSeconds" : 26.4,
-        "endSeconds" : 30.1
-      }
-    ],
-    "durationSeconds" : 30.1,
-    "height" : 180,
-    "fileName" : "VID-0030.mp4",
-    "id" : "VID-0030"
-  },
-  {
-    "width" : 320,
-    "scenes" : [
-      {
-        "sceneNumber" : 1,
-        "endSeconds" : 57,
-        "extractSeconds" : 28.5,
-        "startSeconds" : 0
-      },
-      {
-        "sceneNumber" : 2,
-        "endSeconds" : 114.1,
-        "extractSeconds" : 85.6,
-        "startSeconds" : 57
-      },
-      {
-        "sceneNumber" : 3,
-        "endSeconds" : 171.1,
-        "extractSeconds" : 142.6,
-        "startSeconds" : 114.1
-      },
-      {
-        "sceneNumber" : 4,
-        "endSeconds" : 228.1,
-        "extractSeconds" : 199.6,
-        "startSeconds" : 171.1
-      }
-    ],
-    "durationSeconds" : 228.1,
-    "height" : 180,
-    "fileName" : "VID-0031.mp4",
-    "id" : "VID-0031"
-  },
-  {
-    "width" : 320,
-    "scenes" : [
-      {
-        "extractSeconds" : 9.9,
-        "startSeconds" : 0,
-        "endSeconds" : 19.7,
-        "sceneNumber" : 1
-      },
-      {
-        "extractSeconds" : 29.6,
-        "startSeconds" : 19.7,
-        "endSeconds" : 39.5,
-        "sceneNumber" : 2
-      },
-      {
-        "extractSeconds" : 49.3,
-        "startSeconds" : 39.5,
-        "endSeconds" : 59.2,
-        "sceneNumber" : 3
-      },
-      {
-        "sceneNumber" : 4,
-        "startSeconds" : 59.2,
-        "extractSeconds" : 69.1,
-        "endSeconds" : 78.9
-      }
-    ],
-    "durationSeconds" : 78.9,
-    "height" : 180,
-    "fileName" : "VID-0032.mp4",
-    "id" : "VID-0032"
-  },
-  {
-    "width" : 320,
-    "scenes" : [
-      {
-        "extractSeconds" : 8.5,
-        "endSeconds" : 17,
-        "startSeconds" : 0,
-        "sceneNumber" : 1
-      },
-      {
-        "extractSeconds" : 25.5,
-        "endSeconds" : 34,
-        "startSeconds" : 17,
-        "sceneNumber" : 2
-      },
-      {
-        "extractSeconds" : 42.5,
-        "endSeconds" : 51,
-        "startSeconds" : 34,
-        "sceneNumber" : 3
-      },
-      {
-        "extractSeconds" : 59.5,
-        "endSeconds" : 68,
-        "startSeconds" : 51,
-        "sceneNumber" : 4
-      }
-    ],
-    "durationSeconds" : 68,
-    "height" : 212,
-    "fileName" : "VID-0033.mp4",
-    "id" : "VID-0033"
-  },
-  {
-    "width" : 320,
-    "height" : 180,
-    "id" : "VID-0034",
-    "fileName" : "VID-0034.mp4",
-    "durationSeconds" : 191,
-    "scenes" : [
-      {
-        "endSeconds" : 47.8,
-        "sceneNumber" : 1,
-        "startSeconds" : 0,
-        "extractSeconds" : 23.9
-      },
-      {
-        "endSeconds" : 95.5,
-        "sceneNumber" : 2,
-        "startSeconds" : 47.8,
-        "extractSeconds" : 71.6
-      },
-      {
-        "endSeconds" : 143.3,
-        "sceneNumber" : 3,
-        "startSeconds" : 95.5,
-        "extractSeconds" : 119.4
-      },
-      {
-        "endSeconds" : 191,
-        "sceneNumber" : 4,
-        "startSeconds" : 143.3,
-        "extractSeconds" : 167.1
-      }
-    ]
-  },
-  {
-    "width" : 320,
-    "height" : 180,
-    "id" : "VID-0035",
-    "fileName" : "VID-0035.mp4",
-    "durationSeconds" : 115.9,
-    "scenes" : [
-      {
-        "extractSeconds" : 14.5,
-        "startSeconds" : 0,
-        "sceneNumber" : 1,
-        "endSeconds" : 29
-      },
-      {
-        "extractSeconds" : 43.5,
-        "startSeconds" : 29,
-        "sceneNumber" : 2,
-        "endSeconds" : 58
-      },
-      {
-        "extractSeconds" : 72.5,
-        "startSeconds" : 58,
-        "sceneNumber" : 3,
-        "endSeconds" : 87
-      },
-      {
-        "extractSeconds" : 101.4,
-        "startSeconds" : 87,
-        "sceneNumber" : 4,
-        "endSeconds" : 115.9
-      }
-    ]
-  },
-  {
-    "width" : 320,
-    "height" : 180,
-    "id" : "VID-0036",
-    "fileName" : "VID-0036.mp4",
-    "durationSeconds" : 80.6,
-    "scenes" : [
-      {
-        "endSeconds" : 20.2,
-        "startSeconds" : 0,
-        "extractSeconds" : 10.1,
-        "sceneNumber" : 1
-      },
-      {
-        "endSeconds" : 40.3,
-        "startSeconds" : 20.2,
-        "extractSeconds" : 30.2,
-        "sceneNumber" : 2
-      },
-      {
-        "endSeconds" : 60.5,
-        "startSeconds" : 40.3,
-        "extractSeconds" : 50.4,
-        "sceneNumber" : 3
-      },
-      {
-        "endSeconds" : 80.6,
-        "startSeconds" : 60.5,
-        "extractSeconds" : 70.5,
-        "sceneNumber" : 4
-      }
-    ]
-  },
-  {
-    "width" : 320,
-    "height" : 180,
-    "id" : "VID-0037",
-    "fileName" : "VID-0037.mp4",
-    "durationSeconds" : 1500.1,
-    "scenes" : [
-      {
-        "startSeconds" : 0,
-        "sceneNumber" : 1,
-        "endSeconds" : 375,
-        "extractSeconds" : 187.5
-      },
-      {
-        "startSeconds" : 375,
-        "sceneNumber" : 2,
-        "endSeconds" : 750.1,
-        "extractSeconds" : 562.6
-      },
-      {
-        "startSeconds" : 750.1,
-        "sceneNumber" : 3,
-        "endSeconds" : 1125.1,
-        "extractSeconds" : 937.6
-      },
-      {
-        "startSeconds" : 1125.1,
-        "sceneNumber" : 4,
-        "endSeconds" : 1500.1,
-        "extractSeconds" : 1312.6
-      }
-    ]
-  },
-  {
-    "width" : 320,
-    "height" : 180,
-    "id" : "VID-0038",
-    "fileName" : "VID-0038.mp4",
-    "durationSeconds" : 129.1,
-    "scenes" : [
-      {
-        "sceneNumber" : 1,
-        "endSeconds" : 32.3,
-        "startSeconds" : 0,
-        "extractSeconds" : 16.1
-      },
-      {
-        "sceneNumber" : 2,
-        "endSeconds" : 64.5,
-        "startSeconds" : 32.3,
-        "extractSeconds" : 48.4
-      },
-      {
-        "sceneNumber" : 3,
-        "endSeconds" : 96.8,
-        "startSeconds" : 64.5,
-        "extractSeconds" : 80.7
-      },
-      {
-        "sceneNumber" : 4,
-        "endSeconds" : 129.1,
-        "startSeconds" : 96.8,
-        "extractSeconds" : 112.9
-      }
-    ]
-  },
-  {
-    "width" : 320,
-    "height" : 180,
-    "id" : "VID-0039",
-    "fileName" : "VID-0039.mp4",
-    "durationSeconds" : 863.3,
-    "scenes" : [
-      {
-        "startSeconds" : 0,
-        "extractSeconds" : 107.9,
-        "endSeconds" : 215.8,
-        "sceneNumber" : 1
-      },
-      {
-        "startSeconds" : 215.8,
-        "extractSeconds" : 323.8,
-        "endSeconds" : 431.7,
-        "sceneNumber" : 2
-      },
-      {
-        "startSeconds" : 431.7,
-        "extractSeconds" : 539.6,
-        "endSeconds" : 647.5,
-        "sceneNumber" : 3
-      },
-      {
-        "startSeconds" : 647.5,
-        "extractSeconds" : 755.4,
-        "endSeconds" : 863.3,
-        "sceneNumber" : 4
-      }
-    ]
-  },
-  {
-    "width" : 320,
-    "height" : 180,
-    "id" : "VID-0040",
-    "fileName" : "VID-0040.mp4",
-    "durationSeconds" : 240.9,
-    "scenes" : [
-      {
-        "sceneNumber" : 1,
-        "endSeconds" : 60.2,
-        "extractSeconds" : 30.1,
-        "startSeconds" : 0
-      },
-      {
-        "extractSeconds" : 90.4,
-        "sceneNumber" : 2,
-        "startSeconds" : 60.2,
-        "endSeconds" : 120.5
-      },
-      {
-        "extractSeconds" : 150.6,
-        "sceneNumber" : 3,
-        "startSeconds" : 120.5,
-        "endSeconds" : 180.7
-      },
-      {
-        "extractSeconds" : 210.8,
-        "sceneNumber" : 4,
-        "startSeconds" : 180.7,
-        "endSeconds" : 240.9
-      }
-    ]
-  },
-  {
-    "height" : 180,
-    "durationSeconds" : 292.5,
-    "scenes" : [
-      {
-        "endSeconds" : 73.1,
-        "sceneNumber" : 1,
-        "extractSeconds" : 36.6,
-        "startSeconds" : 0
-      },
-      {
-        "endSeconds" : 146.3,
-        "sceneNumber" : 2,
-        "extractSeconds" : 109.7,
-        "startSeconds" : 73.1
-      },
-      {
-        "endSeconds" : 219.4,
-        "sceneNumber" : 3,
-        "extractSeconds" : 182.8,
-        "startSeconds" : 146.3
-      },
-      {
-        "endSeconds" : 292.5,
-        "sceneNumber" : 4,
-        "extractSeconds" : 256,
-        "startSeconds" : 219.4
-      }
-    ],
-    "fileName" : "VID-0041.mp4",
-    "width" : 320,
-    "id" : "VID-0041"
-  },
-  {
-    "height" : 180,
-    "durationSeconds" : 164.3,
-    "scenes" : [
-      {
-        "sceneNumber" : 1,
-        "extractSeconds" : 20.5,
-        "endSeconds" : 41.1,
-        "startSeconds" : 0
-      },
-      {
-        "sceneNumber" : 2,
-        "extractSeconds" : 61.6,
-        "endSeconds" : 82.1,
-        "startSeconds" : 41.1
-      },
-      {
-        "sceneNumber" : 3,
-        "extractSeconds" : 102.7,
-        "endSeconds" : 123.2,
-        "startSeconds" : 82.1
-      },
-      {
-        "sceneNumber" : 4,
-        "extractSeconds" : 143.7,
-        "endSeconds" : 164.3,
-        "startSeconds" : 123.2
-      }
-    ],
-    "fileName" : "VID-0042.mp4",
-    "width" : 320,
-    "id" : "VID-0042"
-  },
-  {
-    "height" : 180,
-    "durationSeconds" : 78.8,
-    "scenes" : [
-      {
-        "endSeconds" : 19.7,
-        "startSeconds" : 0,
-        "sceneNumber" : 1,
-        "extractSeconds" : 9.9
-      },
-      {
-        "endSeconds" : 39.4,
-        "startSeconds" : 19.7,
-        "sceneNumber" : 2,
-        "extractSeconds" : 29.6
-      },
-      {
-        "endSeconds" : 59.1,
-        "startSeconds" : 39.4,
-        "sceneNumber" : 3,
-        "extractSeconds" : 49.3
-      },
-      {
-        "endSeconds" : 78.8,
-        "startSeconds" : 59.1,
-        "sceneNumber" : 4,
-        "extractSeconds" : 68.9
-      }
-    ],
-    "fileName" : "VID-0043.mp4",
-    "width" : 320,
-    "id" : "VID-0043"
-  },
-  {
-    "height" : 180,
-    "durationSeconds" : 222.6,
-    "scenes" : [
-      {
-        "startSeconds" : 0,
-        "endSeconds" : 55.7,
-        "extractSeconds" : 27.8,
-        "sceneNumber" : 1
-      },
-      {
-        "startSeconds" : 55.7,
-        "endSeconds" : 111.3,
-        "extractSeconds" : 83.5,
-        "sceneNumber" : 2
-      },
-      {
-        "startSeconds" : 111.3,
-        "endSeconds" : 167,
-        "extractSeconds" : 139.1,
-        "sceneNumber" : 3
-      },
-      {
-        "startSeconds" : 167,
-        "endSeconds" : 222.6,
-        "extractSeconds" : 194.8,
-        "sceneNumber" : 4
-      }
-    ],
-    "fileName" : "VID-0044.mp4",
-    "width" : 320,
-    "id" : "VID-0044"
-  },
-  {
-    "height" : 180,
-    "durationSeconds" : 90.9,
-    "scenes" : [
-      {
-        "startSeconds" : 0,
-        "sceneNumber" : 1,
-        "endSeconds" : 22.7,
-        "extractSeconds" : 11.4
-      },
-      {
-        "startSeconds" : 22.7,
-        "sceneNumber" : 2,
-        "endSeconds" : 45.4,
-        "extractSeconds" : 34.1
-      },
-      {
-        "startSeconds" : 45.4,
-        "sceneNumber" : 3,
-        "endSeconds" : 68.2,
-        "extractSeconds" : 56.8
-      },
-      {
-        "startSeconds" : 68.2,
-        "sceneNumber" : 4,
-        "endSeconds" : 90.9,
-        "extractSeconds" : 79.5
-      }
-    ],
-    "fileName" : "VID-0045.mp4",
-    "width" : 320,
-    "id" : "VID-0045"
-  },
-  {
-    "height" : 180,
-    "durationSeconds" : 10.1,
-    "scenes" : [
-      {
-        "startSeconds" : 0,
-        "extractSeconds" : 1.7,
-        "endSeconds" : 3.4,
-        "sceneNumber" : 1
-      },
-      {
-        "startSeconds" : 3.4,
-        "extractSeconds" : 5.1,
-        "endSeconds" : 6.8,
-        "sceneNumber" : 2
-      },
-      {
-        "startSeconds" : 6.8,
-        "extractSeconds" : 8.4,
-        "endSeconds" : 10.1,
-        "sceneNumber" : 3
-      }
-    ],
-    "fileName" : "VID-0046.mp4",
-    "width" : 320,
-    "id" : "VID-0046"
-  },
-  {
-    "height" : 180,
-    "durationSeconds" : 231.9,
-    "scenes" : [
-      {
-        "startSeconds" : 0,
-        "sceneNumber" : 1,
-        "extractSeconds" : 29,
-        "endSeconds" : 58
-      },
-      {
-        "startSeconds" : 58,
-        "sceneNumber" : 2,
-        "extractSeconds" : 87,
-        "endSeconds" : 116
-      },
-      {
-        "startSeconds" : 116,
-        "sceneNumber" : 3,
-        "extractSeconds" : 145,
-        "endSeconds" : 174
-      },
-      {
-        "endSeconds" : 231.9,
-        "startSeconds" : 174,
-        "sceneNumber" : 4,
-        "extractSeconds" : 202.9
-      }
-    ],
-    "fileName" : "VID-0047.mp4",
-    "width" : 320,
-    "id" : "VID-0047"
-  },
-  {
-    "height" : 180,
-    "durationSeconds" : 95.7,
-    "fileName" : "VID-0048.mp4",
-    "width" : 320,
-    "scenes" : [
-      {
-        "startSeconds" : 0,
-        "extractSeconds" : 12,
-        "sceneNumber" : 1,
-        "endSeconds" : 23.9
-      },
-      {
-        "startSeconds" : 23.9,
-        "extractSeconds" : 35.9,
-        "sceneNumber" : 2,
-        "endSeconds" : 47.8
-      },
-      {
-        "startSeconds" : 47.8,
-        "extractSeconds" : 59.8,
-        "sceneNumber" : 3,
-        "endSeconds" : 71.8
-      },
-      {
-        "startSeconds" : 71.8,
-        "extractSeconds" : 83.7,
-        "sceneNumber" : 4,
-        "endSeconds" : 95.7
-      }
-    ],
-    "id" : "VID-0048"
-  },
-  {
-    "height" : 180,
-    "durationSeconds" : 628.1,
-    "fileName" : "VID-0049.mp4",
-    "width" : 320,
-    "scenes" : [
-      {
-        "extractSeconds" : 78.5,
-        "startSeconds" : 0,
-        "endSeconds" : 157,
-        "sceneNumber" : 1
-      },
-      {
-        "extractSeconds" : 235.6,
-        "startSeconds" : 157,
-        "endSeconds" : 314.1,
-        "sceneNumber" : 2
-      },
-      {
-        "extractSeconds" : 392.6,
-        "startSeconds" : 314.1,
-        "endSeconds" : 471.1,
-        "sceneNumber" : 3
-      },
-      {
-        "extractSeconds" : 549.6,
-        "startSeconds" : 471.1,
-        "endSeconds" : 628.1,
-        "sceneNumber" : 4
-      }
-    ],
-    "id" : "VID-0049"
-  },
-  {
-    "height" : 180,
-    "durationSeconds" : 60.1,
-    "fileName" : "VID-0050.mp4",
-    "width" : 320,
-    "scenes" : [
-      {
-        "startSeconds" : 0,
-        "endSeconds" : 15,
-        "sceneNumber" : 1,
-        "extractSeconds" : 7.5
-      },
-      {
-        "startSeconds" : 15,
-        "endSeconds" : 30.1,
-        "sceneNumber" : 2,
-        "extractSeconds" : 22.6
-      },
-      {
-        "startSeconds" : 30.1,
-        "endSeconds" : 45.1,
-        "sceneNumber" : 3,
-        "extractSeconds" : 37.6
-      },
-      {
-        "startSeconds" : 45.1,
-        "endSeconds" : 60.1,
-        "sceneNumber" : 4,
-        "extractSeconds" : 52.6
-      }
-    ],
-    "id" : "VID-0050"
-  },
-  {
-    "height" : 360,
-    "durationSeconds" : 306.3,
-    "fileName" : "VID-0051.mp4",
-    "width" : 640,
-    "scenes" : [
-      {
-        "extractSeconds" : 38.3,
-        "endSeconds" : 76.6,
-        "sceneNumber" : 1,
-        "startSeconds" : 0
-      },
-      {
-        "extractSeconds" : 114.9,
-        "endSeconds" : 153.2,
-        "sceneNumber" : 2,
-        "startSeconds" : 76.6
-      },
-      {
-        "extractSeconds" : 191.4,
-        "endSeconds" : 229.7,
-        "sceneNumber" : 3,
-        "startSeconds" : 153.2
-      },
-      {
-        "extractSeconds" : 268,
-        "endSeconds" : 306.3,
-        "sceneNumber" : 4,
-        "startSeconds" : 229.7
-      }
-    ],
-    "id" : "VID-0051"
-  },
-  {
-    "height" : 212,
-    "durationSeconds" : 71.9,
-    "fileName" : "VID-0052.mp4",
-    "width" : 320,
-    "scenes" : [
-      {
-        "endSeconds" : 18,
-        "startSeconds" : 0,
-        "extractSeconds" : 9,
-        "sceneNumber" : 1
-      },
-      {
-        "endSeconds" : 35.9,
-        "startSeconds" : 18,
-        "extractSeconds" : 27,
-        "sceneNumber" : 2
-      },
-      {
-        "endSeconds" : 53.9,
-        "startSeconds" : 35.9,
-        "extractSeconds" : 44.9,
-        "sceneNumber" : 3
-      },
-      {
-        "endSeconds" : 71.9,
-        "startSeconds" : 53.9,
-        "extractSeconds" : 62.9,
-        "sceneNumber" : 4
-      }
-    ],
-    "id" : "VID-0052"
-  },
-  {
-    "height" : 360,
-    "durationSeconds" : 132.9,
-    "fileName" : "VID-0053.mp4",
-    "width" : 640,
-    "scenes" : [
-      {
-        "sceneNumber" : 1,
-        "endSeconds" : 33.2,
-        "startSeconds" : 0,
-        "extractSeconds" : 16.6
-      },
-      {
-        "sceneNumber" : 2,
-        "endSeconds" : 66.5,
-        "startSeconds" : 33.2,
-        "extractSeconds" : 49.9
-      },
-      {
-        "sceneNumber" : 3,
-        "endSeconds" : 99.7,
-        "startSeconds" : 66.5,
-        "extractSeconds" : 83.1
-      },
-      {
-        "sceneNumber" : 4,
-        "endSeconds" : 132.9,
-        "startSeconds" : 99.7,
-        "extractSeconds" : 116.3
-      }
-    ],
-    "id" : "VID-0053"
-  },
-  {
-    "height" : 360,
-    "durationSeconds" : 82.5,
-    "fileName" : "VID-0054.mp4",
-    "width" : 640,
-    "scenes" : [
-      {
-        "startSeconds" : 0,
-        "extractSeconds" : 10.3,
-        "sceneNumber" : 1,
-        "endSeconds" : 20.6
-      },
-      {
-        "startSeconds" : 20.6,
-        "extractSeconds" : 30.9,
-        "sceneNumber" : 2,
-        "endSeconds" : 41.2
-      },
-      {
-        "startSeconds" : 41.2,
-        "sceneNumber" : 3,
-        "extractSeconds" : 51.5,
-        "endSeconds" : 61.8
-      },
-      {
-        "startSeconds" : 61.8,
-        "sceneNumber" : 4,
-        "extractSeconds" : 72.1,
-        "endSeconds" : 82.5
-      }
-    ],
-    "id" : "VID-0054"
-  },
-  {
-    "width" : 640,
-    "durationSeconds" : 56.2,
-    "id" : "VID-0055",
-    "height" : 360,
-    "scenes" : [
-      {
-        "startSeconds" : 0,
-        "endSeconds" : 14,
-        "extractSeconds" : 7,
-        "sceneNumber" : 1
-      },
-      {
-        "startSeconds" : 14,
-        "endSeconds" : 28.1,
-        "extractSeconds" : 21.1,
-        "sceneNumber" : 2
-      },
-      {
-        "startSeconds" : 28.1,
-        "endSeconds" : 42.1,
-        "extractSeconds" : 35.1,
-        "sceneNumber" : 3
-      },
-      {
-        "startSeconds" : 42.1,
-        "endSeconds" : 56.2,
-        "extractSeconds" : 49.1,
-        "sceneNumber" : 4
-      }
-    ],
-    "fileName" : "VID-0055.mp4"
-  },
-  {
-    "width" : 640,
-    "durationSeconds" : 30.1,
-    "id" : "VID-0056",
-    "height" : 360,
-    "scenes" : [
-      {
-        "extractSeconds" : 3.8,
-        "startSeconds" : 0,
-        "sceneNumber" : 1,
-        "endSeconds" : 7.5
-      },
-      {
-        "extractSeconds" : 11.3,
-        "startSeconds" : 7.5,
-        "sceneNumber" : 2,
-        "endSeconds" : 15.1
-      },
-      {
-        "extractSeconds" : 18.8,
-        "startSeconds" : 15.1,
-        "sceneNumber" : 3,
-        "endSeconds" : 22.6
-      },
-      {
-        "extractSeconds" : 26.3,
-        "startSeconds" : 22.6,
-        "sceneNumber" : 4,
-        "endSeconds" : 30.1
-      }
-    ],
-    "fileName" : "VID-0056.mp4"
-  },
-  {
-    "width" : 640,
-    "durationSeconds" : 104.1,
-    "id" : "VID-0057",
-    "height" : 360,
-    "scenes" : [
-      {
-        "sceneNumber" : 1,
-        "startSeconds" : 0,
-        "endSeconds" : 26,
-        "extractSeconds" : 13
-      },
-      {
-        "sceneNumber" : 2,
-        "startSeconds" : 26,
-        "endSeconds" : 52,
-        "extractSeconds" : 39
-      },
-      {
-        "sceneNumber" : 3,
-        "startSeconds" : 52,
-        "endSeconds" : 78.1,
-        "extractSeconds" : 65
-      },
-      {
-        "sceneNumber" : 4,
-        "startSeconds" : 78.1,
-        "endSeconds" : 104.1,
-        "extractSeconds" : 91.1
-      }
-    ],
-    "fileName" : "VID-0057.mp4"
-  },
-  {
-    "width" : 640,
-    "durationSeconds" : 177.4,
-    "id" : "VID-0058",
-    "height" : 360,
-    "scenes" : [
-      {
-        "sceneNumber" : 1,
-        "startSeconds" : 0,
-        "extractSeconds" : 22.2,
-        "endSeconds" : 44.4
-      },
-      {
-        "sceneNumber" : 2,
-        "startSeconds" : 44.4,
-        "extractSeconds" : 66.5,
-        "endSeconds" : 88.7
-      },
-      {
-        "sceneNumber" : 3,
-        "startSeconds" : 88.7,
-        "extractSeconds" : 110.9,
-        "endSeconds" : 133.1
-      },
-      {
-        "sceneNumber" : 4,
-        "startSeconds" : 133.1,
-        "extractSeconds" : 155.2,
-        "endSeconds" : 177.4
-      }
-    ],
-    "fileName" : "VID-0058.mp4"
-  },
-  {
-    "width" : 640,
-    "durationSeconds" : 522,
-    "id" : "VID-0059",
-    "height" : 360,
-    "scenes" : [
-      {
-        "extractSeconds" : 65.3,
-        "endSeconds" : 130.5,
-        "sceneNumber" : 1,
-        "startSeconds" : 0
-      },
-      {
-        "extractSeconds" : 195.8,
-        "endSeconds" : 261,
-        "sceneNumber" : 2,
-        "startSeconds" : 130.5
-      },
-      {
-        "extractSeconds" : 326.3,
-        "endSeconds" : 391.5,
-        "sceneNumber" : 3,
-        "startSeconds" : 261
-      },
-      {
-        "extractSeconds" : 456.8,
-        "endSeconds" : 522,
-        "sceneNumber" : 4,
-        "startSeconds" : 391.5
-      }
-    ],
-    "fileName" : "VID-0059.mp4"
-  },
-  {
-    "width" : 640,
-    "durationSeconds" : 211.7,
-    "id" : "VID-0060",
-    "height" : 360,
-    "scenes" : [
-      {
-        "extractSeconds" : 26.5,
-        "endSeconds" : 52.9,
-        "startSeconds" : 0,
-        "sceneNumber" : 1
-      },
-      {
-        "extractSeconds" : 79.4,
-        "endSeconds" : 105.9,
-        "startSeconds" : 52.9,
-        "sceneNumber" : 2
-      },
-      {
-        "extractSeconds" : 132.3,
-        "endSeconds" : 158.8,
-        "startSeconds" : 105.9,
-        "sceneNumber" : 3
-      },
-      {
-        "extractSeconds" : 185.2,
-        "endSeconds" : 211.7,
-        "startSeconds" : 158.8,
-        "sceneNumber" : 4
-      }
-    ],
-    "fileName" : "VID-0060.mp4"
-  },
-  {
-    "width" : 1280,
-    "durationSeconds" : 8.6,
-    "id" : "VID-0087",
-    "height" : 720,
-    "scenes" : [
-      {
-        "endSeconds" : 2.9,
-        "startSeconds" : 0,
-        "extractSeconds" : 1.4,
-        "sceneNumber" : 1
-      },
-      {
-        "endSeconds" : 5.8,
-        "startSeconds" : 2.9,
-        "extractSeconds" : 4.3,
-        "sceneNumber" : 2
-      },
-      {
-        "endSeconds" : 8.6,
-        "startSeconds" : 5.8,
-        "extractSeconds" : 7.2,
-        "sceneNumber" : 3
-      }
-    ],
-    "fileName" : "VID-0087.mp4"
-  },
-  {
-    "width" : 1280,
-    "durationSeconds" : 20.6,
-    "id" : "VID-0149",
-    "height" : 720,
-    "scenes" : [
-      {
-        "startSeconds" : 0,
-        "sceneNumber" : 1,
-        "extractSeconds" : 3.4,
-        "endSeconds" : 6.9
-      },
-      {
-        "startSeconds" : 6.9,
-        "sceneNumber" : 2,
-        "endSeconds" : 13.8,
-        "extractSeconds" : 10.3
-      },
-      {
-        "startSeconds" : 13.8,
-        "sceneNumber" : 3,
-        "endSeconds" : 20.6,
-        "extractSeconds" : 17.2
-      }
-    ],
-    "fileName" : "VID-0149.mp4"
-  },
-  {
-    "scenes" : [
-      {
-        "startSeconds" : 0,
-        "sceneNumber" : 1,
-        "endSeconds" : 9.8,
-        "extractSeconds" : 4.9
-      },
-      {
-        "startSeconds" : 9.8,
-        "sceneNumber" : 2,
-        "endSeconds" : 19.6,
-        "extractSeconds" : 14.7
-      },
-      {
-        "startSeconds" : 19.6,
-        "sceneNumber" : 3,
-        "endSeconds" : 29.4,
-        "extractSeconds" : 24.5
-      }
-    ],
-    "width" : 1280,
-    "fileName" : "VID-0215.mp4",
-    "durationSeconds" : 29.4,
-    "height" : 720,
-    "id" : "VID-0215"
-  },
-  {
-    "scenes" : [
-      {
-        "sceneNumber" : 1,
-        "endSeconds" : 2.5,
-        "extractSeconds" : 1.2,
-        "startSeconds" : 0
-      },
-      {
-        "sceneNumber" : 2,
-        "endSeconds" : 4.9,
-        "extractSeconds" : 3.7,
-        "startSeconds" : 2.5
-      },
-      {
-        "sceneNumber" : 3,
-        "endSeconds" : 7.4,
-        "extractSeconds" : 6.2,
-        "startSeconds" : 4.9
-      }
-    ],
-    "width" : 1280,
-    "fileName" : "VID-0342.mp4",
-    "durationSeconds" : 7.4,
-    "height" : 720,
-    "id" : "VID-0342"
-  },
-  {
-    "scenes" : [
-      {
-        "endSeconds" : 7,
-        "sceneNumber" : 1,
-        "startSeconds" : 0,
         "extractSeconds" : 3.5
       },
       {
-        "endSeconds" : 13.9,
-        "sceneNumber" : 2,
-        "startSeconds" : 7,
-        "extractSeconds" : 10.4
-      },
-      {
-        "endSeconds" : 20.9,
+        "endSeconds" : 7.1,
+        "startSeconds" : 4.7,
         "sceneNumber" : 3,
-        "startSeconds" : 13.9,
-        "extractSeconds" : 17.4
+        "extractSeconds" : 5.9
       }
     ],
-    "width" : 1280,
-    "fileName" : "VID-0360.mp4",
-    "durationSeconds" : 20.9,
-    "height" : 720,
-    "id" : "VID-0360"
+    "height" : 3840,
+    "id" : "VID-0026"
   },
   {
+    "fileName" : "VID-0027.mp4",
+    "durationSeconds" : 29.4,
+    "width" : 2160,
     "scenes" : [
       {
-        "extractSeconds" : 1.5,
+        "endSeconds" : 9.8,
+        "extractSeconds" : 4.9,
         "sceneNumber" : 1,
-        "endSeconds" : 3,
         "startSeconds" : 0
       },
       {
+        "endSeconds" : 19.6,
+        "extractSeconds" : 14.7,
+        "sceneNumber" : 2,
+        "startSeconds" : 9.8
+      },
+      {
+        "endSeconds" : 29.4,
+        "extractSeconds" : 24.5,
+        "sceneNumber" : 3,
+        "startSeconds" : 19.6
+      }
+    ],
+    "height" : 4096,
+    "id" : "VID-0027"
+  },
+  {
+    "fileName" : "VID-0028.mp4",
+    "durationSeconds" : 13.1,
+    "width" : 2160,
+    "scenes" : [
+      {
+        "sceneNumber" : 1,
+        "extractSeconds" : 2.2,
+        "startSeconds" : 0,
+        "endSeconds" : 4.4
+      },
+      {
+        "sceneNumber" : 2,
+        "extractSeconds" : 6.6,
+        "startSeconds" : 4.4,
+        "endSeconds" : 8.8
+      },
+      {
+        "sceneNumber" : 3,
+        "extractSeconds" : 10.9,
+        "startSeconds" : 8.8,
+        "endSeconds" : 13.1
+      }
+    ],
+    "height" : 4096,
+    "id" : "VID-0028"
+  },
+  {
+    "fileName" : "VID-0029.mp4",
+    "durationSeconds" : 14.1,
+    "width" : 3840,
+    "scenes" : [
+      {
+        "extractSeconds" : 2.4,
+        "endSeconds" : 4.7,
+        "startSeconds" : 0,
+        "sceneNumber" : 1
+      },
+      {
+        "extractSeconds" : 7.1,
+        "endSeconds" : 9.4,
+        "startSeconds" : 4.7,
+        "sceneNumber" : 2
+      },
+      {
+        "extractSeconds" : 11.8,
+        "endSeconds" : 14.1,
+        "startSeconds" : 9.4,
+        "sceneNumber" : 3
+      }
+    ],
+    "height" : 2160,
+    "id" : "VID-0029"
+  },
+  {
+    "fileName" : "VID-0030.mp4",
+    "durationSeconds" : 35.9,
+    "width" : 3840,
+    "scenes" : [
+      {
+        "endSeconds" : 9,
         "extractSeconds" : 4.5,
-        "sceneNumber" : 2,
-        "endSeconds" : 6,
-        "startSeconds" : 3
+        "sceneNumber" : 1,
+        "startSeconds" : 0
       },
       {
-        "extractSeconds" : 7.5,
+        "endSeconds" : 17.9,
+        "extractSeconds" : 13.5,
+        "sceneNumber" : 2,
+        "startSeconds" : 9
+      },
+      {
+        "endSeconds" : 26.9,
         "sceneNumber" : 3,
+        "extractSeconds" : 22.4,
+        "startSeconds" : 17.9
+      },
+      {
+        "endSeconds" : 35.9,
+        "sceneNumber" : 4,
+        "extractSeconds" : 31.4,
+        "startSeconds" : 26.9
+      }
+    ],
+    "height" : 2160,
+    "id" : "VID-0030"
+  },
+  {
+    "fileName" : "VID-0031.mp4",
+    "id" : "VID-0031",
+    "width" : 1080,
+    "scenes" : [
+      {
+        "endSeconds" : 2.3,
+        "startSeconds" : 0,
+        "sceneNumber" : 1,
+        "extractSeconds" : 1.2
+      },
+      {
+        "endSeconds" : 4.6,
+        "startSeconds" : 2.3,
+        "sceneNumber" : 2,
+        "extractSeconds" : 3.5
+      },
+      {
+        "endSeconds" : 7,
+        "startSeconds" : 4.6,
+        "sceneNumber" : 3,
+        "extractSeconds" : 5.8
+      }
+    ],
+    "durationSeconds" : 7,
+    "height" : 1920
+  },
+  {
+    "fileName" : "VID-0032.mp4",
+    "id" : "VID-0032",
+    "width" : 3840,
+    "scenes" : [
+      {
+        "extractSeconds" : 1.7,
+        "endSeconds" : 3.4,
+        "startSeconds" : 0,
+        "sceneNumber" : 1
+      },
+      {
+        "extractSeconds" : 5.1,
+        "endSeconds" : 6.8,
+        "startSeconds" : 3.4,
+        "sceneNumber" : 2
+      },
+      {
+        "extractSeconds" : 8.5,
+        "endSeconds" : 10.2,
+        "startSeconds" : 6.8,
+        "sceneNumber" : 3
+      }
+    ],
+    "durationSeconds" : 10.2,
+    "height" : 2160
+  },
+  {
+    "fileName" : "VID-0033.mp4",
+    "id" : "VID-0033",
+    "width" : 2160,
+    "scenes" : [
+      {
+        "sceneNumber" : 1,
+        "startSeconds" : 0,
+        "endSeconds" : 5.2,
+        "extractSeconds" : 2.6
+      },
+      {
+        "sceneNumber" : 2,
+        "startSeconds" : 5.2,
+        "endSeconds" : 10.4,
+        "extractSeconds" : 7.8
+      },
+      {
+        "sceneNumber" : 3,
+        "startSeconds" : 10.4,
+        "endSeconds" : 15.6,
+        "extractSeconds" : 13
+      }
+    ],
+    "durationSeconds" : 15.6,
+    "height" : 3840
+  },
+  {
+    "fileName" : "VID-0034.mp4",
+    "id" : "VID-0034",
+    "width" : 1920,
+    "scenes" : [
+      {
+        "extractSeconds" : 4.8,
+        "sceneNumber" : 1,
+        "startSeconds" : 0,
+        "endSeconds" : 9.7
+      },
+      {
+        "extractSeconds" : 14.5,
+        "sceneNumber" : 2,
+        "startSeconds" : 9.7,
+        "endSeconds" : 19.3
+      },
+      {
+        "extractSeconds" : 24.1,
+        "sceneNumber" : 3,
+        "startSeconds" : 19.3,
+        "endSeconds" : 29
+      }
+    ],
+    "durationSeconds" : 29,
+    "height" : 1080
+  },
+  {
+    "fileName" : "VID-0035.mp4",
+    "id" : "VID-0035",
+    "width" : 2560,
+    "scenes" : [
+      {
+        "startSeconds" : 0,
+        "endSeconds" : 3,
+        "sceneNumber" : 1,
+        "extractSeconds" : 1.5
+      },
+      {
+        "startSeconds" : 3,
+        "endSeconds" : 6.1,
+        "sceneNumber" : 2,
+        "extractSeconds" : 4.5
+      },
+      {
+        "startSeconds" : 6.1,
         "endSeconds" : 9.1,
-        "startSeconds" : 6
-      }
-    ],
-    "width" : 720,
-    "fileName" : "VID-0598.mp4",
-    "durationSeconds" : 9.1,
-    "height" : 1280,
-    "id" : "VID-0598"
-  },
-  {
-    "scenes" : [
-      {
-        "startSeconds" : 0,
-        "endSeconds" : 5.6,
-        "sceneNumber" : 1,
-        "extractSeconds" : 2.8
-      },
-      {
-        "startSeconds" : 5.6,
-        "endSeconds" : 11.2,
-        "sceneNumber" : 2,
-        "extractSeconds" : 8.4
-      },
-      {
-        "startSeconds" : 11.2,
-        "endSeconds" : 16.8,
         "sceneNumber" : 3,
-        "extractSeconds" : 14
+        "extractSeconds" : 7.6
       }
     ],
-    "width" : 1280,
-    "fileName" : "VID-0733.mp4",
-    "durationSeconds" : 16.8,
-    "height" : 720,
-    "id" : "VID-0733"
+    "durationSeconds" : 9.1,
+    "height" : 1440
+  },
+  {
+    "fileName" : "VID-0036.mp4",
+    "id" : "VID-0036",
+    "width" : 1080,
+    "scenes" : [
+      {
+        "sceneNumber" : 1,
+        "endSeconds" : 10.5,
+        "extractSeconds" : 5.3,
+        "startSeconds" : 0
+      },
+      {
+        "sceneNumber" : 2,
+        "endSeconds" : 21,
+        "extractSeconds" : 15.8,
+        "startSeconds" : 10.5
+      },
+      {
+        "sceneNumber" : 3,
+        "endSeconds" : 31.5,
+        "extractSeconds" : 26.3,
+        "startSeconds" : 21
+      },
+      {
+        "sceneNumber" : 4,
+        "endSeconds" : 42,
+        "extractSeconds" : 36.8,
+        "startSeconds" : 31.5
+      }
+    ],
+    "durationSeconds" : 42,
+    "height" : 1920
+  },
+  {
+    "fileName" : "VID-0037.mp4",
+    "id" : "VID-0037",
+    "width" : 2732,
+    "scenes" : [
+      {
+        "endSeconds" : 2.7,
+        "sceneNumber" : 1,
+        "startSeconds" : 0,
+        "extractSeconds" : 1.3
+      },
+      {
+        "endSeconds" : 5.4,
+        "sceneNumber" : 2,
+        "startSeconds" : 2.7,
+        "extractSeconds" : 4
+      },
+      {
+        "endSeconds" : 8.1,
+        "sceneNumber" : 3,
+        "startSeconds" : 5.4,
+        "extractSeconds" : 6.7
+      }
+    ],
+    "durationSeconds" : 8.1,
+    "height" : 1440
+  },
+  {
+    "fileName" : "VID-0038.mp4",
+    "id" : "VID-0038",
+    "width" : 4096,
+    "scenes" : [
+      {
+        "endSeconds" : 3.4,
+        "sceneNumber" : 1,
+        "extractSeconds" : 1.7,
+        "startSeconds" : 0
+      },
+      {
+        "endSeconds" : 6.7,
+        "sceneNumber" : 2,
+        "extractSeconds" : 5,
+        "startSeconds" : 3.4
+      },
+      {
+        "endSeconds" : 10.1,
+        "sceneNumber" : 3,
+        "extractSeconds" : 8.4,
+        "startSeconds" : 6.7
+      }
+    ],
+    "durationSeconds" : 10.1,
+    "height" : 2160
+  },
+  {
+    "fileName" : "VID-0039.mp4",
+    "id" : "VID-0039",
+    "width" : 3840,
+    "scenes" : [
+      {
+        "sceneNumber" : 1,
+        "startSeconds" : 0,
+        "extractSeconds" : 2.5,
+        "endSeconds" : 4.9
+      },
+      {
+        "sceneNumber" : 2,
+        "startSeconds" : 4.9,
+        "extractSeconds" : 7.4,
+        "endSeconds" : 9.9
+      },
+      {
+        "sceneNumber" : 3,
+        "startSeconds" : 9.9,
+        "extractSeconds" : 12.4,
+        "endSeconds" : 14.8
+      }
+    ],
+    "durationSeconds" : 14.8,
+    "height" : 2160
   },
   {
     "scenes" : [
       {
         "sceneNumber" : 1,
+        "endSeconds" : 4,
         "startSeconds" : 0,
-        "endSeconds" : 3.9,
         "extractSeconds" : 2
       },
       {
         "sceneNumber" : 2,
-        "startSeconds" : 3.9,
-        "endSeconds" : 7.9,
-        "extractSeconds" : 5.9
+        "endSeconds" : 8,
+        "startSeconds" : 4,
+        "extractSeconds" : 6
       },
       {
         "sceneNumber" : 3,
-        "startSeconds" : 7.9,
-        "endSeconds" : 11.8,
-        "extractSeconds" : 9.9
+        "endSeconds" : 12,
+        "startSeconds" : 8,
+        "extractSeconds" : 10
       }
     ],
-    "width" : 720,
-    "fileName" : "VID-0821.mp4",
-    "durationSeconds" : 11.8,
-    "height" : 1280,
-    "id" : "VID-0821"
+    "fileName" : "VID-0040.mp4",
+    "width" : 1280,
+    "id" : "VID-0040",
+    "durationSeconds" : 12,
+    "height" : 720
   },
   {
     "scenes" : [
       {
-        "endSeconds" : 4.6,
-        "extractSeconds" : 2.3,
+        "extractSeconds" : 3.7,
+        "endSeconds" : 7.5,
+        "startSeconds" : 0,
+        "sceneNumber" : 1
+      },
+      {
+        "extractSeconds" : 11.2,
+        "endSeconds" : 15,
+        "startSeconds" : 7.5,
+        "sceneNumber" : 2
+      },
+      {
+        "extractSeconds" : 18.7,
+        "endSeconds" : 22.5,
+        "startSeconds" : 15,
+        "sceneNumber" : 3
+      }
+    ],
+    "fileName" : "VID-0041.mp4",
+    "width" : 1920,
+    "id" : "VID-0041",
+    "durationSeconds" : 22.5,
+    "height" : 1080
+  },
+  {
+    "scenes" : [
+      {
+        "sceneNumber" : 1,
+        "startSeconds" : 0,
+        "extractSeconds" : 1.4,
+        "endSeconds" : 2.7
+      },
+      {
+        "sceneNumber" : 2,
+        "startSeconds" : 2.7,
+        "extractSeconds" : 4.1,
+        "endSeconds" : 5.4
+      },
+      {
+        "sceneNumber" : 3,
+        "startSeconds" : 5.4,
+        "extractSeconds" : 6.8,
+        "endSeconds" : 8.2
+      }
+    ],
+    "fileName" : "VID-0042.mp4",
+    "width" : 1920,
+    "id" : "VID-0042",
+    "durationSeconds" : 8.2,
+    "height" : 1080
+  },
+  {
+    "scenes" : [
+      {
+        "sceneNumber" : 1,
+        "startSeconds" : 0,
+        "endSeconds" : 3.3,
+        "extractSeconds" : 1.7
+      },
+      {
+        "sceneNumber" : 2,
+        "startSeconds" : 3.3,
+        "endSeconds" : 6.7,
+        "extractSeconds" : 5
+      },
+      {
+        "sceneNumber" : 3,
+        "startSeconds" : 6.7,
+        "endSeconds" : 10,
+        "extractSeconds" : 8.3
+      }
+    ],
+    "fileName" : "VID-0043.mp4",
+    "width" : 2160,
+    "id" : "VID-0043",
+    "durationSeconds" : 10,
+    "height" : 3840
+  },
+  {
+    "scenes" : [
+      {
+        "extractSeconds" : 3,
+        "endSeconds" : 6,
+        "startSeconds" : 0,
+        "sceneNumber" : 1
+      },
+      {
+        "extractSeconds" : 9,
+        "endSeconds" : 12,
+        "startSeconds" : 6,
+        "sceneNumber" : 2
+      },
+      {
+        "extractSeconds" : 15,
+        "endSeconds" : 18,
+        "startSeconds" : 12,
+        "sceneNumber" : 3
+      }
+    ],
+    "fileName" : "VID-0044.mp4",
+    "width" : 3840,
+    "id" : "VID-0044",
+    "durationSeconds" : 18,
+    "height" : 2160
+  },
+  {
+    "scenes" : [
+      {
+        "endSeconds" : 9.8,
+        "extractSeconds" : 4.9,
+        "startSeconds" : 0,
+        "sceneNumber" : 1
+      },
+      {
+        "endSeconds" : 19.6,
+        "extractSeconds" : 14.7,
+        "startSeconds" : 9.8,
+        "sceneNumber" : 2
+      },
+      {
+        "endSeconds" : 29.4,
+        "extractSeconds" : 24.5,
+        "startSeconds" : 19.6,
+        "sceneNumber" : 3
+      }
+    ],
+    "fileName" : "VID-0045.mp4",
+    "width" : 3840,
+    "id" : "VID-0045",
+    "durationSeconds" : 29.4,
+    "height" : 2160
+  },
+  {
+    "scenes" : [
+      {
+        "endSeconds" : 7.4,
+        "sceneNumber" : 1,
+        "startSeconds" : 0,
+        "extractSeconds" : 3.7
+      },
+      {
+        "endSeconds" : 14.7,
+        "sceneNumber" : 2,
+        "startSeconds" : 7.4,
+        "extractSeconds" : 11
+      },
+      {
+        "endSeconds" : 22.1,
+        "sceneNumber" : 3,
+        "startSeconds" : 14.7,
+        "extractSeconds" : 18.4
+      }
+    ],
+    "fileName" : "VID-0046.mp4",
+    "width" : 3840,
+    "id" : "VID-0046",
+    "durationSeconds" : 22.1,
+    "height" : 2160
+  },
+  {
+    "scenes" : [
+      {
+        "sceneNumber" : 1,
+        "startSeconds" : 0,
+        "endSeconds" : 2,
+        "extractSeconds" : 1
+      },
+      {
+        "sceneNumber" : 2,
+        "startSeconds" : 2,
+        "endSeconds" : 3.9,
+        "extractSeconds" : 2.9
+      },
+      {
+        "sceneNumber" : 3,
+        "startSeconds" : 3.9,
+        "endSeconds" : 5.9,
+        "extractSeconds" : 4.9
+      }
+    ],
+    "fileName" : "VID-0047.mp4",
+    "width" : 720,
+    "id" : "VID-0047",
+    "durationSeconds" : 5.9,
+    "height" : 1280
+  },
+  {
+    "scenes" : [
+      {
+        "extractSeconds" : 4.3,
+        "endSeconds" : 8.6,
+        "startSeconds" : 0,
+        "sceneNumber" : 1
+      },
+      {
+        "extractSeconds" : 12.9,
+        "endSeconds" : 17.3,
+        "startSeconds" : 8.6,
+        "sceneNumber" : 2
+      },
+      {
+        "extractSeconds" : 21.6,
+        "endSeconds" : 25.9,
+        "startSeconds" : 17.3,
+        "sceneNumber" : 3
+      }
+    ],
+    "fileName" : "VID-0048.mp4",
+    "width" : 4096,
+    "id" : "VID-0048",
+    "durationSeconds" : 25.9,
+    "height" : 1974
+  },
+  {
+    "scenes" : [
+      {
+        "endSeconds" : 3.3,
+        "sceneNumber" : 1,
+        "startSeconds" : 0,
+        "extractSeconds" : 1.7
+      },
+      {
+        "endSeconds" : 6.6,
+        "sceneNumber" : 2,
+        "startSeconds" : 3.3,
+        "extractSeconds" : 5
+      },
+      {
+        "endSeconds" : 9.9,
+        "sceneNumber" : 3,
+        "startSeconds" : 6.6,
+        "extractSeconds" : 8.3
+      }
+    ],
+    "id" : "VID-0049",
+    "height" : 1080,
+    "fileName" : "VID-0049.mp4",
+    "durationSeconds" : 9.9,
+    "width" : 1920
+  },
+  {
+    "scenes" : [
+      {
+        "startSeconds" : 0,
+        "endSeconds" : 3.1,
+        "extractSeconds" : 1.5,
+        "sceneNumber" : 1
+      },
+      {
+        "startSeconds" : 3.1,
+        "endSeconds" : 6.1,
+        "extractSeconds" : 4.6,
+        "sceneNumber" : 2
+      },
+      {
+        "startSeconds" : 6.1,
+        "endSeconds" : 9.2,
+        "extractSeconds" : 7.7,
+        "sceneNumber" : 3
+      }
+    ],
+    "id" : "VID-0050",
+    "height" : 1680,
+    "fileName" : "VID-0050.mp4",
+    "durationSeconds" : 9.2,
+    "width" : 4096
+  },
+  {
+    "scenes" : [
+      {
+        "startSeconds" : 0,
+        "extractSeconds" : 1.8,
+        "sceneNumber" : 1,
+        "endSeconds" : 3.5
+      },
+      {
+        "startSeconds" : 3.5,
+        "extractSeconds" : 5.3,
+        "sceneNumber" : 2,
+        "endSeconds" : 7.1
+      },
+      {
+        "startSeconds" : 7.1,
+        "extractSeconds" : 8.8,
+        "sceneNumber" : 3,
+        "endSeconds" : 10.6
+      }
+    ],
+    "id" : "VID-0051",
+    "height" : 2160,
+    "fileName" : "VID-0051.mp4",
+    "durationSeconds" : 10.6,
+    "width" : 3840
+  },
+  {
+    "scenes" : [
+      {
+        "extractSeconds" : 5.9,
+        "endSeconds" : 11.8,
         "sceneNumber" : 1,
         "startSeconds" : 0
       },
       {
-        "endSeconds" : 9.1,
-        "extractSeconds" : 6.9,
+        "extractSeconds" : 17.7,
+        "endSeconds" : 23.6,
         "sceneNumber" : 2,
-        "startSeconds" : 4.6
+        "startSeconds" : 11.8
       },
       {
-        "endSeconds" : 13.7,
-        "extractSeconds" : 11.4,
+        "extractSeconds" : 29.5,
+        "endSeconds" : 35.4,
         "sceneNumber" : 3,
-        "startSeconds" : 9.1
+        "startSeconds" : 23.6
+      },
+      {
+        "extractSeconds" : 41.3,
+        "endSeconds" : 47.2,
+        "sceneNumber" : 4,
+        "startSeconds" : 35.4
       }
     ],
-    "width" : 1280,
-    "fileName" : "VID-0904.mp4",
-    "durationSeconds" : 13.7,
+    "id" : "VID-0052",
+    "height" : 2160,
+    "fileName" : "VID-0052.mp4",
+    "durationSeconds" : 47.2,
+    "width" : 3840
+  },
+  {
+    "scenes" : [
+      {
+        "endSeconds" : 5.1,
+        "extractSeconds" : 2.6,
+        "startSeconds" : 0,
+        "sceneNumber" : 1
+      },
+      {
+        "endSeconds" : 10.3,
+        "extractSeconds" : 7.7,
+        "startSeconds" : 5.1,
+        "sceneNumber" : 2
+      },
+      {
+        "endSeconds" : 15.4,
+        "extractSeconds" : 12.8,
+        "startSeconds" : 10.3,
+        "sceneNumber" : 3
+      }
+    ],
+    "id" : "VID-0053",
+    "height" : 1280,
+    "fileName" : "VID-0053.mp4",
+    "durationSeconds" : 15.4,
+    "width" : 720
+  },
+  {
+    "scenes" : [
+      {
+        "endSeconds" : 4.1,
+        "startSeconds" : 0,
+        "sceneNumber" : 1,
+        "extractSeconds" : 2.1
+      },
+      {
+        "endSeconds" : 8.2,
+        "startSeconds" : 4.1,
+        "sceneNumber" : 2,
+        "extractSeconds" : 6.2
+      },
+      {
+        "endSeconds" : 12.3,
+        "startSeconds" : 8.2,
+        "sceneNumber" : 3,
+        "extractSeconds" : 10.3
+      }
+    ],
+    "id" : "VID-0054",
+    "height" : 4096,
+    "fileName" : "VID-0054.mp4",
+    "durationSeconds" : 12.3,
+    "width" : 2160
+  },
+  {
+    "scenes" : [
+      {
+        "extractSeconds" : 3.8,
+        "endSeconds" : 7.6,
+        "sceneNumber" : 1,
+        "startSeconds" : 0
+      },
+      {
+        "extractSeconds" : 11.4,
+        "endSeconds" : 15.3,
+        "sceneNumber" : 2,
+        "startSeconds" : 7.6
+      },
+      {
+        "extractSeconds" : 19.1,
+        "endSeconds" : 22.9,
+        "sceneNumber" : 3,
+        "startSeconds" : 15.3
+      }
+    ],
+    "id" : "VID-0055",
+    "height" : 2160,
+    "fileName" : "VID-0055.mp4",
+    "durationSeconds" : 22.9,
+    "width" : 3840
+  },
+  {
+    "scenes" : [
+      {
+        "sceneNumber" : 1,
+        "startSeconds" : 0,
+        "endSeconds" : 12.9,
+        "extractSeconds" : 6.4
+      },
+      {
+        "sceneNumber" : 2,
+        "startSeconds" : 12.9,
+        "endSeconds" : 25.8,
+        "extractSeconds" : 19.3
+      },
+      {
+        "sceneNumber" : 3,
+        "startSeconds" : 25.8,
+        "endSeconds" : 38.7,
+        "extractSeconds" : 32.2
+      },
+      {
+        "extractSeconds" : 45.1,
+        "endSeconds" : 51.6,
+        "sceneNumber" : 4,
+        "startSeconds" : 38.7
+      }
+    ],
+    "id" : "VID-0056",
+    "height" : 2160,
+    "fileName" : "VID-0056.mp4",
+    "durationSeconds" : 51.6,
+    "width" : 3840
+  },
+  {
+    "id" : "VID-0057",
+    "scenes" : [
+      {
+        "startSeconds" : 0,
+        "endSeconds" : 7.7,
+        "sceneNumber" : 1,
+        "extractSeconds" : 3.9
+      },
+      {
+        "startSeconds" : 7.7,
+        "endSeconds" : 15.4,
+        "sceneNumber" : 2,
+        "extractSeconds" : 11.6
+      },
+      {
+        "startSeconds" : 15.4,
+        "endSeconds" : 23.1,
+        "sceneNumber" : 3,
+        "extractSeconds" : 19.3
+      }
+    ],
+    "height" : 1080,
+    "fileName" : "VID-0057.mp4",
+    "durationSeconds" : 23.1,
+    "width" : 1920
+  },
+  {
+    "id" : "VID-0058",
+    "scenes" : [
+      {
+        "sceneNumber" : 1,
+        "endSeconds" : 6.9,
+        "startSeconds" : 0,
+        "extractSeconds" : 3.4
+      },
+      {
+        "sceneNumber" : 2,
+        "endSeconds" : 13.7,
+        "startSeconds" : 6.9,
+        "extractSeconds" : 10.3
+      },
+      {
+        "sceneNumber" : 3,
+        "endSeconds" : 20.6,
+        "startSeconds" : 13.7,
+        "extractSeconds" : 17.1
+      }
+    ],
+    "height" : 1440,
+    "fileName" : "VID-0058.mp4",
+    "durationSeconds" : 20.6,
+    "width" : 2560
+  },
+  {
+    "id" : "VID-0059",
+    "scenes" : [
+      {
+        "extractSeconds" : 2.5,
+        "sceneNumber" : 1,
+        "startSeconds" : 0,
+        "endSeconds" : 5
+      },
+      {
+        "extractSeconds" : 7.5,
+        "sceneNumber" : 2,
+        "startSeconds" : 5,
+        "endSeconds" : 10
+      },
+      {
+        "extractSeconds" : 12.5,
+        "sceneNumber" : 3,
+        "startSeconds" : 10,
+        "endSeconds" : 15
+      }
+    ],
+    "height" : 2160,
+    "fileName" : "VID-0059.mp4",
+    "durationSeconds" : 15,
+    "width" : 3840
+  },
+  {
+    "id" : "VID-0060",
+    "scenes" : [
+      {
+        "startSeconds" : 0,
+        "endSeconds" : 7.5,
+        "extractSeconds" : 3.8,
+        "sceneNumber" : 1
+      },
+      {
+        "startSeconds" : 7.5,
+        "endSeconds" : 15.1,
+        "extractSeconds" : 11.3,
+        "sceneNumber" : 2
+      },
+      {
+        "startSeconds" : 15.1,
+        "endSeconds" : 22.6,
+        "extractSeconds" : 18.9,
+        "sceneNumber" : 3
+      },
+      {
+        "startSeconds" : 22.6,
+        "endSeconds" : 30.2,
+        "extractSeconds" : 26.4,
+        "sceneNumber" : 4
+      }
+    ],
+    "height" : 2160,
+    "fileName" : "VID-0060.mp4",
+    "durationSeconds" : 30.2,
+    "width" : 3840
+  },
+  {
+    "id" : "VID-0087",
+    "scenes" : [
+      {
+        "sceneNumber" : 1,
+        "startSeconds" : 0,
+        "endSeconds" : 2.9,
+        "extractSeconds" : 1.4
+      },
+      {
+        "sceneNumber" : 2,
+        "startSeconds" : 2.9,
+        "endSeconds" : 5.8,
+        "extractSeconds" : 4.3
+      },
+      {
+        "sceneNumber" : 3,
+        "startSeconds" : 5.8,
+        "endSeconds" : 8.6,
+        "extractSeconds" : 7.2
+      }
+    ],
     "height" : 720,
-    "id" : "VID-0904"
+    "fileName" : "VID-0087.mp4",
+    "durationSeconds" : 8.6,
+    "width" : 1280
+  },
+  {
+    "id" : "VID-0149",
+    "scenes" : [
+      {
+        "endSeconds" : 6.9,
+        "startSeconds" : 0,
+        "extractSeconds" : 3.4,
+        "sceneNumber" : 1
+      },
+      {
+        "endSeconds" : 13.8,
+        "startSeconds" : 6.9,
+        "extractSeconds" : 10.3,
+        "sceneNumber" : 2
+      },
+      {
+        "endSeconds" : 20.6,
+        "startSeconds" : 13.8,
+        "extractSeconds" : 17.2,
+        "sceneNumber" : 3
+      }
+    ],
+    "height" : 720,
+    "fileName" : "VID-0149.mp4",
+    "durationSeconds" : 20.6,
+    "width" : 1280
+  },
+  {
+    "id" : "VID-0215",
+    "scenes" : [
+      {
+        "sceneNumber" : 1,
+        "startSeconds" : 0,
+        "endSeconds" : 9.8,
+        "extractSeconds" : 4.9
+      },
+      {
+        "sceneNumber" : 2,
+        "startSeconds" : 9.8,
+        "endSeconds" : 19.6,
+        "extractSeconds" : 14.7
+      },
+      {
+        "sceneNumber" : 3,
+        "startSeconds" : 19.6,
+        "endSeconds" : 29.4,
+        "extractSeconds" : 24.5
+      }
+    ],
+    "height" : 720,
+    "fileName" : "VID-0215.mp4",
+    "durationSeconds" : 29.4,
+    "width" : 1280
+  },
+  {
+    "id" : "VID-0342",
+    "scenes" : [
+      {
+        "sceneNumber" : 1,
+        "extractSeconds" : 1.2,
+        "startSeconds" : 0,
+        "endSeconds" : 2.5
+      },
+      {
+        "sceneNumber" : 2,
+        "extractSeconds" : 3.7,
+        "startSeconds" : 2.5,
+        "endSeconds" : 4.9
+      },
+      {
+        "sceneNumber" : 3,
+        "extractSeconds" : 6.2,
+        "startSeconds" : 4.9,
+        "endSeconds" : 7.4
+      }
+    ],
+    "height" : 720,
+    "fileName" : "VID-0342.mp4",
+    "durationSeconds" : 7.4,
+    "width" : 1280
+  },
+  {
+    "id" : "VID-0360",
+    "scenes" : [
+      {
+        "sceneNumber" : 1,
+        "extractSeconds" : 3.5,
+        "startSeconds" : 0,
+        "endSeconds" : 7
+      },
+      {
+        "sceneNumber" : 2,
+        "startSeconds" : 7,
+        "extractSeconds" : 10.4,
+        "endSeconds" : 13.9
+      },
+      {
+        "sceneNumber" : 3,
+        "startSeconds" : 13.9,
+        "extractSeconds" : 17.4,
+        "endSeconds" : 20.9
+      }
+    ],
+    "height" : 720,
+    "fileName" : "VID-0360.mp4",
+    "durationSeconds" : 20.9,
+    "width" : 1280
+  },
+  {
+    "durationSeconds" : 9.1,
+    "scenes" : [
+      {
+        "sceneNumber" : 1,
+        "extractSeconds" : 1.5,
+        "startSeconds" : 0,
+        "endSeconds" : 3
+      },
+      {
+        "sceneNumber" : 2,
+        "extractSeconds" : 4.5,
+        "startSeconds" : 3,
+        "endSeconds" : 6
+      },
+      {
+        "sceneNumber" : 3,
+        "extractSeconds" : 7.5,
+        "startSeconds" : 6,
+        "endSeconds" : 9.1
+      }
+    ],
+    "id" : "VID-0598",
+    "fileName" : "VID-0598.mp4",
+    "width" : 720,
+    "height" : 1280
+  },
+  {
+    "durationSeconds" : 16.8,
+    "scenes" : [
+      {
+        "sceneNumber" : 1,
+        "startSeconds" : 0,
+        "extractSeconds" : 2.8,
+        "endSeconds" : 5.6
+      },
+      {
+        "sceneNumber" : 2,
+        "startSeconds" : 5.6,
+        "extractSeconds" : 8.4,
+        "endSeconds" : 11.2
+      },
+      {
+        "sceneNumber" : 3,
+        "startSeconds" : 11.2,
+        "extractSeconds" : 14,
+        "endSeconds" : 16.8
+      }
+    ],
+    "id" : "VID-0733",
+    "fileName" : "VID-0733.mp4",
+    "width" : 1280,
+    "height" : 720
+  },
+  {
+    "durationSeconds" : 11.8,
+    "scenes" : [
+      {
+        "endSeconds" : 3.9,
+        "startSeconds" : 0,
+        "extractSeconds" : 2,
+        "sceneNumber" : 1
+      },
+      {
+        "endSeconds" : 7.9,
+        "startSeconds" : 3.9,
+        "extractSeconds" : 5.9,
+        "sceneNumber" : 2
+      },
+      {
+        "endSeconds" : 11.8,
+        "startSeconds" : 7.9,
+        "extractSeconds" : 9.9,
+        "sceneNumber" : 3
+      }
+    ],
+    "id" : "VID-0821",
+    "fileName" : "VID-0821.mp4",
+    "width" : 720,
+    "height" : 1280
+  },
+  {
+    "durationSeconds" : 13.7,
+    "scenes" : [
+      {
+        "startSeconds" : 0,
+        "endSeconds" : 4.6,
+        "extractSeconds" : 2.3,
+        "sceneNumber" : 1
+      },
+      {
+        "startSeconds" : 4.6,
+        "endSeconds" : 9.1,
+        "extractSeconds" : 6.9,
+        "sceneNumber" : 2
+      },
+      {
+        "startSeconds" : 9.1,
+        "endSeconds" : 13.7,
+        "extractSeconds" : 11.4,
+        "sceneNumber" : 3
+      }
+    ],
+    "id" : "VID-0904",
+    "fileName" : "VID-0904.mp4",
+    "width" : 1280,
+    "height" : 720
   }
 ]
