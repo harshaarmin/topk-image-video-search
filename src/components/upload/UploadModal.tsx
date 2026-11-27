@@ -88,7 +88,7 @@ export const UploadModal: React.FC = () => {
         className={`relative w-full max-w-xl border rounded-3xl shadow-2xl overflow-hidden p-6 text-[13px] transition-colors ${
           isLight
             ? 'bg-white border-[#e5e7eb] shadow-[0_24px_60px_rgba(0,0,0,0.18)]'
-            : 'bg-[#111218] border-[#262838]'
+            : 'bg-[#0c0c0c] border-[#262626]'
         }`}
         onClick={e => e.stopPropagation()}
       >
@@ -128,7 +128,7 @@ export const UploadModal: React.FC = () => {
               className={`border-2 border-dashed rounded-2xl p-7 flex flex-col items-center justify-center cursor-pointer transition-colors ${
                 isLight
                   ? 'border-[#d9dfe8] hover:border-[#ff5500] bg-[#faf8f5]'
-                  : 'border-[#292c3c] hover:border-[#ff5500]/60 bg-[#090a0f]'
+                  : 'border-[#262626] hover:border-[#ff5500]/60 bg-[#000000]'
               }`}
             >
               <UploadCloud className="w-8 h-8 text-[#ff5500] mb-2" />
@@ -157,7 +157,7 @@ export const UploadModal: React.FC = () => {
                 <div className="flex gap-2 overflow-x-auto pb-2">
                   {previews.map((url, idx) => (
                     <div key={idx} className={`relative w-16 h-16 rounded-xl overflow-hidden border shrink-0 ${
-                      isLight ? 'border-[#e2e4ea] bg-[#f5f3ef]' : 'border-[#2b2d39] bg-black'
+                      isLight ? 'border-[#e2e4ea] bg-[#f5f3ef]' : 'border-[#262626] bg-black'
                     }`}>
                       <img src={url} alt="preview" className="w-full h-full object-cover" />
                       <button type="button"
@@ -187,7 +187,7 @@ export const UploadModal: React.FC = () => {
                   className={`w-full rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#ff5500] ${
                     isLight
                       ? 'bg-white border border-[#d9dfe8] text-[#121316]'
-                      : 'bg-[#161822] border border-[#292c3c] text-white'
+                      : 'bg-[#121212] border border-[#262626] text-white'
                   }`}
                 >
                   {['Footwear', 'Apparel', 'Accessories', 'Lifestyle', 'Portraits', 'Architecture'].map(cat => (
@@ -208,7 +208,7 @@ export const UploadModal: React.FC = () => {
                   className={`w-full rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#ff5500] ${
                     isLight
                       ? 'bg-white border border-[#d9dfe8] text-[#121316] placeholder-[#8c92a4]'
-                      : 'bg-[#161822] border border-[#292c3c] text-white placeholder-[#717688]'
+                      : 'bg-[#121212] border border-[#262626] text-white placeholder-[#717688]'
                   }`}
                 />
               </div>
@@ -221,7 +221,7 @@ export const UploadModal: React.FC = () => {
                 className={`h-[36px] min-h-[36px] max-h-[36px] px-4 rounded-xl border text-xs flex items-center justify-center shrink-0 cursor-pointer transition-colors ${
                   isLight
                     ? 'border-[#d9dfe8] text-[#525866] hover:text-[#121316] hover:bg-[#f5f3ef]'
-                    : 'border-[#262833] text-[#717688] hover:text-white'
+                    : 'border-[#262626] text-[#717688] hover:text-white'
                 }`}
               >
                 Cancel

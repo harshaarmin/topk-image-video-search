@@ -53,7 +53,7 @@ export const SearchBar: React.FC = () => {
       className={`compact-btn h-[44px] w-[44px] min-h-[44px] min-w-[44px] max-h-[44px] max-w-[44px] p-0 rounded-xl border flex items-center justify-center transition-all active:scale-95 cursor-pointer shrink-0 ${
         isLight
           ? 'bg-white hover:bg-[#f5f3ef] border-[#e2e4ea] text-[#525866] hover:text-[#121316] shadow-xs'
-          : 'bg-[#111218] hover:bg-[#181a24] border-[#222533] hover:border-[#383c50] text-[#717688] hover:text-white'
+          : 'bg-[#0c0c0c] hover:bg-[#141414] border-[#222222] hover:border-[#333333] text-[#717688] hover:text-white'
       }`}
       title="Search by image similarity"
       aria-label="Search by image similarity"
@@ -65,10 +65,10 @@ export const SearchBar: React.FC = () => {
   const visualSearchModal = isVisualSearchModalOpen ? (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-fade-in">
       <div className={`relative w-full max-w-lg border rounded-2xl shadow-2xl p-5 space-y-4 ${
-        isLight ? 'bg-white border-[#e2e4ea] text-[#121316]' : 'bg-[#111219] border-[#282b3d] text-white'
+        isLight ? 'bg-white border-[#e2e4ea] text-[#121316]' : 'bg-[#0c0c0c] border-[#262626] text-white'
       }`}>
         <div className={`flex items-center justify-between border-b pb-3 ${
-          isLight ? 'border-[#e8e5df]' : 'border-[#1f212f]'
+          isLight ? 'border-[#e8e5df]' : 'border-[#1a1a1a]'
         }`}>
           <div className="flex items-center gap-2">
             <Camera className="w-4 h-4 text-[#ff5500]" />
@@ -103,7 +103,7 @@ export const SearchBar: React.FC = () => {
                   showToast(`Searching visual matches for ${sample.title}`, 'info');
                 }}
                 className={`group relative aspect-square rounded-xl overflow-hidden border cursor-pointer ${
-                  isLight ? 'border-[#e2e4ea] hover:border-[#ff5500]' : 'border-[#222533] hover:border-[#ff5500]'
+                  isLight ? 'border-[#e2e4ea] hover:border-[#ff5500]' : 'border-[#222222] hover:border-[#ff5500]'
                 }`}
               >
                 <img
@@ -119,14 +119,14 @@ export const SearchBar: React.FC = () => {
           </div>
         </div>
 
-        <div className={`border-t pt-3 flex justify-end ${isLight ? 'border-[#e8e5df]' : 'border-[#1f212f]'}`}>
+        <div className={`border-t pt-3 flex justify-end ${isLight ? 'border-[#e8e5df]' : 'border-[#1a1a1a]'}`}>
           <button
             type="button"
             onClick={() => setIsVisualSearchModalOpen(false)}
             className={`px-4 py-1.5 rounded-xl text-[12px] font-medium transition-colors cursor-pointer ${
               isLight
                 ? 'bg-[#f4f2ee] hover:bg-[#eae7e0] text-[#525866] hover:text-[#121316]'
-                : 'bg-[#1b1d28] hover:bg-[#232635] text-[#9ea3b8]'
+                : 'bg-[#161616] hover:bg-[#222222] text-[#9ea3b8]'
             }`}
           >
             Cancel

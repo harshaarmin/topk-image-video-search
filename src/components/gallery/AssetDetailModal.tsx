@@ -214,7 +214,7 @@ export const AssetDetailModal: React.FC = () => {
           className={`relative w-full max-w-4xl max-h-[90vh] md:max-h-[92vh] border rounded-3xl shadow-2xl flex flex-col md:flex-row overflow-hidden transition-colors ${
             isLight
               ? 'bg-white border-[#e5e7eb] shadow-[0_24px_60px_rgba(0,0,0,0.18)]'
-              : 'bg-[#111218] border-[#262838]'
+              : 'bg-[#0c0c0c] border-[#262626]'
           }`}
           onClick={e => e.stopPropagation()}
         >
@@ -225,7 +225,7 @@ export const AssetDetailModal: React.FC = () => {
             className={`md:hidden compact-btn w-6 h-6 min-w-[24px] max-w-[24px] min-h-[24px] max-h-[24px] p-0 rounded-md transition-colors cursor-pointer border flex items-center justify-center absolute top-3 right-3 z-20 ${
               isLight
                 ? 'bg-[#f4f2ee] hover:bg-[#ebe7e0] text-[#525866] hover:text-[#121316] border-[#e2ded7]'
-                : 'bg-[#181923]/90 hover:bg-[#252837] text-[#717688] hover:text-white border-[#2b2e3e]'
+                : 'bg-[#141414]/90 hover:bg-[#222222] text-[#717688] hover:text-white border-[#262626]'
             }`}
             title="Close modal (Esc)"
             aria-label="Close modal"
@@ -235,7 +235,7 @@ export const AssetDetailModal: React.FC = () => {
 
           {/* Left: High-Resolution Viewport with Zoom Trigger */}
           <div className={`h-[260px] sm:h-[280px] md:h-auto md:min-h-[520px] md:flex-1 shrink-0 p-3.5 sm:p-5 md:p-6 flex items-center justify-center relative overflow-hidden transition-colors ${
-            isLight ? 'bg-[#f8f6f2]' : 'bg-[#090a0f]'
+            isLight ? 'bg-[#f8f6f2]' : 'bg-[#000000]'
           }`}>
             <div
               onClick={() => setIsFullscreenZoom(true)}
@@ -259,7 +259,7 @@ export const AssetDetailModal: React.FC = () => {
               className={`absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-10 flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border backdrop-blur-md shadow-md text-[11px] font-medium transition-all active:scale-95 cursor-pointer ${
                 isLight
                   ? 'bg-white/90 hover:bg-white text-[#121316] border-[#e2e4ea]'
-                  : 'bg-[#181923]/90 hover:bg-[#252837] text-white border-[#2b2e3e]'
+                  : 'bg-[#141414]/90 hover:bg-[#222222] text-white border-[#262626]'
               }`}
               title="Open Fullscreen Zoom"
               aria-label="Open Fullscreen Zoom"
@@ -273,7 +273,7 @@ export const AssetDetailModal: React.FC = () => {
           <div className={`w-full md:w-88 p-5 sm:p-6 border-t md:border-t-0 md:border-l flex flex-col justify-between overflow-y-auto text-[13px] flex-1 min-h-0 transition-colors ${
             isLight
               ? 'bg-white border-[#e8e5df] text-[#121316]'
-              : 'bg-[#111218] border-[#20222f] text-white'
+              : 'bg-[#0c0c0c] border-[#1f1f1f] text-white'
           }`}>
             <div className="space-y-5">
             {/* Title & Heart Action */}
@@ -306,7 +306,7 @@ export const AssetDetailModal: React.FC = () => {
                         ? 'is-favorite text-red-500 border-red-500/30 bg-red-500/10'
                         : isLight
                         ? 'border-[#e2ded7] bg-[#f4f2ee] hover:bg-[#ebe7e0] text-[#525866] hover:text-[#121316]'
-                        : 'border-[#2b2e3e] bg-[#181923]/90 hover:bg-[#252837] text-[#717688] hover:text-white'
+                        : 'border-[#262626] bg-[#141414]/90 hover:bg-[#222222] text-[#717688] hover:text-white'
                     }`}
                     title={previewAsset.isFavourite ? 'Remove from favorites' : 'Add to favorites'}
                     aria-label={previewAsset.isFavourite ? 'Remove from favorites' : 'Add to favorites'}
@@ -319,7 +319,7 @@ export const AssetDetailModal: React.FC = () => {
                     className={`hidden md:flex compact-btn w-6 h-6 min-w-[24px] max-w-[24px] min-h-[24px] max-h-[24px] p-0 rounded-md transition-colors cursor-pointer border items-center justify-center shrink-0 ${
                       isLight
                         ? 'bg-[#f4f2ee] hover:bg-[#ebe7e0] text-[#525866] hover:text-[#121316] border-[#e2ded7]'
-                        : 'bg-[#181923]/90 hover:bg-[#252837] text-[#717688] hover:text-white border-[#2b2e3e]'
+                        : 'bg-[#141414]/90 hover:bg-[#222222] text-[#717688] hover:text-white border-[#262626]'
                     }`}
                     title="Close modal (Esc)"
                     aria-label="Close modal"
@@ -339,7 +339,7 @@ export const AssetDetailModal: React.FC = () => {
             <div className={`grid grid-cols-2 gap-2.5 p-3.5 rounded-2xl border text-xs ${
               isLight
                 ? 'bg-[#faf8f5] border-[#e8e5df]'
-                : 'bg-[#141620] border-[#232635]'
+                : 'bg-[#0e0e0e] border-[#222222]'
             }`}>
               <div>
                 <span className={`text-[10px] block uppercase font-semibold ${isLight ? 'text-[#64748b]' : 'text-[#717688]'}`}>Category</span>
@@ -382,7 +382,7 @@ export const AssetDetailModal: React.FC = () => {
                       className={`px-2.5 py-1 rounded-lg border text-[11px] ${
                         isLight
                           ? 'bg-[#f4f2ee] border-[#e2ded7] text-[#525866]'
-                          : 'bg-[#161822] border-[#252837] text-[#9ea3b8]'
+                          : 'bg-[#121212] border-[#222222] text-[#9ea3b8]'
                       }`}
                     >
                       #{tag}
@@ -395,7 +395,7 @@ export const AssetDetailModal: React.FC = () => {
 
           {/* Modal Actions: Download button, with Share and Copy icons beside it */}
           <div className={`pt-3.5 sm:pt-4 border-t mt-3 sm:mt-4 flex items-center gap-2 shrink-0 sticky bottom-0 z-10 ${
-            isLight ? 'bg-white border-[#f0ede8]' : 'bg-[#111218] border-[#1e202d]'
+            isLight ? 'bg-white border-[#f0ede8]' : 'bg-[#0c0c0c] border-[#1a1a1a]'
           }`}>
             <button
               type="button"
@@ -417,7 +417,7 @@ export const AssetDetailModal: React.FC = () => {
               className={`compact-btn h-[36px] w-[36px] min-h-[36px] max-h-[36px] min-w-[36px] max-w-[36px] p-0 rounded-xl border flex items-center justify-center transition-colors cursor-pointer shrink-0 shadow-xs ${
                 isLight
                   ? 'border-[#e2e4ea] bg-white hover:bg-[#f5f3ef] text-[#525866] hover:text-[#121316]'
-                  : 'border-[#292c3d] bg-[#161823] hover:bg-[#1d202e] text-[#717688] hover:text-white'
+                  : 'border-[#262626] bg-[#121212] hover:bg-[#1a1a1a] text-[#717688] hover:text-white'
               }`}
               title="Share asset link"
               aria-label="Share asset link"
@@ -431,7 +431,7 @@ export const AssetDetailModal: React.FC = () => {
               className={`compact-btn h-[36px] w-[36px] min-h-[36px] max-h-[36px] min-w-[36px] max-w-[36px] p-0 rounded-xl border flex items-center justify-center transition-colors cursor-pointer shrink-0 shadow-xs ${
                 isLight
                   ? 'border-[#e2e4ea] bg-white hover:bg-[#f5f3ef] text-[#525866] hover:text-[#121316]'
-                  : 'border-[#292c3d] bg-[#161823] hover:bg-[#1d202e] text-[#717688] hover:text-white'
+                  : 'border-[#262626] bg-[#121212] hover:bg-[#1a1a1a] text-[#717688] hover:text-white'
               }`}
               title="Copy asset ID"
               aria-label="Copy asset ID"

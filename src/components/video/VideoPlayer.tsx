@@ -206,7 +206,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
       ref={containerRef}
       onMouseMove={handleMouseMove}
       className={`relative w-full aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl group select-none border ${
-        isLight ? 'border-[#e2e4ea]' : 'border-[#1e202d]'
+        isLight ? 'border-[#e2e4ea]' : 'border-[#1a1a1a]'
       }`}
     >
       <video

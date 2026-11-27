@@ -1,5 +1,5 @@
 import React from 'react';
-import { Play, Heart, Download, Check, Sparkles, Clock, Film, Copy } from '../ui/icons';
+import { Play, Heart, Download, Check, Sparkles, Clock, Copy } from '../ui/icons';
 import { useNavigate } from 'react-router-dom';
 import { VideoAsset } from '../../types/video';
 import { useVideoLibrary } from '../../context/VideoLibraryContext';
@@ -21,7 +21,6 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
   const isSelected = selectedVideoIds.includes(video.id);
   const showAiMatch = isAISearchActive && video.relevanceScore !== undefined;
   const matchedScenesCount = video.matchedScenes?.length || 0;
-  const totalScenes = video.totalScenesCount || 6;
 
   const handleCardClick = () => {
     navigate(`/video-library/${video.id}`);
@@ -47,10 +46,10 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
         isSelected
           ? isLight
             ? 'border-[#ff5500] ring-2 ring-[#ff5500]/50 bg-white shadow-[0_4px_24px_rgba(255,85,0,0.18)]'
-            : 'border-[#ff5500] ring-1 ring-[#ff5500]/50 bg-[#151722] shadow-[0_0_24px_rgba(255,85,0,0.18)]'
+            : 'border-[#ff5500] ring-1 ring-[#ff5500]/50 bg-[#141414] shadow-[0_0_24px_rgba(255,85,0,0.18)]'
           : isLight
           ? 'border-[#e5e7eb] hover:border-[#ffaa80] bg-white shadow-xs hover:shadow-xl'
-          : 'border-[#292d3a] hover:border-[#4a5062] hover:bg-[#191c25] hover:shadow-[0_16px_34px_rgba(0,0,0,0.28)]'
+          : 'border-[#1a1a1a] hover:border-[#333333] hover:bg-[#141414] hover:shadow-[0_16px_34px_rgba(0,0,0,0.4)]'
       }`}
       onClick={handleCardClick}
     >
@@ -80,7 +79,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
             className={`pointer-events-auto flex items-center gap-1.5 backdrop-blur-xl p-1.5 rounded-2xl shadow-2xl ${
               isLight
                 ? 'bg-white/95 border border-[#e2e4ea] shadow-[0_12px_36px_rgba(0,0,0,0.18)]'
-                : 'bg-[#0e1017]/95 border border-[#2e3244]'
+                : 'bg-[#101010]/95 border border-[#262626]'
             }`}
           >
             <button
@@ -92,7 +91,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
               className={`compact-btn p-2 rounded-xl active:scale-95 transition-all cursor-pointer ${
                 isLight
                   ? 'text-[#121316] hover:text-[#ff5500] hover:bg-[#f4f2ee]'
-                  : 'text-[#9ea3b8] hover:text-white hover:bg-[#1e212d]'
+                  : 'text-[#a1a1aa] hover:text-white hover:bg-[#1e1e1e]'
               }`}
               title="Play video scene details"
               aria-label="Play video scene details"
@@ -119,7 +118,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
               className={`compact-btn p-2 rounded-xl active:scale-95 transition-all cursor-pointer ${
                 isLight
                   ? 'text-[#121316] hover:text-[#ff5500] hover:bg-[#f4f2ee]'
-                  : 'text-[#9ea3b8] hover:text-white hover:bg-[#1e212d]'
+                  : 'text-[#a1a1aa] hover:text-white hover:bg-[#1e1e1e]'
               }`}
               title="Copy Video ID"
               aria-label="Copy Video ID"
@@ -143,7 +142,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
                   ? 'bg-[#ff5500] text-white shadow-sm'
                   : isLight
                   ? 'border border-black/25 bg-white/90 backdrop-blur-md hover:border-black/60 text-transparent shadow-xs'
-                  : 'bg-[#0d0e14]/80 backdrop-blur-md border border-[#34384b] hover:border-white text-transparent'
+                  : 'bg-black/80 backdrop-blur-md border border-[#262626] hover:border-white text-transparent'
               }`}
               title={isSelected ? 'Deselect video' : 'Select video'}
             >
@@ -164,40 +163,69 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
             <div className={`pointer-events-auto px-2 py-0.5 rounded-lg backdrop-blur-md border text-[11px] font-mono font-bold shadow-sm ${
               isLight
                 ? 'bg-white/90 border-[#e2e4ea] text-[#ff5500]'
-                : 'bg-[#0d0e14]/90 border-[#ff5500]/40 text-[#ff8a24]'
+                : 'bg-black/90 border-[#ff5500]/40 text-[#ff8a24]'
             }`}>
               <span>{video.relevanceScore}%</span>
             </div>
           )}
         </div>
 
-        {/* Bottom Media Bar Overlay: Duration in bottom-right corner + Scene count */}
+        {/* Bottom Media Bar Overlay: Duration in bottom-right corner + Matched moment count ONLY when AI search is active */}
         <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between pointer-events-none z-10 text-[11px]">
-          <div className={`flex items-center gap-1 px-2 py-0.5 rounded-md backdrop-blur-md font-medium border ${
-            showAiMatch
-              ? 'bg-[#ff5500]/15 text-[#ff8a24] border-[#ff5500]/30'
-              : 'bg-black/75 text-[#9ea3b8] border-white/10'
-          }`}>
-            <Film className={`w-3 h-3 ${showAiMatch ? 'text-[#ff8a24]' : 'text-[#717688]'}`} />
-            <span>
-              {showAiMatch
-                ? `${matchedScenesCount} matched moment${matchedScenesCount !== 1 ? 's' : ''}`
-                : `${totalScenes} scenes`}
-            </span>
-          </div>
+          {showAiMatch && matchedScenesCount > 0 ? (
+            <div className="flex items-center gap-1 px-2 py-0.5 rounded-md backdrop-blur-md font-medium border bg-[#ff5500]/15 text-[#ff8a24] border-[#ff5500]/30 shadow-xs">
+              <Sparkles className="w-3 h-3 text-[#ff8a24]" />
+              <span>{matchedScenesCount} matched moment{matchedScenesCount !== 1 ? 's' : ''}</span>
+            </div>
+          ) : (
+            <div />
+          )}
 
-          <div className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md text-white font-mono font-medium border border-white/10 shadow-xs">
-            <Clock className="w-3 h-3 text-[#717688]" />
+          <div className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/85 backdrop-blur-md text-white font-mono font-medium border border-white/10 shadow-xs ml-auto">
+            <Clock className="w-3 h-3 text-[#71717a]" />
             <span>{video.durationFormatted}</span>
           </div>
         </div>
       </div>
 
+      {/* Dynamic Timeline Scrub Track: ONLY pops up when AI scene search finds matched moments */}
+      {showAiMatch && video.matchedScenes && video.matchedScenes.length > 0 && (
+        <div className={`px-3 pt-2.5 pb-2 border-t transition-colors ${
+          isLight ? 'bg-[#faf8f5] border-[#f0ede8]' : 'bg-[#080808] border-[#141414]'
+        }`}>
+          <div className={`relative w-full h-1.5 rounded-full overflow-hidden flex items-center ${
+            isLight ? 'bg-[#e2e4ea]' : 'bg-[#1a1a1a]'
+          }`}>
+            {video.matchedScenes.map((scene) => {
+              const dur = video.durationSeconds || 60;
+              const leftPct = Math.max(0, Math.min(96, (scene.startSeconds / dur) * 100));
+              const widthPct = Math.max(4, Math.min(100 - leftPct, (((scene.endSeconds || scene.startSeconds + 3) - scene.startSeconds) / dur) * 100));
+              return (
+                <div
+                  key={scene.id}
+                  style={{ left: `${leftPct}%`, width: `${widthPct}%` }}
+                  className="absolute h-full bg-[#ff5500] rounded-full shadow-[0_0_6px_rgba(255,85,0,0.6)]"
+                  title={`${scene.title} (${scene.startTimeFormatted} - ${scene.endTimeFormatted})`}
+                />
+              );
+            })}
+          </div>
+          <div className="flex items-center justify-between text-[10px] text-[#71717a] font-mono mt-1">
+            <span className="text-[#ff5500] font-semibold">
+              {video.matchedScenes.length} matched moment{video.matchedScenes.length !== 1 ? 's' : ''}
+            </span>
+            <span>
+              {video.matchedScenes.map(s => s.startTimeFormatted).slice(0, 3).join(', ')}
+            </span>
+          </div>
+        </div>
+      )}
+
       {/* Information Section */}
       <div className={`video-card-info p-3 flex flex-col justify-between flex-1 gap-2 text-[12px] border-t ${
         isLight
           ? 'bg-white border-[#f0ede8]'
-          : 'bg-[#101117] border-[#1d202b]'
+          : 'bg-[#080808] border-[#1a1a1a]'
       }`}>
         {/* Top: Dedicated full-width row solely for the video file name and title */}
         <div className="w-full min-w-0">
@@ -209,7 +237,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
             {video.fileName}
           </p>
           <p className={`video-card-title text-[11.5px] truncate mt-0.5 ${
-            isLight ? 'text-[#64748b]' : 'text-[#9ea3b8]'
+            isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'
           }`}>
             {video.title}
           </p>
@@ -217,7 +245,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
 
         {/* Bottom: Metadata on left, Heart Icon on right */}
         <div className={`flex items-center justify-between gap-1 pt-1.5 border-t mt-auto ${
-          isLight ? 'border-[#f0ede8]' : 'border-[#181a24]'
+          isLight ? 'border-[#f0ede8]' : 'border-[#141414]'
         }`}>
           <div className="video-card-details flex items-center gap-1.5 text-[10.5px] text-[#717688] font-medium min-w-0 flex-1 truncate">
             <span className="truncate">{video.category}</span>
@@ -237,7 +265,7 @@ export const VideoCard: React.FC<VideoCardProps> = ({ video }) => {
                   ? 'is-favorite text-red-500'
                   : isLight
                   ? 'text-[#8c92a4] hover:text-[#121316] hover:bg-[#f5f3ef]'
-                  : 'text-[#717688] hover:text-white hover:bg-[#1c1e29]'
+                  : 'text-[#71717a] hover:text-white hover:bg-[#161616]'
               }`}
               title={video.isFavourite ? 'Remove from favorites' : 'Add to favorites'}
             >

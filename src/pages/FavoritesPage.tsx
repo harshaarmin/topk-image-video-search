@@ -32,7 +32,7 @@ export const FavoritesPage: React.FC = () => {
 
   return (
     <div className={`studio-page flex-1 overflow-y-auto px-4 sm:px-6 py-6 space-y-6 text-[13px] pb-24 transition-colors ${
-      isLight ? 'bg-[#faf8f5] text-[#121316]' : 'bg-[#090a0f] text-white'
+      isLight ? 'bg-[#faf8f5] text-[#121316]' : 'bg-[#000000] text-white'
     }`}>
       {/* Breadcrumb & Navigation */}
       <div>
@@ -61,7 +61,7 @@ export const FavoritesPage: React.FC = () => {
           {/* Metric Badges */}
           <div className="flex flex-wrap items-center gap-2 text-[12px] font-medium">
             <div className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl border shadow-xs ${
-              isLight ? 'bg-white border-[#e2e4ea] text-[#525866]' : 'bg-[#111218] border-[#202230] text-[#9ea3b8]'
+              isLight ? 'bg-white border-[#e2e4ea] text-[#525866]' : 'bg-[#0c0c0c] border-[#1f1f1f] text-[#9ea3b8]'
             }`}>
               <Layers className="w-4 h-4 text-[#ff5500]" />
               <span className={`text-[13px] font-bold font-mono ${isLight ? 'text-[#121316]' : 'text-white'}`}>{favouriteAssets.length}</span>
@@ -71,7 +71,7 @@ export const FavoritesPage: React.FC = () => {
             {selectedAssetIds.length > 0 && (
               <>
                 <div className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl border shadow-xs ${
-                  isLight ? 'bg-white border-[#e2e4ea] text-[#525866]' : 'bg-[#111218] border-[#202230] text-[#9ea3b8]'
+                  isLight ? 'bg-white border-[#e2e4ea] text-[#525866]' : 'bg-[#0c0c0c] border-[#1f1f1f] text-[#9ea3b8]'
                 }`}>
                   <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                   <span className={`text-[13px] font-bold font-mono ${isLight ? 'text-[#121316]' : 'text-white'}`}>{selectedAssetIds.length}</span>
@@ -95,7 +95,7 @@ export const FavoritesPage: React.FC = () => {
                   className={`h-[36px] min-h-[36px] max-h-[36px] flex items-center gap-1.5 px-3.5 rounded-xl border text-xs shrink-0 cursor-pointer transition-colors ${
                     isLight
                       ? 'bg-white border-[#e2e4ea] text-[#525866] hover:text-[#121316] hover:bg-[#f5f3ef]'
-                      : 'bg-[#161722] border-[#262838] text-[#9ea3b8] hover:text-white hover:bg-[#1c1d28]'
+                      : 'bg-[#121212] border-[#262626] text-[#9ea3b8] hover:text-white hover:bg-[#161616]'
                   }`}
                 >
                   <FileSpreadsheet className="w-3.5 h-3.5 text-[#ff5500]" />
@@ -118,7 +118,7 @@ export const FavoritesPage: React.FC = () => {
       {favouriteAssets.length === 0 ? (
         <div className="py-24 text-center space-y-4 max-w-md mx-auto">
           <div className={`w-16 h-16 rounded-2xl border flex items-center justify-center mx-auto shadow-xl ${
-            isLight ? 'bg-white border-[#e2e4ea] text-[#8c92a4]' : 'bg-[#12131a] border-[#222432] text-[#717688]'
+            isLight ? 'bg-white border-[#e2e4ea] text-[#8c92a4]' : 'bg-[#0c0c0c] border-[#222222] text-[#717688]'
           }`}>
             <Heart className="w-8 h-8 text-red-500/40" />
           </div>

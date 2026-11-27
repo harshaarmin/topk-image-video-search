@@ -30,12 +30,12 @@ export const ImageGrid: React.FC = () => {
       <div className="grid grid-cols-[repeat(auto-fill,minmax(210px,1fr))] gap-3.5 pb-20">
         {Array.from({ length: 12 }).map((_, i) => (
           <div key={i} className={`flex flex-col border rounded-2xl overflow-hidden animate-pulse ${
-            isLight ? 'bg-white border-[#e2e4ea]' : 'bg-[#111218] border-[#1d1f2b]'
+            isLight ? 'bg-white border-[#e2e4ea]' : 'bg-[#0c0c0c] border-[#181818]'
           }`}>
             <div className={`aspect-square ${isLight ? 'bg-[#f0ede8]' : 'skeleton-shimmer'}`} />
             <div className="p-3 space-y-2">
-              <div className={`h-3.5 rounded w-3/4 ${isLight ? 'bg-[#e8e5df]' : 'bg-[#1e202c]'}`} />
-              <div className={`h-2.5 rounded w-1/2 ${isLight ? 'bg-[#f0ede8]' : 'bg-[#171924]'}`} />
+              <div className={`h-3.5 rounded w-3/4 ${isLight ? 'bg-[#e8e5df]' : 'bg-[#1a1a1a]'}`} />
+              <div className={`h-2.5 rounded w-1/2 ${isLight ? 'bg-[#f0ede8]' : 'bg-[#121212]'}`} />
             </div>
           </div>
         ))}
@@ -48,7 +48,7 @@ export const ImageGrid: React.FC = () => {
     return (
       <div className="py-24 px-4 text-center flex flex-col items-center justify-center max-w-md mx-auto">
         <div className={`w-14 h-14 rounded-2xl border flex items-center justify-center text-[#ff5500] mb-4 shadow-xl ${
-          isLight ? 'bg-white border-[#e2e4ea]' : 'bg-[#14151e] border-[#262838]'
+          isLight ? 'bg-white border-[#e2e4ea]' : 'bg-[#0e0e0e] border-[#262626]'
         }`}>
           <ImageIcon className="w-7 h-7" />
         </div>
@@ -76,7 +76,7 @@ export const ImageGrid: React.FC = () => {
             className={`px-3.5 py-2 rounded-xl border text-[12px] transition-colors cursor-pointer ${
               isLight
                 ? 'bg-white border-[#e2e4ea] text-[#525866] hover:text-[#121316] hover:border-[#ff5500]/50'
-                : 'bg-[#14151e] border-[#252837] hover:border-[#383c50] text-[#9ea3b8]'
+                : 'bg-[#0e0e0e] border-[#222222] hover:border-[#333333] text-[#9ea3b8]'
             }`}
           >
             Try "minimalist architecture"
@@ -91,13 +91,13 @@ export const ImageGrid: React.FC = () => {
     return (
       <div className="mb-24">
         {/* Mobile Sleek List View (< md) */}
-        <div className={`md:hidden divide-y ${isLight ? 'divide-[#f0ede8]' : 'divide-[#181a26]'}`}>
+        <div className={`md:hidden divide-y ${isLight ? 'divide-[#f0ede8]' : 'divide-[#141414]'}`}>
           {displayAssets.map(asset => (
             <div
               key={asset.id}
               onClick={() => setPreviewAsset(asset)}
               className={`py-3 px-1 flex items-center gap-3.5 transition-colors cursor-pointer select-none ${
-                isLight ? 'hover:bg-[#f5f3ef]/80' : 'hover:bg-[#141620]/60'
+                isLight ? 'hover:bg-[#f5f3ef]/80' : 'hover:bg-[#0e0e0e]/60'
               }`}
             >
               {/* Thumbnail */}
@@ -105,7 +105,7 @@ export const ImageGrid: React.FC = () => {
                 src={asset.imageUrl}
                 alt={asset.title}
                 className={`w-12 h-12 object-cover rounded-xl bg-black/40 shrink-0 border ${
-                  isLight ? 'border-[#e2e4ea]' : 'border-[#222432]'
+                  isLight ? 'border-[#e2e4ea]' : 'border-[#222222]'
                 }`}
               />
 
@@ -122,7 +122,7 @@ export const ImageGrid: React.FC = () => {
                 <p className={`text-[11.5px] truncate mt-0.5 ${isLight ? 'text-[#525866]' : 'text-[#717688]'}`}>{asset.title}</p>
                 <div className="flex items-center gap-2 mt-1 text-[11px] text-[#717688]">
                   <span className={`px-2 py-0.5 rounded-md font-medium border text-[10.5px] ${
-                    isLight ? 'bg-[#f4f2ee] text-[#525866] border-[#e2e4ea]' : 'bg-[#161824] text-[#717688] border-[#262939]'
+                    isLight ? 'bg-[#f4f2ee] text-[#525866] border-[#e2e4ea]' : 'bg-[#121212] text-[#717688] border-[#262626]'
                   }`}>
                     {asset.category}
                   </span>
@@ -147,7 +147,7 @@ export const ImageGrid: React.FC = () => {
                       ? 'text-red-500'
                       : isLight
                       ? 'text-[#717688] hover:text-[#121316] hover:bg-[#f0ede8]'
-                      : 'text-[#717688] hover:text-white hover:bg-[#1f212d]'
+                      : 'text-[#717688] hover:text-white hover:bg-[#1a1a1a]'
                   }`}
                   title="Toggle Favorite"
                 >
@@ -163,7 +163,7 @@ export const ImageGrid: React.FC = () => {
                   className={`p-2 rounded-lg transition-colors cursor-pointer ${
                     isLight
                       ? 'text-[#717688] hover:text-[#121316] hover:bg-[#f0ede8]'
-                      : 'text-[#717688] hover:text-white hover:bg-[#1f212d]'
+                      : 'text-[#717688] hover:text-white hover:bg-[#1a1a1a]'
                   }`}
                   title="Download asset"
                 >
@@ -176,12 +176,12 @@ export const ImageGrid: React.FC = () => {
 
         {/* Desktop Table View (>= md) with horizontal scroll safety */}
         <div className={`hidden md:block rounded-2xl overflow-hidden text-[12px] shadow-sm border transition-colors ${
-          isLight ? 'bg-white border-[#e2e4ea]' : 'bg-[#101116] border-[#1d1f2a]'
+          isLight ? 'bg-white border-[#e2e4ea]' : 'bg-[#080808] border-[#181818]'
         }`}>
           <div className="min-w-[760px]">
             {/* Table Header */}
             <div className={`grid grid-cols-12 px-4 py-3 border-b text-[11px] font-semibold tracking-wider uppercase ${
-              isLight ? 'bg-[#f8f6f2] border-[#e8e5df] text-[#525866]' : 'bg-[#0d0e13] border-[#1b1c25] text-[#717688]'
+              isLight ? 'bg-[#f8f6f2] border-[#e8e5df] text-[#525866]' : 'bg-[#080808] border-[#161616] text-[#717688]'
             }`}>
               <div className="col-span-1">Select</div>
               <div className="col-span-4">Asset Details</div>
@@ -192,7 +192,7 @@ export const ImageGrid: React.FC = () => {
             </div>
 
             {/* Table Rows */}
-            <div className={`divide-y ${isLight ? 'divide-[#f0ede8]' : 'divide-[#171822]'}`}>
+            <div className={`divide-y ${isLight ? 'divide-[#f0ede8]' : 'divide-[#121212]'}`}>
               {displayAssets.map(asset => {
                 const isSelected = selectedAssetIds.includes(asset.id);
                 return (
@@ -203,10 +203,10 @@ export const ImageGrid: React.FC = () => {
                       isSelected
                         ? isLight
                           ? 'bg-[#fff8f4]'
-                          : 'bg-[#161824]'
+                          : 'bg-[#121212]'
                         : isLight
                         ? 'hover:bg-[#faf8f5]'
-                        : 'hover:bg-[#141620]'
+                        : 'hover:bg-[#0e0e0e]'
                     }`}
                   >
                     <div
@@ -222,7 +222,7 @@ export const ImageGrid: React.FC = () => {
                             ? 'bg-[#ff5500] text-white shadow-xs'
                             : isLight
                             ? 'border border-[#c0c5d0] bg-white text-transparent hover:border-[#121316]'
-                            : 'border border-[#34384b] bg-transparent text-transparent hover:border-white'
+                            : 'border border-[#2a2a2a] bg-transparent text-transparent hover:border-white'
                         }`}
                       >
                         <Check className="w-3 h-3 stroke-[3]" />
@@ -234,7 +234,7 @@ export const ImageGrid: React.FC = () => {
                         src={asset.imageUrl}
                         alt={asset.title}
                         className={`w-10 h-10 object-cover rounded-lg bg-black/40 shrink-0 border ${
-                          isLight ? 'border-[#e2e4ea]' : 'border-[#222432]'
+                          isLight ? 'border-[#e2e4ea]' : 'border-[#222222]'
                         }`}
                       />
                       <div className="truncate min-w-0">
@@ -276,7 +276,7 @@ export const ImageGrid: React.FC = () => {
                             ? 'text-red-500'
                             : isLight
                             ? 'hover:text-[#121316] hover:bg-[#f0ede8]'
-                            : 'hover:text-white hover:bg-[#1f212d]'
+                            : 'hover:text-white hover:bg-[#1a1a1a]'
                         }`}
                         title="Toggle Favorite"
                       >
@@ -291,7 +291,7 @@ export const ImageGrid: React.FC = () => {
                         className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                           isLight
                             ? 'hover:text-[#121316] hover:bg-[#f0ede8]'
-                            : 'hover:text-white hover:bg-[#1f212d]'
+                            : 'hover:text-white hover:bg-[#1a1a1a]'
                         }`}
                         title="Download asset"
                       >
@@ -305,7 +305,7 @@ export const ImageGrid: React.FC = () => {
                         className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                           isLight
                             ? 'hover:text-[#121316] hover:bg-[#f0ede8]'
-                            : 'hover:text-white hover:bg-[#1f212d]'
+                            : 'hover:text-white hover:bg-[#1a1a1a]'
                         }`}
                         title="Preview asset details"
                       >

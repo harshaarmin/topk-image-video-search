@@ -32,10 +32,10 @@ export const SceneSelectionToolbar: React.FC<SceneSelectionToolbarProps> = ({ sc
     <div className={`fixed bottom-6 left-1/2 transform -translate-x-1/2 z-40 flex items-center gap-3 px-4 py-2.5 rounded-2xl backdrop-blur-md border text-xs animate-slide-up transition-colors ${
       isLight
         ? 'bg-white/95 border-[#e2e4ea] text-[#121316] shadow-[0_12px_40px_rgba(0,0,0,0.12)]'
-        : 'bg-[#14151e]/95 border-[#2b2e3e] shadow-[0_10px_35px_rgba(0,0,0,0.6)] text-white'
+        : 'bg-[#0e0e0e]/95 border-[#262626] shadow-[0_10px_35px_rgba(0,0,0,0.6)] text-white'
     }`}>
       <div className={`flex items-center gap-2 pr-3 border-r ${
-        isLight ? 'border-[#e8e5df]' : 'border-[#262836]'
+        isLight ? 'border-[#e8e5df]' : 'border-[#262626]'
       }`}>
         <span className="font-bold text-white px-2 py-0.5 bg-[#ff5500] rounded-md text-[11px]">
           {selectedSceneIds.length} scenes selected
@@ -49,7 +49,7 @@ export const SceneSelectionToolbar: React.FC<SceneSelectionToolbarProps> = ({ sc
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border transition-all cursor-pointer shadow-xs active:scale-95 ${
             isLight
               ? 'bg-white hover:bg-[#f5f3ef] border-[#e2e4ea] text-[#525866] hover:text-[#121316] hover:border-[#ff5500]/50'
-              : 'bg-[#1d1f2a] border-[#2d3040] text-[#9ea3b8] hover:text-white hover:border-[#42465c]'
+              : 'bg-[#181818] border-[#2a2a2a] text-[#9ea3b8] hover:text-white hover:border-[#42465c]'
           }`}
           title="Copy Timestamps"
         >
@@ -63,7 +63,7 @@ export const SceneSelectionToolbar: React.FC<SceneSelectionToolbarProps> = ({ sc
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border transition-all cursor-pointer shadow-xs active:scale-95 ${
             isLight
               ? 'bg-white hover:bg-[#f5f3ef] border-[#e2e4ea] text-[#525866] hover:text-[#121316] hover:border-[#ff5500]/50'
-              : 'bg-[#1d1f2a] border-[#2d3040] text-[#9ea3b8] hover:text-white hover:border-[#42465c]'
+              : 'bg-[#181818] border-[#2a2a2a] text-[#9ea3b8] hover:text-white hover:border-[#42465c]'
           }`}
           title="Export as CSV"
         >
@@ -77,7 +77,7 @@ export const SceneSelectionToolbar: React.FC<SceneSelectionToolbarProps> = ({ sc
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border transition-all cursor-pointer shadow-xs active:scale-95 ${
             isLight
               ? 'bg-white hover:bg-[#f5f3ef] border-[#e2e4ea] text-[#525866] hover:text-[#121316] hover:border-[#ff5500]/50'
-              : 'bg-[#1d1f2a] border-[#2d3040] text-[#9ea3b8] hover:text-white hover:border-[#42465c]'
+              : 'bg-[#181818] border-[#2a2a2a] text-[#9ea3b8] hover:text-white hover:border-[#42465c]'
           }`}
           title="Export as JSON"
         >
@@ -91,7 +91,7 @@ export const SceneSelectionToolbar: React.FC<SceneSelectionToolbarProps> = ({ sc
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border transition-all cursor-pointer shadow-xs active:scale-95 ${
             isLight
               ? 'bg-white hover:bg-[#f5f3ef] border-[#e2e4ea] text-[#525866] hover:text-[#121316] hover:border-[#ff5500]/50'
-              : 'bg-[#1d1f2a] border-[#2d3040] text-[#9ea3b8] hover:text-white hover:border-[#42465c]'
+              : 'bg-[#181818] border-[#2a2a2a] text-[#9ea3b8] hover:text-white hover:border-[#42465c]'
           }`}
           title="Add to Collection"
         >
@@ -105,7 +105,7 @@ export const SceneSelectionToolbar: React.FC<SceneSelectionToolbarProps> = ({ sc
           className={`p-1.5 rounded-lg transition-colors cursor-pointer ml-1 ${
             isLight
               ? 'text-[#525866] hover:text-[#121316] hover:bg-[#f5f3ef]'
-              : 'text-[#717688] hover:text-white hover:bg-[#20222e]'
+              : 'text-[#717688] hover:text-white hover:bg-[#1f1f1f]'
           }`}
           title="Clear scene selection"
         >

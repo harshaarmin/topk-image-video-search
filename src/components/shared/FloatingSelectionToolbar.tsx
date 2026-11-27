@@ -33,11 +33,11 @@ export const FloatingSelectionToolbar: React.FC<FloatingSelectionToolbarProps> =
       className={`hidden md:flex sticky bottom-6 mx-auto w-fit z-40 items-center gap-2 sm:gap-2.5 px-3 sm:px-3.5 py-2 rounded-2xl border text-xs animate-slide-up max-w-full backdrop-blur-md transition-all ${
         isLight
           ? 'bg-white/95 border-[#e2e4ea] text-[#121316] shadow-[0_16px_40px_rgba(0,0,0,0.12)]'
-          : 'bg-[#14151e]/95 border-[#2b2e3e] shadow-[0_10px_35px_rgba(0,0,0,0.6)]'
+          : 'bg-[#0e0e0e]/95 border-[#262626] shadow-[0_10px_35px_rgba(0,0,0,0.6)]'
       }`}
     >
       <div className={`flex items-center gap-2 pr-2.5 sm:pr-3 border-r ${
-        isLight ? 'border-[#e2e4ea]' : 'border-[#262836]'
+        isLight ? 'border-[#e2e4ea]' : 'border-[#262626]'
       }`}>
         <span className="font-mono font-bold text-white px-2 py-0.5 bg-[#ff5500] rounded-md text-[11px] whitespace-nowrap shadow-xs">
           {selectedCount} SELECTED
@@ -76,7 +76,7 @@ export const FloatingSelectionToolbar: React.FC<FloatingSelectionToolbarProps> =
           className={`p-1.5 rounded-lg transition-colors cursor-pointer ml-0.5 sm:ml-1 ${
             isLight
               ? 'text-[#717688] hover:text-[#121316] hover:bg-[#f5f3ef]'
-              : 'text-[#717688] hover:text-white hover:bg-[#20222e]'
+              : 'text-[#717688] hover:text-white hover:bg-[#1f1f1f]'
           }`}
           title="Clear selection"
           aria-label="Clear selection"

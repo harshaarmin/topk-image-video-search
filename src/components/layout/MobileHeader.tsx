@@ -41,7 +41,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = () => {
 
   return (
     <header className={`site-mobile-header md:hidden flex flex-col border-b shrink-0 sticky top-0 z-50 shadow-md backdrop-blur-xl transition-colors ${
-      isLight ? 'bg-white/95 border-[#e2e4ea] text-[#121316]' : 'bg-[#0b0c0e]/95 border-[#181920]'
+      isLight ? 'bg-white/95 border-[#e2e4ea] text-[#121316]' : 'bg-black/95 border-[#1a1a1a]'
     }`}>
       {/* Top Bar: TopK Logo + Video/Image Dropdown Switcher + Upload Button */}
       <div className="flex items-center justify-between gap-2 px-4 py-3">
@@ -64,7 +64,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = () => {
               className={`h-[36px] min-h-[36px] max-h-[36px] w-[118px] justify-between flex items-center gap-1.5 px-2.5 rounded-xl border font-medium text-[12px] transition-all cursor-pointer shadow-xs active:scale-95 shrink-0 whitespace-nowrap select-none ${
                 isLight
                   ? 'bg-white border-[#e2e4ea] hover:border-[#ff5500]/60 text-[#121316]'
-                  : 'bg-[#14151b] border-[#242634] hover:border-[#FF8A24]/60 text-white'
+                  : 'bg-[#0c0c0c] border-[#222222] hover:border-[#ff5500]/60 text-white'
               }`}
               title="Switch Media Library"
             >
@@ -81,7 +81,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = () => {
               <ChevronDown
                 className={`w-3 h-3 shrink-0 transition-transform duration-200 ${
                   isMediaDropdownOpen ? 'rotate-180' : ''
-                } ${isLight ? 'text-[#64748b]' : 'text-[#717688]'}`}
+                } ${isLight ? 'text-[#64748b]' : 'text-[#71717a]'}`}
               />
             </button>
 
@@ -89,9 +89,9 @@ export const MobileHeader: React.FC<MobileHeaderProps> = () => {
               <div className={`absolute left-0 mt-1.5 w-44 border rounded-xl shadow-2xl py-1.5 z-[100] animate-fade-in text-[12px] divide-y ${
                 isLight
                   ? 'bg-white border-[#e2e4ea] divide-[#f0ede8] shadow-[0_12px_36px_rgba(0,0,0,0.1)]'
-                  : 'bg-[#121319] border-[#262836] divide-[#1e202d]'
+                  : 'bg-[#0c0c0c] border-[#1f1f1f] divide-[#181818]'
               }`}>
-                <div className="px-3 py-1 text-[10px] uppercase font-semibold text-[#717688] tracking-wider">
+                <div className="px-3 py-1 text-[10px] uppercase font-semibold text-[#71717a] tracking-wider">
                   Select Library
                 </div>
                 <Link
@@ -99,8 +99,8 @@ export const MobileHeader: React.FC<MobileHeaderProps> = () => {
                   onClick={() => setIsMediaDropdownOpen(false)}
                   className={`w-full flex items-center justify-between px-3 py-2 text-left transition-colors ${
                     !isVideoRoute
-                      ? isLight ? 'bg-[#fff4ec] text-[#ff5500] font-semibold' : 'bg-[#1c1d26] text-white font-medium'
-                      : isLight ? 'text-[#525866] hover:bg-[#f5f3ef] hover:text-[#121316]' : 'text-[#9ea3b8] hover:bg-[#1a1b24] hover:text-white'
+                      ? isLight ? 'bg-[#fff4ec] text-[#ff5500] font-semibold' : 'bg-[#141414] text-white font-medium'
+                      : isLight ? 'text-[#525866] hover:bg-[#f5f3ef] hover:text-[#121316]' : 'text-[#a1a1aa] hover:bg-[#141414] hover:text-white'
                   }`}
                   title="Switch to TopK Image Library"
                 >
@@ -115,8 +115,8 @@ export const MobileHeader: React.FC<MobileHeaderProps> = () => {
                   onClick={() => setIsMediaDropdownOpen(false)}
                   className={`w-full flex items-center justify-between px-3 py-2 text-left transition-colors ${
                     isVideoRoute
-                      ? isLight ? 'bg-[#fff4ec] text-[#ff5500] font-semibold' : 'bg-[#1c1d26] text-white font-medium'
-                      : isLight ? 'text-[#525866] hover:bg-[#f5f3ef] hover:text-[#121316]' : 'text-[#9ea3b8] hover:bg-[#1a1b24] hover:text-white'
+                      ? isLight ? 'bg-[#fff4ec] text-[#ff5500] font-semibold' : 'bg-[#141414] text-white font-medium'
+                      : isLight ? 'text-[#525866] hover:bg-[#f5f3ef] hover:text-[#121316]' : 'text-[#a1a1aa] hover:bg-[#141414] hover:text-white'
                   }`}
                 >
                   <div className="flex items-center gap-2">
@@ -138,7 +138,7 @@ export const MobileHeader: React.FC<MobileHeaderProps> = () => {
             className={`compact-btn h-[36px] w-[36px] flex items-center justify-center rounded-xl border transition-all cursor-pointer shadow-xs active:scale-95 shrink-0 ${
               isLight
                 ? 'bg-white border-[#e2e4ea] text-[#121316] hover:bg-[#f4f3f0]'
-                : 'bg-[#14151b] border-[#242634] text-[#9ea3b8] hover:text-white'
+                : 'bg-[#0c0c0c] border-[#222222] text-[#a1a1aa] hover:text-white'
             }`}
             title={isLight ? 'Switch to Dark Theme' : 'Switch to White Theme'}
             aria-label="Toggle theme"

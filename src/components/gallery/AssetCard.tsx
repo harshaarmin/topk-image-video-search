@@ -58,10 +58,10 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
         isSelected
           ? isLight
             ? 'border-[#ff5500] ring-2 ring-[#ff5500]/50 bg-white shadow-[0_4px_24px_rgba(255,85,0,0.18)]'
-            : 'border-[#ff5500] ring-1 ring-[#ff5500]/60 bg-[#161822] shadow-[0_0_20px_rgba(255,85,0,0.15)]'
+            : 'border-[#ff5500] ring-1 ring-[#ff5500]/60 bg-[#141414] shadow-[0_0_20px_rgba(255,85,0,0.15)]'
           : isLight
           ? 'border-[#e5e7eb] hover:border-[#ffaa80] bg-white shadow-xs hover:shadow-xl'
-          : 'border-[#292d3a] hover:border-[#4a5062] hover:bg-[#191c25] hover:shadow-[0_16px_34px_rgba(0,0,0,0.28)]'
+          : 'border-[#1a1a1a] hover:border-[#333333] hover:bg-[#141414] hover:shadow-[0_16px_34px_rgba(0,0,0,0.4)]'
       }`}
     >
       {/* Top Floating Badge Bar */}
@@ -80,7 +80,7 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
                 ? 'bg-[#ff5500] text-white shadow-xs'
                 : isLight
                 ? 'border border-black/25 bg-white/90 backdrop-blur-md hover:border-black/60 text-transparent shadow-xs'
-                : 'border border-[#34384b] bg-[#0d0e14]/80 backdrop-blur-md hover:border-white text-transparent'
+                : 'border border-[#262626] bg-black/80 backdrop-blur-md hover:border-white text-transparent'
             }`}
             title={isSelected ? 'Deselect asset' : 'Select asset'}
           >
@@ -100,7 +100,7 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
           <div className={`pointer-events-auto px-2 py-0.5 rounded-lg backdrop-blur-md border text-[11px] font-mono font-semibold ${
             isLight
               ? 'bg-white/90 border-[#e2e4ea] text-[#ff5500] shadow-xs'
-              : 'bg-[#0d0e14]/90 border-[#343849] text-white'
+              : 'bg-black/90 border-[#262626] text-white'
           }`}>
             <span className={isLight ? 'text-[#ff5500]' : 'text-[#ff8a24]'}>{asset.relevanceScore}%</span>
           </div>
@@ -109,7 +109,7 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
 
       {/* Image Viewport */}
       <div className={`asset-card-media relative w-full aspect-square shrink-0 overflow-hidden flex items-center justify-center ${
-        isLight ? 'bg-[#f4f2ee]' : 'bg-[#0b0c11]'
+        isLight ? 'bg-[#f4f2ee]' : 'bg-[#000000]'
       }`}>
         {!imageLoaded && (
           <div className="absolute inset-0 skeleton-shimmer" />
@@ -137,7 +137,7 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
             className={`pointer-events-auto flex items-center gap-1.5 backdrop-blur-xl p-1.5 rounded-2xl shadow-2xl ${
               isLight
                 ? 'bg-white/95 border border-[#e2e4ea] shadow-[0_12px_36px_rgba(0,0,0,0.18)]'
-                : 'bg-[#0e1017]/95 border border-[#2e3244]'
+                : 'bg-[#101010]/95 border border-[#262626]'
             }`}
           >
             <button
@@ -149,7 +149,7 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
               className={`compact-btn p-2 rounded-xl active:scale-95 transition-all cursor-pointer ${
                 isLight
                   ? 'text-[#121316] hover:text-[#ff5500] hover:bg-[#f4f2ee]'
-                  : 'text-[#9ea3b8] hover:text-white hover:bg-[#1e212d]'
+                  : 'text-[#a1a1aa] hover:text-white hover:bg-[#1e1e1e]'
               }`}
               title="Preview asset details"
               aria-label="Preview asset details"
@@ -171,7 +171,7 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
               className={`compact-btn p-2 rounded-xl active:scale-95 transition-all cursor-pointer ${
                 isLight
                   ? 'text-[#121316] hover:text-[#ff5500] hover:bg-[#f4f2ee]'
-                  : 'text-[#9ea3b8] hover:text-white hover:bg-[#1e212d]'
+                  : 'text-[#a1a1aa] hover:text-white hover:bg-[#1e1e1e]'
               }`}
               title="Copy Asset ID"
               aria-label="Copy Asset ID"
@@ -186,7 +186,7 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
       <div className={`asset-card-meta p-2 sm:p-3 border-t flex flex-col justify-between flex-1 gap-1.5 sm:gap-2 text-[12px] shrink-0 ${
         isLight
           ? 'bg-white border-[#f0ede8]'
-          : 'bg-[#101117] border-[#1d202b]'
+          : 'bg-[#080808] border-[#1a1a1a]'
       }`}>
         {/* Top: Dedicated full-width row solely for the name and title */}
         <div className="w-full min-w-0">
@@ -198,7 +198,7 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
             {asset.fileName}
           </p>
           <p className={`asset-card-title text-[11px] sm:text-[11.5px] truncate mt-0.5 ${
-            isLight ? 'text-[#64748b]' : 'text-[#9ea3b8]'
+            isLight ? 'text-[#64748b]' : 'text-[#a1a1aa]'
           }`}>
             {asset.title}
           </p>
@@ -206,7 +206,7 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
 
         {/* Bottom: Metadata on the left, Heart icon on the right */}
         <div className={`flex items-center justify-between gap-1 pt-1.5 border-t mt-auto ${
-          isLight ? 'border-[#f0ede8]' : 'border-[#181a24]'
+          isLight ? 'border-[#f0ede8]' : 'border-[#141414]'
         }`}>
           <div className="asset-card-details flex items-center gap-1 text-[10px] sm:text-[10.5px] text-[#717688] min-w-0 flex-1 truncate">
             <span className="font-medium shrink-0">{asset.category}</span>
@@ -226,7 +226,7 @@ export const AssetCard: React.FC<AssetCardProps> = ({ asset, isFeatured = false 
                   ? 'is-favorite text-red-500'
                   : isLight
                   ? 'text-[#8c92a4] hover:text-[#121316] hover:bg-[#f5f3ef]'
-                  : 'text-[#717688] hover:text-white hover:bg-[#1a1c26]'
+                  : 'text-[#71717a] hover:text-white hover:bg-[#161616]'
               }`}
               title={asset.isFavourite ? 'Remove from favorites' : 'Add to favorites'}
             >

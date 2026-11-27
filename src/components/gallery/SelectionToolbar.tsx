@@ -64,7 +64,7 @@ export const SelectionToolbar: React.FC = () => {
           className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border text-[11px] sm:text-[12px] cursor-pointer hover:border-[#ff5500]/50 transition-colors shrink-0 shadow-xs ${
             isLight
               ? 'bg-white border-[#e2e4ea] text-[#525866] hover:text-[#121316]'
-              : 'bg-[#1d1f2a] border-[#2d3040] text-[#9ea3b8] hover:text-white'
+              : 'bg-[#181818] border-[#2a2a2a] text-[#9ea3b8] hover:text-white'
           }`}
         >
           <FolderPlus className="w-3.5 h-3.5 text-[#ff5500]" />
@@ -76,7 +76,7 @@ export const SelectionToolbar: React.FC = () => {
           <div className={`absolute right-0 bottom-full mb-2 w-52 border rounded-xl shadow-2xl py-1 z-50 animate-fade-in ${
             isLight
               ? 'bg-white border-[#e2e4ea] divide-y divide-[#f5f3ef] shadow-[0_12px_36px_rgba(0,0,0,0.12)]'
-              : 'bg-[#12131b] border-[#292c3d]'
+              : 'bg-[#0c0c0c] border-[#262626]'
           }`}>
             <div className="px-3 py-1 text-[10px] uppercase font-semibold text-[#717688] tracking-wider">
               Select Collection
@@ -93,7 +93,7 @@ export const SelectionToolbar: React.FC = () => {
                 className={`w-full text-left px-3 py-1.5 text-xs flex items-center justify-between cursor-pointer transition-colors ${
                   isLight
                     ? 'text-[#525866] hover:text-[#121316] hover:bg-[#f5f3ef]'
-                    : 'text-[#9ea3b8] hover:text-white hover:bg-[#1a1c27]'
+                    : 'text-[#9ea3b8] hover:text-white hover:bg-[#141414]'
                 }`}
               >
                 <span>{col.name}</span>
@@ -114,7 +114,7 @@ export const SelectionToolbar: React.FC = () => {
           className={`p-1.5 sm:p-2 rounded-xl border cursor-pointer hover:border-[#ff5500]/50 transition-colors shrink-0 shadow-xs ${
             isLight
               ? 'bg-white border-[#e2e4ea] text-[#525866] hover:text-[#121316]'
-              : 'bg-[#1d1f2a] border-[#2d3040] text-[#9ea3b8] hover:text-white'
+              : 'bg-[#181818] border-[#2a2a2a] text-[#9ea3b8] hover:text-white'
           }`}
           title="More actions"
         >
@@ -125,7 +125,7 @@ export const SelectionToolbar: React.FC = () => {
           <div className={`absolute right-0 bottom-full mb-2 w-48 border rounded-xl shadow-2xl py-1 z-50 animate-fade-in ${
             isLight
               ? 'bg-white border-[#e2e4ea] shadow-[0_12px_36px_rgba(0,0,0,0.12)] divide-y divide-[#f5f3ef]'
-              : 'bg-[#12131b] border-[#292c3d]'
+              : 'bg-[#0c0c0c] border-[#262626]'
           }`}>
             <button
               type="button"
@@ -133,7 +133,7 @@ export const SelectionToolbar: React.FC = () => {
               className={`w-full flex items-center gap-2 px-3 py-2 text-xs cursor-pointer transition-colors ${
                 isLight
                   ? 'text-[#525866] hover:text-[#121316] hover:bg-[#f5f3ef]'
-                  : 'text-[#9ea3b8] hover:text-white hover:bg-[#1a1c27]'
+                  : 'text-[#9ea3b8] hover:text-white hover:bg-[#141414]'
               }`}
             >
               <Download className="w-3.5 h-3.5" />
@@ -145,7 +145,7 @@ export const SelectionToolbar: React.FC = () => {
               className={`w-full flex items-center gap-2 px-3 py-2 text-xs cursor-pointer transition-colors ${
                 isLight
                   ? 'text-[#525866] hover:text-[#121316] hover:bg-[#f5f3ef]'
-                  : 'text-[#9ea3b8] hover:text-white hover:bg-[#1a1c27]'
+                  : 'text-[#9ea3b8] hover:text-white hover:bg-[#141414]'
               }`}
             >
               <LinkIcon className="w-3.5 h-3.5" />

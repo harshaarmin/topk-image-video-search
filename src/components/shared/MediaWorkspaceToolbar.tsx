@@ -135,7 +135,7 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
           isLight ? 'text-[#64748b]' : 'text-[#717688]'
         }`}>
           <div className={`justify-center flex items-center gap-1.5 md:gap-2 px-2.5 md:px-3.5 py-1.5 rounded-xl border shadow-xs whitespace-nowrap shrink-0 md:w-[136px] md:min-w-[136px] ${
-            isLight ? 'bg-[#faf8f5] border-[#e8e5df]' : 'bg-[#111218] border-[#202230]'
+            isLight ? 'bg-[#faf8f5] border-[#e8e5df]' : 'bg-[#0c0c0c] border-[#1f1f1f]'
           }`}>
             <Layers className="w-3.5 h-3.5 text-[#ff5500] shrink-0" />
             <span className={`text-[11px] md:text-[12px] font-bold font-mono tabular-nums ${isLight ? 'text-[#121316]' : 'text-white'}`}>
@@ -145,7 +145,7 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
           </div>
 
           <div className={`justify-center flex items-center gap-1.5 md:gap-2 px-2.5 md:px-3.5 py-1.5 rounded-xl border shadow-xs whitespace-nowrap shrink-0 md:w-[136px] md:min-w-[136px] ${
-            isLight ? 'bg-[#faf8f5] border-[#e8e5df]' : 'bg-[#111218] border-[#202230]'
+            isLight ? 'bg-[#faf8f5] border-[#e8e5df]' : 'bg-[#0c0c0c] border-[#1f1f1f]'
           }`}>
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
             <span className={`text-[11px] md:text-[12px] font-bold font-mono tabular-nums ${isLight ? 'text-[#121316]' : 'text-white'}`}>
@@ -157,7 +157,7 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
           </div>
 
           <div className={`justify-center flex items-center gap-1.5 md:gap-2 px-2 md:px-3 py-1.5 rounded-xl border shadow-xs whitespace-nowrap shrink-0 md:w-auto md:min-w-[80px] ${
-            isLight ? 'bg-[#faf8f5] border-[#e8e5df]' : 'bg-[#111218] border-[#202230]'
+            isLight ? 'bg-[#faf8f5] border-[#e8e5df]' : 'bg-[#0c0c0c] border-[#1f1f1f]'
           }`}>
             <Zap
               className={`w-3 h-3.5 shrink-0 ${isFilteredOrSearchActive ? 'text-[#ff5500]' : 'text-emerald-500'}`}
@@ -171,14 +171,14 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
 
       {/* Main Search Input Form & Toolbar — sticks to top on mobile scroll with consistent padding, static on desktop */}
       <div className={`sticky top-0 z-30 -mx-4 px-4 sm:-mx-6 sm:px-6 py-2.5 mb-3 backdrop-blur-xl border-b md:static md:top-auto md:m-0 md:mb-5 md:p-0 md:bg-transparent md:border-b-0 md:backdrop-blur-none ${
-        isLight ? 'bg-[#faf8f5]/95 border-[#e8e5df]' : 'bg-[#0b0c0e]/95 border-[#181a24]'
+        isLight ? 'bg-[#faf8f5]/95 border-[#e8e5df]' : 'bg-black/95 border-[#1a1a1a]'
       }`}>
         <div className="workspace-search relative">
           <form onSubmit={onSearchSubmit} className="flex items-center gap-2 w-full">
             <div className={`workspace-search-box relative flex-1 h-[44px] min-h-[44px] max-h-[44px] flex items-center rounded-xl px-3 shadow-sm transition-all ${
               isLight
                 ? 'bg-white ring-1 ring-[#d9dfe8] ring-inset hover:ring-[#b0b8c6] focus-within:ring-2 focus-within:ring-[#ff5500] focus-within:bg-white focus-within:shadow-[0_0_0_1px_rgba(255,85,0,0.4),0_4px_18px_rgba(0,0,0,0.06)]'
-                : 'bg-[#101117] ring-1 ring-[#252837] ring-inset hover:ring-[#383c50] focus-within:ring-[#3e4256] focus-within:bg-[#12141c] focus-within:shadow-[0_0_0_1px_rgba(62,66,86,0.55),0_4px_18px_rgba(0,0,0,0.22)]'
+                : 'bg-[#0c0c0c] ring-1 ring-[#222222] ring-inset hover:ring-[#333333] focus-within:ring-[#ff5500] focus-within:bg-[#101010] focus-within:shadow-[0_0_0_1px_rgba(255,85,0,0.4),0_4px_18px_rgba(0,0,0,0.4)]'
             }`}>
               <Search className={`w-4 h-4 shrink-0 mr-2.5 ${isLight ? 'text-[#717688]' : 'text-[#717688]'}`} />
 
@@ -201,7 +201,7 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
                   className={`compact-btn p-1 rounded-lg transition-colors cursor-pointer shrink-0 ml-1 ${
                     isLight
                       ? 'text-[#717688] hover:text-[#121316] hover:bg-[#f5f3ef]'
-                      : 'text-[#717688] hover:text-white hover:bg-[#1f212d]'
+                      : 'text-[#71717a] hover:text-white hover:bg-[#181818]'
                   }`}
                   title="Clear search"
                 >
@@ -251,7 +251,7 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
                       : 'bg-[#FF5500]/15 border-[#FF5500] text-white shadow-[0_0_12px_rgba(255,85,0,0.3)]'
                     : isLight
                     ? 'bg-white border-[#e2e4ea] text-[#525866] hover:text-[#121316] hover:border-[#c7ced8]'
-                    : 'bg-[#111218] border-[#222533] text-[#717688] hover:text-white hover:border-[#333748]'
+                    : 'bg-[#0c0c0c] border-[#222222] text-[#a1a1aa] hover:text-white hover:border-[#333333]'
                 }`}
                 title="Open filters"
                 aria-label="Open filters"
@@ -276,7 +276,7 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
                 className={`compact-btn h-[36px] min-h-[36px] max-h-[36px] w-[150px] sm:w-[172px] justify-between flex items-center gap-1.5 px-3 rounded-xl border transition-colors cursor-pointer text-[12px] whitespace-nowrap shadow-xs ${
                   isLight
                     ? 'bg-white border-[#e2e4ea] text-[#525866] hover:border-[#ff5500]/50 hover:text-[#121316]'
-                    : 'bg-[#111218] border-[#222533] text-[#717688] hover:text-white'
+                    : 'bg-[#0c0c0c] border-[#222222] text-[#a1a1aa] hover:text-white'
                 }`}
               >
                 <span className="flex items-center gap-1.5">
@@ -290,7 +290,7 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
                 <div className={`absolute right-0 mt-1.5 w-[150px] sm:w-[172px] border rounded-xl shadow-xl py-1 z-30 animate-fade-in ${
                   isLight
                     ? 'bg-white border-[#e2e4ea] shadow-[0_12px_32px_rgba(0,0,0,0.12)] divide-y divide-[#f5f3ef]'
-                    : 'bg-[#111219] border-[#262939]'
+                    : 'bg-[#0c0c0c] border-[#1f1f1f] divide-y divide-[#181818]'
                 }`}>
                   {sortOptions.map(option => (
                     <button
@@ -304,10 +304,10 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
                         sortBy === option.value
                           ? isLight
                             ? 'text-[#ff5500] font-semibold bg-[#fff4ec]'
-                            : 'text-[#ff8a24] font-semibold bg-[#171924]'
+                            : 'text-[#ff5500] font-semibold bg-[#141414]'
                           : isLight
                           ? 'text-[#525866] hover:bg-[#f5f3ef] hover:text-[#121316]'
-                          : 'text-[#717688] hover:bg-[#1a1c27] hover:text-white'
+                          : 'text-[#a1a1aa] hover:bg-[#141414] hover:text-white'
                       }`}
                     >
                       <span>{option.label}</span>
@@ -320,7 +320,7 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
 
             {/* Layout Toggle (Grid / List) */}
             <div className={`h-[36px] min-h-[36px] max-h-[36px] flex items-center border rounded-xl p-[2px] shrink-0 box-border ${
-              isLight ? 'border-[#e2e4ea] bg-white shadow-xs' : 'border-[#222533] bg-[#101117]'
+              isLight ? 'border-[#e2e4ea] bg-white shadow-xs' : 'border-[#222222] bg-[#0c0c0c]'
             }`}>
               <button
                 type="button"
@@ -329,7 +329,7 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
                   viewMode === 'grid'
                     ? isLight
                       ? 'bg-[#121316] text-white shadow-xs'
-                      : 'bg-[#1e212d] text-white shadow-xs'
+                      : 'bg-[#181818] text-white shadow-xs'
                     : isLight
                     ? 'text-[#8c92a4] hover:text-[#121316]'
                     : 'text-[#717688] hover:text-white'
@@ -346,7 +346,7 @@ export const MediaWorkspaceToolbar: React.FC<MediaWorkspaceToolbarProps> = ({
                   viewMode === 'list'
                     ? isLight
                       ? 'bg-[#121316] text-white shadow-xs'
-                      : 'bg-[#1e212d] text-white shadow-xs'
+                      : 'bg-[#181818] text-white shadow-xs'
                     : isLight
                     ? 'text-[#8c92a4] hover:text-[#121316]'
                     : 'text-[#717688] hover:text-white'

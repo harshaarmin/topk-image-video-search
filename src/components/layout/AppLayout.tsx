@@ -56,7 +56,7 @@ export const AppLayout: React.FC = () => {
   const { theme } = useTheme();
 
   return (
-    <div className={`app-shell ${theme === 'light' ? 'theme-light bg-[#faf8f5] text-[#121316]' : 'fresh-design theme-dark bg-[#0b0c0e] text-white'} flex h-screen w-screen overflow-hidden`}>
+    <div className={`app-shell ${theme === 'light' ? 'theme-light bg-[#faf8f5] text-[#121316]' : 'fresh-design theme-dark bg-[#000000] text-white'} flex h-screen w-screen overflow-hidden`}>
       {/* Permanent Desktop Left Sidebar (>= 1180px) */}
       <div className="hidden xl:block shrink-0 h-full">
         <Sidebar />
@@ -140,7 +140,7 @@ export const AppLayout: React.FC = () => {
           />
           <div
             style={{ width: `${panelWidth}px` }}
-            className="relative z-10 h-full max-w-full shadow-2xl animate-slide-left bg-[#101116] flex flex-col"
+            className="relative z-10 h-full max-w-full shadow-2xl animate-slide-left bg-[#080808] border-l border-[#1a1a1a] flex flex-col"
           >
             {isVideoRoute ? <VideoAskAIPanel currentVideoId={currentVideoId} inDrawer /> : <AskAIPanel inDrawer />}
           </div>

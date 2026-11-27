@@ -28,14 +28,14 @@ export const SceneCard: React.FC<SceneCardProps> = ({
         isActive
           ? isLight
             ? 'border-[#ff5500] ring-1 ring-[#ff5500]/60 bg-[#fff8f4] shadow-[0_0_20px_rgba(255,85,0,0.12)]'
-            : 'border-[#ff5500] ring-1 ring-[#ff5500]/60 bg-[#171822] shadow-[0_0_20px_rgba(255,138,36,0.25)]'
+            : 'border-[#ff5500] ring-1 ring-[#ff5500]/60 bg-[#121212] shadow-[0_0_20px_rgba(255,138,36,0.25)]'
           : isSelected
           ? isLight
             ? 'border-[#ff5500]/80 bg-[#fff8f4]'
-            : 'border-[#ff5500]/80 bg-[#161720]'
+            : 'border-[#ff5500]/80 bg-[#101010]'
           : isLight
           ? 'border-[#e2e4ea] hover:border-[#ff5500]/50 bg-white hover:bg-[#faf8f5]'
-          : 'border-[#22242f] hover:border-[#373a4b] hover:bg-[#15161d]'
+          : 'border-[#222222] hover:border-[#333333] hover:bg-[#0e0e0e]'
       }`}
     >
       {/* Thumbnail Container */}
@@ -74,7 +74,7 @@ export const SceneCard: React.FC<SceneCardProps> = ({
                 ? 'bg-[#ff5500] border-[#ff5500] text-white'
                 : isLight
                 ? 'bg-white/90 backdrop-blur-xs border-black/25 hover:border-black/50 text-transparent'
-                : 'bg-[#121317]/80 backdrop-blur-xs border-[#3c3f4e] hover:border-white text-transparent'
+                : 'bg-[#0c0c0c]/80 backdrop-blur-xs border-[#333333] hover:border-white text-transparent'
             }`}
           >
             <Check className="w-3.5 h-3.5 stroke-[3]" />
@@ -85,7 +85,7 @@ export const SceneCard: React.FC<SceneCardProps> = ({
             <div className={`px-2 py-0.5 rounded-md backdrop-blur-xs border text-[10px] font-bold shadow-sm ${
               isLight
                 ? 'bg-white/95 border-[#ffd7bd] text-[#ff5500]'
-                : 'bg-[#131419]/90 border-[#2b2d39] text-white'
+                : 'bg-[#0e0e0e]/90 border-[#262626] text-white'
             }`}>
               {scene.relevanceScore}%
             </div>

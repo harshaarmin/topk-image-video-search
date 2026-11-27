@@ -36,11 +36,11 @@ export const CollectionsPage: React.FC = () => {
 
   return (
     <div className={`studio-page flex-1 overflow-y-auto px-4 sm:px-6 py-6 space-y-6 text-[13px] pb-24 transition-colors ${
-      isLight ? 'bg-[#faf8f5] text-[#121316]' : 'bg-[#090a0f] text-white'
+      isLight ? 'bg-[#faf8f5] text-[#121316]' : 'bg-[#000000] text-white'
     }`}>
       {/* Header */}
       <div className={`flex items-center justify-between border-b pb-4 ${
-        isLight ? 'border-[#e8e5df]' : 'border-[#181923]'
+        isLight ? 'border-[#e8e5df]' : 'border-[#141414]'
       }`}>
         <div>
           <h1 className={`text-2xl font-bold tracking-tight ${isLight ? 'text-[#121316]' : 'text-white'}`}>
@@ -69,7 +69,7 @@ export const CollectionsPage: React.FC = () => {
         <form onSubmit={handleCreate} className={`p-5 rounded-2xl border space-y-4 animate-fade-in shadow-xl max-w-2xl transition-colors ${
           isLight
             ? 'bg-white border-[#e2e4ea] shadow-[0_16px_40px_rgba(0,0,0,0.08)]'
-            : 'bg-[#111218] border-[#262838]'
+            : 'bg-[#0c0c0c] border-[#262626]'
         }`}>
           <h2 className={`text-xs font-bold uppercase tracking-wider ${isLight ? 'text-[#121316]' : 'text-white'}`}>
             Create New Collection
@@ -88,7 +88,7 @@ export const CollectionsPage: React.FC = () => {
                 className={`w-full rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-[#ff5500] ${
                   isLight
                     ? 'bg-[#faf8f5] border border-[#d9dfe8] text-[#121316] placeholder-[#8c92a4]'
-                    : 'bg-[#161822] border border-[#292c3c] text-white'
+                    : 'bg-[#121212] border border-[#262626] text-white'
                 }`}
               />
             </div>
@@ -104,7 +104,7 @@ export const CollectionsPage: React.FC = () => {
                 className={`w-full rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-[#ff5500] ${
                   isLight
                     ? 'bg-[#faf8f5] border border-[#d9dfe8] text-[#121316] placeholder-[#8c92a4]'
-                    : 'bg-[#161822] border border-[#292c3c] text-white'
+                    : 'bg-[#121212] border border-[#262626] text-white'
                 }`}
               />
             </div>
@@ -116,7 +116,7 @@ export const CollectionsPage: React.FC = () => {
               className={`h-[36px] min-h-[36px] max-h-[36px] px-3.5 rounded-xl border text-xs cursor-pointer flex items-center justify-center shrink-0 transition-colors ${
                 isLight
                   ? 'border-[#d9dfe8] text-[#525866] hover:text-[#121316] hover:bg-[#f5f3ef]'
-                  : 'border-[#262835] text-[#717688] hover:text-white'
+                  : 'border-[#262626] text-[#717688] hover:text-white'
               }`}
             >
               Cancel
@@ -148,11 +148,11 @@ export const CollectionsPage: React.FC = () => {
               className={`group relative flex flex-col rounded-2xl overflow-hidden transition-all duration-200 ${
                 isLight
                   ? 'bg-white border border-[#e5e7eb] hover:border-[#ffaa80] shadow-xs hover:shadow-xl'
-                  : 'bg-[#111218] border border-[#1e202b] hover:border-[#35394d] shadow-sm hover:shadow-xl'
+                  : 'bg-[#0c0c0c] border border-[#1a1a1a] hover:border-[#2a2a2a] shadow-sm hover:shadow-xl'
               }`}
             >
               <div className={`h-44 overflow-hidden relative flex items-center justify-center ${
-                isLight ? 'bg-[#f8f6f2]' : 'bg-[#090a0f]'
+                isLight ? 'bg-[#f8f6f2]' : 'bg-[#000000]'
               }`}>
                 {col.coverImageUrl || coverAsset?.imageUrl ? (
                   <img
@@ -200,7 +200,7 @@ export const CollectionsPage: React.FC = () => {
                 </div>
 
                 <div className={`pt-3 mt-3 border-t flex items-center justify-between text-[11px] ${
-                  isLight ? 'border-[#f0ede8] text-[#717688]' : 'border-[#181a24] text-[#717688]'
+                  isLight ? 'border-[#f0ede8] text-[#717688]' : 'border-[#141414] text-[#717688]'
                 }`}>
                   <span>Updated {new Date(col.updatedAt).toLocaleDateString()}</span>
                   <button type="button"

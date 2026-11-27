@@ -63,7 +63,7 @@ export const CollectionDetailPage: React.FC = () => {
 
   return (
     <div className={`studio-page flex-1 overflow-y-auto px-4 sm:px-6 py-6 space-y-6 text-[13px] pb-24 transition-colors ${
-      isLight ? 'bg-[#faf8f5] text-[#121316]' : 'bg-[#090a0f] text-white'
+      isLight ? 'bg-[#faf8f5] text-[#121316]' : 'bg-[#000000] text-white'
     }`}>
       {/* Back button and title */}
       <div>
@@ -79,7 +79,7 @@ export const CollectionDetailPage: React.FC = () => {
 
         {isEditing ? (
           <div className={`p-5 rounded-2xl border space-y-3.5 shadow-xl max-w-xl transition-colors ${
-            isLight ? 'bg-white border-[#e2e4ea]' : 'bg-[#111218] border-[#262838]'
+            isLight ? 'bg-white border-[#e2e4ea]' : 'bg-[#0c0c0c] border-[#262626]'
           }`}>
             <input
               type="text"
@@ -88,7 +88,7 @@ export const CollectionDetailPage: React.FC = () => {
               className={`text-lg font-bold px-3.5 py-2 rounded-xl border w-full focus:outline-none focus:border-[#ff5500] ${
                 isLight
                   ? 'bg-[#faf8f5] border-[#d9dfe8] text-[#121316]'
-                  : 'bg-[#161822] text-white border-[#2c3042]'
+                  : 'bg-[#121212] text-white border-[#2a2a2a]'
               }`}
             />
             <input
@@ -98,7 +98,7 @@ export const CollectionDetailPage: React.FC = () => {
               className={`text-xs px-3.5 py-2 rounded-xl border w-full focus:outline-none focus:border-[#ff5500] ${
                 isLight
                   ? 'bg-[#faf8f5] border-[#d9dfe8] text-[#525866]'
-                  : 'text-[#9ea3b8] bg-[#161822] border-[#2c3042]'
+                  : 'text-[#9ea3b8] bg-[#121212] border-[#2a2a2a]'
               }`}
             />
             <div className="flex gap-2 justify-end pt-1">
@@ -107,7 +107,7 @@ export const CollectionDetailPage: React.FC = () => {
                 className={`px-3.5 py-1.5 rounded-xl border text-xs cursor-pointer transition-colors ${
                   isLight
                     ? 'border-[#d9dfe8] text-[#525866] hover:text-[#121316] hover:bg-[#f5f3ef]'
-                    : 'border-[#2c2e3c] text-[#717688] hover:text-white'
+                    : 'border-[#2a2a2a] text-[#717688] hover:text-white'
                 }`}
               >
                 Cancel
@@ -134,7 +134,7 @@ export const CollectionDetailPage: React.FC = () => {
                   className={`p-1.5 rounded-lg cursor-pointer transition-colors ${
                     isLight
                       ? 'text-[#64748b] hover:text-[#121316] hover:bg-[#f5f3ef]'
-                      : 'text-[#717688] hover:text-white hover:bg-[#161822]'
+                      : 'text-[#717688] hover:text-white hover:bg-[#121212]'
                   }`}
                   title="Rename collection"
                 >

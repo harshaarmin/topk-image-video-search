@@ -54,11 +54,11 @@ export const SceneBrowser: React.FC<SceneBrowserProps> = ({
 
       {/* Slide-in Drawer Container */}
       <div className={`relative w-full max-w-xl h-full border-l flex flex-col shadow-2xl animate-slide-left overflow-hidden transition-colors ${
-        isLight ? 'bg-white border-[#e2e4ea]' : 'bg-[#0d0e12] border-[#22242f]'
+        isLight ? 'bg-white border-[#e2e4ea]' : 'bg-[#080808] border-[#222222]'
       }`}>
         {/* Header */}
         <div className={`p-4 border-b flex items-center justify-between ${
-          isLight ? 'border-[#e8e5df]' : 'border-[#1c1d26]'
+          isLight ? 'border-[#e8e5df]' : 'border-[#161616]'
         }`}>
           <div>
             <h2 className={`text-base font-bold flex items-center gap-2 ${
@@ -83,7 +83,7 @@ export const SceneBrowser: React.FC<SceneBrowserProps> = ({
             className={`p-2 rounded-xl transition-colors cursor-pointer ${
               isLight
                 ? 'bg-[#f4f2ee] hover:bg-[#eae7e0] text-[#525866] hover:text-[#121316]'
-                : 'bg-[#161720] hover:bg-[#20222f] text-[#717688] hover:text-white'
+                : 'bg-[#101010] hover:bg-[#1f1f1f] text-[#717688] hover:text-white'
             }`}
             title="Close"
           >
@@ -93,12 +93,12 @@ export const SceneBrowser: React.FC<SceneBrowserProps> = ({
 
         {/* Search & Sort Controls */}
         <div className={`p-3 border-b flex items-center gap-2 text-xs ${
-          isLight ? 'border-[#e8e5df]' : 'border-[#191a24]'
+          isLight ? 'border-[#e8e5df]' : 'border-[#141414]'
         }`}>
           <div className={`relative flex-1 flex items-center border rounded-xl px-3 py-1.5 ${
             isLight
               ? 'bg-[#f8f6f2] border-[#e2e4ea] text-[#121316]'
-              : 'bg-[#13141a] border-[#242633] text-white'
+              : 'bg-[#0e0e0e] border-[#222222] text-white'
           }`}>
             <Search className={`w-3.5 h-3.5 mr-2 ${isLight ? 'text-[#8d95a5]' : 'text-[#717688]'}`} />
             <input
@@ -113,7 +113,7 @@ export const SceneBrowser: React.FC<SceneBrowserProps> = ({
           </div>
 
           <div className={`flex items-center gap-1 border rounded-xl p-0.5 ${
-            isLight ? 'bg-[#f4f2ee] border-[#e2e4ea]' : 'bg-[#13141a] border-[#242633]'
+            isLight ? 'bg-[#f4f2ee] border-[#e2e4ea]' : 'bg-[#0e0e0e] border-[#222222]'
           }`}>
             <button type="button"
               onClick={() => setSortOrder('time')}
@@ -159,14 +159,14 @@ export const SceneBrowser: React.FC<SceneBrowserProps> = ({
                   isPlayingThis
                     ? isLight
                       ? 'bg-[#fff4ec] border-[#ff5500] shadow-sm'
-                      : 'bg-[#181925] border-[#FF8A24] shadow-md'
+                      : 'bg-[#141414] border-[#FF8A24] shadow-md'
                     : isSelected
                     ? isLight
                       ? 'bg-[#fff8f4] border-[#ff5500]/70'
-                      : 'bg-[#151620] border-[#FF8A24]/70'
+                      : 'bg-[#0e0e0e] border-[#FF8A24]/70'
                     : isLight
                     ? 'bg-white border-[#e2e4ea] hover:border-[#ff5500]/50 hover:bg-[#faf8f5]'
-                    : 'bg-[#121319] border-[#20222e] hover:border-[#373a4c] hover:bg-[#161722]'
+                    : 'bg-[#0c0c0c] border-[#1f1f1f] hover:border-[#333333] hover:bg-[#121212]'
                 }`}
               >
                 {/* Checkbox */}
@@ -180,7 +180,7 @@ export const SceneBrowser: React.FC<SceneBrowserProps> = ({
                       ? 'bg-[#ff5500] border-[#ff5500] text-white'
                       : isLight
                       ? 'border-[#c0c5d0] bg-white hover:border-[#121316] text-transparent'
-                      : 'border-[#3c3f4e] hover:border-white text-transparent'
+                      : 'border-[#333333] hover:border-white text-transparent'
                   }`}
                 >
                   <Check className="w-3.5 h-3.5 stroke-[3]" />
@@ -232,7 +232,7 @@ export const SceneBrowser: React.FC<SceneBrowserProps> = ({
                       className={`p-1.5 rounded-lg transition-all cursor-pointer ${
                         isLight
                           ? 'bg-[#f4f2ee] hover:bg-[#ff5500] text-[#525866] hover:text-white'
-                          : 'bg-[#181922] hover:bg-[#FF8A24] text-[#717688] hover:text-white'
+                          : 'bg-[#141414] hover:bg-[#FF8A24] text-[#717688] hover:text-white'
                       }`}
                       title={`Download Scene ${scene.sceneNumber} clip`}
                     >
@@ -245,7 +245,7 @@ export const SceneBrowser: React.FC<SceneBrowserProps> = ({
                     <div className={`px-2 py-0.5 rounded border text-[11px] font-bold shrink-0 ${
                       isLight
                         ? 'bg-[#fff4ec] border-[#ffd7bd] text-[#ff5500]'
-                        : 'bg-[#181922] border-[#272938] text-white'
+                        : 'bg-[#141414] border-[#262626] text-white'
                     }`}>
                       {scene.relevanceScore}%
                     </div>
@@ -259,7 +259,7 @@ export const SceneBrowser: React.FC<SceneBrowserProps> = ({
         {/* Bottom Selected Actions Bar */}
         {selectedSceneIds.length > 0 && onDownloadSelected && (
           <div className={`p-3 border-t flex items-center justify-between ${
-            isLight ? 'border-[#e8e5df] bg-[#faf8f5]' : 'border-[#1c1d28] bg-[#101117]'
+            isLight ? 'border-[#e8e5df] bg-[#faf8f5]' : 'border-[#161616] bg-[#0a0a0a]'
           }`}>
             <span className={`text-xs ${isLight ? 'text-[#525866]' : 'text-[#9ea3b8]'}`}>
               <strong className={isLight ? 'text-[#121316]' : 'text-white'}>{selectedSceneIds.length}</strong> scenes selected

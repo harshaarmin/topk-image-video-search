@@ -84,7 +84,7 @@ export const MobileBottomNav: React.FC = () => {
         <div className={`mx-3 mb-2 px-4 py-2.5 rounded-2xl border shadow-2xl flex items-center justify-between animate-slide-up text-xs transition-colors ${
           isLight
             ? 'bg-white/95 border-[#e2e4ea] text-[#121316]'
-            : 'bg-[#141520] border-[#2b2f42] text-white'
+            : 'bg-[#121212] border-[#262626] text-white'
         }`}>
           <div className="flex items-center gap-2">
             <span className={`font-semibold ${isLight ? 'text-[#121316]' : 'text-white'}`}>{selectedCount} selected</span>
@@ -92,14 +92,14 @@ export const MobileBottomNav: React.FC = () => {
               type="button"
               onClick={handleClearSelection}
               className={`underline text-[11px] cursor-pointer ${
-                isLight ? 'text-[#717688] hover:text-[#121316]' : 'text-[#717688] hover:text-white'
+                isLight ? 'text-[#717688] hover:text-[#121316]' : 'text-[#71717a] hover:text-white'
               }`}
             >
               Clear
             </button>
           </div>
 
-          <div className={`flex items-center gap-3 ${isLight ? 'text-[#525866]' : 'text-[#9ea3b8]'}`}>
+          <div className={`flex items-center gap-3 ${isLight ? 'text-[#525866]' : 'text-[#a1a1aa]'}`}>
             <button
               type="button"
               onClick={handleDownload}
@@ -152,10 +152,10 @@ export const MobileBottomNav: React.FC = () => {
       <nav className={`mobile-bottom-nav h-16 backdrop-blur-md border-t px-6 flex items-center justify-around pb-safe transition-colors ${
         isLight
           ? 'bg-white/95 border-[#e8e5df]'
-          : 'bg-[#090a0f]/95 border-[#181923]'
+          : 'bg-black/95 border-[#1a1a1a]'
       }`}>
         <NavLink
-          to="/library"
+          to={isVideoRoute ? '/video-library' : '/library'}
           className={({ isActive }) => {
             const isHomeActive = isActive || location.pathname === '/' || location.pathname.startsWith('/library') || location.pathname.startsWith('/video-library') || location.pathname.startsWith('/asset/');
             return `flex flex-col items-center gap-1 text-[12px] font-medium transition-colors ${

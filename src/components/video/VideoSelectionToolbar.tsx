@@ -29,7 +29,7 @@ export const VideoSelectionToolbar: React.FC = () => {
         className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border text-[11px] sm:text-[12px] cursor-pointer hover:border-[#ff5500]/50 transition-colors shrink-0 ${
           isLight
             ? 'bg-white border-[#e2e4ea] text-[#525866] hover:text-[#121316] shadow-2xs'
-            : 'bg-[#1d1f2a] border-[#2d3040] text-[#9ea3b8] hover:text-white'
+            : 'bg-[#181818] border-[#2a2a2a] text-[#9ea3b8] hover:text-white'
         }`}
         title="Add to Collection"
       >
@@ -43,7 +43,7 @@ export const VideoSelectionToolbar: React.FC = () => {
         className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border text-[11px] sm:text-[12px] cursor-pointer hover:border-[#ff5500]/50 transition-colors shrink-0 ${
           isLight
             ? 'bg-white border-[#e2e4ea] text-[#525866] hover:text-[#121316] shadow-2xs'
-            : 'bg-[#1d1f2a] border-[#2d3040] text-[#9ea3b8] hover:text-white'
+            : 'bg-[#181818] border-[#2a2a2a] text-[#9ea3b8] hover:text-white'
         }`}
         title="Copy Links"
       >

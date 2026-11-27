@@ -66,16 +66,17 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
     return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
   };
 
-  // Find currently active scene during playback
-  const activeScene =
-    scenes.find((s) => s.id === activeSceneId) ||
-    scenes.find((s) => currentTime >= s.startSeconds && currentTime <= s.endSeconds);
+  // Find currently active scene during playback (ONLY when active query)
+  const activeScene = hasActiveQuery
+    ? scenes.find((s) => s.id === activeSceneId) ||
+      scenes.find((s) => currentTime >= s.startSeconds && currentTime <= s.endSeconds)
+    : null;
 
-  // Find scene under hover from bottom cards
-  const hoveredScene = scenes.find((s) => s.id === hoveredSceneId);
+  // Find scene under hover from bottom cards (ONLY when active query)
+  const hoveredScene = hasActiveQuery ? scenes.find((s) => s.id === hoveredSceneId) : null;
 
   // Find scene under hover
-  const hoverScene = hoverTime !== null
+  const hoverScene = hasActiveQuery && hoverTime !== null
     ? scenes.find((s) => hoverTime >= s.startSeconds && hoverTime <= s.endSeconds)
     : null;
 
@@ -131,18 +132,20 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
           <div className={`relative w-full h-1.5 sm:h-2 rounded-full overflow-hidden transition-colors pointer-events-none border ${
             isLight
               ? 'bg-[#e8e5df] group-hover/timeline:bg-[#ddd9d0] border-[#d8d5ce]'
-              : 'bg-[#181a24] group-hover/timeline:bg-[#1e202c] border-[#272a3a]'
+              : 'bg-[#141414] group-hover/timeline:bg-[#1a1a1a] border-[#262626]'
           }`}>
             {/* Playback progress background */}
             <div
               style={{ width: `${playheadPercent}%` }}
-              className={`absolute top-0 bottom-0 left-0 rounded-full ${
-                isLight ? 'bg-[#121316]/20' : 'bg-white/20'
+              className={`absolute top-0 bottom-0 left-0 rounded-full transition-[width] duration-75 ${
+                hasActiveQuery
+                  ? isLight ? 'bg-[#121316]/20' : 'bg-white/20'
+                  : 'bg-[#ff5500]'
               }`}
             />
 
-            {/* All 12 Scene Intervals on Track: light orange by default, bright orange when playing or hovered */}
-            {scenes.map((scene) => {
+            {/* Matched Scene Intervals on Track: ONLY rendered when AI scene search is active! */}
+            {hasActiveQuery && scenes.map((scene) => {
               const left = Math.max(0, Math.min(100, (scene.startSeconds / durationSec) * 100));
               const width = Math.max(0.8, Math.min(100 - left, (scene.durationSeconds / durationSec) * 100));
               const isPlayingThisScene = currentTime >= scene.startSeconds && currentTime <= scene.endSeconds;
@@ -168,14 +171,14 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
             })}
           </div>
 
-          {/* Active Scene Tooltip Floating above Knob (Clamped to avoid edge clipping) */}
-          {activeScene && (
+          {/* Active Scene Tooltip Floating above Knob (ONLY when active query) */}
+          {hasActiveQuery && activeScene && (
             <div
               style={{ left: `clamp(75px, ${playheadPercent}%, calc(100% - 75px))` }}
               className={`absolute bottom-full mb-1.5 -translate-x-1/2 px-2.5 py-0.5 rounded-lg border text-[11px] font-mono whitespace-nowrap shadow-lg pointer-events-none z-30 transition-all ${
                 isLight
                   ? 'bg-white/95 border-[#e2e4ea] text-[#121316]'
-                  : 'bg-[#101117]/95 border-[#2b2e3e] text-white'
+                  : 'bg-[#0a0a0a]/95 border-[#262626] text-white'
               }`}
             >
               <span>Scene {activeScene.sceneNumber}</span>
@@ -186,8 +189,8 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
             </div>
           )}
 
-          {/* Hovered Scene Tooltip from bottom card hover (when not already active) */}
-          {hoveredScene && hoveredScene.id !== activeScene?.id && (
+          {/* Hovered Scene Tooltip from bottom card hover (ONLY when active query) */}
+          {hasActiveQuery && hoveredScene && hoveredScene.id !== activeScene?.id && (
             <div
               style={{
                 left: `clamp(75px, ${((hoveredScene.startSeconds + hoveredScene.durationSeconds / 2) / durationSec) * 100}%, calc(100% - 75px))`
@@ -195,7 +198,7 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
               className={`absolute bottom-full mb-1.5 -translate-x-1/2 px-2.5 py-0.5 rounded-lg border text-[11px] font-mono whitespace-nowrap shadow-xl pointer-events-none z-30 transition-all animate-fade-in ${
                 isLight
                   ? 'bg-white/95 border-[#ff5500] text-[#121316] ring-1 ring-[#ff5500]/40'
-                  : 'bg-[#101117]/95 border-[#ff5500] text-white ring-1 ring-[#ff5500]/40'
+                  : 'bg-[#0a0a0a]/95 border-[#ff5500] text-white ring-1 ring-[#ff5500]/40'
               }`}
             >
               <span className="font-semibold text-[#ff5500]">Scene {hoveredScene.sceneNumber}</span>
@@ -206,8 +209,8 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
             </div>
           )}
 
-          {/* Discrete Scene Markers */}
-          {scenes.map((scene) => {
+          {/* Discrete Scene Markers (ONLY when active query) */}
+          {hasActiveQuery && scenes.map((scene) => {
             const leftPct = Math.max(1, Math.min(99, (scene.startSeconds / durationSec) * 100));
             const isPlayingThisScene = currentTime >= scene.startSeconds && currentTime <= scene.endSeconds;
             const isActive = scene.id === activeScene?.id || isPlayingThisScene;
@@ -249,7 +252,7 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
                 left: `${Math.max(15, Math.min(85, (hoverTime / durationSec) * 100))}%`
               }}
               className={`absolute bottom-full mb-3 -translate-x-1/2 p-1.5 rounded-xl border shadow-2xl pointer-events-none z-40 flex flex-col items-center gap-1 animate-scale-in ${
-                isLight ? 'bg-white/95 border-[#e2e4ea] text-[#121316]' : 'bg-[#101118]/95 border-[#2b2e3e] text-white'
+                isLight ? 'bg-white/95 border-[#e2e4ea] text-[#121316]' : 'bg-[#0a0a0a]/95 border-[#262626] text-white'
               }`}
             >
               {hoverScene?.thumbnailUrl && (
@@ -257,7 +260,7 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
                   src={hoverScene.thumbnailUrl}
                   alt={hoverScene.title}
                   className={`w-24 h-14 object-cover rounded-lg border ${
-                    isLight ? 'border-[#e2e4ea]' : 'border-[#232635]'
+                    isLight ? 'border-[#e2e4ea]' : 'border-[#222222]'
                   }`}
                 />
               )}

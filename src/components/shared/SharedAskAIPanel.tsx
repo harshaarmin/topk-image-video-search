@@ -74,7 +74,7 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
     <aside
       style={panelStyle}
       className={`ai-dock shrink-0 border-l h-full flex flex-col text-[12px] relative overflow-hidden transition-colors ${
-        isLight ? 'bg-white border-[#e2e4ea] text-[#121316]' : 'bg-[#0e0f13] border-[#252936] text-white'
+        isLight ? 'bg-white border-[#e2e4ea] text-[#121316]' : 'bg-[#080808] border-[#222222] text-white'
       } ${isResizing ? 'select-none' : ''}`}
     >
       {/* Dynamic Drag Handle on Left Edge for Resizing Width */}
@@ -98,7 +98,7 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
 
       {/* AI Panel Header (clean transparent background over ambient glow) */}
       <div className={`ai-dock-header px-4 py-3 border-b flex items-center justify-between relative z-10 bg-transparent ${
-        isLight ? 'border-[#e8e5df]' : 'border-[#181920]'
+        isLight ? 'border-[#e8e5df]' : 'border-[#141414]'
       }`}>
         <div className="flex items-center gap-2.5">
           <div className="p-1.5 rounded-lg bg-[#ff5500]/15 border border-[#FF5500]/40 text-[#FF5500] shadow-xs shrink-0">
@@ -115,26 +115,26 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
           </div>
         </div>
 
-        {/* Header Action Buttons (Reset and Close) */}
+        {/* Header Action Buttons (Reset and Close) - Exactly matching Mobile */}
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={onClearConversation}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer border ${
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer border ${
               isLight
-                ? 'bg-[#f4f2ee] hover:bg-[#eae7e0] text-[#525866] hover:text-[#121316] border-[#e2e4ea]'
-                : 'bg-[#181922] hover:bg-[#20222e] text-[#717688] hover:text-white border-[#252837]'
+                ? 'bg-[#f4f2ee] hover:bg-[#eae7e0] text-[#121316] border-[#e2e4ea]'
+                : 'bg-[#141414] hover:bg-[#1f1f1f] text-white hover:text-white border-[#262626]'
             }`}
             title={resetTitle || "Reset conversation"}
           >
-            <RotateCcw className="w-3 h-3" />
+            <RotateCcw className="w-3.5 h-3.5 text-white" />
             <span>Reset</span>
           </button>
           <button
             type="button"
             onClick={onClose}
             className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-              isLight ? 'text-[#717688] hover:text-[#121316] hover:bg-[#f4f2ee]' : 'text-[#717688] hover:text-white hover:bg-[#181922]'
+              isLight ? 'text-[#525866] hover:text-[#121316] hover:bg-[#f4f2ee]' : 'text-[#9ea3b8] hover:text-white hover:bg-[#141414]'
             }`}
             title="Close panel"
             aria-label="Close panel"
@@ -160,7 +160,7 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
                 className={`w-full text-left p-2.5 rounded-xl border text-[11px] transition-all cursor-pointer group flex items-center justify-between ${
                   isLight
                     ? 'bg-[#f8f6f2] hover:bg-[#fff4ec] border-[#e2e4ea] hover:border-[#FF5500]/50'
-                    : 'bg-[#131418] hover:bg-[#1c1613] border-[#20222a] hover:border-[#FF5500]/40'
+                    : 'bg-[#0e0e0e] hover:bg-[#1c1613] border-[#1f1f1f] hover:border-[#FF5500]/40'
                 }`}
               >
                 <div className="min-w-0 pr-2">
@@ -185,7 +185,7 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
                   {msg.sender === 'user' ? (
                     <>
                       <div className={`w-4 h-4 rounded-full flex items-center justify-center ${
-                        isLight ? 'bg-[#e2e4ea] text-[#121316]' : 'bg-[#20222a] text-white'
+                        isLight ? 'bg-[#e2e4ea] text-[#121316]' : 'bg-[#1f1f1f] text-white'
                       }`}>
                         <User className="w-2.5 h-2.5" />
                       </div>
@@ -212,7 +212,7 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
                     msg.sender === 'user'
                       ? isLight
                         ? 'bg-[#f0f2f5] border-[#e2e4ea] text-[#121316]'
-                        : 'bg-[#181921] border-[#252836] text-white'
+                        : 'bg-[#141414] border-[#222222] text-white'
                       : isLight
                       ? 'bg-white border-[#ffd7bd] text-[#121316] shadow-2xs'
                       : 'bg-[#161413] border-[#311f18] text-white shadow-xs'
@@ -232,13 +232,13 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
 
       {/* AI Composer Bottom Input (matching 44px height across bar and outside buttons) */}
       <div className={`p-3 border-t relative z-10 transition-colors ${
-        isLight ? 'border-[#e8e5df] bg-white' : 'border-[#181920] bg-[#0c0d10]'
+        isLight ? 'border-[#e8e5df] bg-white' : 'border-[#141414] bg-[#050505]'
       }`}>
         <form onSubmit={onSend} className="flex items-center gap-2 w-full">
           <div className={`ai-composer-box flex-1 h-[44px] min-h-[44px] max-h-[44px] flex items-center rounded-xl px-3 transition-all ${
             isLight
               ? 'bg-[#f8f6f2] ring-1 ring-[#d9dfe8] ring-inset hover:ring-[#c0c5d0] focus-within:ring-[#ff5500] focus-within:bg-white shadow-2xs'
-              : 'bg-[#171b24] ring-1 ring-[#303746] ring-inset hover:ring-[#4a5366] focus-within:ring-[#68748b] focus-within:bg-[#1b202b] shadow-[0_8px_20px_rgba(0,0,0,0.16)]'
+              : 'bg-[#121212] ring-1 ring-[#2a2a2a] ring-inset hover:ring-[#383838] focus-within:ring-[#68748b] focus-within:bg-[#161616] shadow-[0_8px_20px_rgba(0,0,0,0.16)]'
           }`}>
             <input
               type="text"
@@ -258,7 +258,7 @@ export const SharedAskAIPanel: React.FC<SharedAskAIPanelProps> = ({
               className={`compact-btn h-[44px] w-[44px] min-h-[44px] min-w-[44px] max-h-[44px] max-w-[44px] p-0 rounded-xl border flex items-center justify-center transition-all active:scale-95 cursor-pointer shrink-0 ${
                 isLight
                   ? 'bg-[#f8f6f2] border-[#d9dfe8] hover:border-[#ff5500]/50 text-[#525866] hover:text-[#121316]'
-                  : 'bg-[#171b24] border-[#303746] hover:border-[#4a5366] text-[#717688] hover:text-white'
+                  : 'bg-[#121212] border-[#2a2a2a] hover:border-[#383838] text-[#717688] hover:text-white'
               }`}
               title={referenceImageTitle}
               aria-label={referenceImageTitle}

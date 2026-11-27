@@ -160,11 +160,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
     <aside className={`sidebar-shell w-[268px] shrink-0 h-full flex flex-col select-none text-[13px] border-r transition-colors ${
       isLight
         ? 'bg-[#faf8f5] border-[#e8e5df] text-[#121316]'
-        : 'bg-[#10131a] border-[#272d3a] text-white shadow-[18px_0_44px_rgba(0,0,0,0.18)]'
+        : 'bg-[#080808] border-[#1a1a1a] text-white shadow-[18px_0_44px_rgba(0,0,0,0.4)]'
     }`}>
       {/* Brand Header */}
       <div className={`h-16 px-5 flex items-center justify-between border-b transition-colors ${
-        isLight ? 'border-[#e8e5df] bg-white' : 'border-[#20232e] bg-[#0c0e14]'
+        isLight ? 'border-[#e8e5df] bg-white' : 'border-[#1a1a1a] bg-[#0a0a0a]'
       }`}>
         <NavLink
           to="/library"
@@ -200,18 +200,18 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
       {/* Primary Navigation: Home, Collections, Favorites */}
       <nav className="p-3 space-y-1">
         <NavLink
-          to="/library"
+          to={isVideoRoute ? '/video-library' : '/library'}
           onClick={onCloseMobile}
           className={({ isActive }) => {
             const isHomeActive = isActive || location.pathname === '/' || location.pathname.startsWith('/library') || location.pathname.startsWith('/video-library') || location.pathname.startsWith('/asset/');
-            return `flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium transition-all ${
+            return `nav-item-link flex items-center gap-2.5 px-3 py-2 rounded-xl font-medium transition-all ${
               isHomeActive
                 ? isLight
-                  ? 'relative bg-[#fff4ec] text-[#ff5500] border border-[#ffd7bd] font-semibold shadow-xs'
-                  : 'relative bg-[#181b26] text-white border border-[#303548] shadow-[inset_3px_0_0_#ff6b1c,0_8px_22px_rgba(0,0,0,0.18)]'
+                  ? 'nav-item-active active relative bg-[#fff4ec] text-[#ff5500] border border-[#ffd7bd] font-semibold shadow-xs'
+                  : 'nav-item-active active relative bg-[#141414] text-white border border-[#262626] shadow-[inset_3px_0_0_#ff5500,0_8px_22px_rgba(0,0,0,0.3)]'
                 : isLight
                 ? 'text-[#525866] hover:text-[#121316] hover:bg-[#f0ede8]'
-                : 'text-[#717688] hover:text-white hover:bg-[#111219]'
+                : 'text-[#a1a1aa] hover:text-white hover:bg-[#121212]'
             }`;
           }}
         >
@@ -219,8 +219,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
             const isHomeActive = isActive || location.pathname === '/' || location.pathname.startsWith('/library') || location.pathname.startsWith('/video-library') || location.pathname.startsWith('/asset/');
             return (
               <>
-                <Home className={`w-4 h-4 ${isHomeActive ? (isLight ? 'text-[#ff5500]' : 'text-white') : 'text-[#717688]'}`} />
-                <span>Home</span>
+                <Home
+                  className={`w-4 h-4 shrink-0 ${isHomeActive ? (isLight ? 'text-[#ff5500]' : 'text-white') : 'text-[#717688]'}`}
+                  style={isHomeActive ? { color: isLight ? '#ff5500' : '#ffffff' } : {}}
+                />
+                <span style={isHomeActive ? { color: isLight ? '#ff5500' : '#ffffff' } : {}}>Home</span>
               </>
             );
           }}
@@ -234,10 +237,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
               isActive
                 ? isLight
                   ? 'relative bg-[#fff4ec] text-[#ff5500] border border-[#ffd7bd] font-semibold shadow-xs'
-                  : 'relative bg-[#181b26] text-white border border-[#303548] shadow-[inset_3px_0_0_#ff6b1c,0_8px_22px_rgba(0,0,0,0.18)]'
+                  : 'relative bg-[#141414] text-white border border-[#262626] shadow-[inset_3px_0_0_#ff5500,0_8px_22px_rgba(0,0,0,0.3)]'
                 : isLight
                 ? 'text-[#525866] hover:text-[#121316] hover:bg-[#f0ede8]'
-                : 'text-[#717688] hover:text-white hover:bg-[#111219]'
+                : 'text-[#a1a1aa] hover:text-white hover:bg-[#121212]'
             }`
           }
         >
@@ -257,10 +260,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
               isActive
                 ? isLight
                   ? 'relative bg-[#fff4ec] text-[#ff5500] border border-[#ffd7bd] font-semibold shadow-xs'
-                  : 'relative bg-[#181b26] text-white border border-[#303548] shadow-[inset_3px_0_0_#ff6b1c,0_8px_22px_rgba(0,0,0,0.18)]'
+                  : 'relative bg-[#141414] text-white border border-[#262626] shadow-[inset_3px_0_0_#ff5500,0_8px_22px_rgba(0,0,0,0.3)]'
                 : isLight
                 ? 'text-[#525866] hover:text-[#121316] hover:bg-[#f0ede8]'
-                : 'text-[#717688] hover:text-white hover:bg-[#111219]'
+                : 'text-[#a1a1aa] hover:text-white hover:bg-[#121212]'
             }`
           }
         >
@@ -281,7 +284,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
         <>
           {/* Filters Header with Active Badge & Clear Action */}
           <div className={`pt-3 pb-2 px-4 flex items-center justify-between border-t ${
-            isLight ? 'border-[#e8e5df]' : 'border-[#191b24]'
+            isLight ? 'border-[#e8e5df]' : 'border-[#1a1a1a]'
           }`}>
             <div className={`flex items-center gap-2 font-semibold text-[12px] ${
               isLight ? 'text-[#121316]' : 'text-white'
@@ -312,7 +315,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
         {isVideoRoute ? (
           <>
             {/* Video Category Accordion */}
-            <div className={`pb-3 border-b ${isLight ? 'border-[#e8e5df]' : 'border-[#171922]'}`}>
+            <div className={`pb-3 border-b ${isLight ? 'border-[#e8e5df]' : 'border-[#171717]'}`}>
               <button type="button"
                 onClick={() => toggleSection('category')}
                 className={`w-full flex items-center justify-between font-medium py-1 transition-colors cursor-pointer ${
@@ -349,7 +352,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
                             className={`w-3.5 h-3.5 rounded cursor-pointer transition-colors ${
                               isLight
                                 ? 'border border-[#d0d4dc] bg-white checked:bg-[#ff5500] checked:border-[#ff5500] text-white focus:ring-0'
-                                : 'border border-[#323540] bg-[#14151a] checked:bg-[#ff5500] checked:border-[#ff5500] text-white focus:ring-0'
+                                : 'border border-[#262626] bg-[#121212] checked:bg-[#ff5500] checked:border-[#ff5500] text-white focus:ring-0'
                             }`}
                           />
                           <span className={isChecked ? (isLight ? 'text-[#121316] font-semibold' : 'text-white font-medium') : ''}>{cat}</span>
@@ -363,7 +366,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
             </div>
 
             {/* Video Duration Accordion */}
-            <div className={`pb-3 border-b ${isLight ? 'border-[#e8e5df]' : 'border-[#171922]'}`}>
+            <div className={`pb-3 border-b ${isLight ? 'border-[#e8e5df]' : 'border-[#171717]'}`}>
               <button type="button"
                 onClick={() => toggleSection('duration')}
                 className={`w-full flex items-center justify-between font-medium py-1 transition-colors cursor-pointer ${
@@ -402,7 +405,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
                           className={`w-3.5 h-3.5 rounded cursor-pointer transition-colors ${
                             isLight
                               ? 'border border-[#d0d4dc] bg-white checked:bg-[#ff5500] checked:border-[#ff5500] text-white focus:ring-0'
-                              : 'border border-[#323540] bg-[#14151a] checked:bg-[#ff5500] checked:border-[#ff5500] text-white focus:ring-0'
+                              : 'border border-[#262626] bg-[#121212] checked:bg-[#ff5500] checked:border-[#ff5500] text-white focus:ring-0'
                           }`}
                         />
                         <span className={isChecked ? (isLight ? 'text-[#121316] font-semibold' : 'text-white font-medium') : ''}>{opt.label}</span>
@@ -414,7 +417,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
             </div>
 
             {/* Video Resolution Accordion */}
-            <div className={`pb-3 border-b ${isLight ? 'border-[#e8e5df]' : 'border-[#171922]'}`}>
+            <div className={`pb-3 border-b ${isLight ? 'border-[#e8e5df]' : 'border-[#171717]'}`}>
               <button type="button"
                 onClick={() => toggleSection('resolution')}
                 className={`w-full flex items-center justify-between font-medium py-1 transition-colors cursor-pointer ${
@@ -452,7 +455,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
                           className={`w-3.5 h-3.5 rounded cursor-pointer transition-colors ${
                             isLight
                               ? 'border border-[#d0d4dc] bg-white checked:bg-[#ff5500] checked:border-[#ff5500] text-white focus:ring-0'
-                              : 'border border-[#323540] bg-[#14151a] checked:bg-[#ff5500] checked:border-[#ff5500] text-white focus:ring-0'
+                              : 'border border-[#262626] bg-[#121212] checked:bg-[#ff5500] checked:border-[#ff5500] text-white focus:ring-0'
                           }`}
                         />
                         <span className={isChecked ? (isLight ? 'text-[#121316] font-semibold' : 'text-white font-medium') : ''}>{opt.label}</span>
@@ -497,7 +500,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
                           checked={isSelected}
                           onChange={() => setVideoFilter('addedDate', opt.value as any)}
                           className={`w-3.5 h-3.5 cursor-pointer accent-[#ff5500] ${
-                            isLight ? 'border-[#d0d4dc] bg-white text-[#ff5500] focus:ring-0' : 'border-[#323540] bg-[#14151a] text-[#ff5500] focus:ring-0'
+                            isLight ? 'border-[#d0d4dc] bg-white text-[#ff5500] focus:ring-0' : 'border-[#262626] bg-[#121212] text-[#ff5500] focus:ring-0'
                           }`}
                         />
                         <span className={isSelected ? (isLight ? 'text-[#121316] font-semibold' : 'text-white font-medium') : ''}>{opt.label}</span>
@@ -512,7 +515,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
           /* IMAGE FILTERS */
           <>
             {/* Category Accordion */}
-            <div className={`pb-3 border-b ${isLight ? 'border-[#e8e5df]' : 'border-[#171922]'}`}>
+            <div className={`pb-3 border-b ${isLight ? 'border-[#e8e5df]' : 'border-[#171717]'}`}>
               <button type="button"
                 onClick={() => toggleSection('category')}
                 className={`w-full flex items-center justify-between font-medium py-1 transition-colors cursor-pointer ${
@@ -549,7 +552,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
                             className={`w-3.5 h-3.5 rounded cursor-pointer transition-colors ${
                               isLight
                                 ? 'border border-[#d0d4dc] bg-white checked:bg-[#ff5500] checked:border-[#ff5500] text-white focus:ring-0'
-                                : 'border border-[#323540] bg-[#14151a] checked:bg-[#ff5500] checked:border-[#ff5500] text-white focus:ring-0'
+                                : 'border border-[#262626] bg-[#121212] checked:bg-[#ff5500] checked:border-[#ff5500] text-white focus:ring-0'
                             }`}
                           />
                           <span className={isChecked ? (isLight ? 'text-[#121316] font-semibold' : 'text-white font-medium') : ''}>{cat}</span>
@@ -563,7 +566,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
             </div>
 
             {/* Orientation Accordion */}
-            <div className={`pb-3 border-b ${isLight ? 'border-[#e8e5df]' : 'border-[#171922]'}`}>
+            <div className={`pb-3 border-b ${isLight ? 'border-[#e8e5df]' : 'border-[#171717]'}`}>
               <button type="button"
                 onClick={() => toggleSection('orientation')}
                 className={`w-full flex items-center justify-between font-medium py-1 transition-colors cursor-pointer ${
@@ -576,7 +579,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
 
               {openSections.orientation && (
                 <div className={`mt-2.5 flex items-center gap-1 p-0.5 rounded-xl border ${
-                  isLight ? 'bg-[#f0ede8] border-[#e2ded7]' : 'bg-[#121319] border-[#212330]'
+                  isLight ? 'bg-[#f0ede8] border-[#e2ded7]' : 'bg-[#0e0e0e] border-[#1f1f1f]'
                 }`}>
                   {(['any', 'landscape', 'portrait'] as Orientation[]).map(ori => {
                     const isActive = (activeFilters.orientation || 'any') === ori;
@@ -588,7 +591,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
                           isActive
                             ? isLight
                               ? 'bg-white text-[#121316] shadow-xs font-semibold border border-[#d0d4dc]'
-                              : 'bg-[#1e202c] text-white shadow-xs font-semibold border border-[#32364a]'
+                              : 'bg-[#181818] text-white shadow-xs font-semibold border border-[#2a2a2a]'
                             : isLight
                             ? 'text-[#525866] hover:text-[#121316]'
                             : 'text-[#717688] hover:text-white'
@@ -603,7 +606,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
             </div>
 
             {/* Dominant Color Accordion */}
-            <div className={`pb-3 border-b ${isLight ? 'border-[#e8e5df]' : 'border-[#171922]'}`}>
+            <div className={`pb-3 border-b ${isLight ? 'border-[#e8e5df]' : 'border-[#171717]'}`}>
               <button type="button"
                 onClick={() => toggleSection('color')}
                 className={`w-full flex items-center justify-between font-medium py-1 transition-colors cursor-pointer ${
@@ -626,7 +629,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
                           isSelected
                             ? isLight
                               ? 'ring-2 ring-[#121316] ring-offset-2 ring-offset-[#faf8f5] scale-110 shadow-md'
-                              : 'ring-2 ring-white ring-offset-2 ring-offset-[#090a0f] scale-110 shadow-md'
+                              : 'ring-2 ring-white ring-offset-2 ring-offset-black scale-110 shadow-md'
                             : 'hover:scale-105 opacity-80 hover:opacity-100'
                         }`}
                         title={c.label}
@@ -670,7 +673,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
                           checked={isSelected}
                           onChange={() => setFilter('addedDate', opt.value as any)}
                           className={`w-3.5 h-3.5 cursor-pointer accent-[#ff5500] ${
-                            isLight ? 'border-[#d0d4dc] bg-white text-[#ff5500] focus:ring-0' : 'border-[#323540] bg-[#14151a] text-[#ff5500] focus:ring-0'
+                            isLight ? 'border-[#d0d4dc] bg-white text-[#ff5500] focus:ring-0' : 'border-[#262626] bg-[#121212] text-[#ff5500] focus:ring-0'
                           }`}
                         />
                         <span className={isSelected ? (isLight ? 'text-[#121316] font-semibold' : 'text-white font-medium') : ''}>{opt.label}</span>

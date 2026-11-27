@@ -74,7 +74,7 @@ export const SceneCarousel: React.FC<SceneCarouselProps> = ({
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium transition-all cursor-pointer shadow-xs active:scale-95 ${
               isLight
                 ? 'bg-white hover:bg-[#f5f3ef] border-[#e2e4ea] text-[#525866] hover:text-[#121316]'
-                : 'bg-[#14151b] border-[#242633] text-[#9ea3b8] hover:text-white hover:border-[#383c50]'
+                : 'bg-[#0e0e0e] border-[#222222] text-[#9ea3b8] hover:text-white hover:border-[#333333]'
             }`}
           >
             <Layers className="w-3.5 h-3.5 text-[#ff5500]" />
@@ -83,7 +83,7 @@ export const SceneCarousel: React.FC<SceneCarouselProps> = ({
 
           {/* Previous / Next Arrow Controls */}
           <div className={`flex items-center gap-1 border rounded-xl p-0.5 ${
-            isLight ? 'bg-white border-[#e2e4ea]' : 'bg-[#121318] border-[#22242f]'
+            isLight ? 'bg-white border-[#e2e4ea]' : 'bg-[#0c0c0c] border-[#222222]'
           }`}>
             <button type="button"
               onClick={() => scrollByDirection('left')}
@@ -92,7 +92,7 @@ export const SceneCarousel: React.FC<SceneCarouselProps> = ({
                 canScrollLeft
                   ? isLight
                     ? 'text-[#121316] hover:bg-[#f5f3ef]'
-                    : 'text-white hover:bg-[#1f212c]'
+                    : 'text-white hover:bg-[#1a1a1a]'
                   : 'text-[#a0a5b5] cursor-not-allowed'
               }`}
               title="Previous scenes"
@@ -106,7 +106,7 @@ export const SceneCarousel: React.FC<SceneCarouselProps> = ({
                 canScrollRight
                   ? isLight
                     ? 'text-[#121316] hover:bg-[#f5f3ef]'
-                    : 'text-white hover:bg-[#1f212c]'
+                    : 'text-white hover:bg-[#1a1a1a]'
                   : 'text-[#a0a5b5] cursor-not-allowed'
               }`}
               title="Next scenes"
@@ -151,7 +151,7 @@ export const SceneCarousel: React.FC<SceneCarouselProps> = ({
                   ? 'w-5 bg-[#ff5500]'
                   : isLight
                   ? 'w-1.5 bg-[#e2e4ea]'
-                  : 'w-1.5 bg-[#2b2d3d]'
+                  : 'w-1.5 bg-[#262626]'
               }`}
             />
           ))}

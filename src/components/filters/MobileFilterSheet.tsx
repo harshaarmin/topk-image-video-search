@@ -79,16 +79,16 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
       <div className="flex-1" onClick={onClose} />
 
       <div className={`w-full max-h-[80vh] border-t rounded-t-2xl flex flex-col shadow-2xl overflow-hidden pb-safe transition-colors ${
-        isLight ? 'bg-white border-[#e2e4ea] text-[#121316]' : 'bg-[#0e0f12] border-[#22242d] text-white'
+        isLight ? 'bg-white border-[#e2e4ea] text-[#121316]' : 'bg-[#080808] border-[#222222] text-white'
       }`}>
         {/* Drag handle */}
         <div className="w-full pt-2.5 pb-1 flex justify-center">
-          <div className={`w-10 h-1 rounded-full ${isLight ? 'bg-[#d0d4dc]' : 'bg-[#2e313d]'}`} />
+          <div className={`w-10 h-1 rounded-full ${isLight ? 'bg-[#d0d4dc]' : 'bg-[#2a2a2a]'}`} />
         </div>
 
         {/* Header */}
         <div className={`px-4 py-3 border-b flex items-center justify-between ${
-          isLight ? 'border-[#e8e5df]' : 'border-[#181920]'
+          isLight ? 'border-[#e8e5df]' : 'border-[#141414]'
         }`}>
           <h2 className={`font-semibold text-[14px] ${isLight ? 'text-[#121316]' : 'text-white'}`}>
             {isVideoRoute ? 'Video Filters' : 'Filters'}
@@ -105,7 +105,7 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
               type="button"
               onClick={onClose}
               className={`p-1.5 rounded-full cursor-pointer ${
-                isLight ? 'bg-[#f4f2ee] text-[#525866] hover:text-[#121316]' : 'bg-[#181922] text-[#717688] hover:text-white'
+                isLight ? 'bg-[#f4f2ee] text-[#525866] hover:text-[#121316]' : 'bg-[#141414] text-[#717688] hover:text-white'
               }`}
               aria-label="Close filters"
             >
@@ -119,7 +119,7 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
           {/* Active Selections Summary at top of popup */}
           {!isVideoRoute && activeFilterChips.length > 0 && (
             <div className={`p-3 rounded-xl border space-y-2 ${
-              isLight ? 'bg-[#faf8f5] border-[#e8e5df]' : 'bg-[#141620] border-[#26293a]'
+              isLight ? 'bg-[#faf8f5] border-[#e8e5df]' : 'bg-[#0e0e0e] border-[#262626]'
             }`}>
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-semibold text-[#717688] uppercase tracking-wider">
@@ -138,7 +138,7 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
                   <span
                     key={chip.id}
                     className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-medium shadow-xs ${
-                      isLight ? 'bg-white border-[#e2e4ea] text-[#121316]' : 'bg-[#1e212d] border-[#383d52] text-white'
+                      isLight ? 'bg-white border-[#e2e4ea] text-[#121316]' : 'bg-[#1a1a1a] border-[#333333] text-white'
                     }`}
                   >
                     <span>{chip.label}</span>
@@ -180,7 +180,7 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
                               : 'bg-white text-black font-semibold shadow-xs'
                             : isLight
                             ? 'bg-[#f4f2ee] border border-[#e2e4ea] text-[#525866] hover:text-[#121316]'
-                            : 'bg-[#14151a] border border-[#232532] text-[#717688] hover:text-white'
+                            : 'bg-[#0e0e0e] border border-[#222222] text-[#717688] hover:text-white'
                         }`}
                       >
                         {cat}
@@ -208,10 +208,10 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
                           isSelected
                             ? isLight
                               ? 'bg-[#fff4ec] border border-[#ffd7bd] text-[#ff5500] font-semibold'
-                              : 'bg-[#1c1d27] border border-[#ff8a24]/60 text-[#ff8a24] font-semibold'
+                              : 'bg-[#161616] border border-[#ff8a24]/60 text-[#ff8a24] font-semibold'
                             : isLight
                             ? 'bg-[#f8f6f2] border border-[#e2e4ea] text-[#525866] hover:text-[#121316]'
-                            : 'bg-[#14151a] border border-[#232532] text-[#717688] hover:text-white'
+                            : 'bg-[#0e0e0e] border border-[#222222] text-[#717688] hover:text-white'
                         }`}
                       >
                         {d.label}
@@ -239,10 +239,10 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
                           isSelected
                             ? isLight
                               ? 'bg-[#fff4ec] border border-[#ffd7bd] text-[#ff5500] font-semibold'
-                              : 'bg-[#1c1d27] border border-[#ff8a24]/60 text-[#ff8a24] font-semibold'
+                              : 'bg-[#161616] border border-[#ff8a24]/60 text-[#ff8a24] font-semibold'
                             : isLight
                             ? 'bg-[#f8f6f2] border border-[#e2e4ea] text-[#525866] hover:text-[#121316]'
-                            : 'bg-[#14151a] border border-[#232532] text-[#717688] hover:text-white'
+                            : 'bg-[#0e0e0e] border border-[#222222] text-[#717688] hover:text-white'
                         }`}
                       >
                         {r.label}
@@ -276,7 +276,7 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
                             className={`w-4 h-4 rounded cursor-pointer ${
                               isLight
                                 ? 'border-[#d0d4dc] bg-white checked:bg-[#ff5500] checked:border-[#ff5500] text-white focus:ring-0'
-                                : 'border-[#323540] bg-[#14151a] checked:bg-[#ff5500] checked:border-[#ff5500] text-white focus:ring-0'
+                                : 'border-[#2a2a2a] bg-[#0e0e0e] checked:bg-[#ff5500] checked:border-[#ff5500] text-white focus:ring-0'
                             }`}
                           />
                           <span className={isChecked ? (isLight ? 'text-[#121316] font-semibold' : 'text-white font-medium') : ''}>{cat}</span>
@@ -291,7 +291,7 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
               {/* Image Orientation */}
               <div>
                 <div className={`font-medium mb-2 text-xs ${isLight ? 'text-[#121316]' : 'text-white'}`}>Orientation</div>
-                <div className={`flex items-center gap-1 p-1 rounded-lg border ${isLight ? 'bg-[#f0ede8] border-[#e2ded7]' : 'bg-[#131418] border-[#20222a]'}`}>
+                <div className={`flex items-center gap-1 p-1 rounded-lg border ${isLight ? 'bg-[#f0ede8] border-[#e2ded7]' : 'bg-[#0e0e0e] border-[#1f1f1f]'}`}>
                   {(['any', 'landscape', 'portrait'] as Orientation[]).map(ori => (
                     <button
                       type="button"
@@ -328,7 +328,7 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
                           isSelected
                             ? isLight
                               ? 'ring-2 ring-[#121316] ring-offset-2 ring-offset-white scale-110 shadow-md'
-                              : 'ring-2 ring-white ring-offset-2 ring-offset-[#0e0f12]'
+                              : 'ring-2 ring-white ring-offset-2 ring-offset-[#080808]'
                             : ''
                         }`}
                       />
@@ -341,7 +341,7 @@ export const MobileFilterSheet: React.FC<MobileFilterSheetProps> = ({ isOpen, on
         </div>
 
         {/* Footer Button */}
-        <div className={`p-4 border-t ${isLight ? 'border-[#e8e5df] bg-[#faf8f5]' : 'border-[#181920] bg-[#0c0d10]'}`}>
+        <div className={`p-4 border-t ${isLight ? 'border-[#e8e5df] bg-[#faf8f5]' : 'border-[#141414] bg-[#050505]'}`}>
           <button
             type="button"
             onClick={onClose}
