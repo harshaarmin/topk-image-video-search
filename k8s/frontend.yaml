@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: topk-frontend
+  namespace: topk
+  labels:
+    app: topk
+    component: frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: topk
+      component: frontend
+  template:
+    metadata:
+      labels:
+        app: topk
+        component: frontend
+    spec:
+      containers:
+        - name: frontend
+          image: topk-frontend:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+          volumeMounts:
+            - name: media
+              mountPath: /usr/share/nginx/html/assets/videos
+              subPath: assets/videos
+              readOnly: true
+      volumes:
+        - name: media
+          persistentVolumeClaim:
+            claimName: topk-media-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  namespace: topk
+  labels:
+    app: topk
+    component: frontend
+spec:
+  type: ClusterIP
+  selector:
+    app: topk
+    component: frontend
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP

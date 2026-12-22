@@ -1,0 +1,16 @@
+.git
+.github
+.venv
+venv
+node_modules
+dist
+__pycache__
+*.py[cod]
+.pytest_cache
+.mypy_cache
+.DS_Store
+.env
+.env.*
+!.env.example
+scripts/video_cache/
+public/assets/videos/

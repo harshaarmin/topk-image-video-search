@@ -1,0 +1,80 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: topk-backend
+  namespace: topk
+  labels:
+    app: topk
+    component: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: topk
+      component: backend
+  template:
+    metadata:
+      labels:
+        app: topk
+        component: backend
+      annotations:
+        backup.velero.io/backup-volumes: media
+    spec:
+      containers:
+        - name: backend
+          image: topk-backend:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 3001
+              protocol: TCP
+          env:
+            - name: PORT
+              value: "3001"
+          volumeMounts:
+            - name: media
+              mountPath: /app/public/assets
+              subPath: assets
+              readOnly: true
+          startupProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 20
+            failureThreshold: 3
+      volumes:
+        - name: media
+          persistentVolumeClaim:
+            claimName: topk-media-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: topk
+  labels:
+    app: topk
+    component: backend
+spec:
+  type: ClusterIP
+  selector:
+    app: topk
+    component: backend
+  ports:
+    - name: http
+      port: 3001
+      targetPort: http
+      protocol: TCP

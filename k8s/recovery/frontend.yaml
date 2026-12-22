@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: topk-frontend-recovery
+  namespace: topk
+  labels:
+    app: topk-recovery
+    component: frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: topk-recovery
+      component: frontend
+  template:
+    metadata:
+      labels:
+        app: topk-recovery
+        component: frontend
+    spec:
+      containers:
+        - name: frontend
+          image: topk-frontend:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 80
+          volumeMounts:
+            - name: restored-media
+              mountPath: /usr/share/nginx/html/assets/videos
+              subPath: videos
+              readOnly: true
+            - name: nginx-config
+              mountPath: /etc/nginx/conf.d/default.conf
+              subPath: default.conf
+              readOnly: true
+      volumes:
+        - name: restored-media
+          persistentVolumeClaim:
+            claimName: topk-media-restore-pvc
+        - name: nginx-config
+          configMap:
+            name: topk-recovery-nginx
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-recovery
+  namespace: topk
+spec:
+  type: ClusterIP
+  selector:
+    app: topk-recovery
+    component: frontend
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
